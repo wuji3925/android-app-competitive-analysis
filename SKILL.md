@@ -1,0 +1,247 @@
+---
+name: android-app-competitive-analysis
+description: "Use this skill to connect to and operate an Android phone or emulator for evidence-backed mobile app competitive analysis: systematic app walkthroughs, screenshots/UI dumps, feature maps, UX findings, cross-app comparisons, optimization recommendations, and knowledge-base updates. Applies broadly to most consumer and business Android apps, with optional industry profiles for ecommerce, content/community, local services, travel, finance, tools, enterprise SaaS, automotive/vehicle-owner apps, and other domain-specific workflows."
+---
+
+# Android App Competitive Analysis
+
+## Purpose
+
+Use an Android phone or emulator as a reusable app-research workbench. Drive the target app through ADB, screenshots, UI dumps, recordings, and careful manual exploration; then convert the evidence into a structured feature map, UX findings, competitive comparison, and actionable recommendations.
+
+Default to a **general app analysis workflow**. Add an industry profile only after identifying the app type. Automotive, ecommerce, content/community, finance, local services, and enterprise apps all share the same evidence and documentation workflow; they differ in the specialized paths to inspect.
+
+## Operating Principles
+
+1. **Evidence first**: label conclusions as tested, system evidence, strong inference, pending validation, or not covered.
+2. **Systematic coverage**: combine breadth-first navigation mapping with task-focused deep dives.
+3. **Reusable classification**: keep fields, categories, and naming stable across comparable apps.
+4. **Actionable recommendations**: tie every suggestion to a page, path, interaction, copy, hierarchy, flow rule, or state feedback.
+5. **Privacy and safety**: do not submit payments, orders, reports, real service requests, profile changes, financial trades, vehicle controls, medical/government applications, or any other high-risk action. Do not expose private data such as phone numbers, ID numbers, plates, VINs, addresses, order numbers, health records, or assets.
+
+## Start By Choosing The Work Mode
+
+Inspect the current project before creating files:
+
+- If `竞品分析/README.md` exists, read it and follow the existing directory, naming, and completed-app table.
+- If `_单App拆解模板.md` exists, follow its archive structure. If the template is industry-specific and the current app belongs to another domain, preserve the structure but adapt the section names to the current app profile.
+- If there is no existing project structure, create `竞品知识库/<App名称>/` with `README.md`, `深度体验分析.md`, `功能清单.md`, `测试记录.md`, `对比评价与建议.md`, `版本变更记录.md`, and evidence directories.
+- If the user only asks for a quick diagnosis, still provide evidence paths and not-covered notes.
+
+Collect or infer these before analysis:
+
+| Item | Preferred source |
+|---|---|
+| App name and package | User, launcher, `adb shell pm list packages`, APK metadata |
+| Version and channel | `dumpsys package`, in-app About page, app store listing |
+| Device and OS | `getprop`, `wm size`, screenshot dimensions |
+| Account and role state | UI observation: logged out, logged in, new user, returning user, member, merchant, creator, owner, admin |
+| Industry profile | Pick one primary profile and at most 1-2 secondary profiles |
+| Risk boundary | List actions to inspect but not submit |
+| Output location | Existing project first, then user-provided path, then default knowledge base |
+
+Only ask the user when package, credentials, risk boundary, or output location cannot be discovered safely.
+
+## ADB Evidence Workflow
+
+Validate the connection:
+
+```bash
+adb devices
+adb shell wm size
+adb shell getprop ro.product.model
+adb shell getprop ro.build.version.release
+adb shell pm list packages | rg -i "<keyword>"
+adb shell dumpsys package <package> | rg -n "versionName|versionCode|firstInstallTime|lastUpdateTime"
+```
+
+Use these operations as needed:
+
+```bash
+adb shell monkey -p <package> 1
+adb shell input tap <x> <y>
+adb shell input swipe <x1> <y1> <x2> <y2> <duration_ms>
+adb shell input text "<text>"
+adb shell input keyevent BACK
+adb exec-out screencap -p > "<evidence_dir>/<seq>_<page>.png"
+adb shell uiautomator dump /sdcard/window.xml
+adb pull /sdcard/window.xml "<evidence_dir>/<seq>_<page>.xml"
+adb shell screenrecord /sdcard/<name>.mp4
+adb pull /sdcard/<name>.mp4 "<evidence_dir>/<name>.mp4"
+```
+
+Evidence naming:
+
+- Pair screenshots and UI dumps with the same number and semantic page name, such as `03_搜索_结果页.png` and `03_搜索_结果页.xml`.
+- Put first-pass global inspection in `screenshots/` and `ui-dumps/`; put deeper follow-up evidence in `deep-screenshots/` and `deep-ui-dumps/`.
+- Name files by page/state, not by private data.
+- If a screenshot contains private data, delete, crop, or redact it; keep only the mechanism conclusion in the document.
+
+Evidence labels:
+
+| Label | Use when |
+|---|---|
+| Tested | Completed on device/emulator with screenshot or UI dump |
+| System evidence | Proven by `dumpsys`, package info, logs, routes, or static APK evidence |
+| Strong inference | Clear UI/module/copy signal exists, but the full action was not completed |
+| Pending validation | Requires account role, remote config, permission, real submission, or external service |
+| Not covered | Stopped for payment, privacy, finance, healthcare, government, safety, risk-control, or missing login reasons |
+
+## Industry Profiles
+
+Read `references/industry-profiles.md` after choosing the app type, or whenever the user asks for a domain-specific comparison. Use only the relevant profile(s); do not mechanically apply every industry checklist.
+
+## Six-Stage Workflow
+
+### Stage 0: Preparation And Boundaries
+
+Record app name, package, version, device, OS, date, account/role state, selected industry profile, screenshot/recording permission, network/permission test scope, and high-risk actions that will not be submitted.
+
+If only static APK analysis or no-device analysis is possible, state that limitation and do not describe the result as real user experience.
+
+### Stage 1: Breadth-First IA Scan
+
+Traverse all primary entry points:
+
+- Cold start, splash ads, popups, permissions, login gates, onboarding.
+- Bottom tabs, top tabs, drawers, sidebars, floating actions, search, messages, scan, support, profile.
+- Home modules, recommendation blocks, campaign placements, primary CTAs, personalized entries.
+- Key `Profile/Me/Settings` second-level pages: account, security, privacy, notifications, permissions, about, help, feedback.
+- Capture at least the first screen of each primary page; capture key scroll states for long pages.
+- Produce a text IA tree with levels, main tasks, and key CTAs.
+
+### Stage 2: General Core-Task Deep Dive
+
+For each feature/module, record: feature name, entry path, steps, state condition, observed behavior, latency/failure, evidence file, evidence label, initial judgment, and not-covered reason.
+
+Cover these for most apps:
+
+- Startup and onboarding.
+- Account, identity, login/logout, account security, account deletion entry.
+- Home, navigation, information hierarchy, return logic.
+- Search, discovery, filters, sorting, recommendations, empty results.
+- The 1-3 most important user tasks from entry to the final safe step before submission.
+- Detail/conversion pages: information structure, CTAs, favorite/share, related recommendations, pre-submit confirmation.
+- Status lifecycle: orders, tasks, content, applications, reservations, tickets, workflows.
+- Messages and notifications: system, transactional/service, private message, marketing push, landing page.
+- Support: FAQ, live support, phone, feedback, tickets, complaints/reports.
+- Commercialization and benefits: membership, points, discounts, subscriptions, ads, paywalls, benefit explanation.
+- Settings and privacy: notifications, permissions, privacy policy, personalization toggles, data management.
+- Error states: permission denial, empty states, loading failure, interrupted flow, duplicate submission, weak/offline network.
+
+### Stage 3: Profile-Specific Deep Dive
+
+Use `references/industry-profiles.md` and inspect only the profile(s) that match the app. Examples:
+
+- Ecommerce apps: product, cart, promotion, address, payment-precheck, order, logistics, after-sales.
+- Content/community apps: feeds, creation, interaction, creator center, moderation and reporting.
+- Local service apps: location, POI, store filters, booking, packages, check-in, cancellation.
+- Travel/delivery/map apps: origin/destination, route, ETA, dispatch, tracking, cancellation, safety.
+- Finance apps: KYC, risk disclosure, assets, bills, confirmation, contract, sensitive-operation protection.
+- Automotive apps: vehicle models, test drive, dealer/advisor, order delivery, vehicle-control entry, charging/maintenance, roadside assistance, owner community, service messages.
+
+### Stage 4: State And Boundary Checks
+
+Explicitly check or explain why you cannot check:
+
+- Logged out vs logged in.
+- New user vs returning user.
+- Ordinary user vs member/merchant/creator/admin/owner or other roles.
+- Data-present vs empty states.
+- Permission accepted vs denied.
+- Normal network vs network failure.
+- Back button, app backgrounding, lock screen, and relaunch during a flow.
+- City, store, category, vehicle model, course, institution, organization, or role differences where relevant. Mark full coverage vs sample coverage.
+
+### Stage 5: Feature Inventory And Single-App Document
+
+Build the feature inventory before writing conclusions:
+
+| 一级分类 | 二级分类 | 功能点 | 入口路径 | 状态条件 | 覆盖状态 | 证据等级 | 证据文件 | 一句话描述 |
+|---|---|---|---|---|---|---|---|---|
+
+Default top-level categories:
+
+- 启动与引导
+- 账号身份
+- 首页导航
+- 搜索发现
+- 核心业务流程
+- 详情与转化
+- 状态生命周期
+- 消息触达
+- 客服帮助
+- 商业化与权益
+- 设置隐私
+- 异常与性能
+
+Add domain categories from the selected industry profile. For example, automotive apps may add `潜客购车`, `订单交付`, `车主车控`, `补能维保`, `社区内容`, `商城权益`; ecommerce apps may add `商品`, `购物车`, `订单物流`, `售后`.
+
+Suggested single-app document:
+
+1. Basic info: app, package, version, device, OS, date, account/role state, profile, boundaries.
+2. One-sentence positioning.
+3. IA and full feature map.
+4. Core flows named by profile, such as `搜索-详情-下单前确认`, `发布-互动-消息`, or `车型-试驾-顾问`.
+5. Key page-by-page teardown.
+6. State, permission, error, and interaction rules.
+7. Experience conclusions: highlights, problems, and implications for the target product.
+8. Screenshot index: sequence, page/state, file, observation.
+
+If the project has an existing template, use it, but adapt industry-specific sections to the current app.
+
+### Stage 6: Comparison, Recommendations, And Archive
+
+Do not compare apps as simple yes/no checklists. Use stable dimensions:
+
+- Product positioning.
+- Information architecture.
+- Path efficiency.
+- Task closure.
+- Information presentation.
+- Trust and safety.
+- Personalization and operations.
+- Performance and stability.
+- Differentiation and transferable patterns.
+
+Functional comparison table:
+
+| 功能点 | App A 表现 | App B 表现 | 差距/亮点 | 对目标产品的启发 | 优先级 | 证据 |
+|---|---|---|---|---|---|---|
+
+Recommendations must include page/path, observed issue, evidence, proposed change, implementation direction, expected impact, dependencies/pending validation, and priority:
+
+- P0: affects core conversion, safety, privacy, or legal/compliance trust.
+- P1: affects high-frequency efficiency or key service experience.
+- P2: affects perception, content operations, or long-term polish.
+
+For an existing project, update:
+
+- `竞品分析/<App名称>/README.md`
+- `竞品分析/<App名称>/深度体验分析.md`
+- Evidence directories.
+- `竞品分析/README.md` completed-app table.
+- `竞品分析/竞品横向对比.md`
+- `竞品分析/深度洞察与机会点.md` when the new evidence changes strategic conclusions.
+
+For repeat analysis of the same app:
+
+- Do not create a parallel `App_版本号` directory.
+- Diff against prior feature inventory and mark unchanged, changed, added, removed.
+- Rewrite only changed or new feature points.
+- Preserve old screenshots and UI dumps; use new sequence or version prefixes.
+- Update version, date, device, account/role state, and full-vs-incremental test scope at the top.
+
+## Final Self-Check
+
+- [ ] Package, version, device, OS, date, account/role state, industry profile, and boundaries are recorded.
+- [ ] All primary entries and key settings/profile second-level entries were inspected.
+- [ ] General core tasks and relevant profile-specific tasks were covered.
+- [ ] Not-covered features include reasons.
+- [ ] Screenshots and UI dumps are paired and reproducible by path.
+- [ ] Private data is removed, cropped, or redacted.
+- [ ] Feature inventory fields stay consistent with existing competitors.
+- [ ] Key judgments have evidence labels.
+- [ ] Recommendations have path, issue, evidence, change, impact, priority, and dependencies.
+- [ ] Existing project index, comparisons, and strategic insight files are updated when applicable.
+- [ ] Limitations are explicitly marked as pending validation or not covered rather than presented as facts.
