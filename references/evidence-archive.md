@@ -19,6 +19,8 @@ Use one directory per app. Prefer the display name for readability; add the pack
       <session-id>/
         README.md
         manifest.csv
+        coverage-ledger.csv
+        用户补充体验清单.md
         screenshots/
         ui-dumps/
         recordings/
@@ -122,11 +124,13 @@ Maintain `evidence/<session-id>/manifest.csv` with one row per artifact:
 feature_id,sequence,type,page_or_flow,state,relative_path,evidence_label,captured_at,notes
 ```
 
+Maintain `coverage-ledger.csv` as the execution source of truth and `用户补充体验清单.md` for sensitive or dependency-blocked continuations. Follow `references/single-run-completion.md` for their schemas and completion rules.
+
 Maintain `evidence/<session-id>/README.md` as the visual session index. Include:
 
 1. Session metadata and test boundary.
 2. Links to the feature inventory and test record.
-3. Coverage summary by feature ID.
+3. Coverage summary by feature ID and terminal status, with links to the coverage ledger and user continuation list.
 4. Evidence table with feature ID, page/state, evidence label, and relative file link.
 5. Embedded screenshots grouped by feature ID using relative Markdown image links.
 

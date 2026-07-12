@@ -1,4 +1,4 @@
 interface:
   display_name: "Android App Competitive Analysis"
   short_description: "Evidence-backed Android app analysis"
-  default_prompt: "Use $android-app-competitive-analysis to check device and tool capabilities, analyze this Android app at the highest valid execution level, and produce an evidence-backed review with feature-linked filenames, per-app archives, an organized phone gallery, and a visual evidence index."
+  default_prompt: "Use $android-app-competitive-analysis to analyze this Android app in one coverage-driven run: discover until navigation converges, safely test every reachable feature, cancel and recover at sensitive boundaries, continue unrelated items, and produce feature-linked evidence plus a user continuation list."

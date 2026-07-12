@@ -24,6 +24,7 @@
 4. **建议可落地**：优化建议必须落到具体页面、路径、交互、文案、状态或流程规则。
 5. **隐私与安全克制**：不提交支付、下单、真实服务请求、金融交易、车控指令、医疗政务申请等高风险动作。
 6. **归档可追溯**：功能清单、截图、UI dump、录屏和结论使用同一功能编号；每个 App、每次分析都有独立目录。
+7. **单次尽量闭环**：以覆盖队列持续执行，敏感步骤取消并恢复后继续其他功能，直到所有已发现项都有明确结论。
 
 ## 使用条件
 
@@ -65,12 +66,14 @@ android-app-competitive-analysis/
     agent-compatibility.md
     evidence-archive.md
     industry-profiles.md
+    single-run-completion.md
 ```
 
 - `SKILL.md`：通用 Android App 竞品分析主流程。
 - `references/industry-profiles.md`：行业画像扩展，包括电商、内容社区、本地生活、出行、金融、医疗/教育/政务、企业/SaaS、汽车/车主服务等。
 - `references/agent-compatibility.md`：不同智能体的安装、能力映射、降级方式和适配检查项。
 - `references/evidence-archive.md`：功能编号、文件命名、单 App 目录、分析批次、手机相册和可视化索引规范。
+- `references/single-run-completion.md`：单次运行覆盖队列、发现收敛、敏感步骤返回恢复和用户补充体验规范。
 - `agents/openai.yaml`：可选的 Codex UI 展示信息和默认提示，不影响其他智能体使用。
 
 ## 安装到 Codex
@@ -147,6 +150,13 @@ Claude Code 可显式调用：
 - 单 App 深度体验分析。
 - 多 App 横向对比。
 - 体验问题、亮点、机会点和优化建议。
+- 覆盖台账与用户补充体验清单。
+
+## 单次运行完成标准
+
+Skill 默认以“本次发现的功能项全部闭环”为目标：至少完成一轮不再发现新入口的复查，并让每个功能/状态进入“已实测、已达敏感边界、依赖阻断、不适用”之一。账号角色、地域、灰度、付费和外部服务可能使绝对全量体验不可实现，因此报告必须给出覆盖分母和排除项，不能笼统声称覆盖整个 App。
+
+遇到支付、下单、发布、实名、车控、紧急服务或不可逆操作时，智能体会停在最后安全一步，记录未执行的按钮和步骤，取消/返回并确认是否产生草稿或状态变化，恢复到稳定入口后继续体验其他功能。只有用户必须亲自执行的步骤才进入 `用户补充体验清单.md`，其中包含入口路径、智能体返回点、用户应记录的状态、证据要求和回填位置。
 
 ## 文件与截图归档
 
@@ -164,6 +174,7 @@ Claude Code 可显式调用：
 - 行业专项观察点优先更新到 `references/industry-profiles.md`。
 - 智能体平台差异优先更新到 `references/agent-compatibility.md`，主流程避免绑定平台专属工具名。
 - 文件命名、证据目录和相册规则优先更新到 `references/evidence-archive.md`。
+- 单次覆盖闭环和敏感步骤规则优先更新到 `references/single-run-completion.md`。
 - 每次更新后运行 Skill 校验：
 
 ```bash

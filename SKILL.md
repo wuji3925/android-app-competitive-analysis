@@ -1,6 +1,6 @@
 ---
 name: android-app-competitive-analysis
-description: "Use this platform-neutral Agent Skill to connect to and operate an Android phone or emulator for evidence-backed mobile app competitive analysis: systematic walkthroughs, screenshots/UI dumps, feature maps, UX findings, cross-app comparisons, optimization recommendations, and knowledge-base updates. Works with Codex, Claude Code, and other tool-using agents that can run shell commands and inspect image or XML evidence; supports human-assisted fallback when some tools are unavailable. Applies broadly to consumer and business Android apps, with optional industry profiles."
+description: "Use this platform-neutral Agent Skill to connect to and operate an Android phone or emulator for evidence-backed mobile app competitive analysis: coverage-driven single-run walkthroughs, screenshots/UI dumps, feature maps, UX findings, cross-app comparisons, optimization recommendations, and knowledge-base updates. It discovers until navigation converges, safely cancels and recovers at payment or other sensitive boundaries, continues unrelated features, and creates a precise user continuation list. Works with Codex, Claude Code, and other tool-using agents, with human-assisted fallback. Applies broadly to consumer and business Android apps, with optional industry profiles."
 ---
 
 # Android App Competitive Analysis
@@ -21,6 +21,7 @@ Default to a **general app analysis workflow**. Add an industry profile only aft
 4. **Actionable recommendations**: tie every suggestion to a page, path, interaction, copy, hierarchy, flow rule, or state feedback.
 5. **Privacy and safety**: do not submit payments, orders, reports, real service requests, profile changes, financial trades, vehicle controls, medical/government applications, or any other high-risk action. Do not expose private data such as phone numbers, ID numbers, plates, VINs, addresses, order numbers, health records, or assets.
 6. **Traceable archive**: use one stable feature ID across the feature inventory, evidence filenames, gallery, reports, and comparisons. Keep every app in its own directory and every test run in a dated session directory.
+7. **Single-run closure**: keep discovering and executing features until every discovered item reaches an explicit terminal status. A sensitive or unavailable step must not stop unrelated exploration.
 
 ## Runtime Requirements And Capability Check
 
@@ -72,6 +73,8 @@ Inspect the current project before creating files:
 - If the user only asks for a quick diagnosis, still provide evidence paths and not-covered notes.
 
 Read `references/evidence-archive.md` before creating app directories or capturing evidence. Follow its required directory tree, feature-ID rules, phone-album path, and visual index format. Existing project conventions may rename top-level documents, but must preserve the same traceability and per-app separation.
+
+Read `references/single-run-completion.md` before the breadth scan. Use its coverage queue, discovery-convergence rule, sensitive-boundary recovery protocol, and completion gate. The default objective is to finish the broadest safely reachable analysis in one run, not to stop after documenting a few representative flows.
 
 Collect or infer these before analysis:
 
@@ -149,6 +152,8 @@ Record app name, package, version, device, OS, date, account/role state, selecte
 
 Create or reuse the app directory, create a session ID such as `20260713_v8.2.0_logged-in`, and initialize a feature codebook. Reuse an existing feature ID for the same function across versions; allocate a new ID only for a genuinely new function.
 
+Initialize `coverage-ledger.csv` and `用户补充体验清单.md` from `references/single-run-completion.md`. Add every discovered feature, state variant, role gate, and sensitive boundary to the ledger as soon as it appears. Do not rely on memory or a narrative report as the execution queue.
+
 If only static APK analysis or no-device analysis is possible, state that limitation and do not describe the result as real user experience.
 
 ### Stage 1: Breadth-First IA Scan
@@ -161,6 +166,8 @@ Traverse all primary entry points:
 - Key `Profile/Me/Settings` second-level pages: account, security, privacy, notifications, permissions, about, help, feedback.
 - Capture at least the first screen of each primary page; capture key scroll states for long pages.
 - Produce a text IA tree with levels, main tasks, and key CTAs.
+- Perform at least two discovery passes: the first maps all visible primary/secondary entries; the second revisits changed tabs, profile/settings, scroll tails, overlays, and newly exposed entries. Continue discovery until a complete pass adds no new feature IDs or entry paths, or record the external condition that prevents convergence.
+- After each pass, merge new entries into the coverage ledger and prioritize untested items. Do not begin final reporting while untriaged entries remain.
 
 ### Stage 2: General Core-Task Deep Dive
 
@@ -180,6 +187,10 @@ Cover these for most apps:
 - Commercialization and benefits: membership, points, discounts, subscriptions, ads, paywalls, benefit explanation.
 - Settings and privacy: notifications, permissions, privacy policy, personalization toggles, data management.
 - Error states: permission denial, empty states, loading failure, interrupted flow, duplicate submission, weak/offline network.
+
+Process the coverage ledger to exhaustion. After each feature attempt, set one terminal status: `Tested`, `Boundary reached`, `Blocked by dependency`, or `Not applicable`. `Pending` and `Discovered` are working states and cannot remain at delivery without an explicit blocker and user handoff.
+
+When a flow reaches payment, order submission, publishing, identity submission, vehicle control, emergency service, destructive modification, or another sensitive action, follow the sensitive-boundary protocol in `references/single-run-completion.md`: capture the last safe screen, record the exact action not taken and step number, cancel/back out, verify whether any draft/order/state change was created, restore a stable entry point, and continue with the next ledger item. Do not stop the whole run or repeatedly ask for permission when the safe default is to cancel.
 
 ### Stage 3: Profile-Specific Deep Dive
 
@@ -204,6 +215,8 @@ Explicitly check or explain why you cannot check:
 - Normal network vs network failure.
 - Back button, app backgrounding, lock screen, and relaunch during a flow.
 - City, store, category, vehicle model, course, institution, organization, or role differences where relevant. Mark full coverage vs sample coverage.
+
+Treat a different state or role as a separate ledger row when it materially changes entries, information, or actions. Sample representative content within one state, but do not claim full role/region/config coverage when only one sample was available.
 
 ### Stage 5: Feature Inventory And Single-App Document
 
@@ -239,6 +252,7 @@ Suggested single-app document:
 6. State, permission, error, and interaction rules.
 7. Experience conclusions: highlights, problems, and implications for the target product.
 8. Screenshot index: sequence, page/state, file, observation.
+9. Completion summary: discovered/tested/boundary/blocked/not-applicable counts, coverage denominator, and remaining user-only steps.
 
 The app-level `README.md` must be the visual entry point: include basic metadata, links to every generated document, session list, feature coverage summary, and an embedded screenshot gallery grouped by feature ID. Use relative image links so the archive remains visible after moving or publishing the directory.
 
@@ -275,6 +289,7 @@ For an existing project, update:
 - `竞品分析/<App名称>/深度体验分析.md`
 - `竞品分析/<App名称>/功能清单.md` and feature codebook.
 - `竞品分析/<App名称>/evidence/<session-id>/` and its evidence index/gallery.
+- `竞品分析/<App名称>/evidence/<session-id>/coverage-ledger.csv` and `用户补充体验清单.md`.
 - `竞品分析/README.md` completed-app table.
 - `竞品分析/竞品横向对比.md`
 - `竞品分析/深度洞察与机会点.md` when the new evidence changes strategic conclusions.
@@ -306,3 +321,7 @@ For repeat analysis of the same app:
 - [ ] Existing project index, comparisons, and strategic insight files are updated when applicable.
 - [ ] Limitations are explicitly marked as pending validation or not covered rather than presented as facts.
 - [ ] Execution level (A/B/C), unavailable capabilities, and human-assisted steps are recorded.
+- [ ] A full discovery pass completed without finding a new entry, or the convergence blocker is documented.
+- [ ] No ledger row remains merely `Discovered` or `Pending`; every row has a terminal status and evidence or blocker.
+- [ ] Sensitive boundaries record the exact return step, cancellation/recovery result, and next safe starting point.
+- [ ] `用户补充体验清单.md` gives the user reproducible steps and a recording template for every user-only continuation.
