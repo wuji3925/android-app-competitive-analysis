@@ -23,6 +23,7 @@
 3. **分类可复用**：同一批竞品使用稳定字段和分类，方便后续横向对比。
 4. **建议可落地**：优化建议必须落到具体页面、路径、交互、文案、状态或流程规则。
 5. **隐私与安全克制**：不提交支付、下单、真实服务请求、金融交易、车控指令、医疗政务申请等高风险动作。
+6. **归档可追溯**：功能清单、截图、UI dump、录屏和结论使用同一功能编号；每个 App、每次分析都有独立目录。
 
 ## 使用条件
 
@@ -62,12 +63,14 @@ android-app-competitive-analysis/
     openai.yaml
   references/
     agent-compatibility.md
+    evidence-archive.md
     industry-profiles.md
 ```
 
 - `SKILL.md`：通用 Android App 竞品分析主流程。
 - `references/industry-profiles.md`：行业画像扩展，包括电商、内容社区、本地生活、出行、金融、医疗/教育/政务、企业/SaaS、汽车/车主服务等。
 - `references/agent-compatibility.md`：不同智能体的安装、能力映射、降级方式和适配检查项。
+- `references/evidence-archive.md`：功能编号、文件命名、单 App 目录、分析批次、手机相册和可视化索引规范。
 - `agents/openai.yaml`：可选的 Codex UI 展示信息和默认提示，不影响其他智能体使用。
 
 ## 安装到 Codex
@@ -145,11 +148,22 @@ Claude Code 可显式调用：
 - 多 App 横向对比。
 - 体验问题、亮点、机会点和优化建议。
 
+## 文件与截图归档
+
+- 每个 App 使用独立目录：`竞品知识库/<App名称>/`。
+- 每次分析使用独立证据批次：`evidence/<日期_版本_账号状态>/`。
+- 功能清单先分配稳定功能编号，例如 `SEA-03`；相关截图、XML、录屏、测试记录和报告结论都沿用该编号。
+- 文件名采用 `<功能编号>_<序号>_<页面或流程>_<状态>.<扩展名>`，例如 `SEA-03_02_搜索结果_空状态.png`。
+- 手机端截图保存在 `/sdcard/Pictures/AppCompetitiveAnalysis/<app-slug>/<session-id>/`，并触发 Android 媒体扫描，便于相册按 App 和批次归档。
+- 每个证据批次生成 `README.md` 可视化画廊和 `manifest.csv` 清单；App 根目录 `README.md` 作为所有文档、批次和代表性截图的可视化入口。
+- 相册对嵌套目录的展示方式可能因手机厂商而异，设备目录是最终归档依据，必须验证并记录实际表现。
+
 ## 维护约定
 
 - `SKILL.md` 保持通用主流程，不把行业细节堆进主文档。
 - 行业专项观察点优先更新到 `references/industry-profiles.md`。
 - 智能体平台差异优先更新到 `references/agent-compatibility.md`，主流程避免绑定平台专属工具名。
+- 文件命名、证据目录和相册规则优先更新到 `references/evidence-archive.md`。
 - 每次更新后运行 Skill 校验：
 
 ```bash

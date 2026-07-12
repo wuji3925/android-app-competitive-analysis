@@ -20,6 +20,7 @@ Default to a **general app analysis workflow**. Add an industry profile only aft
 3. **Reusable classification**: keep fields, categories, and naming stable across comparable apps.
 4. **Actionable recommendations**: tie every suggestion to a page, path, interaction, copy, hierarchy, flow rule, or state feedback.
 5. **Privacy and safety**: do not submit payments, orders, reports, real service requests, profile changes, financial trades, vehicle controls, medical/government applications, or any other high-risk action. Do not expose private data such as phone numbers, ID numbers, plates, VINs, addresses, order numbers, health records, or assets.
+6. **Traceable archive**: use one stable feature ID across the feature inventory, evidence filenames, gallery, reports, and comparisons. Keep every app in its own directory and every test run in a dated session directory.
 
 ## Runtime Requirements And Capability Check
 
@@ -67,8 +68,10 @@ Inspect the current project before creating files:
 
 - If `竞品分析/README.md` exists, read it and follow the existing directory, naming, and completed-app table.
 - If `_单App拆解模板.md` exists, follow its archive structure. If the template is industry-specific and the current app belongs to another domain, preserve the structure but adapt the section names to the current app profile.
-- If there is no existing project structure, create `竞品知识库/<App名称>/` with `README.md`, `深度体验分析.md`, `功能清单.md`, `测试记录.md`, `对比评价与建议.md`, `版本变更记录.md`, and evidence directories.
+- If there is no existing project structure, create one root directory per app under `竞品知识库/<App名称>/`; never mix evidence from different apps in one directory.
 - If the user only asks for a quick diagnosis, still provide evidence paths and not-covered notes.
+
+Read `references/evidence-archive.md` before creating app directories or capturing evidence. Follow its required directory tree, feature-ID rules, phone-album path, and visual index format. Existing project conventions may rename top-level documents, but must preserve the same traceability and per-app separation.
 
 Collect or infer these before analysis:
 
@@ -105,18 +108,23 @@ adb shell input tap <x> <y>
 adb shell input swipe <x1> <y1> <x2> <y2> <duration_ms>
 adb shell input text "<text>"
 adb shell input keyevent BACK
-adb exec-out screencap -p > "<evidence_dir>/<seq>_<page>.png"
+adb shell mkdir -p "/sdcard/Pictures/AppCompetitiveAnalysis/<app-slug>/<session-id>"
+adb shell screencap -p "/sdcard/Pictures/AppCompetitiveAnalysis/<app-slug>/<session-id>/<feature-id>_<seq>_<page>_<state>.png"
+adb pull "/sdcard/Pictures/AppCompetitiveAnalysis/<app-slug>/<session-id>/<feature-id>_<seq>_<page>_<state>.png" "<app_dir>/evidence/<session-id>/screenshots/"
+adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d "file:///sdcard/Pictures/AppCompetitiveAnalysis/<app-slug>/<session-id>/<feature-id>_<seq>_<page>_<state>.png"
 adb shell uiautomator dump /sdcard/window.xml
-adb pull /sdcard/window.xml "<evidence_dir>/<seq>_<page>.xml"
+adb pull /sdcard/window.xml "<app_dir>/evidence/<session-id>/ui-dumps/<feature-id>_<seq>_<page>_<state>.xml"
 adb shell screenrecord /sdcard/<name>.mp4
-adb pull /sdcard/<name>.mp4 "<evidence_dir>/<name>.mp4"
+adb pull /sdcard/<name>.mp4 "<app_dir>/evidence/<session-id>/recordings/<feature-id>_<seq>_<flow>.mp4"
 ```
 
 Evidence naming:
 
-- Pair screenshots and UI dumps with the same number and semantic page name, such as `03_搜索_结果页.png` and `03_搜索_结果页.xml`.
-- Put first-pass global inspection in `screenshots/` and `ui-dumps/`; put deeper follow-up evidence in `deep-screenshots/` and `deep-ui-dumps/`.
+- Assign feature IDs before or during the breadth scan. Use the same ID in `功能清单.md` and every related artifact, such as `SEA-03_02_搜索结果_空状态.png` and `SEA-03_02_搜索结果_空状态.xml`.
+- Pair screenshots and UI dumps with the same feature ID, sequence, page, and state.
+- Keep capture depth in inventory metadata or the evidence index; do not split evidence into ambiguous `deep-*` directories.
 - Name files by page/state, not by private data.
+- Save device screenshots under `/sdcard/Pictures/AppCompetitiveAnalysis/<app-slug>/<session-id>/` and trigger media scanning so the session appears as an organized album/folder in gallery apps that honor Android media folders.
 - If a screenshot contains private data, delete, crop, or redact it; keep only the mechanism conclusion in the document.
 
 Evidence labels:
@@ -138,6 +146,8 @@ Read `references/industry-profiles.md` after choosing the app type, or whenever 
 ### Stage 0: Preparation And Boundaries
 
 Record app name, package, version, device, OS, date, account/role state, selected industry profile, screenshot/recording permission, network/permission test scope, and high-risk actions that will not be submitted.
+
+Create or reuse the app directory, create a session ID such as `20260713_v8.2.0_logged-in`, and initialize a feature codebook. Reuse an existing feature ID for the same function across versions; allocate a new ID only for a genuinely new function.
 
 If only static APK analysis or no-device analysis is possible, state that limitation and do not describe the result as real user experience.
 
@@ -197,10 +207,10 @@ Explicitly check or explain why you cannot check:
 
 ### Stage 5: Feature Inventory And Single-App Document
 
-Build the feature inventory before writing conclusions:
+Build the feature inventory before writing conclusions. Feature ID is the primary key for evidence and documents:
 
-| 一级分类 | 二级分类 | 功能点 | 入口路径 | 状态条件 | 覆盖状态 | 证据等级 | 证据文件 | 一句话描述 |
-|---|---|---|---|---|---|---|---|---|
+| 功能编号 | 一级分类 | 二级分类 | 功能点 | 入口路径 | 状态条件 | 覆盖状态 | 证据等级 | 证据文件 | 一句话描述 |
+|---|---|---|---|---|---|---|---|---|---|
 
 Default top-level categories:
 
@@ -229,6 +239,8 @@ Suggested single-app document:
 6. State, permission, error, and interaction rules.
 7. Experience conclusions: highlights, problems, and implications for the target product.
 8. Screenshot index: sequence, page/state, file, observation.
+
+The app-level `README.md` must be the visual entry point: include basic metadata, links to every generated document, session list, feature coverage summary, and an embedded screenshot gallery grouped by feature ID. Use relative image links so the archive remains visible after moving or publishing the directory.
 
 If the project has an existing template, use it, but adapt industry-specific sections to the current app.
 
@@ -261,7 +273,8 @@ For an existing project, update:
 
 - `竞品分析/<App名称>/README.md`
 - `竞品分析/<App名称>/深度体验分析.md`
-- Evidence directories.
+- `竞品分析/<App名称>/功能清单.md` and feature codebook.
+- `竞品分析/<App名称>/evidence/<session-id>/` and its evidence index/gallery.
 - `竞品分析/README.md` completed-app table.
 - `竞品分析/竞品横向对比.md`
 - `竞品分析/深度洞察与机会点.md` when the new evidence changes strategic conclusions.
@@ -272,6 +285,7 @@ For repeat analysis of the same app:
 - Diff against prior feature inventory and mark unchanged, changed, added, removed.
 - Rewrite only changed or new feature points.
 - Preserve old screenshots and UI dumps; use new sequence or version prefixes.
+- Preserve stable feature IDs and create a new session directory instead of mixing new evidence into an old session.
 - Update version, date, device, account/role state, and full-vs-incremental test scope at the top.
 
 ## Final Self-Check
@@ -281,6 +295,10 @@ For repeat analysis of the same app:
 - [ ] General core tasks and relevant profile-specific tasks were covered.
 - [ ] Not-covered features include reasons.
 - [ ] Screenshots and UI dumps are paired and reproducible by path.
+- [ ] Every artifact uses a feature ID that exists in the feature inventory.
+- [ ] Each app and analysis session has its own logical directory; no cross-app evidence is mixed.
+- [ ] Phone screenshots are stored in the app/session gallery folder and media scanning was attempted or the limitation is recorded.
+- [ ] The app README and session evidence index provide working relative links and a visual screenshot gallery.
 - [ ] Private data is removed, cropped, or redacted.
 - [ ] Feature inventory fields stay consistent with existing competitors.
 - [ ] Key judgments have evidence labels.
