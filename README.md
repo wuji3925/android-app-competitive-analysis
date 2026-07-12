@@ -1,6 +1,8 @@
 # Android App Competitive Analysis
 
-这是一个用于 **Android App 真机竞品体验分析** 的 Codex Skill。它帮助 Codex 连接并操控 Android 真机或模拟器，通过 ADB、截图、UI dump、录屏和结构化走查，把 App 体验沉淀为可复用的功能清单、竞品对比、体验诊断和优化建议。
+这是一个用于 **Android App 真机竞品体验分析** 的通用 Agent Skill。它不绑定单一模型或智能体产品，可供 Codex、Claude Code，以及其他具备终端和文件/图像处理能力的智能体使用。通过 ADB、截图、UI dump、录屏和结构化走查，把 App 体验沉淀为可复用的功能清单、竞品对比、体验诊断和优化建议。
+
+项目采用可移植的 `SKILL.md + references/` 结构。`agents/openai.yaml` 只是 Codex 的可选展示适配，不是主流程依赖。
 
 ## 适用场景
 
@@ -22,6 +24,35 @@
 4. **建议可落地**：优化建议必须落到具体页面、路径、交互、文案、状态或流程规则。
 5. **隐私与安全克制**：不提交支付、下单、真实服务请求、金融交易、车控指令、医疗政务申请等高风险动作。
 
+## 使用条件
+
+全自动真机分析需要：
+
+- 电脑已安装 Android Platform Tools，终端可以执行 `adb`。
+- Android 手机已开启 USB 调试并授权当前电脑，或已有启动中的模拟器。
+- 目标 App 已安装并可正常启动；需要登录的流程应准备合规测试账号。
+- 智能体有权执行终端命令、读写分析目录，并能查看截图或解析 UI XML。
+- 用户已明确测试边界；支付、下单、发布、车控、金融、医疗政务等高风险动作默认停在最终提交前。
+
+建议先运行：
+
+```bash
+command -v adb
+adb version
+adb devices -l
+adb shell getprop ro.product.model
+adb shell getprop ro.build.version.release
+adb shell wm size
+```
+
+根据能力分为三种模式：
+
+| 模式 | 条件 | 可输出结论 |
+|---|---|---|
+| A 智能体全自动 | 可执行 ADB、采集并检查截图/UI XML、写入文件 | 真机实测分析，但只覆盖实际走查范围 |
+| B 人机协同 | 用户代为操作手机或运行命令并提供证据 | 基于所提供证据的分析，需标记人工步骤 |
+| C 静态分析 | 只有商店资料、APK 信息、历史截图或文档 | 静态评审，不得称为真机体验结论 |
+
 ## 目录结构
 
 ```text
@@ -30,14 +61,16 @@ android-app-competitive-analysis/
   agents/
     openai.yaml
   references/
+    agent-compatibility.md
     industry-profiles.md
 ```
 
 - `SKILL.md`：通用 Android App 竞品分析主流程。
 - `references/industry-profiles.md`：行业画像扩展，包括电商、内容社区、本地生活、出行、金融、医疗/教育/政务、企业/SaaS、汽车/车主服务等。
-- `agents/openai.yaml`：Codex UI 展示信息和默认提示。
+- `references/agent-compatibility.md`：不同智能体的安装、能力映射、降级方式和适配检查项。
+- `agents/openai.yaml`：可选的 Codex UI 展示信息和默认提示，不影响其他智能体使用。
 
-## 安装
+## 安装到 Codex
 
 将仓库放到 Codex skills 目录：
 
@@ -53,18 +86,52 @@ cd ~/.codex/skills/android-app-competitive-analysis
 git pull
 ```
 
-## 使用方式
+## 安装到 Claude Code
 
-在 Codex 中可以直接描述任务，例如：
+个人级安装：
 
-```text
-使用 android-app-competitive-analysis，连接安卓手机分析这个 App，输出功能清单、截图证据和优化建议。
+```bash
+git clone https://github.com/wuji3925/android-app-competitive-analysis.git \
+  ~/.claude/skills/android-app-competitive-analysis
 ```
 
-或显式调用：
+项目级安装可放到：
+
+```text
+<project>/.claude/skills/android-app-competitive-analysis/
+```
+
+Claude Code 可通过 `/android-app-competitive-analysis` 调用，也可以用自然语言触发。需要在 Claude Code 权限设置中允许本次分析所需的 ADB 命令和证据目录访问。
+
+参考：[Claude Code Skills 官方文档](https://code.claude.com/docs/en/skills)。
+
+## 安装到其他智能体
+
+- 支持 Agent Skills 或 `SKILL.md`：把整个仓库安装到该平台规定的 Skill 目录。
+- 支持项目指令但不支持 Skill 自动发现：将 `SKILL.md` 作为任务指令加载，并保持 `references/` 相对路径可访问。
+- 通过 MCP 提供工具：将终端、文件和图像能力接入可信 MCP，再用本仓库承载分析流程。
+- 只有聊天能力：采用 B/C 模式，由人工提供截图、录屏、UI XML 和命令结果。
+
+详细适配方式见 `references/agent-compatibility.md`。
+
+## 使用方式
+
+在支持自然语言触发的智能体中可以直接描述任务，例如：
+
+```text
+使用 android-app-competitive-analysis，先检查运行条件，再连接安卓手机分析这个 App，输出功能清单、截图证据和优化建议。
+```
+
+Codex 可显式调用：
 
 ```text
 Use $android-app-competitive-analysis to analyze this Android app on a connected phone and produce an evidence-backed competitive review.
+```
+
+Claude Code 可显式调用：
+
+```text
+/android-app-competitive-analysis 分析当前连接手机中的目标 App，并输出有证据支撑的竞品报告
 ```
 
 ## 典型产物
@@ -82,6 +149,7 @@ Use $android-app-competitive-analysis to analyze this Android app on a connected
 
 - `SKILL.md` 保持通用主流程，不把行业细节堆进主文档。
 - 行业专项观察点优先更新到 `references/industry-profiles.md`。
+- 智能体平台差异优先更新到 `references/agent-compatibility.md`，主流程避免绑定平台专属工具名。
 - 每次更新后运行 Skill 校验：
 
 ```bash

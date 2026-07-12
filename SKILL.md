@@ -1,13 +1,15 @@
 ---
 name: android-app-competitive-analysis
-description: "Use this skill to connect to and operate an Android phone or emulator for evidence-backed mobile app competitive analysis: systematic app walkthroughs, screenshots/UI dumps, feature maps, UX findings, cross-app comparisons, optimization recommendations, and knowledge-base updates. Applies broadly to most consumer and business Android apps, with optional industry profiles for ecommerce, content/community, local services, travel, finance, tools, enterprise SaaS, automotive/vehicle-owner apps, and other domain-specific workflows."
+description: "Use this platform-neutral Agent Skill to connect to and operate an Android phone or emulator for evidence-backed mobile app competitive analysis: systematic walkthroughs, screenshots/UI dumps, feature maps, UX findings, cross-app comparisons, optimization recommendations, and knowledge-base updates. Works with Codex, Claude Code, and other tool-using agents that can run shell commands and inspect image or XML evidence; supports human-assisted fallback when some tools are unavailable. Applies broadly to consumer and business Android apps, with optional industry profiles."
 ---
 
 # Android App Competitive Analysis
 
 ## Purpose
 
-Use an Android phone or emulator as a reusable app-research workbench. Drive the target app through ADB, screenshots, UI dumps, recordings, and careful manual exploration; then convert the evidence into a structured feature map, UX findings, competitive comparison, and actionable recommendations.
+Use an Android phone or emulator as a reusable app-research workbench. Drive the target app through ADB, screenshots, UI dumps, recordings, and careful exploration; then convert the evidence into a structured feature map, UX findings, competitive comparison, and actionable recommendations.
+
+This skill follows the portable `SKILL.md` convention. Do not assume a specific agent product, tool name, or UI. Treat shell execution, image inspection, file reading/writing, and user interaction as capabilities that may have different names on each platform.
 
 Default to a **general app analysis workflow**. Add an industry profile only after identifying the app type. Automotive, ecommerce, content/community, finance, local services, and enterprise apps all share the same evidence and documentation workflow; they differ in the specialized paths to inspect.
 
@@ -18,6 +20,46 @@ Default to a **general app analysis workflow**. Add an industry profile only aft
 3. **Reusable classification**: keep fields, categories, and naming stable across comparable apps.
 4. **Actionable recommendations**: tie every suggestion to a page, path, interaction, copy, hierarchy, flow rule, or state feedback.
 5. **Privacy and safety**: do not submit payments, orders, reports, real service requests, profile changes, financial trades, vehicle controls, medical/government applications, or any other high-risk action. Do not expose private data such as phone numbers, ID numbers, plates, VINs, addresses, order numbers, health records, or assets.
+
+## Runtime Requirements And Capability Check
+
+Before operating the app, determine which execution level is available:
+
+| Level | Required capabilities | Allowed claim |
+|---|---|---|
+| A: agent-operated | Shell access, working ADB, authorized device/emulator, screenshot/UI dump collection, image or XML inspection, file output | Full device-based analysis within tested scope |
+| B: human-assisted | User can run ADB or operate the phone and return screenshots, recordings, XML, or command output | Evidence-backed analysis of supplied evidence; clearly mark human-operated steps |
+| C: static-only | App-store material, APK metadata/static files, existing screenshots, documents, or prior evidence only | Static review or desk research; never call it a real-device experience test |
+
+Minimum conditions for Level A:
+
+- A host computer with Android Platform Tools installed and `adb` available on `PATH`.
+- One Android phone with USB debugging enabled and the host authorized, or a booted emulator visible in `adb devices`.
+- The target app installed, launchable, and legally available for the intended analysis.
+- A test account and role when the relevant flow requires login; never request secrets in plain text when the platform offers a secure input method.
+- Permission to run shell commands, save evidence files, and inspect screenshots or UI XML.
+- Enough free storage and a stable USB/network connection for screenshots, UI dumps, and recordings.
+
+Helpful but optional capabilities:
+
+- Image understanding for visual hierarchy, layout, and state review.
+- XML parsing/search for `uiautomator` dumps.
+- OCR when UI XML is incomplete, including WebView, canvas, game, map, or video surfaces.
+- Screen mirroring/manual control for flows that coordinate poorly with coordinate taps.
+- Network throttling, log access, or static APK inspection when explicitly authorized.
+
+Run a preflight before analysis:
+
+```bash
+command -v adb
+adb version
+adb devices -l
+adb shell getprop ro.product.model
+adb shell getprop ro.build.version.release
+adb shell wm size
+```
+
+If a condition fails, diagnose it briefly, choose the highest valid execution level, and record the limitation. Do not invent unavailable tool results. Read `references/agent-compatibility.md` when installing or adapting this skill for a specific agent platform.
 
 ## Start By Choosing The Work Mode
 
@@ -40,7 +82,7 @@ Collect or infer these before analysis:
 | Risk boundary | List actions to inspect but not submit |
 | Output location | Existing project first, then user-provided path, then default knowledge base |
 
-Only ask the user when package, credentials, risk boundary, or output location cannot be discovered safely.
+Only ask the user when package, credentials, risk boundary, required manual action, or output location cannot be discovered safely.
 
 ## ADB Evidence Workflow
 
@@ -245,3 +287,4 @@ For repeat analysis of the same app:
 - [ ] Recommendations have path, issue, evidence, change, impact, priority, and dependencies.
 - [ ] Existing project index, comparisons, and strategic insight files are updated when applicable.
 - [ ] Limitations are explicitly marked as pending validation or not covered rather than presented as facts.
+- [ ] Execution level (A/B/C), unavailable capabilities, and human-assisted steps are recorded.
