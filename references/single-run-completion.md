@@ -45,6 +45,8 @@ Execution loop:
 6. Continue until no queued row remains.
 7. Run another discovery pass and repeat if new rows appear.
 
+After each row update, persist the checkpoint required by `references/resume-protocol.md`. The ledger remains authoritative for item status; the resume state points to the next row and safe navigation path.
+
 Do not abandon lower-priority settings, help, message, privacy, lifecycle, or empty/error-state rows after core flows are complete.
 
 ## Discovery Convergence

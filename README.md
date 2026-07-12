@@ -25,6 +25,7 @@
 5. **隐私与安全克制**：不提交支付、下单、真实服务请求、金融交易、车控指令、医疗政务申请等高风险动作。
 6. **归档可追溯**：功能清单、截图、UI dump、录屏和结论使用同一功能编号；每个 App、每次分析都有独立目录。
 7. **单次尽量闭环**：以覆盖队列持续执行，敏感步骤取消并恢复后继续其他功能，直到所有已发现项都有明确结论。
+8. **支持断点续体验**：将进度和恢复路径持久化到分析目录，用户要求继续后可跨会话恢复，不依赖上一次对话上下文。
 
 ## 使用条件
 
@@ -66,6 +67,7 @@ android-app-competitive-analysis/
     agent-compatibility.md
     evidence-archive.md
     industry-profiles.md
+    resume-protocol.md
     single-run-completion.md
 ```
 
@@ -74,6 +76,7 @@ android-app-competitive-analysis/
 - `references/agent-compatibility.md`：不同智能体的安装、能力映射、降级方式和适配检查项。
 - `references/evidence-archive.md`：功能编号、文件命名、单 App 目录、分析批次、手机相册和可视化索引规范。
 - `references/single-run-completion.md`：单次运行覆盖队列、发现收敛、敏感步骤返回恢复和用户补充体验规范。
+- `references/resume-protocol.md`：设备关机、token 用尽、断连或上下文丢失后的检查点与恢复规范。
 - `agents/openai.yaml`：可选的 Codex UI 展示信息和默认提示，不影响其他智能体使用。
 
 ## 安装到 Codex
@@ -158,6 +161,12 @@ Skill 默认以“本次发现的功能项全部闭环”为目标：至少完�
 
 遇到支付、下单、发布、实名、车控、紧急服务或不可逆操作时，智能体会停在最后安全一步，记录未执行的按钮和步骤，取消/返回并确认是否产生草稿或状态变化，恢复到稳定入口后继续体验其他功能。只有用户必须亲自执行的步骤才进入 `用户补充体验清单.md`，其中包含入口路径、智能体返回点、用户应记录的状态、证据要求和回填位置。
 
+## 断点续体验
+
+分析过程中持续维护 `resume-state.json`、`断点续体验.md`、`coverage-ledger.csv` 和 `manifest.csv`。每完成一个功能项、进入敏感/长流程前、保存证据后以及恢复稳定页面后都会刷新检查点。因此即使设备关机、ADB 断连、token 用尽或更换智能体上下文，进度也保存在 App 的证据目录中。
+
+用户提出“继续上次分析”后，智能体会定位该 App 最新的未完成会话，校验包名、版本、设备、系统和账号角色，读取已完成/剩余项，并从稳定入口重新导航到第一个未完成功能。不会盲目重放坐标、重新编号功能或重复全部已完成流程。如果 App 版本或账号角色已实质变化，则保留旧证据并创建关联续跑批次。
+
 ## 文件与截图归档
 
 - 每个 App 使用独立目录：`竞品知识库/<App名称>/`。
@@ -175,6 +184,7 @@ Skill 默认以“本次发现的功能项全部闭环”为目标：至少完�
 - 智能体平台差异优先更新到 `references/agent-compatibility.md`，主流程避免绑定平台专属工具名。
 - 文件命名、证据目录和相册规则优先更新到 `references/evidence-archive.md`。
 - 单次覆盖闭环和敏感步骤规则优先更新到 `references/single-run-completion.md`。
+- 中断检查点和续跑规则优先更新到 `references/resume-protocol.md`。
 - 每次更新后运行 Skill 校验：
 
 ```bash

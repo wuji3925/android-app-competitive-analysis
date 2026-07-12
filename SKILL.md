@@ -1,6 +1,6 @@
 ---
 name: android-app-competitive-analysis
-description: "Use this platform-neutral Agent Skill to connect to and operate an Android phone or emulator for evidence-backed mobile app competitive analysis: coverage-driven single-run walkthroughs, screenshots/UI dumps, feature maps, UX findings, cross-app comparisons, optimization recommendations, and knowledge-base updates. It discovers until navigation converges, safely cancels and recovers at payment or other sensitive boundaries, continues unrelated features, and creates a precise user continuation list. Works with Codex, Claude Code, and other tool-using agents, with human-assisted fallback. Applies broadly to consumer and business Android apps, with optional industry profiles."
+description: "Use this platform-neutral Agent Skill to connect to and operate an Android phone or emulator for evidence-backed mobile app competitive analysis: coverage-driven walkthroughs, screenshots/UI dumps, feature maps, UX findings, cross-app comparisons, optimization recommendations, and knowledge-base updates. It discovers until navigation converges, safely recovers at sensitive boundaries, and persists checkpoints so a user-requested later run can resume after device shutdown, token exhaustion, disconnects, or agent-context loss without restarting completed work. Works with Codex, Claude Code, and other tool-using agents, with human-assisted fallback. Applies broadly to consumer and business Android apps, with optional industry profiles."
 ---
 
 # Android App Competitive Analysis
@@ -22,6 +22,7 @@ Default to a **general app analysis workflow**. Add an industry profile only aft
 5. **Privacy and safety**: do not submit payments, orders, reports, real service requests, profile changes, financial trades, vehicle controls, medical/government applications, or any other high-risk action. Do not expose private data such as phone numbers, ID numbers, plates, VINs, addresses, order numbers, health records, or assets.
 6. **Traceable archive**: use one stable feature ID across the feature inventory, evidence filenames, gallery, reports, and comparisons. Keep every app in its own directory and every test run in a dated session directory.
 7. **Single-run closure**: keep discovering and executing features until every discovered item reaches an explicit terminal status. A sensitive or unavailable step must not stop unrelated exploration.
+8. **Durable resumability**: persist execution state outside the conversation. After an interruption, resume only when the user requests it, validate environment drift, and continue from the first unfinished ledger item without repeating completed work.
 
 ## Runtime Requirements And Capability Check
 
@@ -75,6 +76,8 @@ Inspect the current project before creating files:
 Read `references/evidence-archive.md` before creating app directories or capturing evidence. Follow its required directory tree, feature-ID rules, phone-album path, and visual index format. Existing project conventions may rename top-level documents, but must preserve the same traceability and per-app separation.
 
 Read `references/single-run-completion.md` before the breadth scan. Use its coverage queue, discovery-convergence rule, sensitive-boundary recovery protocol, and completion gate. The default objective is to finish the broadest safely reachable analysis in one run, not to stop after documenting a few representative flows.
+
+Read `references/resume-protocol.md` before starting or resuming a session. If the user asks to continue an interrupted analysis, locate the latest incomplete session for that app and follow the resume protocol before creating any new queue or evidence batch.
 
 Collect or infer these before analysis:
 
@@ -154,6 +157,8 @@ Create or reuse the app directory, create a session ID such as `20260713_v8.2.0_
 
 Initialize `coverage-ledger.csv` and `用户补充体验清单.md` from `references/single-run-completion.md`. Add every discovered feature, state variant, role gate, and sensitive boundary to the ledger as soon as it appears. Do not rely on memory or a narrative report as the execution queue.
 
+Initialize `resume-state.json` and `断点续体验.md` from `references/resume-protocol.md`. Checkpoint after each ledger-row update, before entering a sensitive/multi-step flow, after recovering to a stable page, and before final report generation. Store no passwords, tokens, personal identifiers, payment data, or private screen text in checkpoint files.
+
 If only static APK analysis or no-device analysis is possible, state that limitation and do not describe the result as real user experience.
 
 ### Stage 1: Breadth-First IA Scan
@@ -189,6 +194,8 @@ Cover these for most apps:
 - Error states: permission denial, empty states, loading failure, interrupted flow, duplicate submission, weak/offline network.
 
 Process the coverage ledger to exhaustion. After each feature attempt, set one terminal status: `Tested`, `Boundary reached`, `Blocked by dependency`, or `Not applicable`. `Pending` and `Discovered` are working states and cannot remain at delivery without an explicit blocker and user handoff.
+
+Write a durable checkpoint before switching to the next ledger row. The checkpoint must name the completed item, next item, stable resume path, expected page cues, evidence already saved, and any cleanup/recovery still required. Do not depend on conversation history for continuation.
 
 When a flow reaches payment, order submission, publishing, identity submission, vehicle control, emergency service, destructive modification, or another sensitive action, follow the sensitive-boundary protocol in `references/single-run-completion.md`: capture the last safe screen, record the exact action not taken and step number, cancel/back out, verify whether any draft/order/state change was created, restore a stable entry point, and continue with the next ledger item. Do not stop the whole run or repeatedly ask for permission when the safe default is to cancel.
 
@@ -290,6 +297,7 @@ For an existing project, update:
 - `竞品分析/<App名称>/功能清单.md` and feature codebook.
 - `竞品分析/<App名称>/evidence/<session-id>/` and its evidence index/gallery.
 - `竞品分析/<App名称>/evidence/<session-id>/coverage-ledger.csv` and `用户补充体验清单.md`.
+- `竞品分析/<App名称>/evidence/<session-id>/resume-state.json` and `断点续体验.md` until the session is complete.
 - `竞品分析/README.md` completed-app table.
 - `竞品分析/竞品横向对比.md`
 - `竞品分析/深度洞察与机会点.md` when the new evidence changes strategic conclusions.
@@ -325,3 +333,4 @@ For repeat analysis of the same app:
 - [ ] No ledger row remains merely `Discovered` or `Pending`; every row has a terminal status and evidence or blocker.
 - [ ] Sensitive boundaries record the exact return step, cancellation/recovery result, and next safe starting point.
 - [ ] `用户补充体验清单.md` gives the user reproducible steps and a recording template for every user-only continuation.
+- [ ] The latest checkpoint matches the ledger, names the next unfinished item, contains no secrets/private data, and is marked `complete` only after all completion gates pass.

@@ -21,6 +21,9 @@ Use one directory per app. Prefer the display name for readability; add the pack
         manifest.csv
         coverage-ledger.csv
         用户补充体验清单.md
+        resume-state.json
+        resume-state.previous.json
+        断点续体验.md
         screenshots/
         ui-dumps/
         recordings/
@@ -126,11 +129,13 @@ feature_id,sequence,type,page_or_flow,state,relative_path,evidence_label,capture
 
 Maintain `coverage-ledger.csv` as the execution source of truth and `用户补充体验清单.md` for sensitive or dependency-blocked continuations. Follow `references/single-run-completion.md` for their schemas and completion rules.
 
+Maintain `resume-state.json` and `断点续体验.md` throughout the session so work survives context or device interruption. Follow `references/resume-protocol.md`; keep prior evidence immutable when environment drift requires a continuation session.
+
 Maintain `evidence/<session-id>/README.md` as the visual session index. Include:
 
 1. Session metadata and test boundary.
 2. Links to the feature inventory and test record.
-3. Coverage summary by feature ID and terminal status, with links to the coverage ledger and user continuation list.
+3. Coverage summary by feature ID and terminal status, with links to the coverage ledger, user continuation list, and latest resume handoff.
 4. Evidence table with feature ID, page/state, evidence label, and relative file link.
 5. Embedded screenshots grouped by feature ID using relative Markdown image links.
 
