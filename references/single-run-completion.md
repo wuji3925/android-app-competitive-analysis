@@ -105,7 +105,7 @@ For each item provide:
 - 请用户完成：在可接受的测试条件下完成支付，记录支付结果、处理中、失败和取消状态
 - 请记录：操作时间、账号角色、步骤、页面文案、结果状态、异常反馈
 - 建议证据：支付结果页截图、订单状态截图；截图前隐藏金额、姓名、地址和订单号
-- 回填位置：`功能清单.md` 的 PAY-02、`coverage-ledger.csv` 对应行及本节
+- 回填位置：当前版本 `功能清单.md`、`功能清单_演进总表.md` 的 PAY-02、`coverage-ledger.csv` 对应行及本节
 ```
 
 End the file with a blank observation template the user can fill in. Never instruct the user to perform an unsafe action merely to improve coverage; state the risk and make the continuation optional.

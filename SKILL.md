@@ -1,6 +1,6 @@
 ---
 name: android-app-competitive-analysis
-description: "Use this platform-neutral Agent Skill to connect to and operate an Android phone or emulator for evidence-backed mobile app competitive analysis: coverage-driven walkthroughs, screenshots/UI dumps, feature maps, UX findings, cross-app comparisons, optimization recommendations, and knowledge-base updates. It discovers until navigation converges, safely recovers at sensitive boundaries, and persists checkpoints so a user-requested later run can resume after device shutdown, token exhaustion, disconnects, or agent-context loss without restarting completed work. Works with Codex, Claude Code, and other tool-using agents, with human-assisted fallback. Applies broadly to consumer and business Android apps, with optional industry profiles."
+description: "Use this platform-neutral Agent Skill to connect to and operate an Android phone or emulator for evidence-backed mobile app competitive analysis: coverage-driven walkthroughs, screenshots/UI dumps, feature maps, UX findings, cross-app and cross-version comparisons, optimization recommendations, and knowledge-base updates. It maintains a clear inventory for each version plus a stable-ID evolution inventory with evidence-backed product optimizations, safely recovers at sensitive boundaries, and persists checkpoints for user-requested resume after interruption. Works with Codex, Claude Code, and other tool-using agents, with human-assisted fallback. Applies broadly to consumer and business Android apps, including first-time analysis, app-update analysis, and longitudinal feature evolution."
 ---
 
 # Android App Competitive Analysis
@@ -23,6 +23,7 @@ Default to a **general app analysis workflow**. Add an industry profile only aft
 6. **Traceable archive**: use one stable feature ID across the feature inventory, evidence filenames, gallery, reports, and comparisons. Keep every app in its own directory and every test run in a dated session directory.
 7. **Single-run closure**: keep discovering and executing features until every discovered item reaches an explicit terminal status. A sensitive or unavailable step must not stop unrelated exploration.
 8. **Durable resumability**: persist execution state outside the conversation. After an interruption, resume only when the user requests it, validate environment drift, and continue from the first unfinished ledger item without repeating completed work.
+9. **Version-visible evolution**: maintain both an app-level evolution inventory and a version-specific inventory. Reuse stable feature IDs so either the current version or the app's history can be understood without reconstructing it from reports.
 
 ## Runtime Requirements And Capability Check
 
@@ -79,6 +80,8 @@ Read `references/single-run-completion.md` before the breadth scan. Use its cove
 
 Read `references/resume-protocol.md` before starting or resuming a session. If the user asks to continue an interrupted analysis, locate the latest incomplete session for that app and follow the resume protocol before creating any new queue or evidence batch.
 
+Read `references/version-evolution.md` whenever the app already has a prior analyzed version, the installed version changed, or the user requests update analysis. Maintain both required inventories and distinguish evidence-backed product optimizations from analyst recommendations.
+
 Collect or infer these before analysis:
 
 | Item | Preferred source |
@@ -126,7 +129,7 @@ adb pull /sdcard/<name>.mp4 "<app_dir>/evidence/<session-id>/recordings/<feature
 
 Evidence naming:
 
-- Assign feature IDs before or during the breadth scan. Use the same ID in `功能清单.md` and every related artifact, such as `SEA-03_02_搜索结果_空状态.png` and `SEA-03_02_搜索结果_空状态.xml`.
+- Assign feature IDs before or during the breadth scan. Use the same ID in the version inventory, evolution inventory, and every related artifact, such as `SEA-03_02_搜索结果_空状态.png` and `SEA-03_02_搜索结果_空状态.xml`.
 - Pair screenshots and UI dumps with the same feature ID, sequence, page, and state.
 - Keep capture depth in inventory metadata or the evidence index; do not split evidence into ambiguous `deep-*` directories.
 - Name files by page/state, not by private data.
@@ -225,12 +228,16 @@ Explicitly check or explain why you cannot check:
 
 Treat a different state or role as a separate ledger row when it materially changes entries, information, or actions. Sample representative content within one state, but do not claim full role/region/config coverage when only one sample was available.
 
-### Stage 5: Feature Inventory And Single-App Document
+### Stage 5: Feature Inventories And Single-App Document
 
-Build the feature inventory before writing conclusions. Feature ID is the primary key for evidence and documents:
+Build the version-specific inventory before writing conclusions. Feature ID is the primary key for evidence and documents:
 
 | 功能编号 | 一级分类 | 二级分类 | 功能点 | 入口路径 | 状态条件 | 覆盖状态 | 证据等级 | 证据文件 | 一句话描述 |
 |---|---|---|---|---|---|---|---|---|---|
+
+Write it to `versions/<version>/功能清单.md`. It must describe only the functions present or observable in that version and clearly mark account/role/sample limitations.
+
+Also maintain `功能清单_演进总表.md` at the app root. For every stable feature ID record current status, first-seen version, latest-change version, latest change type, latest evidence-backed optimization, and compact version history. Removed, merged, or replaced functions remain in the evolution inventory; never delete or recycle their IDs. Follow `references/version-evolution.md` for both schemas and update rules.
 
 Default top-level categories:
 
@@ -294,7 +301,8 @@ For an existing project, update:
 
 - `竞品分析/<App名称>/README.md`
 - `竞品分析/<App名称>/深度体验分析.md`
-- `竞品分析/<App名称>/功能清单.md` and feature codebook.
+- `竞品分析/<App名称>/功能清单_演进总表.md` and feature codebook.
+- `竞品分析/<App名称>/versions/<version>/功能清单.md` for the analyzed version.
 - `竞品分析/<App名称>/evidence/<session-id>/` and its evidence index/gallery.
 - `竞品分析/<App名称>/evidence/<session-id>/coverage-ledger.csv` and `用户补充体验清单.md`.
 - `竞品分析/<App名称>/evidence/<session-id>/resume-state.json` and `断点续体验.md` until the session is complete.
@@ -305,8 +313,9 @@ For an existing project, update:
 For repeat analysis of the same app:
 
 - Do not create a parallel `App_版本号` directory.
-- Diff against prior feature inventory and mark unchanged, changed, added, removed.
-- Rewrite only changed or new feature points.
+- Keep one app root; create or update `versions/<version>/功能清单.md` and diff it against the nearest reliable prior version inventory.
+- Update `功能清单_演进总表.md` for added, optimized, regressed, moved, renamed, merged, replaced, removed, unchanged, or unverified features.
+- Record the exact source and target versions for each change. Call a change an optimization only when before/after evidence supports a user or business benefit; keep analyst recommendations in analysis documents, not in the optimization field.
 - Preserve old screenshots and UI dumps; use new sequence or version prefixes.
 - Preserve stable feature IDs and create a new session directory instead of mixing new evidence into an old session.
 - Update version, date, device, account/role state, and full-vs-incremental test scope at the top.
@@ -334,3 +343,5 @@ For repeat analysis of the same app:
 - [ ] Sensitive boundaries record the exact return step, cancellation/recovery result, and next safe starting point.
 - [ ] `用户补充体验清单.md` gives the user reproducible steps and a recording template for every user-only continuation.
 - [ ] The latest checkpoint matches the ledger, names the next unfinished item, contains no secrets/private data, and is marked `complete` only after all completion gates pass.
+- [ ] The analyzed version has a complete `versions/<version>/功能清单.md`, and the app-level evolution inventory reflects every evidenced change with source/target versions.
+- [ ] Removed/merged/replaced functions remain traceable by stable ID, and product optimizations are not confused with analyst recommendations.

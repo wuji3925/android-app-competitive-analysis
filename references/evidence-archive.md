@@ -10,11 +10,14 @@ Use one directory per app. Prefer the display name for readability; add the pack
 竞品知识库/
   <App名称>/
     README.md
-    功能清单.md
+    功能清单_演进总表.md
     深度体验分析.md
     测试记录.md
     对比评价与建议.md
     版本变更记录.md
+    versions/
+      <version>/
+        功能清单.md
     evidence/
       <session-id>/
         README.md
@@ -65,7 +68,7 @@ Default category codes:
 | 设置隐私 | SET |
 | 异常与性能 | ERR |
 
-Industry profiles may define clear codes such as `CAR`, `ORD`, `PAY`, or `SOC`. Document custom codes at the top of `功能清单.md`.
+Industry profiles may define clear codes such as `CAR`, `ORD`, `PAY`, or `SOC`. Document custom codes in both `功能清单_演进总表.md` and each version-specific `功能清单.md`.
 
 Rules:
 
@@ -151,6 +154,6 @@ Example:
 ![SEA-03 搜索结果空状态](screenshots/SEA-03_02_搜索结果_空状态.png)
 ```
 
-The app-level `README.md` links all documents and sessions, summarizes current coverage, and embeds a curated set of representative screenshots. Keep full galleries at session level to avoid an unreadably large app homepage.
+The app-level `README.md` links the evolution inventory, every version inventory, all documents and sessions, summarizes current coverage, and embeds a curated set of representative screenshots. Keep full galleries at session level to avoid an unreadably large app homepage.
 
-Before delivery, verify relative links resolve, every screenshot opens, filenames match manifest rows, and every manifest feature ID exists in `功能清单.md`.
+Before delivery, verify relative links resolve, every screenshot opens, filenames match manifest rows, and every manifest feature ID exists in both the analyzed version inventory and app evolution inventory.
