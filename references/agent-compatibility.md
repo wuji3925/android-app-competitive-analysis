@@ -55,6 +55,14 @@ Or install for one project under:
 
 Invoke with `/android-app-competitive-analysis` or describe a matching Android competitive-analysis task. Ensure Claude Code has permission to run the required ADB commands and access the evidence/output directories. Do not add Claude-only frontmatter to the shared `SKILL.md` unless it remains valid for other Agent Skills implementations.
 
+## ChatGPT
+
+Use the full Level A workflow only in a ChatGPT environment that exposes trusted shell/ADB execution, filesystem read/write, and image inspection. Load the complete skill directory through the host's supported instruction or skill mechanism so relative references remain available.
+
+When ChatGPT has image/file input but no host shell, use Level B: the user or another tool operates ADB and supplies screenshots, recordings, UI dumps, ledgers, and command output. When only text/static material is available, use Level C. ChatGPT model access by itself does not grant control of a phone, local filesystem, or terminal.
+
+Use multimodal reasoning for visual hierarchy, content, states, and comparisons, but keep measured facts separate from visual heuristics. Do not claim exact dimensions, contrast, timing, or accessibility compliance without measurement.
+
 ## Other Agents
 
 Preferred integration order:

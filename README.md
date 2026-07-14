@@ -1,6 +1,6 @@
 # Android App Competitive Analysis
 
-这是一个用于 **Android App 真机竞品体验分析** 的通用 Agent Skill。它不绑定单一模型或智能体产品，可供 Codex、Claude Code，以及其他具备终端和文件/图像处理能力的智能体使用。通过 ADB、截图、UI dump、录屏和结构化走查，把 App 体验沉淀为可复用的功能清单、竞品对比、体验诊断和优化建议。
+这是一个用于 **Android App 真机竞品体验与产品研究** 的通用 Agent Skill。它不绑定单一模型或智能体产品，可供 ChatGPT、Codex、Claude Code，以及其他具备终端和文件/图像处理能力的智能体使用。通过 ADB、截图、UI dump、录屏、多模态评审和结构化研究，把 App 体验沉淀为可复用的功能清单、用户任务旅程、竞品对比、体验诊断、版本演进和优化建议。
 
 项目采用可移植的 `SKILL.md + references/` 结构。`agents/openai.yaml` 只是 Codex 的可选展示适配，不是主流程依赖。
 
@@ -12,6 +12,7 @@
 - 对多个竞品 App 做横向体验对比。
 - 沉淀功能清单、页面路径、截图索引和 UI dump 证据。
 - 输出有证据支撑的 UX 问题、亮点和优化建议。
+- 回答产品定位、关键用户任务、体验根因和竞品做法可迁移性等研究问题。
 - 对汽车、电商、内容社区、本地生活、出行、金融、工具效率、企业 SaaS 等不同类型 App 做专项分析。
 
 这套 Skill 的默认能力是通用 App 体验分析；行业专项能力通过 `references/industry-profiles.md` 按需补充。
@@ -27,6 +28,8 @@
 7. **单次尽量闭环**：以覆盖队列持续执行，敏感步骤取消并恢复后继续其他功能，直到所有已发现项都有明确结论。
 8. **支持断点续体验**：将进度和恢复路径持久化到分析目录，用户要求继续后可跨会话恢复，不依赖上一次对话上下文。
 9. **双功能清单**：每个版本有清晰快照，App 根目录有持续更新的演进总表，两者通过稳定功能编号关联。
+10. **研究驱动**：先明确用户、任务、研究问题和决策目标，再组织覆盖范围和证据。
+11. **多模态洞察**：结合截图、录屏、UI XML 和系统证据分析视觉层级、文案、交互、信任、无障碍风险和情绪变化。
 
 ## 使用条件
 
@@ -69,6 +72,7 @@ android-app-competitive-analysis/
     evidence-archive.md
     industry-profiles.md
     resume-protocol.md
+    research-and-synthesis.md
     single-run-completion.md
     version-evolution.md
 ```
@@ -79,6 +83,7 @@ android-app-competitive-analysis/
 - `references/evidence-archive.md`：功能编号、文件命名、单 App 目录、分析批次、手机相册和可视化索引规范。
 - `references/single-run-completion.md`：单次运行覆盖队列、发现收敛、敏感步骤返回恢复和用户补充体验规范。
 - `references/resume-protocol.md`：设备关机、token 用尽、断连或上下文丢失后的检查点与恢复规范。
+- `references/research-and-synthesis.md`：研究简报、用户任务、多模态评审、发现分级、竞品迁移和机会综合规范。
 - `references/version-evolution.md`：版本差分、更新优化点、双功能清单和长期演进记录规范。
 - `agents/openai.yaml`：可选的 Codex UI 展示信息和默认提示，不影响其他智能体使用。
 
@@ -150,6 +155,7 @@ Claude Code 可显式调用：
 
 - App 基本信息：包名、版本、设备、系统、账号/角色状态、测试边界。
 - 信息架构和全量功能地图。
+- 研究简报、关键任务旅程和体验发现清单。
 - 核心流程走查记录。
 - 截图与 UI dump 证据目录。
 - 功能清单。
@@ -158,6 +164,14 @@ Claude Code 可显式调用：
 - 多 App 横向对比。
 - 体验问题、亮点、机会点和优化建议。
 - 覆盖台账与用户补充体验清单。
+
+## 从功能走查到产品研究
+
+Skill 会先建立研究简报，明确本次分析要支持的决策、目标用户、核心任务、研究问题、假设和成功信号。体验过程中不仅记录页面与功能，还会分析用户是否找得到、看得懂、做得完、能恢复、敢信任，以及视觉层级和文案是否支持当前决策。
+
+每条关键发现都拆成观察事实、用户/业务影响、可能根因和建议方向，并分别标注严重度与证据置信度。跨 App 对比要求尽量匹配用户角色、任务和页面状态；竞品做法会被判断为可直接迁移、需要适配或不应采用，而不是简单照搬界面。
+
+可按目标选择全量拆解、单任务审计、竞品基准、版本复盘、视觉/内容评审或快速诊断。全 App 竞品分析默认采用全量拆解；聚焦模式不会对未测试区域做全局结论。具备联网研究能力时，还可将真机证据与官方商店说明、版本说明和帮助文档交叉验证；公开评论只用于发现线索，不用于推断普遍用户态度。
 
 ## 单次运行完成标准
 
@@ -199,6 +213,7 @@ Skill 默认以“本次发现的功能项全部闭环”为目标：至少完�
 - 单次覆盖闭环和敏感步骤规则优先更新到 `references/single-run-completion.md`。
 - 中断检查点和续跑规则优先更新到 `references/resume-protocol.md`。
 - 版本差分和双功能清单规则优先更新到 `references/version-evolution.md`。
+- 研究设计、多模态评审和洞察综合规则优先更新到 `references/research-and-synthesis.md`。
 - 每次更新后运行 Skill 校验：
 
 ```bash

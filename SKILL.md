@@ -1,6 +1,6 @@
 ---
 name: android-app-competitive-analysis
-description: "Use this platform-neutral Agent Skill to connect to and operate an Android phone or emulator for evidence-backed mobile app competitive analysis: coverage-driven walkthroughs, screenshots/UI dumps, feature maps, UX findings, cross-app and cross-version comparisons, optimization recommendations, and knowledge-base updates. It maintains a clear inventory for each version plus a stable-ID evolution inventory with evidence-backed product optimizations, safely recovers at sensitive boundaries, and persists checkpoints for user-requested resume after interruption. Works with Codex, Claude Code, and other tool-using agents, with human-assisted fallback. Applies broadly to consumer and business Android apps, including first-time analysis, app-update analysis, and longitudinal feature evolution."
+description: "Use this platform-neutral Agent Skill to connect to and operate an Android phone or emulator for evidence-backed mobile app competitive analysis: research framing, coverage-driven walkthroughs, multimodal screenshot/UI analysis, feature maps, task journeys, UX findings, cross-app and cross-version comparisons, product opportunities, optimization recommendations, and knowledge-base updates. It maintains version and evolution inventories, distinguishes observation from inference, safely recovers at sensitive boundaries, and persists checkpoints for resume after interruption. Works with Codex, Claude Code, ChatGPT, and other tool-using agents, with human-assisted fallback. Applies broadly to consumer and business Android apps, including first-time analysis, app-update analysis, and longitudinal product evolution."
 ---
 
 # Android App Competitive Analysis
@@ -24,6 +24,8 @@ Default to a **general app analysis workflow**. Add an industry profile only aft
 7. **Single-run closure**: keep discovering and executing features until every discovered item reaches an explicit terminal status. A sensitive or unavailable step must not stop unrelated exploration.
 8. **Durable resumability**: persist execution state outside the conversation. After an interruption, resume only when the user requests it, validate environment drift, and continue from the first unfinished ledger item without repeating completed work.
 9. **Version-visible evolution**: maintain both an app-level evolution inventory and a version-specific inventory. Reuse stable feature IDs so either the current version or the app's history can be understood without reconstructing it from reports.
+10. **Question-led research**: define users, tasks, hypotheses, and decision needs before exploration. Collect evidence to answer research questions, not merely to accumulate screenshots.
+11. **Experience synthesis**: analyze functional truth, task usability, visual/content quality, trust, accessibility, and emotional progression; convert atomic findings into prioritized product opportunities without overstating inference.
 
 ## Runtime Requirements And Capability Check
 
@@ -82,6 +84,8 @@ Read `references/resume-protocol.md` before starting or resuming a session. If t
 
 Read `references/version-evolution.md` whenever the app already has a prior analyzed version, the installed version changed, or the user requests update analysis. Maintain both required inventories and distinguish evidence-backed product optimizations from analyst recommendations.
 
+Read `references/research-and-synthesis.md` for every deep analysis or comparison. Use its research brief, task-journey model, multimodal review lenses, finding schema, severity/confidence scales, and opportunity synthesis. For a quick diagnosis, use a reduced brief but keep the same evidence discipline.
+
 Collect or infer these before analysis:
 
 | Item | Preferred source |
@@ -93,8 +97,13 @@ Collect or infer these before analysis:
 | Industry profile | Pick one primary profile and at most 1-2 secondary profiles |
 | Risk boundary | List actions to inspect but not submit |
 | Output location | Existing project first, then user-provided path, then default knowledge base |
+| Decision to support | Product strategy, redesign, parity check, roadmap, version review, or another explicit decision |
+| Target users and jobs | Primary segment, context, motivation, desired outcome, and major constraints |
+| Research questions | 3-7 questions the analysis must answer |
+| Success signals | Observable evidence of task completion, confidence, efficiency, trust, or recovery |
+| Analysis mode | Full teardown, task audit, comparative benchmark, version review, visual/content review, or quick diagnosis |
 
-Only ask the user when package, credentials, risk boundary, required manual action, or output location cannot be discovered safely.
+Default to `Full teardown` when the user asks to analyze or deconstruct the whole app. Narrow the scope only when the user requests a focused mode or access limitations require it. Only ask the user when package, credentials, risk boundary, required manual action, or output location cannot be discovered safely.
 
 ## ADB Evidence Workflow
 
@@ -156,6 +165,8 @@ Read `references/industry-profiles.md` after choosing the app type, or whenever 
 
 Record app name, package, version, device, OS, date, account/role state, selected industry profile, screenshot/recording permission, network/permission test scope, and high-risk actions that will not be submitted.
 
+Create `研究简报.md` using `references/research-and-synthesis.md`. Record the decision to support, known audience, primary jobs/tasks, competitor hypotheses, research questions, success signals, scope, and assumptions. When the user has not specified these, infer a practical draft from app positioning and visible evidence, label it as an assumption, and continue instead of blocking routine exploration.
+
 Create or reuse the app directory, create a session ID such as `20260713_v8.2.0_logged-in`, and initialize a feature codebook. Reuse an existing feature ID for the same function across versions; allocate a new ID only for a genuinely new function.
 
 Initialize `coverage-ledger.csv` and `用户补充体验清单.md` from `references/single-run-completion.md`. Add every discovered feature, state variant, role gate, and sensitive boundary to the ledger as soon as it appears. Do not rely on memory or a narrative report as the execution queue.
@@ -174,12 +185,16 @@ Traverse all primary entry points:
 - Key `Profile/Me/Settings` second-level pages: account, security, privacy, notifications, permissions, about, help, feedback.
 - Capture at least the first screen of each primary page; capture key scroll states for long pages.
 - Produce a text IA tree with levels, main tasks, and key CTAs.
+- Separate product navigation from user-task structure: map which entries support acquisition, activation, core value, retention/service, monetization, trust/safety, and account management.
+- Update the research brief when exploration disproves the initial positioning, user, or task hypothesis.
 - Perform at least two discovery passes: the first maps all visible primary/secondary entries; the second revisits changed tabs, profile/settings, scroll tails, overlays, and newly exposed entries. Continue discovery until a complete pass adds no new feature IDs or entry paths, or record the external condition that prevents convergence.
 - After each pass, merge new entries into the coverage ledger and prioritize untested items. Do not begin final reporting while untriaged entries remain.
 
 ### Stage 2: General Core-Task Deep Dive
 
 For each feature/module, record: feature name, entry path, steps, state condition, observed behavior, latency/failure, evidence file, evidence label, initial judgment, and not-covered reason.
+
+For each primary task, maintain `任务旅程.md`: trigger/context, entry, comprehension, decision, action, waiting, outcome, recovery, and follow-up. At each stage record user question, UI response, friction/delight, emotion signal, and evidence. Measure steps or time only when actually counted; do not manufacture precision.
 
 Cover these for most apps:
 
@@ -195,6 +210,8 @@ Cover these for most apps:
 - Commercialization and benefits: membership, points, discounts, subscriptions, ads, paywalls, benefit explanation.
 - Settings and privacy: notifications, permissions, privacy policy, personalization toggles, data management.
 - Error states: permission denial, empty states, loading failure, interrupted flow, duplicate submission, weak/offline network.
+
+Inspect screenshots and UI evidence with the lenses in `references/research-and-synthesis.md`: discoverability, comprehension, effort, feedback/control, consistency, visual hierarchy, content/copy, trust/privacy, accessibility, performance perception, and emotional progression. UI XML proves structure and text; screenshots/recordings prove visual hierarchy and dynamic feedback. Use both when available.
 
 Process the coverage ledger to exhaustion. After each feature attempt, set one terminal status: `Tested`, `Boundary reached`, `Blocked by dependency`, or `Not applicable`. `Pending` and `Discovered` are working states and cannot remain at delivery without an explicit blocker and user handoff.
 
@@ -267,6 +284,9 @@ Suggested single-app document:
 7. Experience conclusions: highlights, problems, and implications for the target product.
 8. Screenshot index: sequence, page/state, file, observation.
 9. Completion summary: discovered/tested/boundary/blocked/not-applicable counts, coverage denominator, and remaining user-only steps.
+10. Research answers: answer each research question with evidence, confidence, and remaining uncertainty.
+
+Maintain `体验发现清单.md` with atomic findings using stable finding IDs such as `FND-001`. Each finding must reference feature ID(s), user/task, observed fact, impact, severity, confidence, evidence, likely cause, and recommendation direction. Do not bury new factual findings only in prose.
 
 The app-level `README.md` must be the visual entry point: include basic metadata, links to every generated document, session list, feature coverage summary, and an embedded screenshot gallery grouped by feature ID. Use relative image links so the archive remains visible after moving or publishing the directory.
 
@@ -285,6 +305,8 @@ Do not compare apps as simple yes/no checklists. Use stable dimensions:
 - Personalization and operations.
 - Performance and stability.
 - Differentiation and transferable patterns.
+- Primary-job completion and state recovery.
+- Visual hierarchy, content clarity, accessibility, and emotional confidence.
 
 Functional comparison table:
 
@@ -297,10 +319,23 @@ Recommendations must include page/path, observed issue, evidence, proposed chang
 - P1: affects high-frequency efficiency or key service experience.
 - P2: affects perception, content operations, or long-term polish.
 
+Keep severity, confidence, and roadmap priority separate. A severe issue may have low confidence; a low-severity pattern may still be a strategic differentiator. Use `references/research-and-synthesis.md` to score findings and classify competitor patterns as `Transfer`, `Adapt`, or `Avoid` based on target-user fit, product positioning, dependencies, and risk.
+
+Finish with a synthesis rather than a screenshot summary:
+
+- Product positioning and primary job.
+- End-to-end journey strengths and breakdowns.
+- 3-7 highest-signal findings with severity/confidence.
+- Root-cause themes across multiple pages or features.
+- Competitive patterns worth transferring, adapting, or avoiding.
+- Opportunity areas and concrete recommendations by product/design/content/operations/engineering owner.
+- Suggested success signals or measurements, clearly marked as proposed metrics when no analytics data exists.
+
 For an existing project, update:
 
 - `竞品分析/<App名称>/README.md`
 - `竞品分析/<App名称>/深度体验分析.md`
+- `竞品分析/<App名称>/研究简报.md`, `任务旅程.md`, and `体验发现清单.md`.
 - `竞品分析/<App名称>/功能清单_演进总表.md` and feature codebook.
 - `竞品分析/<App名称>/versions/<version>/功能清单.md` for the analyzed version.
 - `竞品分析/<App名称>/evidence/<session-id>/` and its evidence index/gallery.
@@ -345,3 +380,7 @@ For repeat analysis of the same app:
 - [ ] The latest checkpoint matches the ledger, names the next unfinished item, contains no secrets/private data, and is marked `complete` only after all completion gates pass.
 - [ ] The analyzed version has a complete `versions/<version>/功能清单.md`, and the app-level evolution inventory reflects every evidenced change with source/target versions.
 - [ ] Removed/merged/replaced functions remain traceable by stable ID, and product optimizations are not confused with analyst recommendations.
+- [ ] Research questions are answered or explicitly unresolved; target users, tasks, assumptions, and decision context are visible.
+- [ ] Primary journeys include comprehension, action, outcome, recovery, and emotional/visual/content observations rather than only page paths.
+- [ ] Every key finding separates observation, impact, inference/root cause, severity, confidence, and recommendation.
+- [ ] Cross-app judgments compare equivalent users/tasks/states or disclose mismatches; transferable patterns are not copied without fit analysis.

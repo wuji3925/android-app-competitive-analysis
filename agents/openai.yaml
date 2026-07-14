@@ -1,4 +1,4 @@
 interface:
   display_name: "Android App Competitive Analysis"
-  short_description: "Evidence-backed Android app analysis"
-  default_prompt: "Use $android-app-competitive-analysis to run, resume, or compare an Android app version; maintain a clear version-specific feature inventory and a stable-ID evolution inventory that records evidence-backed optimizations and the app's full feature history."
+  short_description: "Research Android app UX with evidence"
+  default_prompt: "Use $android-app-competitive-analysis to frame the product research, run or resume device-based coverage, analyze task journeys and multimodal UI evidence, maintain feature/version inventories, and synthesize severity-rated findings plus transferable product opportunities."
