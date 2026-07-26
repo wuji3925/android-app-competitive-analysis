@@ -74,6 +74,7 @@ android-app-competitive-analysis/
     resume-protocol.md
     research-and-synthesis.md
     single-run-completion.md
+    task-prompt-template.md
     version-evolution.md
 ```
 
@@ -84,6 +85,7 @@ android-app-competitive-analysis/
 - `references/single-run-completion.md`：单次运行覆盖队列、发现收敛、敏感步骤返回恢复和用户补充体验规范。
 - `references/resume-protocol.md`：设备关机、token 用尽、断连或上下文丢失后的检查点与恢复规范。
 - `references/research-and-synthesis.md`：研究简报、用户任务、多模态评审、发现分级、竞品迁移和机会综合规范。
+- `references/task-prompt-template.md`：可直接复制的任务启动模板，以及旧版提示词到当前流程的兼容映射。
 - `references/version-evolution.md`：版本差分、更新优化点、双功能清单和长期演进记录规范。
 - `agents/openai.yaml`：可选的 Codex UI 展示信息和默认提示，不影响其他智能体使用。
 
@@ -151,6 +153,8 @@ Claude Code 可显式调用：
 /android-app-competitive-analysis 分析当前连接手机中的目标 App，并输出有证据支撑的竞品报告
 ```
 
+需要填写完整任务参数时，使用 `references/task-prompt-template.md` 中的最新版模板。模板支持首次全量、断点续跑和新版本复测，并与当前功能编号、双功能清单和证据目录规范保持一致。
+
 ## 典型产物
 
 - App 基本信息：包名、版本、设备、系统、账号/角色状态、测试边界。
@@ -214,6 +218,7 @@ Skill 默认以“本次发现的功能项全部闭环”为目标：至少完�
 - 中断检查点和续跑规则优先更新到 `references/resume-protocol.md`。
 - 版本差分和双功能清单规则优先更新到 `references/version-evolution.md`。
 - 研究设计、多模态评审和洞察综合规则优先更新到 `references/research-and-synthesis.md`。
+- 通用任务启动字段和可复制提示词优先更新到 `references/task-prompt-template.md`。
 - 每次更新后运行 Skill 校验：
 
 ```bash

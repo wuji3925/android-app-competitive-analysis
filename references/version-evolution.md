@@ -42,9 +42,17 @@ Allowed `本版本状态` values:
 - `调整`: still present but behavior, UI, path, rule, or scope changed.
 - `不可见待确认`: existed previously but cannot be verified under the current role/config.
 
+For incremental reviews, add one coverage/provenance value when relevant:
+
+- `本版已实测`: reproduced in the target version with current evidence.
+- `本版已抽检`: sampled in the target version; historical detail remains applicable within the sampled scope.
+- `沿用历史描述-本版未复验`: carried from the named source version and not claimed as current-version evidence.
+
 Do not include previously removed functions as if they still exist. The snapshot should remain easy to scan for the current version. Put historical removals in the evolution inventory.
 
 For a first-time analysis with no reliable baseline, write `无可靠基线` and do not invent a change type. For update analysis, every `新增` or `调整` row must identify the compared baseline and summarize the observed change. Use `已验证优化点` wording only when the optimization evidence rule below is satisfied.
+
+Even when detailed retesting focuses on changed/new features, the version snapshot must retain all known functions. Carry forward unchanged descriptions only with source-version provenance and one of the coverage values above.
 
 ## Evolution Inventory
 

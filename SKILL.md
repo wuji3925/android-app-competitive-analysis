@@ -86,6 +86,8 @@ Read `references/version-evolution.md` whenever the app already has a prior anal
 
 Read `references/research-and-synthesis.md` for every deep analysis or comparison. Use its research brief, task-journey model, multimodal review lenses, finding schema, severity/confidence scales, and opportunity synthesis. For a quick diagnosis, use a reduced brief but keep the same evidence discipline.
 
+Read `references/task-prompt-template.md` when interpreting a structured task request or preparing a reusable launch prompt. Normalize the request into its intake fields, resolve discoverable unknowns during preflight, and preserve the current workflow, evidence naming, dual inventories, and resume rules rather than relying on obsolete stage numbers or directory conventions.
+
 Collect or infer these before analysis:
 
 | Item | Preferred source |
@@ -102,8 +104,16 @@ Collect or infer these before analysis:
 | Research questions | 3-7 questions the analysis must answer |
 | Success signals | Observable evidence of task completion, confidence, efficiency, trust, or recovery |
 | Analysis mode | Full teardown, task audit, comparative benchmark, version review, visual/content review, or quick diagnosis |
+| Test type | First full analysis, same-version continuation, or new-version review |
+| UI extraction status | `uiautomator`/control-tree availability, screenshot/image inspection, OCR fallback |
+| Focus modules | Modules requiring deeper coverage without reducing baseline scope unless explicitly requested |
+| Coverage contract | Full/sampled scope, required states/roles, exception and boundary samples |
+| Knowledge-base root | Existing shared root and canonical app directory name |
+| Required deliverables | Files and comparison indexes that must be updated on disk |
 
 Default to `Full teardown` when the user asks to analyze or deconstruct the whole app. Narrow the scope only when the user requests a focused mode or access limitations require it. Only ask the user when package, credentials, risk boundary, required manual action, or output location cannot be discovered safely.
+
+Do not require a separately enabled third-party accessibility service merely to claim UI-tree access. Test the actual extraction path with `uiautomator dump`; if the dump is missing, sparse, stale, or dominated by WebView/canvas content, record UI extraction as limited and combine screenshots, OCR, recordings, and human-assisted observation. Never report full control-tree coverage from the user's stated permission alone.
 
 ## ADB Evidence Workflow
 
@@ -164,6 +174,8 @@ Read `references/industry-profiles.md` after choosing the app type, or whenever 
 ### Stage 0: Preparation And Boundaries
 
 Record app name, package, version, device, OS, date, account/role state, selected industry profile, screenshot/recording permission, network/permission test scope, and high-risk actions that will not be submitted.
+
+Normalize the task intake: resolve version/package/device facts through ADB when unknown; confirm the canonical app directory; record test type, focus modules, coverage contract, UI extraction result, account-state matrix, risk boundaries, knowledge-base root, and required deliverables. Preserve unresolved placeholders as explicit `待确认`, not literal folder names.
 
 Create `研究简报.md` using `references/research-and-synthesis.md`. Record the decision to support, known audience, primary jobs/tasks, competitor hypotheses, research questions, success signals, scope, and assumptions. When the user has not specified these, infer a practical draft from app positioning and visible evidence, label it as an assumption, and continue instead of blocking routine exploration.
 
@@ -243,6 +255,8 @@ Explicitly check or explain why you cannot check:
 - Back button, app backgrounding, lock screen, and relaunch during a flow.
 - City, store, category, vehicle model, course, institution, organization, or role differences where relevant. Mark full coverage vs sample coverage.
 
+For a full teardown, cover logged-out and available logged-in states by default. If login or a role is unavailable, test the gate, record the dependency, continue all reachable work, and add the missing state to the user continuation list. Cover at least one safely reproducible exception or boundary example for each relevant core task category; do not force destructive, paid, private, or externally impactful actions to satisfy a quota.
+
 Treat a different state or role as a separate ledger row when it materially changes entries, information, or actions. Sample representative content within one state, but do not claim full role/region/config coverage when only one sample was available.
 
 ### Stage 5: Feature Inventories And Single-App Document
@@ -289,6 +303,8 @@ Suggested single-app document:
 Maintain `体验发现清单.md` with atomic findings using stable finding IDs such as `FND-001`. Each finding must reference feature ID(s), user/task, observed fact, impact, severity, confidence, evidence, likely cause, and recommendation direction. Do not bury new factual findings only in prose.
 
 The app-level `README.md` must be the visual entry point: include basic metadata, links to every generated document, session list, feature coverage summary, and an embedded screenshot gallery grouped by feature ID. Use relative image links so the archive remains visible after moving or publishing the directory.
+
+Append the completed Final Self-Check to `测试记录.md`, with every item checked or paired with a concrete not-covered reason and user handoff. The app README must link all required deliverables and identify missing/partial files; do not treat a conversational summary as delivery.
 
 If the project has an existing template, use it, but adapt industry-specific sections to the current app.
 
@@ -384,3 +400,5 @@ For repeat analysis of the same app:
 - [ ] Primary journeys include comprehension, action, outcome, recovery, and emotional/visual/content observations rather than only page paths.
 - [ ] Every key finding separates observation, impact, inference/root cause, severity, confidence, and recommendation.
 - [ ] Cross-app judgments compare equivalent users/tasks/states or disclose mismatches; transferable patterns are not copied without fit analysis.
+- [ ] Task intake fields, required deliverables, focus modules, UI extraction result, knowledge-base root, and account-state coverage are recorded.
+- [ ] The complete self-check, including every exception, is appended to `测试记录.md`; the app README links every delivered file and marks partial/missing outputs.
