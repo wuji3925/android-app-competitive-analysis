@@ -1,5 +1,7 @@
 # Android App Analysis Task Prompt Template
 
+For the automotive project, use [its task prompts](../projects/automotive/Sol汽车App竞品分析执行提示词.md) for a single-app study, historical import, offline comparison, or tool implementation. The generic template below starts a device walkthrough.
+
 Copy the template below, replace known placeholders, and send it to an agent that can read this skill. Unknown package/version/device facts may remain `自动查询`; the agent should discover them during preflight. Do not leave unknown placeholders as literal output-directory names.
 
 This template intentionally references the current Skill workflow instead of a fixed number of stages. It uses stable feature IDs and session evidence directories rather than obsolete three-digit-only screenshot names or `*` filename separators.

@@ -13,6 +13,13 @@ This skill follows the portable `SKILL.md` convention. Do not assume a specific 
 
 Default to a **general app analysis workflow**. Add an industry profile only after identifying the app type. Automotive, ecommerce, content/community, finance, local services, and enterprise apps all share the same evidence and documentation workflow; they differ in the specialized paths to inspect.
 
+## Automotive project entry
+
+For work in the automotive research project, select the task from [its project index](projects/automotive/README.md) before using the general preflight, task template or completion checklist below. If running from a standalone copy of the automotive workspace, use its local `README.md` and `汽车App竞品分析需求架构.md`.
+
+- Task A studies one app and can finish independently. Apply device preflight and the walkthrough protocols to live collection. For a historical import, document provenance, visible content and missing conditions; freeze the scoped package with its coverage status.
+- Task B reads the selected package revisions offline. Return evidence gaps to A and compare supported dimensions. Use the project deliverables and coverage definitions. The generic device capability modes describe collection conditions only.
+
 ## Operating Principles
 
 1. **Evidence first**: label conclusions as tested, system evidence, strong inference, pending validation, or not covered.

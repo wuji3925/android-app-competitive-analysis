@@ -4,6 +4,8 @@
 
 项目采用可移植的 `SKILL.md + references/` 结构。`agents/openai.yaml` 只是 Codex 的可选展示适配，不是主流程依赖。
 
+**汽车研究项目入口**　单款 App 洞察、历史材料导入和基于冻结资料包的离线对比，分别按[汽车项目首页](projects/automotive/README.md)选择任务。下文的 A/B/C 是设备与证据取得方式，汽车专题的 A/B 是两种研究任务。
+
 ## 适用场景
 
 适合用于：
@@ -226,7 +228,3 @@ python3 ~/.codex/skills/.system/skill-creator/scripts/quick_validate.py ~/.codex
 ```
 
 - 本项目后续所有针对该 Skill 的优化，都需要同步提交并推送到 GitHub。
-
-## 汽车 App 研究档案
-
-[进入汽车研究项目](projects/automotive/README.md)，查看单 App 证据批次、购车与试驾报告对比，以及后续资料的归档规则。
