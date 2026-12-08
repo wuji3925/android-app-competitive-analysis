@@ -226,3 +226,7 @@ python3 ~/.codex/skills/.system/skill-creator/scripts/quick_validate.py ~/.codex
 ```
 
 - 本项目后续所有针对该 Skill 的优化，都需要同步提交并推送到 GitHub。
+
+## 汽车 App 研究档案
+
+[进入汽车研究项目](projects/automotive/README.md)，查看单 App 证据批次、购车与试驾报告对比，以及后续资料的归档规则。
