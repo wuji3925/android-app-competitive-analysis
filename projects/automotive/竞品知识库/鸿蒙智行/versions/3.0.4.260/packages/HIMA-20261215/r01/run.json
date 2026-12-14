@@ -1,0 +1,7142 @@
+{
+  "modules": [
+    {
+      "id": "M1",
+      "name": "发现",
+      "status": "已完整验证",
+      "evidence": [
+        "E1"
+      ]
+    },
+    {
+      "id": "M2",
+      "name": "精选",
+      "status": "已完整验证",
+      "evidence": [
+        "E2"
+      ]
+    },
+    {
+      "id": "M3",
+      "name": "购车",
+      "status": "已完整验证",
+      "evidence": [
+        "E3"
+      ]
+    },
+    {
+      "id": "M4",
+      "name": "服务",
+      "status": "已完整验证",
+      "evidence": [
+        "E17"
+      ]
+    },
+    {
+      "id": "M5",
+      "name": "我的",
+      "status": "已完整验证",
+      "evidence": [
+        "E5"
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "id": "A2",
+      "name": "精选",
+      "status": "已完整验证",
+      "evidence": [
+        "E1",
+        "E2"
+      ],
+      "state": "S1"
+    },
+    {
+      "id": "A3",
+      "name": "购车",
+      "status": "已完整验证",
+      "evidence": [
+        "E2",
+        "E3"
+      ],
+      "state": "S2"
+    },
+    {
+      "id": "A4",
+      "name": "服务",
+      "status": "已完整验证",
+      "evidence": [
+        "E3",
+        "E4"
+      ],
+      "state": "S3"
+    },
+    {
+      "id": "A5",
+      "name": "我的",
+      "status": "已完整验证",
+      "evidence": [
+        "E4",
+        "E5"
+      ],
+      "state": "S4"
+    },
+    {
+      "id": "A6",
+      "name": "上滑",
+      "status": "已完整验证",
+      "evidence": [
+        "E5",
+        "E6"
+      ],
+      "state": "S5"
+    },
+    {
+      "id": "A7",
+      "name": "再次上滑",
+      "status": "已完整验证",
+      "evidence": [
+        "E6",
+        "E7"
+      ],
+      "state": "S6"
+    },
+    {
+      "id": "A8",
+      "name": "设置",
+      "status": "已完整验证",
+      "evidence": [
+        "E7",
+        "E8"
+      ],
+      "state": "S7"
+    },
+    {
+      "id": "A9",
+      "name": "系统返回",
+      "status": "已完整验证",
+      "evidence": [
+        "E8",
+        "E9"
+      ],
+      "state": "S8"
+    },
+    {
+      "id": "A10",
+      "name": "帮助中心",
+      "status": "已完整验证",
+      "evidence": [
+        "E9",
+        "E10"
+      ],
+      "state": "S9"
+    },
+    {
+      "id": "A11",
+      "name": "购车指南",
+      "status": "已完整验证",
+      "evidence": [
+        "E10",
+        "E11"
+      ],
+      "state": "S10"
+    },
+    {
+      "id": "A12",
+      "name": "系统返回",
+      "status": "已完整验证",
+      "evidence": [
+        "E11",
+        "E12"
+      ],
+      "state": "S11"
+    },
+    {
+      "id": "A13",
+      "name": "系统返回",
+      "status": "已完整验证",
+      "evidence": [
+        "E12",
+        "E13"
+      ],
+      "state": "S12"
+    },
+    {
+      "id": "A14",
+      "name": "预约试驾",
+      "status": "已完整验证",
+      "evidence": [
+        "E13",
+        "E14"
+      ],
+      "state": "S13"
+    },
+    {
+      "id": "A15",
+      "name": "系统返回",
+      "status": "已完整验证",
+      "evidence": [
+        "E14",
+        "E15"
+      ],
+      "state": "S14"
+    },
+    {
+      "id": "A18",
+      "name": "上滑",
+      "status": "已完整验证",
+      "evidence": [
+        "E17",
+        "E18"
+      ],
+      "state": "S17"
+    },
+    {
+      "id": "A19",
+      "name": "我的",
+      "status": "已完整验证",
+      "evidence": [
+        "E18",
+        "E19"
+      ],
+      "state": "S18"
+    },
+    {
+      "id": "A20",
+      "name": "预约试驾",
+      "status": "已完整验证",
+      "evidence": [
+        "E19",
+        "E20"
+      ],
+      "state": "S19"
+    },
+    {
+      "id": "A21",
+      "name": "试驾报告",
+      "status": "已完整验证",
+      "evidence": [
+        "E20",
+        "E21"
+      ],
+      "state": "S20"
+    },
+    {
+      "id": "A22",
+      "name": "系统返回",
+      "status": "已完整验证",
+      "evidence": [
+        "E21",
+        "E22"
+      ],
+      "state": "S21"
+    },
+    {
+      "id": "A23",
+      "name": "购车",
+      "status": "已完整验证",
+      "evidence": [
+        "E22",
+        "E23"
+      ],
+      "state": "S22"
+    },
+    {
+      "id": "A24",
+      "name": "预约试驾",
+      "status": "已完整验证",
+      "evidence": [
+        "E23",
+        "E24"
+      ],
+      "state": "S23"
+    },
+    {
+      "id": "A25",
+      "name": "系统返回",
+      "status": "已完整验证",
+      "evidence": [
+        "E24",
+        "E25"
+      ],
+      "state": "S24"
+    },
+    {
+      "id": "A26",
+      "name": "我的",
+      "status": "已完整验证",
+      "evidence": [
+        "E25",
+        "E26"
+      ],
+      "state": "S25"
+    },
+    {
+      "id": "A27",
+      "name": "预约试驾",
+      "status": "已完整验证",
+      "evidence": [
+        "E26",
+        "E27"
+      ],
+      "state": "S26"
+    },
+    {
+      "id": "A28",
+      "name": "试驾报告",
+      "status": "已完整验证",
+      "evidence": [
+        "E27",
+        "E28"
+      ],
+      "state": "S27"
+    },
+    {
+      "id": "A30",
+      "name": "首条报告",
+      "status": "已完整验证",
+      "evidence": [
+        "E28",
+        "E30"
+      ],
+      "state": "S28"
+    },
+    {
+      "id": "A31",
+      "name": "上滑",
+      "status": "已完整验证",
+      "evidence": [
+        "E30",
+        "E31"
+      ],
+      "state": "S30"
+    },
+    {
+      "id": "A32",
+      "name": "上滑",
+      "status": "已完整验证",
+      "evidence": [
+        "E31",
+        "E32"
+      ],
+      "state": "S31"
+    },
+    {
+      "id": "A33",
+      "name": "上滑",
+      "status": "已完整验证",
+      "evidence": [
+        "E32",
+        "E33"
+      ],
+      "state": "S32"
+    },
+    {
+      "id": "A34",
+      "name": "再次上滑",
+      "status": "已完整验证",
+      "evidence": [
+        "E33",
+        "E34"
+      ],
+      "state": "S33"
+    },
+    {
+      "id": "A40",
+      "name": "系统返回",
+      "status": "已完整验证",
+      "evidence": [
+        "E39",
+        "E40"
+      ],
+      "state": "S39"
+    },
+    {
+      "id": "A41",
+      "name": "精选",
+      "status": "已完整验证",
+      "evidence": [
+        "E40",
+        "E41"
+      ],
+      "state": "S40"
+    },
+    {
+      "id": "A42",
+      "name": "分类图标",
+      "status": "已完整验证",
+      "evidence": [
+        "E41",
+        "E42"
+      ],
+      "state": "S41"
+    },
+    {
+      "id": "A43",
+      "name": "充电补能",
+      "status": "已完整验证",
+      "evidence": [
+        "E42",
+        "E43"
+      ],
+      "state": "S42"
+    },
+    {
+      "id": "A44",
+      "name": "系统返回",
+      "status": "已完整验证",
+      "evidence": [
+        "E43",
+        "E44"
+      ],
+      "state": "S43"
+    },
+    {
+      "id": "A45",
+      "name": "家充桩卡片",
+      "status": "已完整验证",
+      "evidence": [
+        "E44",
+        "E45"
+      ],
+      "state": "S44"
+    },
+    {
+      "id": "A46",
+      "name": "上滑",
+      "status": "已完整验证",
+      "evidence": [
+        "E45",
+        "E46"
+      ],
+      "state": "S45"
+    },
+    {
+      "id": "A47",
+      "name": "系统返回",
+      "status": "已完整验证",
+      "evidence": [
+        "E46",
+        "E47"
+      ],
+      "state": "S46"
+    },
+    {
+      "id": "A48",
+      "name": "发现",
+      "status": "已完整验证",
+      "evidence": [
+        "E47",
+        "E48"
+      ],
+      "state": "S47"
+    },
+    {
+      "id": "A49",
+      "name": "车型菜单",
+      "status": "已完整验证",
+      "evidence": [
+        "E48",
+        "E49"
+      ],
+      "state": "S48"
+    },
+    {
+      "id": "A50",
+      "name": "横滑",
+      "status": "已完整验证",
+      "evidence": [
+        "E49",
+        "E50"
+      ],
+      "state": "S49"
+    },
+    {
+      "id": "A51",
+      "name": "关闭",
+      "status": "已完整验证",
+      "evidence": [
+        "E50",
+        "E51"
+      ],
+      "state": "S50"
+    },
+    {
+      "id": "A52",
+      "name": "快捷区左滑",
+      "status": "已完整验证",
+      "evidence": [
+        "E51",
+        "E52"
+      ],
+      "state": "S51"
+    },
+    {
+      "id": "A53",
+      "name": "搜索框",
+      "status": "已完整验证",
+      "evidence": [
+        "E52",
+        "E53"
+      ],
+      "state": "S52"
+    },
+    {
+      "id": "A54",
+      "name": "系统返回",
+      "status": "已完整验证",
+      "evidence": [
+        "E53",
+        "E54"
+      ],
+      "state": "S53"
+    },
+    {
+      "id": "A55",
+      "name": "系统返回",
+      "status": "已完整验证",
+      "evidence": [
+        "E54",
+        "E55"
+      ],
+      "state": "S54"
+    },
+    {
+      "id": "A56",
+      "name": "购车",
+      "status": "已完整验证",
+      "evidence": [
+        "E55",
+        "E56"
+      ],
+      "state": "S55"
+    },
+    {
+      "id": "A57",
+      "name": "问界",
+      "status": "已完整验证",
+      "evidence": [
+        "E56",
+        "E57"
+      ],
+      "state": "S56"
+    },
+    {
+      "id": "A58",
+      "name": "产品详情",
+      "status": "已完整验证",
+      "evidence": [
+        "E57",
+        "E58"
+      ],
+      "state": "S57"
+    },
+    {
+      "id": "A59",
+      "name": "上滑",
+      "status": "已完整验证",
+      "evidence": [
+        "E58",
+        "E59"
+      ],
+      "state": "S58"
+    },
+    {
+      "id": "A60",
+      "name": "系统返回",
+      "status": "已完整验证",
+      "evidence": [
+        "E59",
+        "E60"
+      ],
+      "state": "S59"
+    },
+    {
+      "id": "A61",
+      "name": "服务",
+      "status": "已完整验证",
+      "evidence": [
+        "E60",
+        "E61"
+      ],
+      "state": "S60"
+    },
+    {
+      "id": "A62",
+      "name": "预约试驾",
+      "status": "已完整验证",
+      "evidence": [
+        "E61",
+        "E62"
+      ],
+      "state": "S61"
+    },
+    {
+      "id": "A63",
+      "name": "系统返回",
+      "status": "已完整验证",
+      "evidence": [
+        "E62",
+        "E63"
+      ],
+      "state": "S62"
+    },
+    {
+      "id": "A64",
+      "name": "智选购车",
+      "status": "已完整验证",
+      "evidence": [
+        "E63",
+        "E64"
+      ],
+      "state": "S63"
+    },
+    {
+      "id": "A65",
+      "name": "系统返回",
+      "status": "已完整验证",
+      "evidence": [
+        "E64",
+        "E65"
+      ],
+      "state": "S64"
+    },
+    {
+      "id": "A66",
+      "name": "体验中心",
+      "status": "已完整验证",
+      "evidence": [
+        "E65",
+        "E66"
+      ],
+      "state": "S65"
+    },
+    {
+      "id": "A67",
+      "name": "全部品牌",
+      "status": "已完整验证",
+      "evidence": [
+        "E66",
+        "E67"
+      ],
+      "state": "S66"
+    },
+    {
+      "id": "A68",
+      "name": "系统返回",
+      "status": "已完整验证",
+      "evidence": [
+        "E67",
+        "E68"
+      ],
+      "state": "S67"
+    },
+    {
+      "id": "A69",
+      "name": "系统返回",
+      "status": "已完整验证",
+      "evidence": [
+        "E68",
+        "E69"
+      ],
+      "state": "S68"
+    },
+    {
+      "id": "A70",
+      "name": "发现",
+      "status": "已完整验证",
+      "evidence": [
+        "E69",
+        "E70"
+      ],
+      "state": "S69"
+    },
+    {
+      "id": "A71",
+      "name": "动态",
+      "status": "已完整验证",
+      "evidence": [
+        "E70",
+        "E71"
+      ],
+      "state": "S70"
+    },
+    {
+      "id": "A72",
+      "name": "广场",
+      "status": "已完整验证",
+      "evidence": [
+        "E71",
+        "E72"
+      ],
+      "state": "S71"
+    },
+    {
+      "id": "A73",
+      "name": "购车攻略",
+      "status": "已完整验证",
+      "evidence": [
+        "E72",
+        "E73"
+      ],
+      "state": "S72"
+    },
+    {
+      "id": "A74",
+      "name": "系统返回",
+      "status": "已完整验证",
+      "evidence": [
+        "E73",
+        "E74"
+      ],
+      "state": "S73"
+    },
+    {
+      "id": "A75",
+      "name": "推荐",
+      "status": "已完整验证",
+      "evidence": [
+        "E74",
+        "E75"
+      ],
+      "state": "S74"
+    },
+    {
+      "id": "A76",
+      "name": "快捷区右滑",
+      "status": "已完整验证",
+      "evidence": [
+        "E75",
+        "E76"
+      ],
+      "state": "S75"
+    },
+    {
+      "id": "A77",
+      "name": "官方公告",
+      "status": "已完整验证",
+      "evidence": [
+        "E76",
+        "E77"
+      ],
+      "state": "S76"
+    },
+    {
+      "id": "A78",
+      "name": "积分公告",
+      "status": "已完整验证",
+      "evidence": [
+        "E77",
+        "E78"
+      ],
+      "state": "S77"
+    },
+    {
+      "id": "A79",
+      "name": "系统返回",
+      "status": "已完整验证",
+      "evidence": [
+        "E78",
+        "E79"
+      ],
+      "state": "S78"
+    },
+    {
+      "id": "A80",
+      "name": "系统返回",
+      "status": "已完整验证",
+      "evidence": [
+        "E79",
+        "E80"
+      ],
+      "state": "S79"
+    },
+    {
+      "id": "A81",
+      "name": "热门活动",
+      "status": "已完整验证",
+      "evidence": [
+        "E80",
+        "E81"
+      ],
+      "state": "S80"
+    },
+    {
+      "id": "A82",
+      "name": "双12活动",
+      "status": "已完整验证",
+      "evidence": [
+        "E81",
+        "E82"
+      ],
+      "state": "S81"
+    },
+    {
+      "id": "A83",
+      "name": "系统返回",
+      "status": "已完整验证",
+      "evidence": [
+        "E82",
+        "E83"
+      ],
+      "state": "S82"
+    },
+    {
+      "id": "A84",
+      "name": "系统返回",
+      "status": "已完整验证",
+      "evidence": [
+        "E83",
+        "E84"
+      ],
+      "state": "S83"
+    },
+    {
+      "id": "A85",
+      "name": "我的",
+      "status": "已完整验证",
+      "evidence": [
+        "E84",
+        "E85"
+      ],
+      "state": "S84"
+    },
+    {
+      "id": "A86",
+      "name": "车主指南",
+      "status": "已完整验证",
+      "evidence": [
+        "E85",
+        "E86"
+      ],
+      "state": "S85"
+    },
+    {
+      "id": "A87",
+      "name": "用户手册",
+      "status": "已完整验证",
+      "evidence": [
+        "E86",
+        "E87"
+      ],
+      "state": "S86"
+    },
+    {
+      "id": "A88",
+      "name": "系统返回",
+      "status": "已完整验证",
+      "evidence": [
+        "E87",
+        "E88"
+      ],
+      "state": "S87"
+    },
+    {
+      "id": "A89",
+      "name": "车主权益",
+      "status": "已完整验证",
+      "evidence": [
+        "E88",
+        "E89"
+      ],
+      "state": "S88"
+    },
+    {
+      "id": "A90",
+      "name": "系统返回",
+      "status": "已完整验证",
+      "evidence": [
+        "E89",
+        "E90"
+      ],
+      "state": "S89"
+    },
+    {
+      "id": "A91",
+      "name": "车屏互联",
+      "status": "已完整验证",
+      "evidence": [
+        "E90",
+        "E91"
+      ],
+      "state": "S90"
+    },
+    {
+      "id": "A92",
+      "name": "系统返回",
+      "status": "已完整验证",
+      "evidence": [
+        "E91",
+        "E92"
+      ],
+      "state": "S91"
+    },
+    {
+      "id": "A93",
+      "name": "下滑",
+      "status": "已完整验证",
+      "evidence": [
+        "E92",
+        "E93"
+      ],
+      "state": "S92"
+    },
+    {
+      "id": "A94",
+      "name": "我的订单",
+      "status": "已完整验证",
+      "evidence": [
+        "E93",
+        "E94"
+      ],
+      "state": "S93"
+    },
+    {
+      "id": "A95",
+      "name": "系统返回",
+      "status": "已完整验证",
+      "evidence": [
+        "E94",
+        "E95"
+      ],
+      "state": "S94"
+    },
+    {
+      "id": "A96",
+      "name": "我的车辆",
+      "status": "已完整验证",
+      "evidence": [
+        "E95",
+        "E96"
+      ],
+      "state": "S95"
+    },
+    {
+      "id": "A97",
+      "name": "系统返回",
+      "status": "已完整验证",
+      "evidence": [
+        "E96",
+        "E97"
+      ],
+      "state": "S96"
+    },
+    {
+      "id": "A98",
+      "name": "我的活动",
+      "status": "已完整验证",
+      "evidence": [
+        "E97",
+        "E98"
+      ],
+      "state": "S97"
+    },
+    {
+      "id": "A99",
+      "name": "系统返回",
+      "status": "已完整验证",
+      "evidence": [
+        "E98",
+        "E99"
+      ],
+      "state": "S98"
+    },
+    {
+      "id": "A100",
+      "name": "我的车辆",
+      "status": "已完整验证",
+      "evidence": [
+        "E99",
+        "E100"
+      ],
+      "state": "S99"
+    },
+    {
+      "id": "A101",
+      "name": "等待加载",
+      "status": "已完整验证",
+      "evidence": [
+        "E100",
+        "E101"
+      ],
+      "state": "S100"
+    },
+    {
+      "id": "A102",
+      "name": "系统返回",
+      "status": "已完整验证",
+      "evidence": [
+        "E101",
+        "E102"
+      ],
+      "state": "S101"
+    },
+    {
+      "id": "A103",
+      "name": "我的订单",
+      "status": "已完整验证",
+      "evidence": [
+        "E102",
+        "E103"
+      ],
+      "state": "S102"
+    },
+    {
+      "id": "A104",
+      "name": "购车订单",
+      "status": "已完整验证",
+      "evidence": [
+        "E103",
+        "E104"
+      ],
+      "state": "S103"
+    },
+    {
+      "id": "A105",
+      "name": "系统返回",
+      "status": "已完整验证",
+      "evidence": [
+        "E104",
+        "E105"
+      ],
+      "state": "S104"
+    },
+    {
+      "id": "A106",
+      "name": "系统返回",
+      "status": "已完整验证",
+      "evidence": [
+        "E105",
+        "E106"
+      ],
+      "state": "S105"
+    },
+    {
+      "id": "A107",
+      "name": "发现",
+      "status": "已完整验证",
+      "evidence": [
+        "E106",
+        "E107"
+      ],
+      "state": "S106"
+    },
+    {
+      "id": "U98",
+      "name": "发布",
+      "status": "待探索",
+      "evidence": [
+        "E1"
+      ],
+      "state": "S1",
+      "reason": "仅见入口",
+      "next": "先核查风险，涉及写入或外呼停在入口"
+    },
+    {
+      "id": "U99",
+      "name": "消息",
+      "status": "待探索",
+      "evidence": [
+        "E1"
+      ],
+      "state": "S1",
+      "reason": "仅见入口",
+      "next": "先核查风险，涉及写入或外呼停在入口"
+    },
+    {
+      "id": "U100",
+      "name": "智能助手",
+      "status": "待探索",
+      "evidence": [
+        "E1"
+      ],
+      "state": "S1",
+      "reason": "仅见入口",
+      "next": "先核查风险，涉及写入或外呼停在入口"
+    },
+    {
+      "id": "U101",
+      "name": "积分商城",
+      "status": "待探索",
+      "evidence": [
+        "E52"
+      ],
+      "state": "S52",
+      "reason": "仅见入口",
+      "next": "先核查风险，涉及写入或外呼停在入口"
+    },
+    {
+      "id": "U102",
+      "name": "升级尝鲜",
+      "status": "待探索",
+      "evidence": [
+        "E52"
+      ],
+      "state": "S52",
+      "reason": "仅见入口",
+      "next": "先核查风险，涉及写入或外呼停在入口"
+    },
+    {
+      "id": "U103",
+      "name": "置换补贴",
+      "status": "待探索",
+      "evidence": [
+        "E52"
+      ],
+      "state": "S52",
+      "reason": "仅见入口",
+      "next": "先核查风险，涉及写入或外呼停在入口"
+    },
+    {
+      "id": "U104",
+      "name": "车友社群",
+      "status": "待探索",
+      "evidence": [
+        "E52"
+      ],
+      "state": "S52",
+      "reason": "仅见入口",
+      "next": "先核查风险，涉及写入或外呼停在入口"
+    },
+    {
+      "id": "U105",
+      "name": "浏览记录",
+      "status": "待探索",
+      "evidence": [
+        "E5"
+      ],
+      "state": "S5",
+      "reason": "仅见入口",
+      "next": "先核查风险，涉及写入或外呼停在入口"
+    },
+    {
+      "id": "U106",
+      "name": "邀请好友",
+      "status": "待探索",
+      "evidence": [
+        "E5"
+      ],
+      "state": "S5",
+      "reason": "仅见入口",
+      "next": "先核查风险，涉及写入或外呼停在入口"
+    },
+    {
+      "id": "U107",
+      "name": "我的积分",
+      "status": "待探索",
+      "evidence": [
+        "E5"
+      ],
+      "state": "S5",
+      "reason": "仅见入口",
+      "next": "先核查风险，涉及写入或外呼停在入口"
+    },
+    {
+      "id": "U108",
+      "name": "我的家充桩",
+      "status": "待探索",
+      "evidence": [
+        "E5"
+      ],
+      "state": "S5",
+      "reason": "仅见入口",
+      "next": "先核查风险，涉及写入或外呼停在入口"
+    },
+    {
+      "id": "U109",
+      "name": "新手考试",
+      "status": "待探索",
+      "evidence": [
+        "E6"
+      ],
+      "state": "S6",
+      "reason": "仅见入口",
+      "next": "先核查风险，涉及写入或外呼停在入口"
+    },
+    {
+      "id": "U110",
+      "name": "服务热线",
+      "status": "待探索",
+      "evidence": [
+        "E6"
+      ],
+      "state": "S6",
+      "reason": "仅见入口",
+      "next": "先核查风险，涉及写入或外呼停在入口"
+    },
+    {
+      "id": "U111",
+      "name": "意见反馈",
+      "status": "待探索",
+      "evidence": [
+        "E6"
+      ],
+      "state": "S6",
+      "reason": "仅见入口",
+      "next": "先核查风险，涉及写入或外呼停在入口"
+    },
+    {
+      "id": "U112",
+      "name": "关于我们",
+      "status": "待探索",
+      "evidence": [
+        "E6"
+      ],
+      "state": "S6",
+      "reason": "仅见入口",
+      "next": "先核查风险，涉及写入或外呼停在入口"
+    },
+    {
+      "id": "U113",
+      "name": "手机认证",
+      "status": "待探索",
+      "evidence": [
+        "E8"
+      ],
+      "state": "S8",
+      "reason": "仅见入口",
+      "next": "先核查风险，涉及写入或外呼停在入口"
+    },
+    {
+      "id": "U114",
+      "name": "安全管理",
+      "status": "待探索",
+      "evidence": [
+        "E8"
+      ],
+      "state": "S8",
+      "reason": "仅见入口",
+      "next": "先核查风险，涉及写入或外呼停在入口"
+    },
+    {
+      "id": "U115",
+      "name": "隐私管理",
+      "status": "待探索",
+      "evidence": [
+        "E8"
+      ],
+      "state": "S8",
+      "reason": "仅见入口",
+      "next": "先核查风险，涉及写入或外呼停在入口"
+    },
+    {
+      "id": "U116",
+      "name": "通知设置",
+      "status": "待探索",
+      "evidence": [
+        "E8"
+      ],
+      "state": "S8",
+      "reason": "仅见入口",
+      "next": "先核查风险，涉及写入或外呼停在入口"
+    },
+    {
+      "id": "U117",
+      "name": "收货地址",
+      "status": "待探索",
+      "evidence": [
+        "E8"
+      ],
+      "state": "S8",
+      "reason": "仅见入口",
+      "next": "先核查风险，涉及写入或外呼停在入口"
+    },
+    {
+      "id": "U118",
+      "name": "语音设置",
+      "status": "待探索",
+      "evidence": [
+        "E8"
+      ],
+      "state": "S8",
+      "reason": "仅见入口",
+      "next": "先核查风险，涉及写入或外呼停在入口"
+    },
+    {
+      "id": "U119",
+      "name": "视频设置",
+      "status": "待探索",
+      "evidence": [
+        "E8"
+      ],
+      "state": "S8",
+      "reason": "仅见入口",
+      "next": "先核查风险，涉及写入或外呼停在入口"
+    },
+    {
+      "id": "U120",
+      "name": "车辆管理",
+      "status": "待探索",
+      "evidence": [
+        "E8"
+      ],
+      "state": "S8",
+      "reason": "仅见入口",
+      "next": "先核查风险，涉及写入或外呼停在入口"
+    },
+    {
+      "id": "U121",
+      "name": "检查更新",
+      "status": "待探索",
+      "evidence": [
+        "E8"
+      ],
+      "state": "S8",
+      "reason": "仅见入口",
+      "next": "先核查风险，涉及写入或外呼停在入口"
+    },
+    {
+      "id": "U122",
+      "name": "服务管理",
+      "status": "待探索",
+      "evidence": [
+        "E8"
+      ],
+      "state": "S8",
+      "reason": "仅见入口",
+      "next": "先核查风险，涉及写入或外呼停在入口"
+    },
+    {
+      "id": "U123",
+      "name": "资质与规则",
+      "status": "待探索",
+      "evidence": [
+        "E8"
+      ],
+      "state": "S8",
+      "reason": "仅见入口",
+      "next": "先核查风险，涉及写入或外呼停在入口"
+    },
+    {
+      "id": "U124",
+      "name": "退出登录",
+      "status": "待探索",
+      "evidence": [
+        "E8"
+      ],
+      "state": "S8",
+      "reason": "仅见入口",
+      "next": "先核查风险，涉及写入或外呼停在入口"
+    },
+    {
+      "id": "U125",
+      "name": "扫码充电",
+      "status": "待探索",
+      "evidence": [
+        "E17"
+      ],
+      "state": "S17",
+      "reason": "仅见入口",
+      "next": "先核查风险，涉及写入或外呼停在入口"
+    },
+    {
+      "id": "U126",
+      "name": "最优站点",
+      "status": "待探索",
+      "evidence": [
+        "E17"
+      ],
+      "state": "S17",
+      "reason": "仅见入口",
+      "next": "先核查风险，涉及写入或外呼停在入口"
+    },
+    {
+      "id": "U127",
+      "name": "我的充电",
+      "status": "待探索",
+      "evidence": [
+        "E17"
+      ],
+      "state": "S17",
+      "reason": "仅见入口",
+      "next": "先核查风险，涉及写入或外呼停在入口"
+    },
+    {
+      "id": "U128",
+      "name": "道路救援",
+      "status": "待探索",
+      "evidence": [
+        "E18"
+      ],
+      "state": "S18",
+      "reason": "仅见入口",
+      "next": "先核查风险，涉及写入或外呼停在入口"
+    },
+    {
+      "id": "U129",
+      "name": "车险",
+      "status": "待探索",
+      "evidence": [
+        "E18"
+      ],
+      "state": "S18",
+      "reason": "仅见入口",
+      "next": "先核查风险，涉及写入或外呼停在入口"
+    },
+    {
+      "id": "U130",
+      "name": "金融试算器",
+      "status": "待探索",
+      "evidence": [
+        "E18"
+      ],
+      "state": "S18",
+      "reason": "仅见入口",
+      "next": "先核查风险，涉及写入或外呼停在入口"
+    },
+    {
+      "id": "U131",
+      "name": "我的家充桩",
+      "status": "待探索",
+      "evidence": [
+        "E18"
+      ],
+      "state": "S18",
+      "reason": "仅见入口",
+      "next": "先核查风险，涉及写入或外呼停在入口"
+    },
+    {
+      "id": "U132",
+      "name": "置换服务",
+      "status": "待探索",
+      "evidence": [
+        "E18"
+      ],
+      "state": "S18",
+      "reason": "仅见入口",
+      "next": "先核查风险，涉及写入或外呼停在入口"
+    },
+    {
+      "id": "U133",
+      "name": "尊出行",
+      "status": "待探索",
+      "evidence": [
+        "E18"
+      ],
+      "state": "S18",
+      "reason": "仅见入口",
+      "next": "先核查风险，涉及写入或外呼停在入口"
+    },
+    {
+      "id": "U134",
+      "name": "车主指南",
+      "status": "待探索",
+      "evidence": [
+        "E18"
+      ],
+      "state": "S18",
+      "reason": "仅见入口",
+      "next": "先核查风险，涉及写入或外呼停在入口"
+    },
+    {
+      "id": "U135",
+      "name": "立即定制",
+      "status": "待探索",
+      "evidence": [
+        "E33"
+      ],
+      "state": "S33",
+      "reason": "仅见入口",
+      "next": "先核查风险，涉及写入或外呼停在入口"
+    },
+    {
+      "id": "U136",
+      "name": "解锁购车福利",
+      "status": "待探索",
+      "evidence": [
+        "E33"
+      ],
+      "state": "S33",
+      "reason": "仅见入口",
+      "next": "先核查风险，涉及写入或外呼停在入口"
+    },
+    {
+      "id": "U137",
+      "name": "邀请好友试驾",
+      "status": "待探索",
+      "evidence": [
+        "E33"
+      ],
+      "state": "S33",
+      "reason": "仅见入口",
+      "next": "先核查风险，涉及写入或外呼停在入口"
+    },
+    {
+      "id": "U138",
+      "name": "分享试驾报告",
+      "status": "待探索",
+      "evidence": [
+        "E33"
+      ],
+      "state": "S33",
+      "reason": "仅见入口",
+      "next": "先核查风险，涉及写入或外呼停在入口"
+    },
+    {
+      "id": "U139",
+      "name": "立即购买",
+      "status": "待探索",
+      "evidence": [
+        "E45"
+      ],
+      "state": "S45",
+      "reason": "仅见入口",
+      "next": "先核查风险，涉及写入或外呼停在入口"
+    },
+    {
+      "id": "U140",
+      "name": "立即定购",
+      "status": "待探索",
+      "evidence": [
+        "E57"
+      ],
+      "state": "S57",
+      "reason": "仅见入口",
+      "next": "先核查风险，涉及写入或外呼停在入口"
+    },
+    {
+      "id": "U141",
+      "name": "一键预约",
+      "status": "待探索",
+      "evidence": [
+        "E62"
+      ],
+      "state": "S62",
+      "reason": "仅见入口",
+      "next": "先核查风险，涉及写入或外呼停在入口"
+    },
+    {
+      "id": "U142",
+      "name": "立即报名",
+      "status": "待探索",
+      "evidence": [
+        "E72"
+      ],
+      "state": "S72",
+      "reason": "仅见入口",
+      "next": "先核查风险，涉及写入或外呼停在入口"
+    },
+    {
+      "id": "U143",
+      "name": "精选订单",
+      "status": "待探索",
+      "evidence": [
+        "E94"
+      ],
+      "state": "S94",
+      "reason": "仅见入口",
+      "next": "先核查风险，涉及写入或外呼停在入口"
+    },
+    {
+      "id": "U144",
+      "name": "软件订单",
+      "status": "待探索",
+      "evidence": [
+        "E94"
+      ],
+      "state": "S94",
+      "reason": "仅见入口",
+      "next": "先核查风险，涉及写入或外呼停在入口"
+    },
+    {
+      "id": "U145",
+      "name": "服务订单",
+      "status": "待探索",
+      "evidence": [
+        "E94"
+      ],
+      "state": "S94",
+      "reason": "仅见入口",
+      "next": "先核查风险，涉及写入或外呼停在入口"
+    },
+    {
+      "id": "U146",
+      "name": "维保订单",
+      "status": "待探索",
+      "evidence": [
+        "E94"
+      ],
+      "state": "S94",
+      "reason": "仅见入口",
+      "next": "先核查风险，涉及写入或外呼停在入口"
+    },
+    {
+      "id": "U147",
+      "name": "充电订单",
+      "status": "待探索",
+      "evidence": [
+        "E94"
+      ],
+      "state": "S94",
+      "reason": "仅见入口",
+      "next": "先核查风险，涉及写入或外呼停在入口"
+    },
+    {
+      "id": "U148",
+      "name": "占位订单",
+      "status": "待探索",
+      "evidence": [
+        "E94"
+      ],
+      "state": "S94",
+      "reason": "仅见入口",
+      "next": "先核查风险，涉及写入或外呼停在入口"
+    },
+    {
+      "id": "U149",
+      "name": "订单历史",
+      "status": "待探索",
+      "evidence": [
+        "E104"
+      ],
+      "state": "S104",
+      "reason": "仅见入口",
+      "next": "先核查风险，涉及写入或外呼停在入口"
+    },
+    {
+      "id": "U150",
+      "name": "再次订购",
+      "status": "待探索",
+      "evidence": [
+        "E104"
+      ],
+      "state": "S104",
+      "reason": "仅见入口",
+      "next": "先核查风险，涉及写入或外呼停在入口"
+    },
+    {
+      "id": "U151",
+      "name": "添加车辆",
+      "status": "待探索",
+      "evidence": [
+        "E100"
+      ],
+      "state": "S100",
+      "reason": "仅见入口",
+      "next": "先核查风险，涉及写入或外呼停在入口"
+    }
+  ],
+  "checks": [
+    {
+      "id": "BRAND",
+      "name": "品牌介绍",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "NEWS",
+      "name": "品牌资讯",
+      "status": "已部分验证",
+      "evidence": [
+        "E78"
+      ],
+      "reason": "仅有当前样本或入口，需核对完整目标",
+      "next": "复核该证据及后续状态，写入前停止"
+    },
+    {
+      "id": "LAUNCH",
+      "name": "新车发布",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "TECH",
+      "name": "技术解读",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "STORY",
+      "name": "车主故事",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "SHOWROOM",
+      "name": "线上展厅",
+      "status": "已部分验证",
+      "evidence": [
+        "E57"
+      ],
+      "reason": "仅有当前样本或入口，需核对完整目标",
+      "next": "复核该证据及后续状态，写入前停止"
+    },
+    {
+      "id": "STORES",
+      "name": "门店查询",
+      "status": "已部分验证",
+      "evidence": [
+        "E66"
+      ],
+      "reason": "仅有当前样本或入口，需核对完整目标",
+      "next": "复核该证据及后续状态，写入前停止"
+    },
+    {
+      "id": "CONTACT",
+      "name": "在线咨询",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "MODEL_LIST",
+      "name": "车型列表",
+      "status": "已部分验证",
+      "evidence": [
+        "E73"
+      ],
+      "reason": "仅有当前样本或入口，需核对完整目标",
+      "next": "复核该证据及后续状态，写入前停止"
+    },
+    {
+      "id": "MODEL_DETAIL",
+      "name": "车型详情",
+      "status": "已部分验证",
+      "evidence": [
+        "E58"
+      ],
+      "reason": "仅有当前样本或入口，需核对完整目标",
+      "next": "复核该证据及后续状态，写入前停止"
+    },
+    {
+      "id": "SPECS",
+      "name": "参数配置",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "COMPARE",
+      "name": "车型对比",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "VIEW_3D",
+      "name": "3D看车",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "COLOR",
+      "name": "颜色选择",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "OPTIONS",
+      "name": "选配",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "PRICE",
+      "name": "价格计算",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "FINANCE",
+      "name": "金融计算器",
+      "status": "已部分验证",
+      "evidence": [
+        "E18"
+      ],
+      "reason": "仅有当前样本或入口，需核对完整目标",
+      "next": "复核该证据及后续状态，写入前停止"
+    },
+    {
+      "id": "BENEFITS",
+      "name": "购车权益",
+      "status": "已部分验证",
+      "evidence": [
+        "E59"
+      ],
+      "reason": "仅有当前样本或入口，需核对完整目标",
+      "next": "复核该证据及后续状态，写入前停止"
+    },
+    {
+      "id": "DEPOSIT",
+      "name": "意向金",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "CONFIRM",
+      "name": "大定",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "ORDER",
+      "name": "订单管理",
+      "status": "已部分验证",
+      "evidence": [
+        "E104"
+      ],
+      "reason": "仅有当前样本或入口，需核对完整目标",
+      "next": "复核该证据及后续状态，写入前停止"
+    },
+    {
+      "id": "CONTRACT",
+      "name": "购车合同",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "BOOK_DRIVE",
+      "name": "预约试驾",
+      "status": "已部分验证",
+      "evidence": [
+        "E24"
+      ],
+      "reason": "仅有当前样本或入口，需核对完整目标",
+      "next": "复核该证据及后续状态，写入前停止"
+    },
+    {
+      "id": "DRIVE_STORE",
+      "name": "门店选择",
+      "status": "已部分验证",
+      "evidence": [
+        "E62"
+      ],
+      "reason": "仅有当前样本或入口，需核对完整目标",
+      "next": "复核该证据及后续状态，写入前停止"
+    },
+    {
+      "id": "DRIVE_MODEL",
+      "name": "车型选择",
+      "status": "已部分验证",
+      "evidence": [
+        "E57"
+      ],
+      "reason": "仅有当前样本或入口，需核对完整目标",
+      "next": "复核该证据及后续状态，写入前停止"
+    },
+    {
+      "id": "DRIVE_TIME",
+      "name": "时间选择",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "HOME_DRIVE",
+      "name": "上门试驾",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "DRIVE_ORDER",
+      "name": "试驾订单",
+      "status": "已部分验证",
+      "evidence": [
+        "E27"
+      ],
+      "reason": "仅有当前样本或入口，需核对完整目标",
+      "next": "复核该证据及后续状态，写入前停止"
+    },
+    {
+      "id": "RESCHEDULE",
+      "name": "取消改约",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "DRIVE_REVIEW",
+      "name": "试驾评价",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "TEST_DRIVE_REPORT",
+      "name": "试驾报告",
+      "status": "已部分验证",
+      "evidence": [
+        "E28",
+        "E30",
+        "E33"
+      ],
+      "reason": "仅实测一条已生成报告",
+      "next": "补无报告和生成中状态"
+    },
+    {
+      "id": "DRIVE_DATA",
+      "name": "驾驶数据",
+      "status": "已部分验证",
+      "evidence": [
+        "E32"
+      ],
+      "reason": "仅有当前样本或入口，需核对完整目标",
+      "next": "复核该证据及后续状态，写入前停止"
+    },
+    {
+      "id": "REPORT_SHARE",
+      "name": "报告分享",
+      "status": "已部分验证",
+      "evidence": [
+        "E33"
+      ],
+      "reason": "仅有当前样本或入口，需核对完整目标",
+      "next": "复核该证据及后续状态，写入前停止"
+    },
+    {
+      "id": "PRODUCTION",
+      "name": "排产进度",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "DELIVERY_TRACK",
+      "name": "物流追踪",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "DELIVERY_SITE",
+      "name": "交付中心",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "DELIVERY_TIME",
+      "name": "提车预约",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "DELIVERY_DOCS",
+      "name": "提车资料",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "BALANCE",
+      "name": "尾款支付",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "INSURANCE",
+      "name": "保险服务",
+      "status": "已部分验证",
+      "evidence": [
+        "E18"
+      ],
+      "reason": "仅有当前样本或入口，需核对完整目标",
+      "next": "复核该证据及后续状态，写入前停止"
+    },
+    {
+      "id": "INSPECTION",
+      "name": "验车交接",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "OWNER_VERIFY",
+      "name": "车主认证",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "CAR_STATUS",
+      "name": "车辆状态",
+      "status": "前置条件不足",
+      "evidence": [
+        "E100"
+      ],
+      "reason": "未绑定或被授权车辆",
+      "next": "用授权车主的脱敏截图核对，只读，不发车令"
+    },
+    {
+      "id": "SWITCH_CAR",
+      "name": "车辆切换",
+      "status": "前置条件不足",
+      "evidence": [
+        "E100"
+      ],
+      "reason": "未绑定或被授权车辆",
+      "next": "用授权车主的脱敏截图核对，只读，不发车令"
+    },
+    {
+      "id": "AUTHORIZE",
+      "name": "授权用车",
+      "status": "前置条件不足",
+      "evidence": [
+        "E100"
+      ],
+      "reason": "未绑定或被授权车辆",
+      "next": "用授权车主的脱敏截图核对，只读，不发车令"
+    },
+    {
+      "id": "KEY",
+      "name": "数字钥匙",
+      "status": "前置条件不足",
+      "evidence": [
+        "E100"
+      ],
+      "reason": "未绑定或被授权车辆",
+      "next": "用授权车主的脱敏截图核对，只读，不发车令"
+    },
+    {
+      "id": "LOCK",
+      "name": "远程车锁",
+      "status": "前置条件不足",
+      "evidence": [
+        "E100"
+      ],
+      "reason": "未绑定或被授权车辆",
+      "next": "用授权车主的脱敏截图核对，只读，不发车令"
+    },
+    {
+      "id": "WINDOW",
+      "name": "车窗",
+      "status": "前置条件不足",
+      "evidence": [
+        "E100"
+      ],
+      "reason": "未绑定或被授权车辆",
+      "next": "用授权车主的脱敏截图核对，只读，不发车令"
+    },
+    {
+      "id": "AC",
+      "name": "空调",
+      "status": "前置条件不足",
+      "evidence": [
+        "E100"
+      ],
+      "reason": "未绑定或被授权车辆",
+      "next": "用授权车主的脱敏截图核对，只读，不发车令"
+    },
+    {
+      "id": "SEAT",
+      "name": "座椅",
+      "status": "前置条件不足",
+      "evidence": [
+        "E100"
+      ],
+      "reason": "未绑定或被授权车辆",
+      "next": "用授权车主的脱敏截图核对，只读，不发车令"
+    },
+    {
+      "id": "TRUNK",
+      "name": "后备厢",
+      "status": "前置条件不足",
+      "evidence": [
+        "E100"
+      ],
+      "reason": "未绑定或被授权车辆",
+      "next": "用授权车主的脱敏截图核对，只读，不发车令"
+    },
+    {
+      "id": "FIND",
+      "name": "寻车",
+      "status": "前置条件不足",
+      "evidence": [
+        "E100"
+      ],
+      "reason": "未绑定或被授权车辆",
+      "next": "用授权车主的脱敏截图核对，只读，不发车令"
+    },
+    {
+      "id": "LOCATION",
+      "name": "车辆定位",
+      "status": "前置条件不足",
+      "evidence": [
+        "E100"
+      ],
+      "reason": "未绑定或被授权车辆",
+      "next": "用授权车主的脱敏截图核对，只读，不发车令"
+    },
+    {
+      "id": "TIRE",
+      "name": "胎压",
+      "status": "前置条件不足",
+      "evidence": [
+        "E100"
+      ],
+      "reason": "未绑定或被授权车辆",
+      "next": "用授权车主的脱敏截图核对，只读，不发车令"
+    },
+    {
+      "id": "SENTRY",
+      "name": "哨兵模式",
+      "status": "前置条件不足",
+      "evidence": [
+        "E100"
+      ],
+      "reason": "未绑定或被授权车辆",
+      "next": "用授权车主的脱敏截图核对，只读，不发车令"
+    },
+    {
+      "id": "RANGE",
+      "name": "续航电量",
+      "status": "前置条件不足",
+      "evidence": [
+        "E100"
+      ],
+      "reason": "未绑定或被授权车辆",
+      "next": "用授权车主的脱敏截图核对，只读，不发车令"
+    },
+    {
+      "id": "CHARGE_MAP",
+      "name": "充电地图",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "CHARGE_FILTER",
+      "name": "站点筛选",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "CHARGE_DETAIL",
+      "name": "站点详情",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "CHARGE_PRICE",
+      "name": "充电费用",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "SCAN_CHARGE",
+      "name": "扫码充电",
+      "status": "已部分验证",
+      "evidence": [
+        "E17"
+      ],
+      "reason": "仅有当前样本或入口，需核对完整目标",
+      "next": "复核该证据及后续状态，写入前停止"
+    },
+    {
+      "id": "CHARGE_LIVE",
+      "name": "充电进度",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "CHARGE_PLAN",
+      "name": "定时充电",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "CHARGE_BILL",
+      "name": "充电账单",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "HOME_CHARGER",
+      "name": "家充桩",
+      "status": "已部分验证",
+      "evidence": [
+        "E45"
+      ],
+      "reason": "仅有当前样本或入口，需核对完整目标",
+      "next": "复核该证据及后续状态，写入前停止"
+    },
+    {
+      "id": "SWAP",
+      "name": "换电服务",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "ROUTE",
+      "name": "路线规划",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "SEND_ROUTE",
+      "name": "地址发送到车",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "TRIP",
+      "name": "行程记录",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "STATS",
+      "name": "驾驶统计",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "CONSUMPTION",
+      "name": "能耗分析",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "PARK",
+      "name": "停车服务",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "TRAVEL",
+      "name": "自驾路线",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "DASH",
+      "name": "行车记录仪",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "MAINTENANCE",
+      "name": "保养计划",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "SERVICE_STORE",
+      "name": "服务网点",
+      "status": "已部分验证",
+      "evidence": [
+        "E66"
+      ],
+      "reason": "仅有当前样本或入口，需核对完整目标",
+      "next": "复核该证据及后续状态，写入前停止"
+    },
+    {
+      "id": "SERVICE_BOOK",
+      "name": "维保预约",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "REPAIR",
+      "name": "故障报修",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "PICKUP",
+      "name": "取送车",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "SERVICE_TRACK",
+      "name": "维修进度",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "SERVICE_HISTORY",
+      "name": "维保记录",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "RESCUE",
+      "name": "道路救援",
+      "status": "已部分验证",
+      "evidence": [
+        "E18"
+      ],
+      "reason": "仅有当前样本或入口，需核对完整目标",
+      "next": "复核该证据及后续状态，写入前停止"
+    },
+    {
+      "id": "WARRANTY",
+      "name": "质保政策",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "PARTS",
+      "name": "配件查询",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "OTA_VERSION",
+      "name": "软件版本",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "OTA_NOTES",
+      "name": "更新说明",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "OTA_PLAN",
+      "name": "升级预约",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "OTA_PROGRESS",
+      "name": "升级进度",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "OTA_HISTORY",
+      "name": "升级历史",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "ADAS",
+      "name": "智驾功能",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "TRAINING",
+      "name": "安全学习",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "SUBSCRIBE",
+      "name": "软件订阅",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "FEED",
+      "name": "推荐信息流",
+      "status": "已部分验证",
+      "evidence": [
+        "E1"
+      ],
+      "reason": "仅有当前样本或入口，需核对完整目标",
+      "next": "复核该证据及后续状态，写入前停止"
+    },
+    {
+      "id": "TOPIC",
+      "name": "话题",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "CLUB",
+      "name": "车友圈",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "POST",
+      "name": "帖子详情",
+      "status": "已部分验证",
+      "evidence": [
+        "E78"
+      ],
+      "reason": "仅有当前样本或入口，需核对完整目标",
+      "next": "复核该证据及后续状态，写入前停止"
+    },
+    {
+      "id": "VIDEO",
+      "name": "视频",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "CREATE",
+      "name": "内容发布",
+      "status": "已部分验证",
+      "evidence": [
+        "E1"
+      ],
+      "reason": "仅有当前样本或入口，需核对完整目标",
+      "next": "复核该证据及后续状态，写入前停止"
+    },
+    {
+      "id": "COMMENT",
+      "name": "评论",
+      "status": "已部分验证",
+      "evidence": [
+        "E82"
+      ],
+      "reason": "仅有当前样本或入口，需核对完整目标",
+      "next": "复核该证据及后续状态，写入前停止"
+    },
+    {
+      "id": "LIKE",
+      "name": "点赞",
+      "status": "已部分验证",
+      "evidence": [
+        "E82"
+      ],
+      "reason": "仅有当前样本或入口，需核对完整目标",
+      "next": "复核该证据及后续状态，写入前停止"
+    },
+    {
+      "id": "SAVE",
+      "name": "收藏",
+      "status": "已部分验证",
+      "evidence": [
+        "E82"
+      ],
+      "reason": "仅有当前样本或入口，需核对完整目标",
+      "next": "复核该证据及后续状态，写入前停止"
+    },
+    {
+      "id": "FOLLOW",
+      "name": "关注",
+      "status": "已部分验证",
+      "evidence": [
+        "E78"
+      ],
+      "reason": "仅有当前样本或入口，需核对完整目标",
+      "next": "复核该证据及后续状态，写入前停止"
+    },
+    {
+      "id": "EVENT",
+      "name": "活动列表",
+      "status": "已部分验证",
+      "evidence": [
+        "E81"
+      ],
+      "reason": "仅有当前样本或入口，需核对完整目标",
+      "next": "复核该证据及后续状态，写入前停止"
+    },
+    {
+      "id": "JOIN_EVENT",
+      "name": "活动报名",
+      "status": "已部分验证",
+      "evidence": [
+        "E72"
+      ],
+      "reason": "仅有当前样本或入口，需核对完整目标",
+      "next": "复核该证据及后续状态，写入前停止"
+    },
+    {
+      "id": "MY_EVENT",
+      "name": "我的活动",
+      "status": "已部分验证",
+      "evidence": [
+        "E98"
+      ],
+      "reason": "仅有当前样本或入口，需核对完整目标",
+      "next": "复核该证据及后续状态，写入前停止"
+    },
+    {
+      "id": "CATALOG",
+      "name": "商品分类",
+      "status": "已部分验证",
+      "evidence": [
+        "E43"
+      ],
+      "reason": "仅有当前样本或入口，需核对完整目标",
+      "next": "复核该证据及后续状态，写入前停止"
+    },
+    {
+      "id": "PRODUCT",
+      "name": "商品详情",
+      "status": "已部分验证",
+      "evidence": [
+        "E45"
+      ],
+      "reason": "仅有当前样本或入口，需核对完整目标",
+      "next": "复核该证据及后续状态，写入前停止"
+    },
+    {
+      "id": "CART",
+      "name": "购物车",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "CHECKOUT",
+      "name": "结算",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "SHOP_ORDER",
+      "name": "商城订单",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "SHIPMENT",
+      "name": "物流信息",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "REFUND",
+      "name": "退换售后",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "MEMBER",
+      "name": "会员等级",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "POINTS",
+      "name": "积分账户",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "REDEEM",
+      "name": "积分兑换",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "COUPON",
+      "name": "优惠券",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "CHECKIN",
+      "name": "每日签到",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "ONBOARD",
+      "name": "首次引导",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "LOGIN",
+      "name": "注册登录",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "PROFILE",
+      "name": "个人资料",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "ACCOUNT",
+      "name": "账号安全",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "PRIVACY",
+      "name": "隐私管理",
+      "status": "已部分验证",
+      "evidence": [
+        "E8"
+      ],
+      "reason": "仅有当前样本或入口，需核对完整目标",
+      "next": "复核该证据及后续状态，写入前停止"
+    },
+    {
+      "id": "SEARCH",
+      "name": "全局搜索",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "MESSAGE",
+      "name": "消息中心",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "SUPPORT",
+      "name": "帮助中心",
+      "status": "已部分验证",
+      "evidence": [
+        "E10"
+      ],
+      "reason": "仅有当前样本或入口，需核对完整目标",
+      "next": "复核该证据及后续状态，写入前停止"
+    },
+    {
+      "id": "SETTINGS",
+      "name": "通用设置",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "ABOUT",
+      "name": "关于应用",
+      "status": "待探索",
+      "evidence": []
+    },
+    {
+      "id": "FEEDBACK",
+      "name": "意见反馈",
+      "status": "待探索",
+      "evidence": []
+    }
+  ],
+  "flows": [
+    {
+      "id": "J1",
+      "name": "查看设置",
+      "status": "已完整验证",
+      "evidence": [
+        "E7",
+        "E8"
+      ],
+      "start": "S7",
+      "end": "S8",
+      "path": [
+        "T8"
+      ]
+    },
+    {
+      "id": "J2",
+      "name": "定位购车常见问题",
+      "status": "已完整验证",
+      "evidence": [
+        "E9",
+        "E10",
+        "E11"
+      ],
+      "start": "S9",
+      "end": "S11",
+      "path": [
+        "T10",
+        "T11"
+      ]
+    },
+    {
+      "id": "J3",
+      "name": "查看购车预约表单",
+      "status": "已完整验证",
+      "evidence": [
+        "E23",
+        "E24"
+      ],
+      "start": "S23",
+      "end": "S24",
+      "path": [
+        "T24"
+      ]
+    },
+    {
+      "id": "J4",
+      "name": "回访历史试驾报告至末页",
+      "status": "已完整验证",
+      "evidence": [
+        "E26",
+        "E27",
+        "E28",
+        "E30",
+        "E31",
+        "E32",
+        "E33"
+      ],
+      "start": "S26",
+      "end": "S33",
+      "path": [
+        "T27",
+        "T28",
+        "T30",
+        "T31",
+        "T32",
+        "T33"
+      ]
+    },
+    {
+      "id": "J5",
+      "name": "按分类查充电商品",
+      "status": "已完整验证",
+      "evidence": [
+        "E41",
+        "E42",
+        "E43"
+      ],
+      "start": "S41",
+      "end": "S43",
+      "path": [
+        "T42",
+        "T43"
+      ]
+    },
+    {
+      "id": "J6",
+      "name": "查看家充桩安装说明",
+      "status": "已完整验证",
+      "evidence": [
+        "E44",
+        "E45",
+        "E46"
+      ],
+      "start": "S44",
+      "end": "S46",
+      "path": [
+        "T45",
+        "T46"
+      ]
+    },
+    {
+      "id": "J7",
+      "name": "打开车型排序",
+      "status": "已完整验证",
+      "evidence": [
+        "E48",
+        "E49"
+      ],
+      "start": "S48",
+      "end": "S49",
+      "path": [
+        "T49"
+      ]
+    },
+    {
+      "id": "J8",
+      "name": "查看隐藏快捷入口",
+      "status": "已完整验证",
+      "evidence": [
+        "E51",
+        "E52"
+      ],
+      "start": "S51",
+      "end": "S52",
+      "path": [
+        "T52"
+      ]
+    },
+    {
+      "id": "J9",
+      "name": "查看搜索热词",
+      "status": "已完整验证",
+      "evidence": [
+        "E52",
+        "E53",
+        "E54"
+      ],
+      "start": "S52",
+      "end": "S54",
+      "path": [
+        "T53",
+        "T54"
+      ]
+    },
+    {
+      "id": "J10",
+      "name": "查看问界新M8权益",
+      "status": "已完整验证",
+      "evidence": [
+        "E56",
+        "E57",
+        "E58",
+        "E59"
+      ],
+      "start": "S56",
+      "end": "S59",
+      "path": [
+        "T57",
+        "T58",
+        "T59"
+      ]
+    },
+    {
+      "id": "J11",
+      "name": "查看服务预约表单",
+      "status": "已完整验证",
+      "evidence": [
+        "E61",
+        "E62"
+      ],
+      "start": "S61",
+      "end": "S62",
+      "path": [
+        "T62"
+      ]
+    },
+    {
+      "id": "J12",
+      "name": "从服务查看智选购车",
+      "status": "已完整验证",
+      "evidence": [
+        "E63",
+        "E64"
+      ],
+      "start": "S63",
+      "end": "S64",
+      "path": [
+        "T64"
+      ]
+    },
+    {
+      "id": "J13",
+      "name": "查看体验中心品牌筛选",
+      "status": "已完整验证",
+      "evidence": [
+        "E65",
+        "E66",
+        "E67"
+      ],
+      "start": "S65",
+      "end": "S67",
+      "path": [
+        "T66",
+        "T67"
+      ]
+    },
+    {
+      "id": "J14",
+      "name": "从广场打开购车攻略",
+      "status": "已完整验证",
+      "evidence": [
+        "E70",
+        "E71",
+        "E72",
+        "E73"
+      ],
+      "start": "S70",
+      "end": "S73",
+      "path": [
+        "T71",
+        "T72",
+        "T73"
+      ]
+    },
+    {
+      "id": "J15",
+      "name": "阅读积分公告",
+      "status": "已完整验证",
+      "evidence": [
+        "E76",
+        "E77",
+        "E78"
+      ],
+      "start": "S76",
+      "end": "S78",
+      "path": [
+        "T77",
+        "T78"
+      ]
+    },
+    {
+      "id": "J16",
+      "name": "查看活动时间与奖励",
+      "status": "已完整验证",
+      "evidence": [
+        "E80",
+        "E81",
+        "E82"
+      ],
+      "start": "S80",
+      "end": "S82",
+      "path": [
+        "T81",
+        "T82"
+      ]
+    },
+    {
+      "id": "J17",
+      "name": "查看用户手册目录",
+      "status": "已完整验证",
+      "evidence": [
+        "E85",
+        "E86",
+        "E87"
+      ],
+      "start": "S85",
+      "end": "S87",
+      "path": [
+        "T86",
+        "T87"
+      ]
+    },
+    {
+      "id": "J18",
+      "name": "核对车主权益限制",
+      "status": "已完整验证",
+      "evidence": [
+        "E88",
+        "E89"
+      ],
+      "start": "S88",
+      "end": "S89",
+      "path": [
+        "T89"
+      ]
+    },
+    {
+      "id": "J19",
+      "name": "查看车屏互联设备选择",
+      "status": "已完整验证",
+      "evidence": [
+        "E90",
+        "E91"
+      ],
+      "start": "S90",
+      "end": "S91",
+      "path": [
+        "T91"
+      ]
+    },
+    {
+      "id": "J20",
+      "name": "查看订单分类",
+      "status": "已完整验证",
+      "evidence": [
+        "E93",
+        "E94"
+      ],
+      "start": "S93",
+      "end": "S94",
+      "path": [
+        "T94"
+      ]
+    },
+    {
+      "id": "J21",
+      "name": "查看报名活动列表",
+      "status": "已完整验证",
+      "evidence": [
+        "E97",
+        "E98"
+      ],
+      "start": "S97",
+      "end": "S98",
+      "path": [
+        "T98"
+      ]
+    },
+    {
+      "id": "J22",
+      "name": "查看车辆绑定状态",
+      "status": "已完整验证",
+      "evidence": [
+        "E99",
+        "E100"
+      ],
+      "start": "S99",
+      "end": "S100",
+      "path": [
+        "T100"
+      ]
+    },
+    {
+      "id": "J23",
+      "name": "查询购车订单状态",
+      "status": "已完整验证",
+      "evidence": [
+        "E102",
+        "E103",
+        "E104"
+      ],
+      "start": "S102",
+      "end": "S104",
+      "path": [
+        "T103",
+        "T104"
+      ]
+    }
+  ],
+  "states": [
+    {
+      "id": "S1",
+      "name": "推荐",
+      "status": "已完整验证",
+      "evidence": [
+        "E1"
+      ],
+      "page": "P1"
+    },
+    {
+      "id": "S2",
+      "name": "精选",
+      "status": "已完整验证",
+      "evidence": [
+        "E2"
+      ],
+      "page": "P2"
+    },
+    {
+      "id": "S3",
+      "name": "享界V8",
+      "status": "已完整验证",
+      "evidence": [
+        "E3"
+      ],
+      "page": "P3"
+    },
+    {
+      "id": "S4",
+      "name": "服务加载",
+      "status": "已完整验证",
+      "evidence": [
+        "E4"
+      ],
+      "page": "P4"
+    },
+    {
+      "id": "S5",
+      "name": "我的",
+      "status": "已完整验证",
+      "evidence": [
+        "E5"
+      ],
+      "page": "P5"
+    },
+    {
+      "id": "S6",
+      "name": "我的下部",
+      "status": "已完整验证",
+      "evidence": [
+        "E6"
+      ],
+      "page": "P6"
+    },
+    {
+      "id": "S7",
+      "name": "到底",
+      "status": "已完整验证",
+      "evidence": [
+        "E7"
+      ],
+      "page": "P7"
+    },
+    {
+      "id": "S8",
+      "name": "设置",
+      "status": "已完整验证",
+      "evidence": [
+        "E8"
+      ],
+      "page": "P8"
+    },
+    {
+      "id": "S9",
+      "name": "返回我的",
+      "status": "已完整验证",
+      "evidence": [
+        "E9"
+      ],
+      "page": "P9"
+    },
+    {
+      "id": "S10",
+      "name": "帮助中心",
+      "status": "已完整验证",
+      "evidence": [
+        "E10"
+      ],
+      "page": "P10"
+    },
+    {
+      "id": "S11",
+      "name": "购车指南",
+      "status": "已完整验证",
+      "evidence": [
+        "E11"
+      ],
+      "page": "P11"
+    },
+    {
+      "id": "S12",
+      "name": "返回帮助",
+      "status": "已完整验证",
+      "evidence": [
+        "E12"
+      ],
+      "page": "P12"
+    },
+    {
+      "id": "S13",
+      "name": "返回我的",
+      "status": "已完整验证",
+      "evidence": [
+        "E13"
+      ],
+      "page": "P13"
+    },
+    {
+      "id": "S14",
+      "name": "我的预约",
+      "status": "已完整验证",
+      "evidence": [
+        "E14"
+      ],
+      "page": "P14"
+    },
+    {
+      "id": "S15",
+      "name": "返回我的",
+      "status": "已完整验证",
+      "evidence": [
+        "E15"
+      ],
+      "page": "P15"
+    },
+    {
+      "id": "S17",
+      "name": "服务门店",
+      "status": "已完整验证",
+      "evidence": [
+        "E17"
+      ],
+      "page": "P17"
+    },
+    {
+      "id": "S18",
+      "name": "更多服务",
+      "status": "已完整验证",
+      "evidence": [
+        "E18"
+      ],
+      "page": "P18"
+    },
+    {
+      "id": "S19",
+      "name": "我的",
+      "status": "已完整验证",
+      "evidence": [
+        "E19"
+      ],
+      "page": "P19"
+    },
+    {
+      "id": "S20",
+      "name": "预约空态",
+      "status": "已完整验证",
+      "evidence": [
+        "E20"
+      ],
+      "page": "P20"
+    },
+    {
+      "id": "S21",
+      "name": "报告列表",
+      "status": "已完整验证",
+      "evidence": [
+        "E21"
+      ],
+      "page": "P21"
+    },
+    {
+      "id": "S22",
+      "name": "我的",
+      "status": "已完整验证",
+      "evidence": [
+        "E22"
+      ],
+      "page": "P22"
+    },
+    {
+      "id": "S23",
+      "name": "享界V8",
+      "status": "已完整验证",
+      "evidence": [
+        "E23"
+      ],
+      "page": "P23"
+    },
+    {
+      "id": "S24",
+      "name": "预约表单",
+      "status": "已完整验证",
+      "evidence": [
+        "E24"
+      ],
+      "page": "P24"
+    },
+    {
+      "id": "S25",
+      "name": "享界V8",
+      "status": "已完整验证",
+      "evidence": [
+        "E25"
+      ],
+      "page": "P25"
+    },
+    {
+      "id": "S26",
+      "name": "我的",
+      "status": "已完整验证",
+      "evidence": [
+        "E26"
+      ],
+      "page": "P26"
+    },
+    {
+      "id": "S27",
+      "name": "预约空态",
+      "status": "已完整验证",
+      "evidence": [
+        "E27"
+      ],
+      "page": "P27"
+    },
+    {
+      "id": "S28",
+      "name": "报告列表",
+      "status": "已完整验证",
+      "evidence": [
+        "E28"
+      ],
+      "page": "P28"
+    },
+    {
+      "id": "S30",
+      "name": "报告封面",
+      "status": "已完整验证",
+      "evidence": [
+        "E30"
+      ],
+      "page": "P30"
+    },
+    {
+      "id": "S31",
+      "name": "试驾车型",
+      "status": "已完整验证",
+      "evidence": [
+        "E31"
+      ],
+      "page": "P31"
+    },
+    {
+      "id": "S32",
+      "name": "试驾数据",
+      "status": "已完整验证",
+      "evidence": [
+        "E32"
+      ],
+      "page": "P32"
+    },
+    {
+      "id": "S33",
+      "name": "配置与分享",
+      "status": "已完整验证",
+      "evidence": [
+        "E33"
+      ],
+      "page": "P33"
+    },
+    {
+      "id": "S34",
+      "name": "报告末页",
+      "status": "已完整验证",
+      "evidence": [
+        "E34"
+      ],
+      "page": "P34"
+    },
+    {
+      "id": "S39",
+      "name": "报告列表",
+      "status": "已完整验证",
+      "evidence": [
+        "E39"
+      ],
+      "page": "P39"
+    },
+    {
+      "id": "S40",
+      "name": "我的",
+      "status": "已完整验证",
+      "evidence": [
+        "E40"
+      ],
+      "page": "P40"
+    },
+    {
+      "id": "S41",
+      "name": "精选",
+      "status": "已完整验证",
+      "evidence": [
+        "E41"
+      ],
+      "page": "P41"
+    },
+    {
+      "id": "S42",
+      "name": "全部分类",
+      "status": "已完整验证",
+      "evidence": [
+        "E42"
+      ],
+      "page": "P42"
+    },
+    {
+      "id": "S43",
+      "name": "充电补能",
+      "status": "已完整验证",
+      "evidence": [
+        "E43"
+      ],
+      "page": "P43"
+    },
+    {
+      "id": "S44",
+      "name": "精选",
+      "status": "已完整验证",
+      "evidence": [
+        "E44"
+      ],
+      "page": "P44"
+    },
+    {
+      "id": "S45",
+      "name": "家充桩详情",
+      "status": "已完整验证",
+      "evidence": [
+        "E45"
+      ],
+      "page": "P45"
+    },
+    {
+      "id": "S46",
+      "name": "安装服务",
+      "status": "已完整验证",
+      "evidence": [
+        "E46"
+      ],
+      "page": "P46"
+    },
+    {
+      "id": "S47",
+      "name": "精选",
+      "status": "已完整验证",
+      "evidence": [
+        "E47"
+      ],
+      "page": "P47"
+    },
+    {
+      "id": "S48",
+      "name": "推荐",
+      "status": "已完整验证",
+      "evidence": [
+        "E48"
+      ],
+      "page": "P48"
+    },
+    {
+      "id": "S49",
+      "name": "车型排序",
+      "status": "已完整验证",
+      "evidence": [
+        "E49"
+      ],
+      "page": "P49"
+    },
+    {
+      "id": "S50",
+      "name": "排序面板",
+      "status": "已完整验证",
+      "evidence": [
+        "E50"
+      ],
+      "page": "P50"
+    },
+    {
+      "id": "S51",
+      "name": "关闭面板",
+      "status": "已完整验证",
+      "evidence": [
+        "E51"
+      ],
+      "page": "P51"
+    },
+    {
+      "id": "S52",
+      "name": "横滑快捷入口",
+      "status": "已完整验证",
+      "evidence": [
+        "E52"
+      ],
+      "page": "P52"
+    },
+    {
+      "id": "S53",
+      "name": "搜索",
+      "status": "已完整验证",
+      "evidence": [
+        "E53"
+      ],
+      "page": "P53"
+    },
+    {
+      "id": "S54",
+      "name": "搜索热词",
+      "status": "已完整验证",
+      "evidence": [
+        "E54"
+      ],
+      "page": "P54"
+    },
+    {
+      "id": "S55",
+      "name": "推荐",
+      "status": "已完整验证",
+      "evidence": [
+        "E55"
+      ],
+      "page": "P55"
+    },
+    {
+      "id": "S56",
+      "name": "享界V8",
+      "status": "已完整验证",
+      "evidence": [
+        "E56"
+      ],
+      "page": "P56"
+    },
+    {
+      "id": "S57",
+      "name": "问界新M8",
+      "status": "已完整验证",
+      "evidence": [
+        "E57"
+      ],
+      "page": "P57"
+    },
+    {
+      "id": "S58",
+      "name": "产品详情",
+      "status": "已完整验证",
+      "evidence": [
+        "E58"
+      ],
+      "page": "P58"
+    },
+    {
+      "id": "S59",
+      "name": "权益说明",
+      "status": "已完整验证",
+      "evidence": [
+        "E59"
+      ],
+      "page": "P59"
+    },
+    {
+      "id": "S60",
+      "name": "问界新M8",
+      "status": "已完整验证",
+      "evidence": [
+        "E60"
+      ],
+      "page": "P60"
+    },
+    {
+      "id": "S61",
+      "name": "更多服务",
+      "status": "已完整验证",
+      "evidence": [
+        "E61"
+      ],
+      "page": "P61"
+    },
+    {
+      "id": "S62",
+      "name": "服务预约",
+      "status": "已完整验证",
+      "evidence": [
+        "E62"
+      ],
+      "page": "P62"
+    },
+    {
+      "id": "S63",
+      "name": "更多服务",
+      "status": "已完整验证",
+      "evidence": [
+        "E63"
+      ],
+      "page": "P63"
+    },
+    {
+      "id": "S64",
+      "name": "智选购车展示",
+      "status": "已完整验证",
+      "evidence": [
+        "E64"
+      ],
+      "page": "P64"
+    },
+    {
+      "id": "S65",
+      "name": "更多服务",
+      "status": "已完整验证",
+      "evidence": [
+        "E65"
+      ],
+      "page": "P65"
+    },
+    {
+      "id": "S66",
+      "name": "体验中心",
+      "status": "已完整验证",
+      "evidence": [
+        "E66"
+      ],
+      "page": "P66"
+    },
+    {
+      "id": "S67",
+      "name": "选择车型",
+      "status": "已完整验证",
+      "evidence": [
+        "E67"
+      ],
+      "page": "P67"
+    },
+    {
+      "id": "S68",
+      "name": "体验中心",
+      "status": "已完整验证",
+      "evidence": [
+        "E68"
+      ],
+      "page": "P68"
+    },
+    {
+      "id": "S69",
+      "name": "更多服务",
+      "status": "已完整验证",
+      "evidence": [
+        "E69"
+      ],
+      "page": "P69"
+    },
+    {
+      "id": "S70",
+      "name": "推荐",
+      "status": "已完整验证",
+      "evidence": [
+        "E70"
+      ],
+      "page": "P70"
+    },
+    {
+      "id": "S71",
+      "name": "动态",
+      "status": "已完整验证",
+      "evidence": [
+        "E71"
+      ],
+      "page": "P71"
+    },
+    {
+      "id": "S72",
+      "name": "广场",
+      "status": "已完整验证",
+      "evidence": [
+        "E72"
+      ],
+      "page": "P72"
+    },
+    {
+      "id": "S73",
+      "name": "购车攻略",
+      "status": "已完整验证",
+      "evidence": [
+        "E73"
+      ],
+      "page": "P73"
+    },
+    {
+      "id": "S74",
+      "name": "广场",
+      "status": "已完整验证",
+      "evidence": [
+        "E74"
+      ],
+      "page": "P74"
+    },
+    {
+      "id": "S75",
+      "name": "推荐",
+      "status": "已完整验证",
+      "evidence": [
+        "E75"
+      ],
+      "page": "P75"
+    },
+    {
+      "id": "S76",
+      "name": "右滑快捷区",
+      "status": "已完整验证",
+      "evidence": [
+        "E76"
+      ],
+      "page": "P76"
+    },
+    {
+      "id": "S77",
+      "name": "官方公告",
+      "status": "已完整验证",
+      "evidence": [
+        "E77"
+      ],
+      "page": "P77"
+    },
+    {
+      "id": "S78",
+      "name": "积分公告",
+      "status": "已完整验证",
+      "evidence": [
+        "E78"
+      ],
+      "page": "P78"
+    },
+    {
+      "id": "S79",
+      "name": "官方公告",
+      "status": "已完整验证",
+      "evidence": [
+        "E79"
+      ],
+      "page": "P79"
+    },
+    {
+      "id": "S80",
+      "name": "推荐",
+      "status": "已完整验证",
+      "evidence": [
+        "E80"
+      ],
+      "page": "P80"
+    },
+    {
+      "id": "S81",
+      "name": "本周热门活动",
+      "status": "已完整验证",
+      "evidence": [
+        "E81"
+      ],
+      "page": "P81"
+    },
+    {
+      "id": "S82",
+      "name": "双12活动",
+      "status": "已完整验证",
+      "evidence": [
+        "E82"
+      ],
+      "page": "P82"
+    },
+    {
+      "id": "S83",
+      "name": "热门活动",
+      "status": "已完整验证",
+      "evidence": [
+        "E83"
+      ],
+      "page": "P83"
+    },
+    {
+      "id": "S84",
+      "name": "推荐",
+      "status": "已完整验证",
+      "evidence": [
+        "E84"
+      ],
+      "page": "P84"
+    },
+    {
+      "id": "S85",
+      "name": "我的",
+      "status": "已完整验证",
+      "evidence": [
+        "E85"
+      ],
+      "page": "P85"
+    },
+    {
+      "id": "S86",
+      "name": "车主指南",
+      "status": "已完整验证",
+      "evidence": [
+        "E86"
+      ],
+      "page": "P86"
+    },
+    {
+      "id": "S87",
+      "name": "用户手册",
+      "status": "已完整验证",
+      "evidence": [
+        "E87"
+      ],
+      "page": "P87"
+    },
+    {
+      "id": "S88",
+      "name": "我的",
+      "status": "已完整验证",
+      "evidence": [
+        "E88"
+      ],
+      "page": "P88"
+    },
+    {
+      "id": "S89",
+      "name": "车主权益",
+      "status": "已完整验证",
+      "evidence": [
+        "E89"
+      ],
+      "page": "P89"
+    },
+    {
+      "id": "S90",
+      "name": "设备前页",
+      "status": "已完整验证",
+      "evidence": [
+        "E90"
+      ],
+      "page": "P90"
+    },
+    {
+      "id": "S91",
+      "name": "车屏互联",
+      "status": "已完整验证",
+      "evidence": [
+        "E91"
+      ],
+      "page": "P91"
+    },
+    {
+      "id": "S92",
+      "name": "我的",
+      "status": "已完整验证",
+      "evidence": [
+        "E92"
+      ],
+      "page": "P92"
+    },
+    {
+      "id": "S93",
+      "name": "我的上部",
+      "status": "已完整验证",
+      "evidence": [
+        "E93"
+      ],
+      "page": "P93"
+    },
+    {
+      "id": "S94",
+      "name": "订单分类",
+      "status": "已完整验证",
+      "evidence": [
+        "E94"
+      ],
+      "page": "P94"
+    },
+    {
+      "id": "S95",
+      "name": "我的",
+      "status": "已完整验证",
+      "evidence": [
+        "E95"
+      ],
+      "page": "P95"
+    },
+    {
+      "id": "S96",
+      "name": "车辆查询",
+      "status": "已完整验证",
+      "evidence": [
+        "E96"
+      ],
+      "page": "P96"
+    },
+    {
+      "id": "S97",
+      "name": "我的",
+      "status": "已完整验证",
+      "evidence": [
+        "E97"
+      ],
+      "page": "P97"
+    },
+    {
+      "id": "S98",
+      "name": "我的活动",
+      "status": "已完整验证",
+      "evidence": [
+        "E98"
+      ],
+      "page": "P98"
+    },
+    {
+      "id": "S99",
+      "name": "我的",
+      "status": "已完整验证",
+      "evidence": [
+        "E99"
+      ],
+      "page": "P99"
+    },
+    {
+      "id": "S100",
+      "name": "车辆空态",
+      "status": "已完整验证",
+      "evidence": [
+        "E100"
+      ],
+      "page": "P100"
+    },
+    {
+      "id": "S101",
+      "name": "车辆空态",
+      "status": "已完整验证",
+      "evidence": [
+        "E101"
+      ],
+      "page": "P101"
+    },
+    {
+      "id": "S102",
+      "name": "我的",
+      "status": "已完整验证",
+      "evidence": [
+        "E102"
+      ],
+      "page": "P102"
+    },
+    {
+      "id": "S103",
+      "name": "订单分类",
+      "status": "已完整验证",
+      "evidence": [
+        "E103"
+      ],
+      "page": "P103"
+    },
+    {
+      "id": "S104",
+      "name": "购车订单",
+      "status": "已完整验证",
+      "evidence": [
+        "E104"
+      ],
+      "page": "P104"
+    },
+    {
+      "id": "S105",
+      "name": "订单分类",
+      "status": "已完整验证",
+      "evidence": [
+        "E105"
+      ],
+      "page": "P105"
+    },
+    {
+      "id": "S106",
+      "name": "我的",
+      "status": "已完整验证",
+      "evidence": [
+        "E106"
+      ],
+      "page": "P106"
+    },
+    {
+      "id": "S107",
+      "name": "推荐",
+      "status": "已完整验证",
+      "evidence": [
+        "E107"
+      ],
+      "page": "P107"
+    }
+  ],
+  "functions": [
+    {
+      "id": "F1",
+      "name": "查看设置",
+      "status": "已完整验证",
+      "evidence": [
+        "E7",
+        "E8"
+      ],
+      "state": "S8",
+      "depth": "D3",
+      "target": "D3",
+      "flow": "J1",
+      "goal_met": true,
+      "standard": ""
+    },
+    {
+      "id": "F2",
+      "name": "定位购车常见问题",
+      "status": "已完整验证",
+      "evidence": [
+        "E9",
+        "E10",
+        "E11"
+      ],
+      "state": "S11",
+      "depth": "D3",
+      "target": "D3",
+      "flow": "J2",
+      "goal_met": true,
+      "standard": ""
+    },
+    {
+      "id": "F3",
+      "name": "查看购车预约表单",
+      "status": "已完整验证",
+      "evidence": [
+        "E23",
+        "E24"
+      ],
+      "state": "S24",
+      "depth": "D3",
+      "target": "D3",
+      "flow": "J3",
+      "goal_met": true,
+      "standard": ""
+    },
+    {
+      "id": "F4",
+      "name": "回访历史试驾报告至末页",
+      "status": "已完整验证",
+      "evidence": [
+        "E26",
+        "E27",
+        "E28",
+        "E30",
+        "E31",
+        "E32",
+        "E33"
+      ],
+      "state": "S33",
+      "depth": "D3",
+      "target": "D3",
+      "flow": "J4",
+      "goal_met": true,
+      "standard": "TEST_DRIVE_REPORT"
+    },
+    {
+      "id": "F5",
+      "name": "按分类查充电商品",
+      "status": "已完整验证",
+      "evidence": [
+        "E41",
+        "E42",
+        "E43"
+      ],
+      "state": "S43",
+      "depth": "D3",
+      "target": "D3",
+      "flow": "J5",
+      "goal_met": true,
+      "standard": ""
+    },
+    {
+      "id": "F6",
+      "name": "查看家充桩安装说明",
+      "status": "已完整验证",
+      "evidence": [
+        "E44",
+        "E45",
+        "E46"
+      ],
+      "state": "S46",
+      "depth": "D3",
+      "target": "D3",
+      "flow": "J6",
+      "goal_met": true,
+      "standard": ""
+    },
+    {
+      "id": "F7",
+      "name": "打开车型排序",
+      "status": "已完整验证",
+      "evidence": [
+        "E48",
+        "E49"
+      ],
+      "state": "S49",
+      "depth": "D3",
+      "target": "D3",
+      "flow": "J7",
+      "goal_met": true,
+      "standard": ""
+    },
+    {
+      "id": "F8",
+      "name": "查看隐藏快捷入口",
+      "status": "已完整验证",
+      "evidence": [
+        "E51",
+        "E52"
+      ],
+      "state": "S52",
+      "depth": "D3",
+      "target": "D3",
+      "flow": "J8",
+      "goal_met": true,
+      "standard": ""
+    },
+    {
+      "id": "F9",
+      "name": "查看搜索热词",
+      "status": "已完整验证",
+      "evidence": [
+        "E52",
+        "E53",
+        "E54"
+      ],
+      "state": "S54",
+      "depth": "D3",
+      "target": "D3",
+      "flow": "J9",
+      "goal_met": true,
+      "standard": ""
+    },
+    {
+      "id": "F10",
+      "name": "查看问界新M8权益",
+      "status": "已完整验证",
+      "evidence": [
+        "E56",
+        "E57",
+        "E58",
+        "E59"
+      ],
+      "state": "S59",
+      "depth": "D3",
+      "target": "D3",
+      "flow": "J10",
+      "goal_met": true,
+      "standard": ""
+    },
+    {
+      "id": "F11",
+      "name": "查看服务预约表单",
+      "status": "已完整验证",
+      "evidence": [
+        "E61",
+        "E62"
+      ],
+      "state": "S62",
+      "depth": "D3",
+      "target": "D3",
+      "flow": "J11",
+      "goal_met": true,
+      "standard": ""
+    },
+    {
+      "id": "F12",
+      "name": "从服务查看智选购车",
+      "status": "已完整验证",
+      "evidence": [
+        "E63",
+        "E64"
+      ],
+      "state": "S64",
+      "depth": "D3",
+      "target": "D3",
+      "flow": "J12",
+      "goal_met": true,
+      "standard": ""
+    },
+    {
+      "id": "F13",
+      "name": "查看体验中心品牌筛选",
+      "status": "已完整验证",
+      "evidence": [
+        "E65",
+        "E66",
+        "E67"
+      ],
+      "state": "S67",
+      "depth": "D3",
+      "target": "D3",
+      "flow": "J13",
+      "goal_met": true,
+      "standard": ""
+    },
+    {
+      "id": "F14",
+      "name": "从广场打开购车攻略",
+      "status": "已完整验证",
+      "evidence": [
+        "E70",
+        "E71",
+        "E72",
+        "E73"
+      ],
+      "state": "S73",
+      "depth": "D3",
+      "target": "D3",
+      "flow": "J14",
+      "goal_met": true,
+      "standard": ""
+    },
+    {
+      "id": "F15",
+      "name": "阅读积分公告",
+      "status": "已完整验证",
+      "evidence": [
+        "E76",
+        "E77",
+        "E78"
+      ],
+      "state": "S78",
+      "depth": "D3",
+      "target": "D3",
+      "flow": "J15",
+      "goal_met": true,
+      "standard": ""
+    },
+    {
+      "id": "F16",
+      "name": "查看活动时间与奖励",
+      "status": "已完整验证",
+      "evidence": [
+        "E80",
+        "E81",
+        "E82"
+      ],
+      "state": "S82",
+      "depth": "D3",
+      "target": "D3",
+      "flow": "J16",
+      "goal_met": true,
+      "standard": ""
+    },
+    {
+      "id": "F17",
+      "name": "查看用户手册目录",
+      "status": "已完整验证",
+      "evidence": [
+        "E85",
+        "E86",
+        "E87"
+      ],
+      "state": "S87",
+      "depth": "D3",
+      "target": "D3",
+      "flow": "J17",
+      "goal_met": true,
+      "standard": ""
+    },
+    {
+      "id": "F18",
+      "name": "核对车主权益限制",
+      "status": "已完整验证",
+      "evidence": [
+        "E88",
+        "E89"
+      ],
+      "state": "S89",
+      "depth": "D3",
+      "target": "D3",
+      "flow": "J18",
+      "goal_met": true,
+      "standard": ""
+    },
+    {
+      "id": "F19",
+      "name": "查看车屏互联设备选择",
+      "status": "已完整验证",
+      "evidence": [
+        "E90",
+        "E91"
+      ],
+      "state": "S91",
+      "depth": "D3",
+      "target": "D3",
+      "flow": "J19",
+      "goal_met": true,
+      "standard": ""
+    },
+    {
+      "id": "F20",
+      "name": "查看订单分类",
+      "status": "已完整验证",
+      "evidence": [
+        "E93",
+        "E94"
+      ],
+      "state": "S94",
+      "depth": "D3",
+      "target": "D3",
+      "flow": "J20",
+      "goal_met": true,
+      "standard": ""
+    },
+    {
+      "id": "F21",
+      "name": "查看报名活动列表",
+      "status": "已完整验证",
+      "evidence": [
+        "E97",
+        "E98"
+      ],
+      "state": "S98",
+      "depth": "D3",
+      "target": "D3",
+      "flow": "J21",
+      "goal_met": true,
+      "standard": ""
+    },
+    {
+      "id": "F22",
+      "name": "查看车辆绑定状态",
+      "status": "已完整验证",
+      "evidence": [
+        "E99",
+        "E100"
+      ],
+      "state": "S100",
+      "depth": "D3",
+      "target": "D3",
+      "flow": "J22",
+      "goal_met": true,
+      "standard": ""
+    },
+    {
+      "id": "F23",
+      "name": "查询购车订单状态",
+      "status": "已完整验证",
+      "evidence": [
+        "E102",
+        "E103",
+        "E104"
+      ],
+      "state": "S104",
+      "depth": "D3",
+      "target": "D3",
+      "flow": "J23",
+      "goal_met": true,
+      "standard": ""
+    }
+  ],
+  "tasks": [],
+  "pages": [
+    {
+      "id": "P1",
+      "name": "推荐",
+      "module": "M1",
+      "review": {}
+    },
+    {
+      "id": "P2",
+      "name": "精选",
+      "module": "M2",
+      "review": {}
+    },
+    {
+      "id": "P3",
+      "name": "享界V8",
+      "module": "M3",
+      "review": {}
+    },
+    {
+      "id": "P4",
+      "name": "服务加载",
+      "module": "M4",
+      "review": {}
+    },
+    {
+      "id": "P5",
+      "name": "我的",
+      "module": "M5",
+      "review": {}
+    },
+    {
+      "id": "P6",
+      "name": "我的下部",
+      "module": "M5",
+      "review": {}
+    },
+    {
+      "id": "P7",
+      "name": "到底",
+      "module": "M5",
+      "review": {}
+    },
+    {
+      "id": "P8",
+      "name": "设置",
+      "module": "M5",
+      "review": {}
+    },
+    {
+      "id": "P9",
+      "name": "返回我的",
+      "module": "M5",
+      "review": {}
+    },
+    {
+      "id": "P10",
+      "name": "帮助中心",
+      "module": "M5",
+      "review": {}
+    },
+    {
+      "id": "P11",
+      "name": "购车指南",
+      "module": "M5",
+      "review": {}
+    },
+    {
+      "id": "P12",
+      "name": "返回帮助",
+      "module": "M5",
+      "review": {}
+    },
+    {
+      "id": "P13",
+      "name": "返回我的",
+      "module": "M5",
+      "review": {}
+    },
+    {
+      "id": "P14",
+      "name": "我的预约",
+      "module": "M5",
+      "review": {}
+    },
+    {
+      "id": "P15",
+      "name": "返回我的",
+      "module": "M5",
+      "review": {}
+    },
+    {
+      "id": "P17",
+      "name": "服务门店",
+      "module": "M4",
+      "review": {}
+    },
+    {
+      "id": "P18",
+      "name": "更多服务",
+      "module": "M4",
+      "review": {}
+    },
+    {
+      "id": "P19",
+      "name": "我的",
+      "module": "M5",
+      "review": {}
+    },
+    {
+      "id": "P20",
+      "name": "预约空态",
+      "module": "M5",
+      "review": {}
+    },
+    {
+      "id": "P21",
+      "name": "报告列表",
+      "module": "M5",
+      "review": {}
+    },
+    {
+      "id": "P22",
+      "name": "我的",
+      "module": "M5",
+      "review": {}
+    },
+    {
+      "id": "P23",
+      "name": "享界V8",
+      "module": "M3",
+      "review": {}
+    },
+    {
+      "id": "P24",
+      "name": "预约表单",
+      "module": "M3",
+      "review": {}
+    },
+    {
+      "id": "P25",
+      "name": "享界V8",
+      "module": "M3",
+      "review": {}
+    },
+    {
+      "id": "P26",
+      "name": "我的",
+      "module": "M5",
+      "review": {}
+    },
+    {
+      "id": "P27",
+      "name": "预约空态",
+      "module": "M5",
+      "review": {}
+    },
+    {
+      "id": "P28",
+      "name": "报告列表",
+      "module": "M5",
+      "review": {}
+    },
+    {
+      "id": "P30",
+      "name": "报告封面",
+      "module": "M5",
+      "review": {}
+    },
+    {
+      "id": "P31",
+      "name": "试驾车型",
+      "module": "M5",
+      "review": {}
+    },
+    {
+      "id": "P32",
+      "name": "试驾数据",
+      "module": "M5",
+      "review": {}
+    },
+    {
+      "id": "P33",
+      "name": "配置与分享",
+      "module": "M5",
+      "review": {}
+    },
+    {
+      "id": "P34",
+      "name": "报告末页",
+      "module": "M5",
+      "review": {}
+    },
+    {
+      "id": "P39",
+      "name": "报告列表",
+      "module": "M5",
+      "review": {}
+    },
+    {
+      "id": "P40",
+      "name": "我的",
+      "module": "M5",
+      "review": {}
+    },
+    {
+      "id": "P41",
+      "name": "精选",
+      "module": "M2",
+      "review": {}
+    },
+    {
+      "id": "P42",
+      "name": "全部分类",
+      "module": "M2",
+      "review": {}
+    },
+    {
+      "id": "P43",
+      "name": "充电补能",
+      "module": "M2",
+      "review": {}
+    },
+    {
+      "id": "P44",
+      "name": "精选",
+      "module": "M2",
+      "review": {}
+    },
+    {
+      "id": "P45",
+      "name": "家充桩详情",
+      "module": "M2",
+      "review": {}
+    },
+    {
+      "id": "P46",
+      "name": "安装服务",
+      "module": "M2",
+      "review": {}
+    },
+    {
+      "id": "P47",
+      "name": "精选",
+      "module": "M2",
+      "review": {}
+    },
+    {
+      "id": "P48",
+      "name": "推荐",
+      "module": "M1",
+      "review": {}
+    },
+    {
+      "id": "P49",
+      "name": "车型排序",
+      "module": "M1",
+      "review": {}
+    },
+    {
+      "id": "P50",
+      "name": "排序面板",
+      "module": "M1",
+      "review": {}
+    },
+    {
+      "id": "P51",
+      "name": "关闭面板",
+      "module": "M1",
+      "review": {}
+    },
+    {
+      "id": "P52",
+      "name": "横滑快捷入口",
+      "module": "M1",
+      "review": {}
+    },
+    {
+      "id": "P53",
+      "name": "搜索",
+      "module": "M1",
+      "review": {}
+    },
+    {
+      "id": "P54",
+      "name": "搜索热词",
+      "module": "M1",
+      "review": {}
+    },
+    {
+      "id": "P55",
+      "name": "推荐",
+      "module": "M1",
+      "review": {}
+    },
+    {
+      "id": "P56",
+      "name": "享界V8",
+      "module": "M3",
+      "review": {}
+    },
+    {
+      "id": "P57",
+      "name": "问界新M8",
+      "module": "M3",
+      "review": {}
+    },
+    {
+      "id": "P58",
+      "name": "产品详情",
+      "module": "M3",
+      "review": {}
+    },
+    {
+      "id": "P59",
+      "name": "权益说明",
+      "module": "M3",
+      "review": {}
+    },
+    {
+      "id": "P60",
+      "name": "问界新M8",
+      "module": "M3",
+      "review": {}
+    },
+    {
+      "id": "P61",
+      "name": "更多服务",
+      "module": "M4",
+      "review": {}
+    },
+    {
+      "id": "P62",
+      "name": "服务预约",
+      "module": "M4",
+      "review": {}
+    },
+    {
+      "id": "P63",
+      "name": "更多服务",
+      "module": "M4",
+      "review": {}
+    },
+    {
+      "id": "P64",
+      "name": "智选购车展示",
+      "module": "M4",
+      "review": {}
+    },
+    {
+      "id": "P65",
+      "name": "更多服务",
+      "module": "M4",
+      "review": {}
+    },
+    {
+      "id": "P66",
+      "name": "体验中心",
+      "module": "M4",
+      "review": {}
+    },
+    {
+      "id": "P67",
+      "name": "选择车型",
+      "module": "M4",
+      "review": {}
+    },
+    {
+      "id": "P68",
+      "name": "体验中心",
+      "module": "M4",
+      "review": {}
+    },
+    {
+      "id": "P69",
+      "name": "更多服务",
+      "module": "M4",
+      "review": {}
+    },
+    {
+      "id": "P70",
+      "name": "推荐",
+      "module": "M1",
+      "review": {}
+    },
+    {
+      "id": "P71",
+      "name": "动态",
+      "module": "M1",
+      "review": {}
+    },
+    {
+      "id": "P72",
+      "name": "广场",
+      "module": "M1",
+      "review": {}
+    },
+    {
+      "id": "P73",
+      "name": "购车攻略",
+      "module": "M1",
+      "review": {}
+    },
+    {
+      "id": "P74",
+      "name": "广场",
+      "module": "M1",
+      "review": {}
+    },
+    {
+      "id": "P75",
+      "name": "推荐",
+      "module": "M1",
+      "review": {}
+    },
+    {
+      "id": "P76",
+      "name": "右滑快捷区",
+      "module": "M1",
+      "review": {}
+    },
+    {
+      "id": "P77",
+      "name": "官方公告",
+      "module": "M1",
+      "review": {}
+    },
+    {
+      "id": "P78",
+      "name": "积分公告",
+      "module": "M1",
+      "review": {}
+    },
+    {
+      "id": "P79",
+      "name": "官方公告",
+      "module": "M1",
+      "review": {}
+    },
+    {
+      "id": "P80",
+      "name": "推荐",
+      "module": "M1",
+      "review": {}
+    },
+    {
+      "id": "P81",
+      "name": "本周热门活动",
+      "module": "M1",
+      "review": {}
+    },
+    {
+      "id": "P82",
+      "name": "双12活动",
+      "module": "M1",
+      "review": {}
+    },
+    {
+      "id": "P83",
+      "name": "热门活动",
+      "module": "M1",
+      "review": {}
+    },
+    {
+      "id": "P84",
+      "name": "推荐",
+      "module": "M1",
+      "review": {}
+    },
+    {
+      "id": "P85",
+      "name": "我的",
+      "module": "M5",
+      "review": {}
+    },
+    {
+      "id": "P86",
+      "name": "车主指南",
+      "module": "M5",
+      "review": {}
+    },
+    {
+      "id": "P87",
+      "name": "用户手册",
+      "module": "M5",
+      "review": {}
+    },
+    {
+      "id": "P88",
+      "name": "我的",
+      "module": "M5",
+      "review": {}
+    },
+    {
+      "id": "P89",
+      "name": "车主权益",
+      "module": "M5",
+      "review": {}
+    },
+    {
+      "id": "P90",
+      "name": "设备前页",
+      "module": "M5",
+      "review": {}
+    },
+    {
+      "id": "P91",
+      "name": "车屏互联",
+      "module": "M5",
+      "review": {}
+    },
+    {
+      "id": "P92",
+      "name": "我的",
+      "module": "M5",
+      "review": {}
+    },
+    {
+      "id": "P93",
+      "name": "我的上部",
+      "module": "M5",
+      "review": {}
+    },
+    {
+      "id": "P94",
+      "name": "订单分类",
+      "module": "M5",
+      "review": {}
+    },
+    {
+      "id": "P95",
+      "name": "我的",
+      "module": "M5",
+      "review": {}
+    },
+    {
+      "id": "P96",
+      "name": "车辆查询",
+      "module": "M5",
+      "review": {}
+    },
+    {
+      "id": "P97",
+      "name": "我的",
+      "module": "M5",
+      "review": {}
+    },
+    {
+      "id": "P98",
+      "name": "我的活动",
+      "module": "M5",
+      "review": {}
+    },
+    {
+      "id": "P99",
+      "name": "我的",
+      "module": "M5",
+      "review": {}
+    },
+    {
+      "id": "P100",
+      "name": "车辆空态",
+      "module": "M5",
+      "review": {}
+    },
+    {
+      "id": "P101",
+      "name": "车辆空态",
+      "module": "M5",
+      "review": {}
+    },
+    {
+      "id": "P102",
+      "name": "我的",
+      "module": "M5",
+      "review": {}
+    },
+    {
+      "id": "P103",
+      "name": "订单分类",
+      "module": "M5",
+      "review": {}
+    },
+    {
+      "id": "P104",
+      "name": "购车订单",
+      "module": "M5",
+      "review": {}
+    },
+    {
+      "id": "P105",
+      "name": "订单分类",
+      "module": "M5",
+      "review": {}
+    },
+    {
+      "id": "P106",
+      "name": "我的",
+      "module": "M5",
+      "review": {}
+    },
+    {
+      "id": "P107",
+      "name": "推荐",
+      "module": "M1",
+      "review": {}
+    }
+  ],
+  "transitions": [
+    {
+      "id": "T2",
+      "entry": "A2",
+      "to": "S2",
+      "action": "精选",
+      "result": "精选",
+      "evidence": [
+        "E1",
+        "E2"
+      ]
+    },
+    {
+      "id": "T3",
+      "entry": "A3",
+      "to": "S3",
+      "action": "购车",
+      "result": "享界V8",
+      "evidence": [
+        "E2",
+        "E3"
+      ]
+    },
+    {
+      "id": "T4",
+      "entry": "A4",
+      "to": "S4",
+      "action": "服务",
+      "result": "服务加载",
+      "evidence": [
+        "E3",
+        "E4"
+      ]
+    },
+    {
+      "id": "T5",
+      "entry": "A5",
+      "to": "S5",
+      "action": "我的",
+      "result": "我的",
+      "evidence": [
+        "E4",
+        "E5"
+      ]
+    },
+    {
+      "id": "T6",
+      "entry": "A6",
+      "to": "S6",
+      "action": "上滑",
+      "result": "我的下部",
+      "evidence": [
+        "E5",
+        "E6"
+      ]
+    },
+    {
+      "id": "T7",
+      "entry": "A7",
+      "to": "S7",
+      "action": "再次上滑",
+      "result": "到底",
+      "evidence": [
+        "E6",
+        "E7"
+      ]
+    },
+    {
+      "id": "T8",
+      "entry": "A8",
+      "to": "S8",
+      "action": "设置",
+      "result": "设置",
+      "evidence": [
+        "E7",
+        "E8"
+      ]
+    },
+    {
+      "id": "T9",
+      "entry": "A9",
+      "to": "S9",
+      "action": "系统返回",
+      "result": "返回我的",
+      "evidence": [
+        "E8",
+        "E9"
+      ]
+    },
+    {
+      "id": "T10",
+      "entry": "A10",
+      "to": "S10",
+      "action": "帮助中心",
+      "result": "帮助中心",
+      "evidence": [
+        "E9",
+        "E10"
+      ]
+    },
+    {
+      "id": "T11",
+      "entry": "A11",
+      "to": "S11",
+      "action": "购车指南",
+      "result": "购车指南",
+      "evidence": [
+        "E10",
+        "E11"
+      ]
+    },
+    {
+      "id": "T12",
+      "entry": "A12",
+      "to": "S12",
+      "action": "系统返回",
+      "result": "返回帮助",
+      "evidence": [
+        "E11",
+        "E12"
+      ]
+    },
+    {
+      "id": "T13",
+      "entry": "A13",
+      "to": "S13",
+      "action": "系统返回",
+      "result": "返回我的",
+      "evidence": [
+        "E12",
+        "E13"
+      ]
+    },
+    {
+      "id": "T14",
+      "entry": "A14",
+      "to": "S14",
+      "action": "预约试驾",
+      "result": "我的预约",
+      "evidence": [
+        "E13",
+        "E14"
+      ]
+    },
+    {
+      "id": "T15",
+      "entry": "A15",
+      "to": "S15",
+      "action": "系统返回",
+      "result": "返回我的",
+      "evidence": [
+        "E14",
+        "E15"
+      ]
+    },
+    {
+      "id": "T18",
+      "entry": "A18",
+      "to": "S18",
+      "action": "上滑",
+      "result": "更多服务",
+      "evidence": [
+        "E17",
+        "E18"
+      ]
+    },
+    {
+      "id": "T19",
+      "entry": "A19",
+      "to": "S19",
+      "action": "我的",
+      "result": "我的",
+      "evidence": [
+        "E18",
+        "E19"
+      ]
+    },
+    {
+      "id": "T20",
+      "entry": "A20",
+      "to": "S20",
+      "action": "预约试驾",
+      "result": "预约空态",
+      "evidence": [
+        "E19",
+        "E20"
+      ]
+    },
+    {
+      "id": "T21",
+      "entry": "A21",
+      "to": "S21",
+      "action": "试驾报告",
+      "result": "报告列表",
+      "evidence": [
+        "E20",
+        "E21"
+      ]
+    },
+    {
+      "id": "T22",
+      "entry": "A22",
+      "to": "S22",
+      "action": "系统返回",
+      "result": "我的",
+      "evidence": [
+        "E21",
+        "E22"
+      ]
+    },
+    {
+      "id": "T23",
+      "entry": "A23",
+      "to": "S23",
+      "action": "购车",
+      "result": "享界V8",
+      "evidence": [
+        "E22",
+        "E23"
+      ]
+    },
+    {
+      "id": "T24",
+      "entry": "A24",
+      "to": "S24",
+      "action": "预约试驾",
+      "result": "预约表单",
+      "evidence": [
+        "E23",
+        "E24"
+      ]
+    },
+    {
+      "id": "T25",
+      "entry": "A25",
+      "to": "S25",
+      "action": "系统返回",
+      "result": "享界V8",
+      "evidence": [
+        "E24",
+        "E25"
+      ]
+    },
+    {
+      "id": "T26",
+      "entry": "A26",
+      "to": "S26",
+      "action": "我的",
+      "result": "我的",
+      "evidence": [
+        "E25",
+        "E26"
+      ]
+    },
+    {
+      "id": "T27",
+      "entry": "A27",
+      "to": "S27",
+      "action": "预约试驾",
+      "result": "预约空态",
+      "evidence": [
+        "E26",
+        "E27"
+      ]
+    },
+    {
+      "id": "T28",
+      "entry": "A28",
+      "to": "S28",
+      "action": "试驾报告",
+      "result": "报告列表",
+      "evidence": [
+        "E27",
+        "E28"
+      ]
+    },
+    {
+      "id": "T30",
+      "entry": "A30",
+      "to": "S30",
+      "action": "首条报告",
+      "result": "报告封面",
+      "evidence": [
+        "E28",
+        "E30"
+      ]
+    },
+    {
+      "id": "T31",
+      "entry": "A31",
+      "to": "S31",
+      "action": "上滑",
+      "result": "试驾车型",
+      "evidence": [
+        "E30",
+        "E31"
+      ]
+    },
+    {
+      "id": "T32",
+      "entry": "A32",
+      "to": "S32",
+      "action": "上滑",
+      "result": "试驾数据",
+      "evidence": [
+        "E31",
+        "E32"
+      ]
+    },
+    {
+      "id": "T33",
+      "entry": "A33",
+      "to": "S33",
+      "action": "上滑",
+      "result": "配置与分享",
+      "evidence": [
+        "E32",
+        "E33"
+      ]
+    },
+    {
+      "id": "T34",
+      "entry": "A34",
+      "to": "S34",
+      "action": "再次上滑",
+      "result": "报告末页",
+      "evidence": [
+        "E33",
+        "E34"
+      ]
+    },
+    {
+      "id": "T40",
+      "entry": "A40",
+      "to": "S40",
+      "action": "系统返回",
+      "result": "我的",
+      "evidence": [
+        "E39",
+        "E40"
+      ]
+    },
+    {
+      "id": "T41",
+      "entry": "A41",
+      "to": "S41",
+      "action": "精选",
+      "result": "精选",
+      "evidence": [
+        "E40",
+        "E41"
+      ]
+    },
+    {
+      "id": "T42",
+      "entry": "A42",
+      "to": "S42",
+      "action": "分类图标",
+      "result": "全部分类",
+      "evidence": [
+        "E41",
+        "E42"
+      ]
+    },
+    {
+      "id": "T43",
+      "entry": "A43",
+      "to": "S43",
+      "action": "充电补能",
+      "result": "充电补能",
+      "evidence": [
+        "E42",
+        "E43"
+      ]
+    },
+    {
+      "id": "T44",
+      "entry": "A44",
+      "to": "S44",
+      "action": "系统返回",
+      "result": "精选",
+      "evidence": [
+        "E43",
+        "E44"
+      ]
+    },
+    {
+      "id": "T45",
+      "entry": "A45",
+      "to": "S45",
+      "action": "家充桩卡片",
+      "result": "家充桩详情",
+      "evidence": [
+        "E44",
+        "E45"
+      ]
+    },
+    {
+      "id": "T46",
+      "entry": "A46",
+      "to": "S46",
+      "action": "上滑",
+      "result": "安装服务",
+      "evidence": [
+        "E45",
+        "E46"
+      ]
+    },
+    {
+      "id": "T47",
+      "entry": "A47",
+      "to": "S47",
+      "action": "系统返回",
+      "result": "精选",
+      "evidence": [
+        "E46",
+        "E47"
+      ]
+    },
+    {
+      "id": "T48",
+      "entry": "A48",
+      "to": "S48",
+      "action": "发现",
+      "result": "推荐",
+      "evidence": [
+        "E47",
+        "E48"
+      ]
+    },
+    {
+      "id": "T49",
+      "entry": "A49",
+      "to": "S49",
+      "action": "车型菜单",
+      "result": "车型排序",
+      "evidence": [
+        "E48",
+        "E49"
+      ]
+    },
+    {
+      "id": "T50",
+      "entry": "A50",
+      "to": "S50",
+      "action": "横滑",
+      "result": "排序面板",
+      "evidence": [
+        "E49",
+        "E50"
+      ]
+    },
+    {
+      "id": "T51",
+      "entry": "A51",
+      "to": "S51",
+      "action": "关闭",
+      "result": "关闭面板",
+      "evidence": [
+        "E50",
+        "E51"
+      ]
+    },
+    {
+      "id": "T52",
+      "entry": "A52",
+      "to": "S52",
+      "action": "快捷区左滑",
+      "result": "横滑快捷入口",
+      "evidence": [
+        "E51",
+        "E52"
+      ]
+    },
+    {
+      "id": "T53",
+      "entry": "A53",
+      "to": "S53",
+      "action": "搜索框",
+      "result": "搜索",
+      "evidence": [
+        "E52",
+        "E53"
+      ]
+    },
+    {
+      "id": "T54",
+      "entry": "A54",
+      "to": "S54",
+      "action": "系统返回",
+      "result": "搜索热词",
+      "evidence": [
+        "E53",
+        "E54"
+      ]
+    },
+    {
+      "id": "T55",
+      "entry": "A55",
+      "to": "S55",
+      "action": "系统返回",
+      "result": "推荐",
+      "evidence": [
+        "E54",
+        "E55"
+      ]
+    },
+    {
+      "id": "T56",
+      "entry": "A56",
+      "to": "S56",
+      "action": "购车",
+      "result": "享界V8",
+      "evidence": [
+        "E55",
+        "E56"
+      ]
+    },
+    {
+      "id": "T57",
+      "entry": "A57",
+      "to": "S57",
+      "action": "问界",
+      "result": "问界新M8",
+      "evidence": [
+        "E56",
+        "E57"
+      ]
+    },
+    {
+      "id": "T58",
+      "entry": "A58",
+      "to": "S58",
+      "action": "产品详情",
+      "result": "产品详情",
+      "evidence": [
+        "E57",
+        "E58"
+      ]
+    },
+    {
+      "id": "T59",
+      "entry": "A59",
+      "to": "S59",
+      "action": "上滑",
+      "result": "权益说明",
+      "evidence": [
+        "E58",
+        "E59"
+      ]
+    },
+    {
+      "id": "T60",
+      "entry": "A60",
+      "to": "S60",
+      "action": "系统返回",
+      "result": "问界新M8",
+      "evidence": [
+        "E59",
+        "E60"
+      ]
+    },
+    {
+      "id": "T61",
+      "entry": "A61",
+      "to": "S61",
+      "action": "服务",
+      "result": "更多服务",
+      "evidence": [
+        "E60",
+        "E61"
+      ]
+    },
+    {
+      "id": "T62",
+      "entry": "A62",
+      "to": "S62",
+      "action": "预约试驾",
+      "result": "服务预约",
+      "evidence": [
+        "E61",
+        "E62"
+      ]
+    },
+    {
+      "id": "T63",
+      "entry": "A63",
+      "to": "S63",
+      "action": "系统返回",
+      "result": "更多服务",
+      "evidence": [
+        "E62",
+        "E63"
+      ]
+    },
+    {
+      "id": "T64",
+      "entry": "A64",
+      "to": "S64",
+      "action": "智选购车",
+      "result": "智选购车展示",
+      "evidence": [
+        "E63",
+        "E64"
+      ]
+    },
+    {
+      "id": "T65",
+      "entry": "A65",
+      "to": "S65",
+      "action": "系统返回",
+      "result": "更多服务",
+      "evidence": [
+        "E64",
+        "E65"
+      ]
+    },
+    {
+      "id": "T66",
+      "entry": "A66",
+      "to": "S66",
+      "action": "体验中心",
+      "result": "体验中心",
+      "evidence": [
+        "E65",
+        "E66"
+      ]
+    },
+    {
+      "id": "T67",
+      "entry": "A67",
+      "to": "S67",
+      "action": "全部品牌",
+      "result": "选择车型",
+      "evidence": [
+        "E66",
+        "E67"
+      ]
+    },
+    {
+      "id": "T68",
+      "entry": "A68",
+      "to": "S68",
+      "action": "系统返回",
+      "result": "体验中心",
+      "evidence": [
+        "E67",
+        "E68"
+      ]
+    },
+    {
+      "id": "T69",
+      "entry": "A69",
+      "to": "S69",
+      "action": "系统返回",
+      "result": "更多服务",
+      "evidence": [
+        "E68",
+        "E69"
+      ]
+    },
+    {
+      "id": "T70",
+      "entry": "A70",
+      "to": "S70",
+      "action": "发现",
+      "result": "推荐",
+      "evidence": [
+        "E69",
+        "E70"
+      ]
+    },
+    {
+      "id": "T71",
+      "entry": "A71",
+      "to": "S71",
+      "action": "动态",
+      "result": "动态",
+      "evidence": [
+        "E70",
+        "E71"
+      ]
+    },
+    {
+      "id": "T72",
+      "entry": "A72",
+      "to": "S72",
+      "action": "广场",
+      "result": "广场",
+      "evidence": [
+        "E71",
+        "E72"
+      ]
+    },
+    {
+      "id": "T73",
+      "entry": "A73",
+      "to": "S73",
+      "action": "购车攻略",
+      "result": "购车攻略",
+      "evidence": [
+        "E72",
+        "E73"
+      ]
+    },
+    {
+      "id": "T74",
+      "entry": "A74",
+      "to": "S74",
+      "action": "系统返回",
+      "result": "广场",
+      "evidence": [
+        "E73",
+        "E74"
+      ]
+    },
+    {
+      "id": "T75",
+      "entry": "A75",
+      "to": "S75",
+      "action": "推荐",
+      "result": "推荐",
+      "evidence": [
+        "E74",
+        "E75"
+      ]
+    },
+    {
+      "id": "T76",
+      "entry": "A76",
+      "to": "S76",
+      "action": "快捷区右滑",
+      "result": "右滑快捷区",
+      "evidence": [
+        "E75",
+        "E76"
+      ]
+    },
+    {
+      "id": "T77",
+      "entry": "A77",
+      "to": "S77",
+      "action": "官方公告",
+      "result": "官方公告",
+      "evidence": [
+        "E76",
+        "E77"
+      ]
+    },
+    {
+      "id": "T78",
+      "entry": "A78",
+      "to": "S78",
+      "action": "积分公告",
+      "result": "积分公告",
+      "evidence": [
+        "E77",
+        "E78"
+      ]
+    },
+    {
+      "id": "T79",
+      "entry": "A79",
+      "to": "S79",
+      "action": "系统返回",
+      "result": "官方公告",
+      "evidence": [
+        "E78",
+        "E79"
+      ]
+    },
+    {
+      "id": "T80",
+      "entry": "A80",
+      "to": "S80",
+      "action": "系统返回",
+      "result": "推荐",
+      "evidence": [
+        "E79",
+        "E80"
+      ]
+    },
+    {
+      "id": "T81",
+      "entry": "A81",
+      "to": "S81",
+      "action": "热门活动",
+      "result": "本周热门活动",
+      "evidence": [
+        "E80",
+        "E81"
+      ]
+    },
+    {
+      "id": "T82",
+      "entry": "A82",
+      "to": "S82",
+      "action": "双12活动",
+      "result": "双12活动",
+      "evidence": [
+        "E81",
+        "E82"
+      ]
+    },
+    {
+      "id": "T83",
+      "entry": "A83",
+      "to": "S83",
+      "action": "系统返回",
+      "result": "热门活动",
+      "evidence": [
+        "E82",
+        "E83"
+      ]
+    },
+    {
+      "id": "T84",
+      "entry": "A84",
+      "to": "S84",
+      "action": "系统返回",
+      "result": "推荐",
+      "evidence": [
+        "E83",
+        "E84"
+      ]
+    },
+    {
+      "id": "T85",
+      "entry": "A85",
+      "to": "S85",
+      "action": "我的",
+      "result": "我的",
+      "evidence": [
+        "E84",
+        "E85"
+      ]
+    },
+    {
+      "id": "T86",
+      "entry": "A86",
+      "to": "S86",
+      "action": "车主指南",
+      "result": "车主指南",
+      "evidence": [
+        "E85",
+        "E86"
+      ]
+    },
+    {
+      "id": "T87",
+      "entry": "A87",
+      "to": "S87",
+      "action": "用户手册",
+      "result": "用户手册",
+      "evidence": [
+        "E86",
+        "E87"
+      ]
+    },
+    {
+      "id": "T88",
+      "entry": "A88",
+      "to": "S88",
+      "action": "系统返回",
+      "result": "我的",
+      "evidence": [
+        "E87",
+        "E88"
+      ]
+    },
+    {
+      "id": "T89",
+      "entry": "A89",
+      "to": "S89",
+      "action": "车主权益",
+      "result": "车主权益",
+      "evidence": [
+        "E88",
+        "E89"
+      ]
+    },
+    {
+      "id": "T90",
+      "entry": "A90",
+      "to": "S90",
+      "action": "系统返回",
+      "result": "设备前页",
+      "evidence": [
+        "E89",
+        "E90"
+      ]
+    },
+    {
+      "id": "T91",
+      "entry": "A91",
+      "to": "S91",
+      "action": "车屏互联",
+      "result": "车屏互联",
+      "evidence": [
+        "E90",
+        "E91"
+      ]
+    },
+    {
+      "id": "T92",
+      "entry": "A92",
+      "to": "S92",
+      "action": "系统返回",
+      "result": "我的",
+      "evidence": [
+        "E91",
+        "E92"
+      ]
+    },
+    {
+      "id": "T93",
+      "entry": "A93",
+      "to": "S93",
+      "action": "下滑",
+      "result": "我的上部",
+      "evidence": [
+        "E92",
+        "E93"
+      ]
+    },
+    {
+      "id": "T94",
+      "entry": "A94",
+      "to": "S94",
+      "action": "我的订单",
+      "result": "订单分类",
+      "evidence": [
+        "E93",
+        "E94"
+      ]
+    },
+    {
+      "id": "T95",
+      "entry": "A95",
+      "to": "S95",
+      "action": "系统返回",
+      "result": "我的",
+      "evidence": [
+        "E94",
+        "E95"
+      ]
+    },
+    {
+      "id": "T96",
+      "entry": "A96",
+      "to": "S96",
+      "action": "我的车辆",
+      "result": "车辆查询",
+      "evidence": [
+        "E95",
+        "E96"
+      ]
+    },
+    {
+      "id": "T97",
+      "entry": "A97",
+      "to": "S97",
+      "action": "系统返回",
+      "result": "我的",
+      "evidence": [
+        "E96",
+        "E97"
+      ]
+    },
+    {
+      "id": "T98",
+      "entry": "A98",
+      "to": "S98",
+      "action": "我的活动",
+      "result": "我的活动",
+      "evidence": [
+        "E97",
+        "E98"
+      ]
+    },
+    {
+      "id": "T99",
+      "entry": "A99",
+      "to": "S99",
+      "action": "系统返回",
+      "result": "我的",
+      "evidence": [
+        "E98",
+        "E99"
+      ]
+    },
+    {
+      "id": "T100",
+      "entry": "A100",
+      "to": "S100",
+      "action": "我的车辆",
+      "result": "车辆空态",
+      "evidence": [
+        "E99",
+        "E100"
+      ]
+    },
+    {
+      "id": "T101",
+      "entry": "A101",
+      "to": "S101",
+      "action": "等待加载",
+      "result": "车辆空态",
+      "evidence": [
+        "E100",
+        "E101"
+      ]
+    },
+    {
+      "id": "T102",
+      "entry": "A102",
+      "to": "S102",
+      "action": "系统返回",
+      "result": "我的",
+      "evidence": [
+        "E101",
+        "E102"
+      ]
+    },
+    {
+      "id": "T103",
+      "entry": "A103",
+      "to": "S103",
+      "action": "我的订单",
+      "result": "订单分类",
+      "evidence": [
+        "E102",
+        "E103"
+      ]
+    },
+    {
+      "id": "T104",
+      "entry": "A104",
+      "to": "S104",
+      "action": "购车订单",
+      "result": "购车订单",
+      "evidence": [
+        "E103",
+        "E104"
+      ]
+    },
+    {
+      "id": "T105",
+      "entry": "A105",
+      "to": "S105",
+      "action": "系统返回",
+      "result": "订单分类",
+      "evidence": [
+        "E104",
+        "E105"
+      ]
+    },
+    {
+      "id": "T106",
+      "entry": "A106",
+      "to": "S106",
+      "action": "系统返回",
+      "result": "我的",
+      "evidence": [
+        "E105",
+        "E106"
+      ]
+    },
+    {
+      "id": "T107",
+      "entry": "A107",
+      "to": "S107",
+      "action": "发现",
+      "result": "推荐",
+      "evidence": [
+        "E106",
+        "E107"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "state": "S1",
+      "kind": "screen",
+      "file": "screens/E1.png",
+      "sha256": "fa26b3a7dd156202dbf08527d232948bb84f380ac990c1102ac6fd621463624c",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:30:47.740792+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "现场锚点"
+    },
+    {
+      "id": "E2",
+      "state": "S2",
+      "kind": "screen",
+      "file": "screens/E2.png",
+      "sha256": "da944a44e18a69bbf4fca6f50870c48f9e13a0f9dd87c10ace3e14243b4cf670",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:30:58.681399+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "精选"
+    },
+    {
+      "id": "E3",
+      "state": "S3",
+      "kind": "screen",
+      "file": "screens/E3.png",
+      "sha256": "a3dae51d3dbd5a39a2a12a3b68f837c8a9a81161760f7823b132b5b188498bd4",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:31:01.633247+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "购车"
+    },
+    {
+      "id": "E4",
+      "state": "S4",
+      "kind": "screen",
+      "file": "screens/E4.png",
+      "sha256": "6e7bf04fefbc32133041037534fe0f2b3781d72c0cb764eb1dbf1ca00a9ea14f",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:31:03.897401+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "服务"
+    },
+    {
+      "id": "E5",
+      "state": "S5",
+      "kind": "screen",
+      "file": "screens/E5.png",
+      "sha256": "a77d5820aee21c5ca5a34bc7b90d09ac9e81632f0d58080d1f3ff4218c00e266",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:31:06.182013+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "我的"
+    },
+    {
+      "id": "E6",
+      "state": "S6",
+      "kind": "screen",
+      "file": "screens/E6.png",
+      "sha256": "effdbf49b4370600862b8eb4e5bdf0f5f03b5b03d2949e8f621cc867d17c0efb",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:31:12.223691+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "上滑"
+    },
+    {
+      "id": "E7",
+      "state": "S7",
+      "kind": "screen",
+      "file": "screens/E7.png",
+      "sha256": "effdbf49b4370600862b8eb4e5bdf0f5f03b5b03d2949e8f621cc867d17c0efb",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:31:14.988579+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "再次上滑"
+    },
+    {
+      "id": "E8",
+      "state": "S8",
+      "kind": "screen",
+      "file": "screens/E8.png",
+      "sha256": "6e59129986f9c40329696054ea5f0db2268b8ce5ca410a216ccbf2cf4cec812a",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:31:21.496297+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "设置"
+    },
+    {
+      "id": "E9",
+      "state": "S9",
+      "kind": "screen",
+      "file": "screens/E9.png",
+      "sha256": "effdbf49b4370600862b8eb4e5bdf0f5f03b5b03d2949e8f621cc867d17c0efb",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:31:23.884918+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "系统返回"
+    },
+    {
+      "id": "E10",
+      "state": "S10",
+      "kind": "screen",
+      "file": "screens/E10.png",
+      "sha256": "6be08be846122f2eac4c8888ca6947c009f88361000d96b2a8c72c33855f9f11",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:31:26.205642+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "帮助中心"
+    },
+    {
+      "id": "E11",
+      "state": "S11",
+      "kind": "screen",
+      "file": "screens/E11.png",
+      "sha256": "539dd4be9a60c69bfda903a0fb2c24640f959a892f1396b05f86b1ac0bb38033",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:31:31.663503+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "购车指南"
+    },
+    {
+      "id": "E12",
+      "state": "S12",
+      "kind": "screen",
+      "file": "screens/E12.png",
+      "sha256": "fa0a253337b87eaa4978ad0ff42107a12650fcee341ee2e8e3bbd0a74d333b27",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:31:33.966704+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "系统返回"
+    },
+    {
+      "id": "E13",
+      "state": "S13",
+      "kind": "screen",
+      "file": "screens/E13.png",
+      "sha256": "effdbf49b4370600862b8eb4e5bdf0f5f03b5b03d2949e8f621cc867d17c0efb",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:31:41.682504+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "系统返回"
+    },
+    {
+      "id": "E14",
+      "state": "S14",
+      "kind": "screen",
+      "file": "screens/E14.png",
+      "sha256": "e220eceff8df2fc96269ede3075c1d0dc6750b70ced4dc379e36b0c603d5b0cf",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:31:43.975001+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "预约试驾"
+    },
+    {
+      "id": "E15",
+      "state": "S15",
+      "kind": "screen",
+      "file": "screens/E15.png",
+      "sha256": "effdbf49b4370600862b8eb4e5bdf0f5f03b5b03d2949e8f621cc867d17c0efb",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:31:46.290923+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "系统返回"
+    },
+    {
+      "id": "E17",
+      "state": "S17",
+      "kind": "screen",
+      "file": "screens/E17.png",
+      "sha256": "e15ed3ca31bad47fa412bf7b01170d6fcecc30a8e7790f1720a665f0858e485a",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:31:51.819672+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "现场锚点"
+    },
+    {
+      "id": "E18",
+      "state": "S18",
+      "kind": "screen",
+      "file": "screens/E18.png",
+      "sha256": "4f2c752847ffcd8ff257400a00306f9450d09b2ea061099e4e71e7e2a940bb32",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:31:59.437530+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "上滑"
+    },
+    {
+      "id": "E19",
+      "state": "S19",
+      "kind": "screen",
+      "file": "screens/E19.png",
+      "sha256": "effdbf49b4370600862b8eb4e5bdf0f5f03b5b03d2949e8f621cc867d17c0efb",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:32:01.775435+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "我的"
+    },
+    {
+      "id": "E20",
+      "state": "S20",
+      "kind": "screen",
+      "file": "screens/E20.png",
+      "sha256": "e220eceff8df2fc96269ede3075c1d0dc6750b70ced4dc379e36b0c603d5b0cf",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:32:13.852178+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "预约试驾"
+    },
+    {
+      "id": "E21",
+      "state": "S21",
+      "kind": "screen",
+      "file": "screens/E21.png",
+      "sha256": "27032a4b8bc32fc82562ab3fcc31930feefe59e0de91f941116bcb71e1bf0bc0",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:32:16.148731+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "试驾报告"
+    },
+    {
+      "id": "E22",
+      "state": "S22",
+      "kind": "screen",
+      "file": "screens/E22.png",
+      "sha256": "effdbf49b4370600862b8eb4e5bdf0f5f03b5b03d2949e8f621cc867d17c0efb",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:32:18.455625+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "系统返回"
+    },
+    {
+      "id": "E23",
+      "state": "S23",
+      "kind": "screen",
+      "file": "screens/E23.png",
+      "sha256": "7223a2c3bea9a608841e1692b3c5348e0146f3a64b89d0056d2464d2e84d29bd",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:32:21.637579+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "购车"
+    },
+    {
+      "id": "E24",
+      "state": "S24",
+      "kind": "screen",
+      "file": "screens/E24.png",
+      "sha256": "28251b861180fc8af82520c6f97128dd9f92b4f70bf87d9b6eaad1214903c7e4",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:32:24.290563+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "预约试驾"
+    },
+    {
+      "id": "E25",
+      "state": "S25",
+      "kind": "screen",
+      "file": "screens/E25.png",
+      "sha256": "bcd8c300803732f957ca3e753044d5f80863a00ba05d41f7d5f3204471d2a3a3",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:32:31.754853+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "系统返回"
+    },
+    {
+      "id": "E26",
+      "state": "S26",
+      "kind": "screen",
+      "file": "screens/E26.png",
+      "sha256": "effdbf49b4370600862b8eb4e5bdf0f5f03b5b03d2949e8f621cc867d17c0efb",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:32:34.018931+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "我的"
+    },
+    {
+      "id": "E27",
+      "state": "S27",
+      "kind": "screen",
+      "file": "screens/E27.png",
+      "sha256": "e220eceff8df2fc96269ede3075c1d0dc6750b70ced4dc379e36b0c603d5b0cf",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:32:36.330522+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "预约试驾"
+    },
+    {
+      "id": "E28",
+      "state": "S28",
+      "kind": "screen",
+      "file": "screens/E28.png",
+      "sha256": "27032a4b8bc32fc82562ab3fcc31930feefe59e0de91f941116bcb71e1bf0bc0",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:32:38.624294+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "试驾报告"
+    },
+    {
+      "id": "E30",
+      "state": "S30",
+      "kind": "screen",
+      "file": "screens/E30.png",
+      "sha256": "6e0260aa0c29e9d2d89a99bc38c0bdc8edfb8824a676256d30bf1cce7ab6fb85",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:32:45.558853+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "首条报告"
+    },
+    {
+      "id": "E31",
+      "state": "S31",
+      "kind": "screen",
+      "file": "screens/E31.png",
+      "sha256": "f5f6e384570b9e32705fcb5e53ff3092a51d9d1e89623e1ad9be39a580e0b0f4",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:32:52.380974+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "上滑"
+    },
+    {
+      "id": "E32",
+      "state": "S32",
+      "kind": "screen",
+      "file": "screens/E32.png",
+      "sha256": "958caa661d63c9ce295e529c04a15f1a3513dadb55c444a8525f28ab061ffe69",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:32:55.931013+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "上滑"
+    },
+    {
+      "id": "E33",
+      "state": "S33",
+      "kind": "screen",
+      "file": "screens/E33.png",
+      "sha256": "237836eb3f889e392b91ea264a888ba6415cb1d1cce8c23e0d9078e579f4cffe",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:32:59.353560+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "上滑"
+    },
+    {
+      "id": "E34",
+      "state": "S34",
+      "kind": "screen",
+      "file": "screens/E34.png",
+      "sha256": "237836eb3f889e392b91ea264a888ba6415cb1d1cce8c23e0d9078e579f4cffe",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:33:02.674998+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "再次上滑"
+    },
+    {
+      "id": "E39",
+      "state": "S39",
+      "kind": "screen",
+      "file": "screens/E39.png",
+      "sha256": "b75e52fbf8fb30ead7981c3f2fc269ec1e2941193b1b7d8d82932b85c19a9fcc",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:33:44.515525+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "现场锚点"
+    },
+    {
+      "id": "E40",
+      "state": "S40",
+      "kind": "screen",
+      "file": "screens/E40.png",
+      "sha256": "effdbf49b4370600862b8eb4e5bdf0f5f03b5b03d2949e8f621cc867d17c0efb",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:33:52.117132+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "系统返回"
+    },
+    {
+      "id": "E41",
+      "state": "S41",
+      "kind": "screen",
+      "file": "screens/E41.png",
+      "sha256": "da944a44e18a69bbf4fca6f50870c48f9e13a0f9dd87c10ace3e14243b4cf670",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:33:55.404737+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "精选"
+    },
+    {
+      "id": "E42",
+      "state": "S42",
+      "kind": "screen",
+      "file": "screens/E42.png",
+      "sha256": "b742eb0337167ee42c6eb75ed3da7ac4ef35cef0c8025c528a93c72a103b84fe",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:33:57.908158+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "分类图标"
+    },
+    {
+      "id": "E43",
+      "state": "S43",
+      "kind": "screen",
+      "file": "screens/E43.png",
+      "sha256": "d5f8094acd43c8df15c374ef608b1d1c76eb8cc63ee115e81ed93a0d6c3a0795",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:34:04.030930+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "充电补能"
+    },
+    {
+      "id": "E44",
+      "state": "S44",
+      "kind": "screen",
+      "file": "screens/E44.png",
+      "sha256": "c6311fa04dfda625de6c59760c16e89ef1ba6a9255b4125e85723ed0dd9e2316",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:34:07.329738+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "系统返回"
+    },
+    {
+      "id": "E45",
+      "state": "S45",
+      "kind": "screen",
+      "file": "screens/E45.png",
+      "sha256": "da1e3f7766c99d848ace4fa6841b06cbdeccff15746be00b10e6b09143050087",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:34:10.037593+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "家充桩卡片"
+    },
+    {
+      "id": "E46",
+      "state": "S46",
+      "kind": "screen",
+      "file": "screens/E46.png",
+      "sha256": "f7743115cee3ffd016251b6d2c388be1b4f24f2b8ceb9502a02a133889976905",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:34:13.647746+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "上滑"
+    },
+    {
+      "id": "E47",
+      "state": "S47",
+      "kind": "screen",
+      "file": "screens/E47.png",
+      "sha256": "c6311fa04dfda625de6c59760c16e89ef1ba6a9255b4125e85723ed0dd9e2316",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:34:20.591053+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "系统返回"
+    },
+    {
+      "id": "E48",
+      "state": "S48",
+      "kind": "screen",
+      "file": "screens/E48.png",
+      "sha256": "4980d2858e5170dcf8be551562f3ba4bcb99ba4194761ff7e812bf3037ceb205",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:34:23.446355+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "发现"
+    },
+    {
+      "id": "E49",
+      "state": "S49",
+      "kind": "screen",
+      "file": "screens/E49.png",
+      "sha256": "2d920c547c7c7de26890174f5fa888c1e60bbd243c73576d7ce6745fe4a8020c",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:34:26.014540+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "车型菜单"
+    },
+    {
+      "id": "E50",
+      "state": "S50",
+      "kind": "screen",
+      "file": "screens/E50.png",
+      "sha256": "e4d6255c7a9d6fa64cea95693f682caf180fee1a752008179db4fc773219ae61",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:34:28.982600+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "横滑"
+    },
+    {
+      "id": "E51",
+      "state": "S51",
+      "kind": "screen",
+      "file": "screens/E51.png",
+      "sha256": "fa880194bffc29d18eb80e2735e22b696c0b0fecfa00bd98d1a8f59b4fb4d9eb",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:34:36.103597+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "关闭"
+    },
+    {
+      "id": "E52",
+      "state": "S52",
+      "kind": "screen",
+      "file": "screens/E52.png",
+      "sha256": "3e991a5f743f364a30a80edfe356b370e0f5124baefde148e67fa6f05bb3d497",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:34:39.355872+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "快捷区左滑"
+    },
+    {
+      "id": "E53",
+      "state": "S53",
+      "kind": "screen",
+      "file": "screens/E53.png",
+      "sha256": "a15d15206746af12e795ecf04921232e708563d5a86b8658a5c89fdf9fd4d36b",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:34:41.694984+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "搜索框"
+    },
+    {
+      "id": "E54",
+      "state": "S54",
+      "kind": "screen",
+      "file": "screens/E54.png",
+      "sha256": "81affaab63c687c92434fcd7c82b4ad0f943e297428aa1f38bdf32136a1b5c96",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:34:43.996262+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "系统返回"
+    },
+    {
+      "id": "E55",
+      "state": "S55",
+      "kind": "screen",
+      "file": "screens/E55.png",
+      "sha256": "3e991a5f743f364a30a80edfe356b370e0f5124baefde148e67fa6f05bb3d497",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:34:52.294587+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "系统返回"
+    },
+    {
+      "id": "E56",
+      "state": "S56",
+      "kind": "screen",
+      "file": "screens/E56.png",
+      "sha256": "111a266179fa259bb8778b565fc59112f317374605519e21c36c7e8fae58cfc6",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:34:55.339592+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "购车"
+    },
+    {
+      "id": "E57",
+      "state": "S57",
+      "kind": "screen",
+      "file": "screens/E57.png",
+      "sha256": "b56d72804d93a3ed3d89e6df1faf47b8731e1e32a7e226cfb47b9d3b1fa5eedd",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:34:58.826634+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "问界"
+    },
+    {
+      "id": "E58",
+      "state": "S58",
+      "kind": "screen",
+      "file": "screens/E58.png",
+      "sha256": "174d44c6bd85e5863ebaeca782ffb4c16ef92fd7ba77df163c2e952622e57b50",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:35:01.567260+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "产品详情"
+    },
+    {
+      "id": "E59",
+      "state": "S59",
+      "kind": "screen",
+      "file": "screens/E59.png",
+      "sha256": "78bff319b9786d43c0115bdedb65ad49792ccb7b3ac88bbc57abd7952ceb08f5",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:35:08.988103+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "上滑"
+    },
+    {
+      "id": "E60",
+      "state": "S60",
+      "kind": "screen",
+      "file": "screens/E60.png",
+      "sha256": "7c1267b1e3ea726623db153b583f7955f9dd0587bcac911302ba70d3aef28545",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:35:12.591718+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "系统返回"
+    },
+    {
+      "id": "E61",
+      "state": "S61",
+      "kind": "screen",
+      "file": "screens/E61.png",
+      "sha256": "4f2c752847ffcd8ff257400a00306f9450d09b2ea061099e4e71e7e2a940bb32",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:35:15.213808+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "服务"
+    },
+    {
+      "id": "E62",
+      "state": "S62",
+      "kind": "screen",
+      "file": "screens/E62.png",
+      "sha256": "72e4cb0e6b0c90ee7956f9e2d7e08f61d335229d34f0255a11979558eaaa64ba",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:35:17.761464+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "预约试驾"
+    },
+    {
+      "id": "E63",
+      "state": "S63",
+      "kind": "screen",
+      "file": "screens/E63.png",
+      "sha256": "4f2c752847ffcd8ff257400a00306f9450d09b2ea061099e4e71e7e2a940bb32",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:35:24.454396+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "系统返回"
+    },
+    {
+      "id": "E64",
+      "state": "S64",
+      "kind": "screen",
+      "file": "screens/E64.png",
+      "sha256": "efcb35c0b58d31fb8a9e6003bd5cf393244a1a4e86fa8d9b95d251d6e7ca405d",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:35:27.559303+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "智选购车"
+    },
+    {
+      "id": "E65",
+      "state": "S65",
+      "kind": "screen",
+      "file": "screens/E65.png",
+      "sha256": "4f2c752847ffcd8ff257400a00306f9450d09b2ea061099e4e71e7e2a940bb32",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:35:30.117664+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "系统返回"
+    },
+    {
+      "id": "E66",
+      "state": "S66",
+      "kind": "screen",
+      "file": "screens/E66.png",
+      "sha256": "c33865d568625e9cdc37403c966d5bd74ccfac631b61aac27b6b9a082a6d7ecf",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:35:32.479574+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "体验中心"
+    },
+    {
+      "id": "E67",
+      "state": "S67",
+      "kind": "screen",
+      "file": "screens/E67.png",
+      "sha256": "135fd4cf19388cc542abea58cb056a104d15ac814418420daf11798ed51dc0b6",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:35:39.880845+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "全部品牌"
+    },
+    {
+      "id": "E68",
+      "state": "S68",
+      "kind": "screen",
+      "file": "screens/E68.png",
+      "sha256": "c33865d568625e9cdc37403c966d5bd74ccfac631b61aac27b6b9a082a6d7ecf",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:35:42.244666+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "系统返回"
+    },
+    {
+      "id": "E69",
+      "state": "S69",
+      "kind": "screen",
+      "file": "screens/E69.png",
+      "sha256": "4f2c752847ffcd8ff257400a00306f9450d09b2ea061099e4e71e7e2a940bb32",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:35:48.758657+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "系统返回"
+    },
+    {
+      "id": "E70",
+      "state": "S70",
+      "kind": "screen",
+      "file": "screens/E70.png",
+      "sha256": "3e991a5f743f364a30a80edfe356b370e0f5124baefde148e67fa6f05bb3d497",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:35:51.620289+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "发现"
+    },
+    {
+      "id": "E71",
+      "state": "S71",
+      "kind": "screen",
+      "file": "screens/E71.png",
+      "sha256": "f7371f5bb87bb3fcc231937d06aa1aa3e2d2ff487c6b56b7289fffd897ebc1c6",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:35:54.262192+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "动态"
+    },
+    {
+      "id": "E72",
+      "state": "S72",
+      "kind": "screen",
+      "file": "screens/E72.png",
+      "sha256": "a162cac7043ec53c45ed732dc1ac4597588c29d340f6d3f3d32284d58bb030da",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:35:57.047926+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "广场"
+    },
+    {
+      "id": "E73",
+      "state": "S73",
+      "kind": "screen",
+      "file": "screens/E73.png",
+      "sha256": "be2c3ce70141fbb05cc7c3849dfb41caf63e40ba5a7ed498bae208291803bfa0",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:36:03.750492+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "购车攻略"
+    },
+    {
+      "id": "E74",
+      "state": "S74",
+      "kind": "screen",
+      "file": "screens/E74.png",
+      "sha256": "50897c2ab933ecc4eac377346e6c1f79d32a2aaba57297d5a92077c9752f9019",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:36:06.530796+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "系统返回"
+    },
+    {
+      "id": "E75",
+      "state": "S75",
+      "kind": "screen",
+      "file": "screens/E75.png",
+      "sha256": "3e991a5f743f364a30a80edfe356b370e0f5124baefde148e67fa6f05bb3d497",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:36:09.357297+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "推荐"
+    },
+    {
+      "id": "E76",
+      "state": "S76",
+      "kind": "screen",
+      "file": "screens/E76.png",
+      "sha256": "ab1c05773b51c74efa90fb0dbdc1cf73da314cfaf61baed8046ba03cea6e20a2",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:37:16.551314+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "快捷区右滑"
+    },
+    {
+      "id": "E77",
+      "state": "S77",
+      "kind": "screen",
+      "file": "screens/E77.png",
+      "sha256": "3c4ffac152ccda7bbe4820384665018395b09ecae55a1d6757c4655db3e1664d",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:37:19.238180+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "官方公告"
+    },
+    {
+      "id": "E78",
+      "state": "S78",
+      "kind": "screen",
+      "file": "screens/E78.png",
+      "sha256": "389802dc455a04630c125533f38361bb68adaaa01b139b72ba68e83f0c156de5",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:37:26.198626+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "积分公告"
+    },
+    {
+      "id": "E79",
+      "state": "S79",
+      "kind": "screen",
+      "file": "screens/E79.png",
+      "sha256": "d1767b605357c1a4354179ed5cb6136a436eadb9f855a749c7237fe9157f6527",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:37:28.795348+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "系统返回"
+    },
+    {
+      "id": "E80",
+      "state": "S80",
+      "kind": "screen",
+      "file": "screens/E80.png",
+      "sha256": "ac6f620b1b35512b53980b810e992f36daf0c10dcf835d07054a4b55ff8189f2",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:37:31.722624+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "系统返回"
+    },
+    {
+      "id": "E81",
+      "state": "S81",
+      "kind": "screen",
+      "file": "screens/E81.png",
+      "sha256": "43dfd05f937d5566c69e95b9207f867f3be2db1e551711e1b06f59b50aa99279",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:37:34.681121+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "热门活动"
+    },
+    {
+      "id": "E82",
+      "state": "S82",
+      "kind": "screen",
+      "file": "screens/E82.png",
+      "sha256": "e6f9b504153476c42774e022856192c60cea3ce25c3ae93a37803f82f4a717a3",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:37:41.570539+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "双12活动"
+    },
+    {
+      "id": "E83",
+      "state": "S83",
+      "kind": "screen",
+      "file": "screens/E83.png",
+      "sha256": "7a677e899c28dd3b2aaa06d2489a8848df7ff6505b483de1343835b79a230347",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:37:44.622812+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "系统返回"
+    },
+    {
+      "id": "E84",
+      "state": "S84",
+      "kind": "screen",
+      "file": "screens/E84.png",
+      "sha256": "ac6f620b1b35512b53980b810e992f36daf0c10dcf835d07054a4b55ff8189f2",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:37:47.451405+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "系统返回"
+    },
+    {
+      "id": "E85",
+      "state": "S85",
+      "kind": "screen",
+      "file": "screens/E85.png",
+      "sha256": "effdbf49b4370600862b8eb4e5bdf0f5f03b5b03d2949e8f621cc867d17c0efb",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:37:49.773401+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "我的"
+    },
+    {
+      "id": "E86",
+      "state": "S86",
+      "kind": "screen",
+      "file": "screens/E86.png",
+      "sha256": "a3bc08ba8b73b3089be260b993302d3da222ac0343b4f74919f49bde9358dbc0",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:37:52.517393+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "车主指南"
+    },
+    {
+      "id": "E87",
+      "state": "S87",
+      "kind": "screen",
+      "file": "screens/E87.png",
+      "sha256": "fa7a4ebe1b52c1654b7309076798f835d7ec0bd045b357a746757227c05e64a8",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:37:58.492046+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "用户手册"
+    },
+    {
+      "id": "E88",
+      "state": "S88",
+      "kind": "screen",
+      "file": "screens/E88.png",
+      "sha256": "effdbf49b4370600862b8eb4e5bdf0f5f03b5b03d2949e8f621cc867d17c0efb",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:38:00.792930+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "系统返回"
+    },
+    {
+      "id": "E89",
+      "state": "S89",
+      "kind": "screen",
+      "file": "screens/E89.png",
+      "sha256": "454b608566ccb7756e1f82faad5961ff9df34e59cb789ce8170186fd24bd4c68",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:38:07.565585+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "车主权益"
+    },
+    {
+      "id": "E90",
+      "state": "S90",
+      "kind": "screen",
+      "file": "screens/E90.png",
+      "sha256": "effdbf49b4370600862b8eb4e5bdf0f5f03b5b03d2949e8f621cc867d17c0efb",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:38:09.891968+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "系统返回"
+    },
+    {
+      "id": "E91",
+      "state": "S91",
+      "kind": "screen",
+      "file": "screens/E91.png",
+      "sha256": "5c981e2ed05b33cadc81b65a31367452a604da9b0a0992d4bdc20c869472d20d",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:38:12.191434+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "车屏互联"
+    },
+    {
+      "id": "E92",
+      "state": "S92",
+      "kind": "screen",
+      "file": "screens/E92.png",
+      "sha256": "effdbf49b4370600862b8eb4e5bdf0f5f03b5b03d2949e8f621cc867d17c0efb",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:38:14.552798+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "系统返回"
+    },
+    {
+      "id": "E93",
+      "state": "S93",
+      "kind": "screen",
+      "file": "screens/E93.png",
+      "sha256": "a77d5820aee21c5ca5a34bc7b90d09ac9e81632f0d58080d1f3ff4218c00e266",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:38:17.375686+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "下滑"
+    },
+    {
+      "id": "E94",
+      "state": "S94",
+      "kind": "screen",
+      "file": "screens/E94.png",
+      "sha256": "9688db20077e720a0eebdee595ee7989f729c393e8e3975978a25a7918062053",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:38:26.851762+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "我的订单"
+    },
+    {
+      "id": "E95",
+      "state": "S95",
+      "kind": "screen",
+      "file": "screens/E95.png",
+      "sha256": "a77d5820aee21c5ca5a34bc7b90d09ac9e81632f0d58080d1f3ff4218c00e266",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:38:29.188703+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "系统返回"
+    },
+    {
+      "id": "E96",
+      "state": "S96",
+      "kind": "screen",
+      "file": "screens/E96.png",
+      "sha256": "1b512e4345a02eacf134d0f1f71ae067361deec73d241ae3d05033d595bff777",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:38:31.393301+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "我的车辆"
+    },
+    {
+      "id": "E97",
+      "state": "S97",
+      "kind": "screen",
+      "file": "screens/E97.png",
+      "sha256": "a77d5820aee21c5ca5a34bc7b90d09ac9e81632f0d58080d1f3ff4218c00e266",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:38:34.929748+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "系统返回"
+    },
+    {
+      "id": "E98",
+      "state": "S98",
+      "kind": "screen",
+      "file": "screens/E98.png",
+      "sha256": "277ca5529ca1e88dcd847cffa193be5e77d504ef8db98a4d01b48dbc43dafbed",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:38:37.315090+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "我的活动"
+    },
+    {
+      "id": "E99",
+      "state": "S99",
+      "kind": "screen",
+      "file": "screens/E99.png",
+      "sha256": "a77d5820aee21c5ca5a34bc7b90d09ac9e81632f0d58080d1f3ff4218c00e266",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:38:44.009137+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "系统返回"
+    },
+    {
+      "id": "E100",
+      "state": "S100",
+      "kind": "screen",
+      "file": "screens/E100.png",
+      "sha256": "973cc0e24af405e9eac71b915f05fbcc36ec7afd1622e479399f8f44008ecdc6",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:38:46.354444+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "我的车辆"
+    },
+    {
+      "id": "E101",
+      "state": "S101",
+      "kind": "screen",
+      "file": "screens/E101.png",
+      "sha256": "973cc0e24af405e9eac71b915f05fbcc36ec7afd1622e479399f8f44008ecdc6",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:38:49.975907+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "等待加载"
+    },
+    {
+      "id": "E102",
+      "state": "S102",
+      "kind": "screen",
+      "file": "screens/E102.png",
+      "sha256": "a77d5820aee21c5ca5a34bc7b90d09ac9e81632f0d58080d1f3ff4218c00e266",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:38:52.318031+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "系统返回"
+    },
+    {
+      "id": "E103",
+      "state": "S103",
+      "kind": "screen",
+      "file": "screens/E103.png",
+      "sha256": "9688db20077e720a0eebdee595ee7989f729c393e8e3975978a25a7918062053",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:38:54.608631+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "我的订单"
+    },
+    {
+      "id": "E104",
+      "state": "S104",
+      "kind": "screen",
+      "file": "screens/E104.png",
+      "sha256": "60780489a7f3f25f1091dd8298631b2598d804c11565a2f6864d96126274823e",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:38:56.930323+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "购车订单"
+    },
+    {
+      "id": "E105",
+      "state": "S105",
+      "kind": "screen",
+      "file": "screens/E105.png",
+      "sha256": "9688db20077e720a0eebdee595ee7989f729c393e8e3975978a25a7918062053",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:39:04.854229+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "系统返回"
+    },
+    {
+      "id": "E106",
+      "state": "S106",
+      "kind": "screen",
+      "file": "screens/E106.png",
+      "sha256": "a77d5820aee21c5ca5a34bc7b90d09ac9e81632f0d58080d1f3ff4218c00e266",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:39:07.213815+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "系统返回"
+    },
+    {
+      "id": "E107",
+      "state": "S107",
+      "kind": "screen",
+      "file": "screens/E107.png",
+      "sha256": "ac6f620b1b35512b53980b810e992f36daf0c10dcf835d07054a4b55ff8189f2",
+      "source": "ADB 真机脱敏",
+      "time": "2026-12-15T00:39:10.145433+08:00",
+      "resolution": "588x1240",
+      "role": "已登录未绑车",
+      "route": "发现"
+    }
+  ],
+  "schema": 1,
+  "app": "鸿蒙智行",
+  "version": "3.0.4.260",
+  "role": "已登录未绑车",
+  "profile": "auto",
+  "scope": [],
+  "reviews": [],
+  "checkpoint": {
+    "phase": "review",
+    "anchor": "E107",
+    "path": [],
+    "next": "复核已登记入口和未覆盖的行业任务"
+  },
+  "package": "app.huawei.motor",
+  "platform": "Android 12",
+  "device": "PAL-AL00",
+  "city": "unknown",
+  "run_id": "HIMA-20261215-r01",
+  "date": "2026-12-15"
+}

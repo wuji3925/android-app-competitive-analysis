@@ -1,0 +1,48 @@
+{
+  "package_id": "HIMA-20261215",
+  "revision": "r01",
+  "status": "部分核验",
+  "app": "鸿蒙智行",
+  "version": "3.0.4.260",
+  "role": "已登录未绑车",
+  "scope": "安卓全景走查",
+  "metrics": {
+    "一级模块": {
+      "n": 5,
+      "total": 5,
+      "percent": 100.0,
+      "target": 100
+    },
+    "页面入口": {
+      "n": 98,
+      "total": 152,
+      "percent": 64.47,
+      "target": 98
+    },
+    "行业核查": {
+      "n": 48,
+      "total": 128,
+      "percent": 37.5,
+      "target": 100
+    },
+    "可执行核心流程": {
+      "n": 23,
+      "total": 23,
+      "percent": 100.0,
+      "target": 100
+    },
+    "可验证状态": {
+      "n": 101,
+      "total": 101,
+      "percent": 100.0,
+      "target": 95
+    },
+    "确认功能截图": {
+      "n": 23,
+      "total": 23,
+      "percent": 100.0,
+      "target": 100
+    }
+  },
+  "evidence": "evidence.csv"
+}
