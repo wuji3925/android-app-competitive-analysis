@@ -1,10 +1,19 @@
 # Android App Analysis Task Prompt Template
 
+For the automotive project, use [its task prompts](../projects/automotive/Sol汽车App竞品分析执行提示词.md) for a single-app study, historical import, offline comparison, or tool implementation. The generic template below starts a device walkthrough.
+
 Copy the template below, replace known placeholders, and send it to an agent that can read this skill. Unknown package/version/device facts may remain `自动查询`; the agent should discover them during preflight. Do not leave unknown placeholders as literal output-directory names.
 
 This template intentionally references the current Skill workflow instead of a fixed number of stages. It uses stable feature IDs and session evidence directories rather than obsolete three-digit-only screenshot names or `*` filename separators.
 
-## Contents
+## 可直接使用的分项任务
+
+- 全景建档：用 $android-app-competitive-analysis 对【App、版本、角色】做安卓全景探索，按七轮复查，交付带证据编号的单品档案和缺口。只做事实采集。
+- 历史导入：只整理【路径】中的【专题】，不连设备。保留原图、来源和未知条件。缺连续证据的路径留空，列出补测条件。
+- 定点补证：基于【包 ID 与修订】复核【案例、角色、终点】，只重开关联分支，输出新修订。
+- 离线比较与决策：只读【固定资料包】，围绕【问题】为【主 App】输出可比矩阵、证据、选择及验证指标。缺口返回单品任务。
+
+## 通用真机研究
 
 - Copyable task prompt
 - Placeholder guide
@@ -77,7 +86,7 @@ This template intentionally references the current Skill workflow instead of a f
 - 以 coverage-ledger.csv 驱动任务，不在只完成重点模块后提前结束。
 - 中断时持久化断点；测试类型为 RESUME 时，先恢复最新明确的未完成会话，不重做已完成项。
 - 所有关键判断区分实测事实、系统证据、推断、待验证和未覆盖。
-- 完成后逐项执行 SKILL.md Final Self-Check，把每项结果附在测试记录.md 末尾。
+- 完成后逐项执行 references/walkthrough.md Final Self-Check，把每项结果附在测试记录.md 末尾。
 - 最终对话只汇报完成范围、关键发现、文件路径、覆盖数字、未覆盖原因和用户待办；文件交付不能只存在于对话中。
 ```
 

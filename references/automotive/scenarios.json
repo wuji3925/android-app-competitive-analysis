@@ -1,0 +1,222 @@
+{
+  "version": 1,
+  "personas": [
+    {
+      "name": "首次安装用户",
+      "priority": "P0",
+      "focus": "隐私权限与引导"
+    },
+    {
+      "name": "未登录游客",
+      "priority": "P0",
+      "focus": "资讯和登录拦截"
+    },
+    {
+      "name": "已登录潜客",
+      "priority": "P0",
+      "focus": "选购与社区"
+    },
+    {
+      "name": "已预约试驾用户",
+      "priority": "P0",
+      "focus": "试驾管理"
+    },
+    {
+      "name": "已完成试驾用户",
+      "priority": "P0",
+      "focus": "报告与评价"
+    },
+    {
+      "name": "已下订用户",
+      "priority": "P0",
+      "focus": "排产交付"
+    },
+    {
+      "name": "单车车主",
+      "priority": "P0",
+      "focus": "车控能源服务OTA"
+    },
+    {
+      "name": "多车车主",
+      "priority": "P1",
+      "focus": "车辆切换"
+    },
+    {
+      "name": "被授权用车用户",
+      "priority": "P1",
+      "focus": "权限边界"
+    },
+    {
+      "name": "历史车主",
+      "priority": "P2",
+      "focus": "历史服务与增换购"
+    }
+  ],
+  "states": {
+    "车辆": [
+      "未绑定",
+      "已绑定",
+      "在线",
+      "离线",
+      "多车"
+    ],
+    "试驾订单": [
+      "无订单",
+      "待试驾",
+      "已完成",
+      "已取消"
+    ],
+    "试驾报告": [
+      "未生成",
+      "生成中",
+      "已生成",
+      "历史报告"
+    ],
+    "购车订单": [
+      "未下订",
+      "待支付",
+      "已下订",
+      "待交付",
+      "已交付"
+    ],
+    "充电": [
+      "未充电",
+      "充电中",
+      "已完成",
+      "异常"
+    ],
+    "服务订单": [
+      "待服务",
+      "服务中",
+      "已完成",
+      "已取消"
+    ],
+    "OTA": [
+      "无更新",
+      "待升级",
+      "升级中",
+      "已完成",
+      "失败"
+    ],
+    "商城订单": [
+      "待支付",
+      "待发货",
+      "待收货",
+      "已完成",
+      "售后"
+    ],
+    "活动报名": [
+      "未报名",
+      "已报名",
+      "名额已满",
+      "已结束"
+    ],
+    "消息": [
+      "无消息",
+      "未读",
+      "已读"
+    ],
+    "公共页面": [
+      "正常",
+      "空状态",
+      "加载中",
+      "加载失败",
+      "权限不足"
+    ]
+  },
+  "journeys": [
+    {
+      "role": "未登录游客",
+      "goal": "了解车型",
+      "path": [
+        "MODEL_LIST",
+        "MODEL_DETAIL",
+        "SPECS",
+        "COMPARE"
+      ],
+      "stop": "同版本参数差异"
+    },
+    {
+      "role": "已登录潜客",
+      "goal": "评估购车预算",
+      "path": [
+        "MODEL_DETAIL",
+        "OPTIONS",
+        "PRICE",
+        "FINANCE"
+      ],
+      "stop": "月供试算结果"
+    },
+    {
+      "role": "已登录潜客",
+      "goal": "准备试驾",
+      "path": [
+        "BOOK_DRIVE",
+        "DRIVE_MODEL",
+        "DRIVE_STORE",
+        "DRIVE_TIME"
+      ],
+      "stop": "预约提交前"
+    },
+    {
+      "role": "已完成试驾用户",
+      "goal": "回访试驾体验",
+      "path": [
+        "DRIVE_ORDER",
+        "TEST_DRIVE_REPORT",
+        "DRIVE_DATA",
+        "REPORT_SHARE"
+      ],
+      "stop": "分享预览，禁止发送"
+    },
+    {
+      "role": "已下订用户",
+      "goal": "核对交付",
+      "path": [
+        "ORDER",
+        "PRODUCTION",
+        "DELIVERY_TRACK"
+      ],
+      "stop": "当前进度"
+    },
+    {
+      "role": "多车车主",
+      "goal": "查看另一辆车",
+      "path": [
+        "SWITCH_CAR",
+        "CAR_STATUS"
+      ],
+      "stop": "核对选中车辆，只读"
+    },
+    {
+      "role": "单车车主",
+      "goal": "规划补能",
+      "path": [
+        "CHARGE_MAP",
+        "CHARGE_DETAIL",
+        "CHARGE_PRICE"
+      ],
+      "stop": "查看服务费和空闲信息"
+    },
+    {
+      "role": "单车车主",
+      "goal": "安排保养",
+      "path": [
+        "MAINTENANCE",
+        "SERVICE_STORE",
+        "SERVICE_BOOK"
+      ],
+      "stop": "预约前核对项目"
+    },
+    {
+      "role": "单车车主",
+      "goal": "核对更新",
+      "path": [
+        "OTA_VERSION",
+        "OTA_NOTES",
+        "OTA_PROGRESS"
+      ],
+      "stop": "现有升级记录"
+    }
+  ]
+}

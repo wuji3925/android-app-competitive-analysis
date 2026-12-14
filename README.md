@@ -4,6 +4,8 @@
 
 项目采用可移植的 `SKILL.md + references/` 结构。`agents/openai.yaml` 只是 Codex 的可选展示适配，不是主流程依赖。
 
+**汽车研究项目入口**　单款 App 洞察、历史材料导入和基于冻结资料包的离线对比，分别按[汽车项目首页](projects/automotive/README.md)选择任务。下文的 A/B/C 是设备与证据取得方式，汽车专题的 A/B 是两种研究任务。
+
 ## 适用场景
 
 适合用于：
@@ -16,6 +18,29 @@
 - 对汽车、电商、内容社区、本地生活、出行、金融、工具效率、企业 SaaS 等不同类型 App 做专项分析。
 
 这套 Skill 的默认能力是通用 App 体验分析；行业专项能力通过 `references/industry-profiles.md` 按需补充。
+
+## 先选本次要交付的结果
+
+| 任务 | 怎么开始 | 何时结束 |
+|---|---|---|
+| 单 App 全景探索、历史导入或补证 | [七轮走查和离线工具](references/discovery.md) | 可核对的事实档案、覆盖分母和缺口，单品可独立交付 |
+| 体验分析或多 App 对比 | [研究方法](references/research-and-synthesis.md) | 按同一任务、身份和业务状态列差异，区分直接可比、有限可比和证据不足 |
+| 为指定主 App 做产品决策 | [任务示例](references/task-prompt-template.md) | 明确选择、代价、优先级与验证指标 |
+
+汽车项目 A 对应单品建档，B 按需要衔接分析和决策。历史导入和固定包比较无需连接手机。下文设备预检和通用走查清单仅用于现场工作。
+
+[汽车候选库](references/automotive/functions.json)按生命周期组织 12 域 128 项。[场景库](references/automotive/scenarios.json)列出 10 种角色、11 类业务对象与 9 条候选旅程。购车、试驾、车控三域的 38 个名称来自可见清单，其余 90 项是补充建议。所有条目、风险和路径都要按目标 App 复核。
+
+在仓库根目录用 Python 3.9+ 试跑。把 RUN 换成私有批次内尚未创建的目录。
+
+```bash
+RUN="$(mktemp -d)/sample"
+python3 -B scripts/discovery.py init "$RUN" --app 示例 --profile auto --only TEST_DRIVE_REPORT
+python3 -B scripts/discovery.py export "$RUN" review-01
+python3 -B -m unittest discover -s tests -v
+```
+
+打开 `$RUN/review-01/index.html` 查看结果。空白任务应显示待探索。填入实测记录后换新目录再导出。工具生成本地 HTML、JSON、SQLite 快照，可选 Excel。现场动作由持有设备权限的执行者完成，脚本不会自动操作手机、判断截图语义、生成 PPTX 或发布材料。
 
 ## 核心原则
 
@@ -65,9 +90,16 @@ adb shell wm size
 ```text
 android-app-competitive-analysis/
   SKILL.md
+  scripts/
+    discovery.py
+    explorer.py
   agents/
     openai.yaml
   references/
+    discovery.md
+    discovery-rules.json
+    automotive/
+    walkthrough.md
     agent-compatibility.md
     evidence-archive.md
     industry-profiles.md
@@ -179,9 +211,11 @@ Skill 会先建立研究简报，明确本次分析要支持的决策、目标�
 
 ## 单次运行完成标准
 
-Skill 默认以“本次发现的功能项全部闭环”为目标：至少完成一轮不再发现新入口的复查，并让每个功能/状态进入“已实测、已达敏感边界、依赖阻断、不适用”之一。账号角色、地域、灰度、付费和外部服务可能使绝对全量体验不可实现，因此报告必须给出覆盖分母和排除项，不能笼统声称覆盖整个 App。
+通用真机走查以“本次发现的功能项全部闭环”为目标：至少完成一轮不再发现新入口的复查，并让每个功能/状态进入“已实测、已达敏感边界、依赖阻断、不适用”之一。账号角色、地域、灰度、付费和外部服务可能使绝对全量体验不可实现，因此报告必须给出覆盖分母和排除项，不能笼统声称覆盖整个 App。
 
 遇到支付、下单、发布、实名、车控、紧急服务或不可逆操作时，智能体会停在最后安全一步，记录未执行的按钮和步骤，取消/返回并确认是否产生草稿或状态变化，恢复到稳定入口后继续体验其他功能。只有用户必须亲自执行的步骤才进入 `用户补充体验清单.md`，其中包含入口路径、智能体返回点、用户应记录的状态、证据要求和回填位置。
+
+全景建档另按七轮流程及两轮独立复查判定，具体见[审计规则](references/discovery.md)。
 
 ## 断点续体验
 
@@ -226,7 +260,3 @@ python3 ~/.codex/skills/.system/skill-creator/scripts/quick_validate.py ~/.codex
 ```
 
 - 本项目后续所有针对该 Skill 的优化，都需要同步提交并推送到 GitHub。
-
-## 汽车 App 研究档案
-
-[进入汽车研究项目](projects/automotive/README.md)，查看单 App 证据批次、购车与试驾报告对比，以及后续资料的归档规则。

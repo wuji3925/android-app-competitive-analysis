@@ -108,6 +108,8 @@ Stop before actions that modify production data, invite users, change billing, o
 
 ## 汽车/车主服务
 
+For a scoped or full discovery run, use [the discovery protocol](discovery.md), [automotive candidates](automotive/functions.json) and [scenario matrix](automotive/scenarios.json). Use the bullets below for supplementary questions only.
+
 Focus on:
 
 - Potential buyer path: model pages, configuration, price, benefits, finance, trade-in, inventory, test drive, store/dealer, advisor, customization.

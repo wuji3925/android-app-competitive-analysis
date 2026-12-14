@@ -1,0 +1,1461 @@
+{
+  "version": 1,
+  "policy": {
+    "L0": "浏览详情和返回，核对可见信息",
+    "L1": "仅试本地可逆切换或预览，记录前后状态",
+    "L2": "只观察安全入口，写入、授权、发送或提交交给人工",
+    "L3": "停在交易、救援或订单变更前，禁止自动提交",
+    "L4": "只读已展示状态，禁止触发车控、授权或解绑"
+  },
+  "screens": [
+    "可见入口",
+    "可安全观察的目标状态",
+    "相关条件差异或拦截"
+  ],
+  "accept": "以实际功能名、条件、路径和原图证明 goal。若仅确认入口，只核验入口案例。",
+  "domains": [
+    {
+      "name": "品牌与产品认知",
+      "entries": [
+        "首页",
+        "发现",
+        "品牌"
+      ],
+      "origin": "补充候选",
+      "items": [
+        {
+          "id": "BRAND",
+          "name": "品牌介绍",
+          "alias": "关于我们",
+          "goal": "识别品牌主张",
+          "role": "未登录游客",
+          "condition": "公开内容",
+          "object": "公共页面",
+          "risk": "L0"
+        },
+        {
+          "id": "NEWS",
+          "name": "品牌资讯",
+          "alias": "新闻",
+          "goal": "查看官方动态",
+          "role": "未登录游客",
+          "condition": "公开内容",
+          "object": "公共页面",
+          "risk": "L0"
+        },
+        {
+          "id": "LAUNCH",
+          "name": "新车发布",
+          "alias": "发布会",
+          "goal": "找到新车发布信息",
+          "role": "未登录游客",
+          "condition": "公开内容",
+          "object": "公共页面",
+          "risk": "L0"
+        },
+        {
+          "id": "TECH",
+          "name": "技术解读",
+          "alias": "技术专区",
+          "goal": "查看技术说明",
+          "role": "未登录游客",
+          "condition": "公开内容",
+          "object": "公共页面",
+          "risk": "L0"
+        },
+        {
+          "id": "STORY",
+          "name": "车主故事",
+          "alias": "用车口碑",
+          "goal": "阅读真实体验栏目",
+          "role": "未登录游客",
+          "condition": "公开内容",
+          "object": "公共页面",
+          "risk": "L0"
+        },
+        {
+          "id": "SHOWROOM",
+          "name": "线上展厅",
+          "alias": "云展厅",
+          "goal": "进入车型展区",
+          "role": "未登录游客",
+          "condition": "公开内容",
+          "object": "公共页面",
+          "risk": "L0"
+        },
+        {
+          "id": "STORES",
+          "name": "门店查询",
+          "alias": "附近门店",
+          "goal": "核对门店服务范围",
+          "role": "未登录游客",
+          "condition": "公开内容",
+          "object": "公共页面",
+          "risk": "L0"
+        },
+        {
+          "id": "CONTACT",
+          "name": "在线咨询",
+          "alias": "联系顾问",
+          "goal": "查看咨询渠道",
+          "role": "未登录游客",
+          "condition": "公开内容",
+          "object": "公共页面",
+          "risk": "L2"
+        }
+      ]
+    },
+    {
+      "name": "选车与购车",
+      "entries": [
+        "购车",
+        "车型",
+        "商城"
+      ],
+      "origin": "可见条目",
+      "items": [
+        {
+          "id": "MODEL_LIST",
+          "name": "车型列表",
+          "alias": "全部车型",
+          "goal": "查看可选车系",
+          "role": "已登录潜客",
+          "condition": "可售车型",
+          "object": "公共页面",
+          "risk": "L0"
+        },
+        {
+          "id": "MODEL_DETAIL",
+          "name": "车型详情",
+          "alias": "车型亮点",
+          "goal": "识别当前车型卖点",
+          "role": "已登录潜客",
+          "condition": "可售车型",
+          "object": "公共页面",
+          "risk": "L0"
+        },
+        {
+          "id": "SPECS",
+          "name": "参数配置",
+          "alias": "配置表",
+          "goal": "核对版本参数",
+          "role": "已登录潜客",
+          "condition": "可售车型",
+          "object": "公共页面",
+          "risk": "L0"
+        },
+        {
+          "id": "COMPARE",
+          "name": "车型对比",
+          "alias": "车型PK",
+          "goal": "获取同维度参数差异",
+          "role": "已登录潜客",
+          "condition": "可售车型",
+          "object": "公共页面",
+          "risk": "L1"
+        },
+        {
+          "id": "VIEW_3D",
+          "name": "3D看车",
+          "alias": "全景看车",
+          "goal": "旋转外观并核对视角",
+          "role": "已登录潜客",
+          "condition": "可售车型",
+          "object": "公共页面",
+          "risk": "L1"
+        },
+        {
+          "id": "COLOR",
+          "name": "颜色选择",
+          "alias": "外观配色",
+          "goal": "预览所选颜色",
+          "role": "已登录潜客",
+          "condition": "可售车型",
+          "object": "公共页面",
+          "risk": "L1"
+        },
+        {
+          "id": "OPTIONS",
+          "name": "选配",
+          "alias": "定制爱车",
+          "goal": "核对配置互斥与加价",
+          "role": "已登录潜客",
+          "condition": "可售车型",
+          "object": "公共页面",
+          "risk": "L1"
+        },
+        {
+          "id": "PRICE",
+          "name": "价格计算",
+          "alias": "购车预算",
+          "goal": "核对总价明细",
+          "role": "已登录潜客",
+          "condition": "可售车型",
+          "object": "公共页面",
+          "risk": "L1"
+        },
+        {
+          "id": "FINANCE",
+          "name": "金融计算器",
+          "alias": "月供试算",
+          "goal": "查看首付与月供变化",
+          "role": "已登录潜客",
+          "condition": "可售车型",
+          "object": "公共页面",
+          "risk": "L1"
+        },
+        {
+          "id": "BENEFITS",
+          "name": "购车权益",
+          "alias": "限时礼遇",
+          "goal": "找到权益有效期",
+          "role": "已登录潜客",
+          "condition": "可售车型",
+          "object": "公共页面",
+          "risk": "L0"
+        },
+        {
+          "id": "DEPOSIT",
+          "name": "意向金",
+          "alias": "小订",
+          "goal": "查看意向金退还规则",
+          "role": "已登录潜客",
+          "condition": "可售车型",
+          "object": "公共页面",
+          "risk": "L3"
+        },
+        {
+          "id": "CONFIRM",
+          "name": "大定",
+          "alias": "锁单",
+          "goal": "核对锁单限制",
+          "role": "已登录潜客",
+          "condition": "可售车型",
+          "object": "公共页面",
+          "risk": "L3"
+        },
+        {
+          "id": "ORDER",
+          "name": "订单管理",
+          "alias": "我的订单",
+          "goal": "核对购车进度",
+          "role": "已下订用户",
+          "condition": "已有购车订单",
+          "object": "购车订单",
+          "risk": "L0"
+        },
+        {
+          "id": "CONTRACT",
+          "name": "购车合同",
+          "alias": "电子合同",
+          "goal": "找到合同查看入口",
+          "role": "已下订用户",
+          "condition": "已有合同",
+          "object": "购车订单",
+          "risk": "L3"
+        }
+      ]
+    },
+    {
+      "name": "试驾体验",
+      "entries": [
+        "购车",
+        "我的试驾",
+        "个人中心",
+        "消息中心"
+      ],
+      "origin": "可见条目",
+      "items": [
+        {
+          "id": "BOOK_DRIVE",
+          "name": "预约试驾",
+          "alias": "立即试驾",
+          "goal": "核对预约字段与提交边界",
+          "role": "已登录潜客",
+          "condition": "开放试驾的车型",
+          "object": "试驾订单",
+          "risk": "L2"
+        },
+        {
+          "id": "DRIVE_STORE",
+          "name": "门店选择",
+          "alias": "试驾中心",
+          "goal": "查看可选门店",
+          "role": "已登录潜客",
+          "condition": "开放试驾的车型",
+          "object": "试驾订单",
+          "risk": "L1"
+        },
+        {
+          "id": "DRIVE_MODEL",
+          "name": "车型选择",
+          "alias": "试驾车辆",
+          "goal": "核对可试驾版本",
+          "role": "已登录潜客",
+          "condition": "开放试驾的车型",
+          "object": "试驾订单",
+          "risk": "L1"
+        },
+        {
+          "id": "DRIVE_TIME",
+          "name": "时间选择",
+          "alias": "预约时段",
+          "goal": "核对可预约时段",
+          "role": "已登录潜客",
+          "condition": "开放试驾的车型",
+          "object": "试驾订单",
+          "risk": "L1"
+        },
+        {
+          "id": "HOME_DRIVE",
+          "name": "上门试驾",
+          "alias": "到家试驾",
+          "goal": "确认服务范围",
+          "role": "已登录潜客",
+          "condition": "开放试驾的车型",
+          "object": "试驾订单",
+          "risk": "L2"
+        },
+        {
+          "id": "DRIVE_ORDER",
+          "name": "试驾订单",
+          "alias": "我的预约",
+          "goal": "定位已有试驾记录",
+          "role": "已预约试驾用户",
+          "condition": "存在试驾订单",
+          "object": "试驾订单",
+          "risk": "L0"
+        },
+        {
+          "id": "RESCHEDULE",
+          "name": "取消改约",
+          "alias": "修改预约",
+          "goal": "查看变更规则",
+          "role": "已预约试驾用户",
+          "condition": "存在有效预约",
+          "object": "试驾订单",
+          "risk": "L3"
+        },
+        {
+          "id": "DRIVE_REVIEW",
+          "name": "试驾评价",
+          "alias": "体验反馈",
+          "goal": "查看评价维度",
+          "role": "已完成试驾用户",
+          "condition": "已完成试驾",
+          "object": "试驾订单",
+          "risk": "L2"
+        },
+        {
+          "id": "TEST_DRIVE_REPORT",
+          "requires_flow": true,
+          "name": "试驾报告",
+          "alias": "体验报告",
+          "goal": "核对与本次车型对应的报告正文",
+          "role": "已完成试驾用户",
+          "condition": "已登录且试驾已完成并满足报告生成条件",
+          "object": "试驾报告",
+          "risk": "L0",
+          "entries": [
+            "购车首页",
+            "我的试驾",
+            "试驾订单详情",
+            "消息中心",
+            "个人中心",
+            "试驾完成通知"
+          ],
+          "states": [
+            "未预约",
+            "已预约未试驾",
+            "试驾已完成",
+            "报告生成中",
+            "报告已生成",
+            "历史报告"
+          ],
+          "inspect": [
+            "车型信息",
+            "试驾时长",
+            "行驶里程",
+            "驾驶表现",
+            "智驾体验",
+            "能耗",
+            "个性化评价",
+            "车型推荐",
+            "购车引导",
+            "分享海报"
+          ],
+          "accept": "实证入口、连续进入路径、报告状态及对应车型正文。无已完成记录时登记前置条件不足。"
+        },
+        {
+          "id": "DRIVE_DATA",
+          "name": "驾驶数据",
+          "alias": "行程数据",
+          "goal": "核对时长及里程",
+          "role": "已完成试驾用户",
+          "condition": "已生成报告",
+          "object": "试驾报告",
+          "risk": "L0"
+        },
+        {
+          "id": "REPORT_SHARE",
+          "name": "报告分享",
+          "alias": "分享海报",
+          "goal": "查看分享内容范围",
+          "role": "已完成试驾用户",
+          "condition": "已生成报告",
+          "object": "试驾报告",
+          "risk": "L2"
+        }
+      ]
+    },
+    {
+      "name": "交付与车主转化",
+      "entries": [
+        "我的订单",
+        "交付中心",
+        "爱车"
+      ],
+      "origin": "补充候选",
+      "items": [
+        {
+          "id": "PRODUCTION",
+          "name": "排产进度",
+          "alias": "生产进度",
+          "goal": "核对生产节点",
+          "role": "已下订用户",
+          "condition": "已下订",
+          "object": "购车订单",
+          "risk": "L0"
+        },
+        {
+          "id": "DELIVERY_TRACK",
+          "name": "物流追踪",
+          "alias": "在途信息",
+          "goal": "查看预计到达信息",
+          "role": "已下订用户",
+          "condition": "已下订",
+          "object": "购车订单",
+          "risk": "L0"
+        },
+        {
+          "id": "DELIVERY_SITE",
+          "name": "交付中心",
+          "alias": "提车门店",
+          "goal": "核对交付地点",
+          "role": "已下订用户",
+          "condition": "已下订",
+          "object": "购车订单",
+          "risk": "L0"
+        },
+        {
+          "id": "DELIVERY_TIME",
+          "name": "提车预约",
+          "alias": "交付时间",
+          "goal": "查询可选日期",
+          "role": "已下订用户",
+          "condition": "已下订",
+          "object": "购车订单",
+          "risk": "L2"
+        },
+        {
+          "id": "DELIVERY_DOCS",
+          "name": "提车资料",
+          "alias": "交付清单",
+          "goal": "核对所需材料",
+          "role": "已下订用户",
+          "condition": "已下订",
+          "object": "购车订单",
+          "risk": "L0"
+        },
+        {
+          "id": "BALANCE",
+          "name": "尾款支付",
+          "alias": "结清尾款",
+          "goal": "查看支付条件",
+          "role": "已下订用户",
+          "condition": "已下订",
+          "object": "购车订单",
+          "risk": "L3"
+        },
+        {
+          "id": "INSURANCE",
+          "name": "保险服务",
+          "alias": "车险",
+          "goal": "查看保障选项",
+          "role": "已下订用户",
+          "condition": "已下订",
+          "object": "购车订单",
+          "risk": "L3"
+        },
+        {
+          "id": "INSPECTION",
+          "name": "验车交接",
+          "alias": "交车确认",
+          "goal": "核对检查项目",
+          "role": "已下订用户",
+          "condition": "已下订",
+          "object": "购车订单",
+          "risk": "L3"
+        },
+        {
+          "id": "OWNER_VERIFY",
+          "name": "车主认证",
+          "alias": "绑定车辆",
+          "goal": "确认认证要求",
+          "role": "已下订用户",
+          "condition": "已下订",
+          "object": "购车订单",
+          "risk": "L4"
+        }
+      ]
+    },
+    {
+      "name": "车辆管理与车控",
+      "entries": [
+        "爱车",
+        "车控",
+        "车辆设置"
+      ],
+      "origin": "可见条目",
+      "items": [
+        {
+          "id": "CAR_STATUS",
+          "name": "车辆状态",
+          "alias": "车况",
+          "goal": "核对车辆在线状态",
+          "role": "单车车主",
+          "condition": "已绑定目标车辆且有相应权限",
+          "object": "车辆",
+          "risk": "L0"
+        },
+        {
+          "id": "SWITCH_CAR",
+          "name": "车辆切换",
+          "alias": "我的车辆",
+          "goal": "查看目标车辆独立信息",
+          "role": "多车车主",
+          "condition": "已绑定多辆车",
+          "object": "车辆",
+          "risk": "L1"
+        },
+        {
+          "id": "AUTHORIZE",
+          "name": "授权用车",
+          "alias": "车辆共享",
+          "goal": "核对授权范围",
+          "role": "单车车主",
+          "condition": "已绑定目标车辆且有相应权限",
+          "object": "车辆",
+          "risk": "L4"
+        },
+        {
+          "id": "KEY",
+          "name": "数字钥匙",
+          "alias": "蓝牙钥匙",
+          "goal": "核对钥匙开通条件",
+          "role": "单车车主",
+          "condition": "已绑定目标车辆且有相应权限",
+          "object": "车辆",
+          "risk": "L4"
+        },
+        {
+          "id": "LOCK",
+          "name": "远程车锁",
+          "alias": "门锁",
+          "goal": "识别锁车状态",
+          "role": "单车车主",
+          "condition": "已绑定目标车辆且有相应权限",
+          "object": "车辆",
+          "risk": "L4"
+        },
+        {
+          "id": "WINDOW",
+          "name": "车窗",
+          "alias": "通风",
+          "goal": "查看车窗控制范围",
+          "role": "单车车主",
+          "condition": "已绑定目标车辆且有相应权限",
+          "object": "车辆",
+          "risk": "L4"
+        },
+        {
+          "id": "AC",
+          "name": "空调",
+          "alias": "温控",
+          "goal": "查看温度设定入口",
+          "role": "单车车主",
+          "condition": "已绑定目标车辆且有相应权限",
+          "object": "车辆",
+          "risk": "L4"
+        },
+        {
+          "id": "SEAT",
+          "name": "座椅",
+          "alias": "座椅加热",
+          "goal": "查看可调座位",
+          "role": "单车车主",
+          "condition": "已绑定目标车辆且有相应权限",
+          "object": "车辆",
+          "risk": "L4"
+        },
+        {
+          "id": "TRUNK",
+          "name": "后备厢",
+          "alias": "尾门",
+          "goal": "查看开启条件",
+          "role": "单车车主",
+          "condition": "已绑定目标车辆且有相应权限",
+          "object": "车辆",
+          "risk": "L4"
+        },
+        {
+          "id": "FIND",
+          "name": "寻车",
+          "alias": "鸣笛闪灯",
+          "goal": "识别寻车方式",
+          "role": "单车车主",
+          "condition": "已绑定目标车辆且有相应权限",
+          "object": "车辆",
+          "risk": "L4"
+        },
+        {
+          "id": "LOCATION",
+          "name": "车辆定位",
+          "alias": "停车位置",
+          "goal": "确认定位更新时间",
+          "role": "单车车主",
+          "condition": "已绑定目标车辆且有相应权限",
+          "object": "车辆",
+          "risk": "L0"
+        },
+        {
+          "id": "TIRE",
+          "name": "胎压",
+          "alias": "轮胎状态",
+          "goal": "核对轮胎告警信息",
+          "role": "单车车主",
+          "condition": "已绑定目标车辆且有相应权限",
+          "object": "车辆",
+          "risk": "L0"
+        },
+        {
+          "id": "SENTRY",
+          "name": "哨兵模式",
+          "alias": "停车守卫",
+          "goal": "查看监控状态",
+          "role": "单车车主",
+          "condition": "已绑定目标车辆且有相应权限",
+          "object": "车辆",
+          "risk": "L4"
+        }
+      ]
+    },
+    {
+      "name": "能源与补能",
+      "entries": [
+        "充电",
+        "能源",
+        "地图"
+      ],
+      "origin": "补充候选",
+      "items": [
+        {
+          "id": "RANGE",
+          "name": "续航电量",
+          "alias": "剩余里程",
+          "goal": "核对续航口径",
+          "role": "单车车主",
+          "condition": "有适用车型或站点",
+          "object": "充电",
+          "risk": "L0"
+        },
+        {
+          "id": "CHARGE_MAP",
+          "name": "充电地图",
+          "alias": "找电",
+          "goal": "查找附近站点",
+          "role": "单车车主",
+          "condition": "有适用车型或站点",
+          "object": "充电",
+          "risk": "L0"
+        },
+        {
+          "id": "CHARGE_FILTER",
+          "name": "站点筛选",
+          "alias": "快充筛选",
+          "goal": "核对筛选条件",
+          "role": "单车车主",
+          "condition": "有适用车型或站点",
+          "object": "充电",
+          "risk": "L1"
+        },
+        {
+          "id": "CHARGE_DETAIL",
+          "name": "站点详情",
+          "alias": "空闲车位",
+          "goal": "核对可用充电桩",
+          "role": "单车车主",
+          "condition": "有适用车型或站点",
+          "object": "充电",
+          "risk": "L0"
+        },
+        {
+          "id": "CHARGE_PRICE",
+          "name": "充电费用",
+          "alias": "分时电价",
+          "goal": "区分电费与服务费",
+          "role": "单车车主",
+          "condition": "有适用车型或站点",
+          "object": "充电",
+          "risk": "L0"
+        },
+        {
+          "id": "SCAN_CHARGE",
+          "name": "扫码充电",
+          "alias": "扫一扫",
+          "goal": "查看启动条件",
+          "role": "单车车主",
+          "condition": "有适用车型或站点",
+          "object": "充电",
+          "risk": "L3"
+        },
+        {
+          "id": "CHARGE_LIVE",
+          "name": "充电进度",
+          "alias": "实时功率",
+          "goal": "查看现有会话进度",
+          "role": "单车车主",
+          "condition": "已在充电",
+          "object": "充电",
+          "risk": "L0"
+        },
+        {
+          "id": "CHARGE_PLAN",
+          "name": "定时充电",
+          "alias": "预约充电",
+          "goal": "查看计划规则",
+          "role": "单车车主",
+          "condition": "有适用车型或站点",
+          "object": "充电",
+          "risk": "L4"
+        },
+        {
+          "id": "CHARGE_BILL",
+          "name": "充电账单",
+          "alias": "充电记录",
+          "goal": "核对历史费用",
+          "role": "单车车主",
+          "condition": "已有充电记录",
+          "object": "充电",
+          "risk": "L0"
+        },
+        {
+          "id": "HOME_CHARGER",
+          "name": "家充桩",
+          "alias": "私桩",
+          "goal": "查看设备绑定要求",
+          "role": "单车车主",
+          "condition": "有适用车型或站点",
+          "object": "充电",
+          "risk": "L4"
+        },
+        {
+          "id": "SWAP",
+          "name": "换电服务",
+          "alias": "换电站",
+          "goal": "查看换电排队信息",
+          "role": "单车车主",
+          "condition": "有适用车型或站点",
+          "object": "充电",
+          "risk": "L2"
+        }
+      ]
+    },
+    {
+      "name": "出行与驾驶",
+      "entries": [
+        "出行",
+        "地图",
+        "爱车"
+      ],
+      "origin": "补充候选",
+      "items": [
+        {
+          "id": "ROUTE",
+          "name": "路线规划",
+          "alias": "导航",
+          "goal": "预览路线",
+          "role": "单车车主",
+          "condition": "具备车联服务",
+          "object": "车辆",
+          "risk": "L1"
+        },
+        {
+          "id": "SEND_ROUTE",
+          "name": "地址发送到车",
+          "alias": "发送到车机",
+          "goal": "识别接收车辆",
+          "role": "单车车主",
+          "condition": "具备车联服务",
+          "object": "车辆",
+          "risk": "L4"
+        },
+        {
+          "id": "TRIP",
+          "name": "行程记录",
+          "alias": "驾驶轨迹",
+          "goal": "查看历史路程",
+          "role": "单车车主",
+          "condition": "具备车联服务",
+          "object": "车辆",
+          "risk": "L0"
+        },
+        {
+          "id": "STATS",
+          "name": "驾驶统计",
+          "alias": "驾驶周报",
+          "goal": "核对统计周期",
+          "role": "单车车主",
+          "condition": "具备车联服务",
+          "object": "车辆",
+          "risk": "L0"
+        },
+        {
+          "id": "CONSUMPTION",
+          "name": "能耗分析",
+          "alias": "电耗",
+          "goal": "查看能耗趋势",
+          "role": "单车车主",
+          "condition": "具备车联服务",
+          "object": "车辆",
+          "risk": "L0"
+        },
+        {
+          "id": "PARK",
+          "name": "停车服务",
+          "alias": "找车位",
+          "goal": "查询停车条件",
+          "role": "单车车主",
+          "condition": "具备车联服务",
+          "object": "车辆",
+          "risk": "L0"
+        },
+        {
+          "id": "TRAVEL",
+          "name": "自驾路线",
+          "alias": "路书",
+          "goal": "浏览路线节点",
+          "role": "单车车主",
+          "condition": "具备车联服务",
+          "object": "车辆",
+          "risk": "L0"
+        },
+        {
+          "id": "DASH",
+          "name": "行车记录仪",
+          "alias": "车载影像",
+          "goal": "核对查看权限",
+          "role": "单车车主",
+          "condition": "具备车联服务",
+          "object": "车辆",
+          "risk": "L4"
+        }
+      ]
+    },
+    {
+      "name": "售后与维修",
+      "entries": [
+        "服务",
+        "售后",
+        "我的订单"
+      ],
+      "origin": "补充候选",
+      "items": [
+        {
+          "id": "MAINTENANCE",
+          "name": "保养计划",
+          "alias": "保养手册",
+          "goal": "核对保养周期",
+          "role": "单车车主",
+          "condition": "适用车型及服务区域",
+          "object": "服务订单",
+          "risk": "L0"
+        },
+        {
+          "id": "SERVICE_STORE",
+          "name": "服务网点",
+          "alias": "维修中心",
+          "goal": "核对服务项目",
+          "role": "单车车主",
+          "condition": "适用车型及服务区域",
+          "object": "服务订单",
+          "risk": "L0"
+        },
+        {
+          "id": "SERVICE_BOOK",
+          "name": "维保预约",
+          "alias": "预约服务",
+          "goal": "预览预约项目",
+          "role": "单车车主",
+          "condition": "适用车型及服务区域",
+          "object": "服务订单",
+          "risk": "L2"
+        },
+        {
+          "id": "REPAIR",
+          "name": "故障报修",
+          "alias": "维修申请",
+          "goal": "确认报修材料",
+          "role": "单车车主",
+          "condition": "适用车型及服务区域",
+          "object": "服务订单",
+          "risk": "L2"
+        },
+        {
+          "id": "PICKUP",
+          "name": "取送车",
+          "alias": "上门取车",
+          "goal": "查看服务半径",
+          "role": "单车车主",
+          "condition": "适用车型及服务区域",
+          "object": "服务订单",
+          "risk": "L2"
+        },
+        {
+          "id": "SERVICE_TRACK",
+          "name": "维修进度",
+          "alias": "服务工单",
+          "goal": "查看已有工单节点",
+          "role": "单车车主",
+          "condition": "已有服务工单",
+          "object": "服务订单",
+          "risk": "L0"
+        },
+        {
+          "id": "SERVICE_HISTORY",
+          "name": "维保记录",
+          "alias": "历史工单",
+          "goal": "找到服务历史",
+          "role": "历史车主",
+          "condition": "保留历史服务权限",
+          "object": "服务订单",
+          "risk": "L0"
+        },
+        {
+          "id": "RESCUE",
+          "name": "道路救援",
+          "alias": "紧急救援",
+          "goal": "识别救援入口",
+          "role": "单车车主",
+          "condition": "适用车型及服务区域",
+          "object": "服务订单",
+          "risk": "L3"
+        },
+        {
+          "id": "WARRANTY",
+          "name": "质保政策",
+          "alias": "保修",
+          "goal": "查看保修范围",
+          "role": "单车车主",
+          "condition": "适用车型及服务区域",
+          "object": "服务订单",
+          "risk": "L0"
+        },
+        {
+          "id": "PARTS",
+          "name": "配件查询",
+          "alias": "零件价格",
+          "goal": "核对配件适用车型",
+          "role": "单车车主",
+          "condition": "适用车型及服务区域",
+          "object": "服务订单",
+          "risk": "L0"
+        }
+      ]
+    },
+    {
+      "name": "车辆软件与智能化",
+      "entries": [
+        "爱车",
+        "系统升级",
+        "智能驾驶"
+      ],
+      "origin": "补充候选",
+      "items": [
+        {
+          "id": "OTA_VERSION",
+          "name": "软件版本",
+          "alias": "系统信息",
+          "goal": "核对当前版本",
+          "role": "单车车主",
+          "condition": "已绑定支持对应能力的车辆",
+          "object": "OTA",
+          "risk": "L0"
+        },
+        {
+          "id": "OTA_NOTES",
+          "name": "更新说明",
+          "alias": "版本亮点",
+          "goal": "查看变更清单",
+          "role": "单车车主",
+          "condition": "已绑定支持对应能力的车辆",
+          "object": "OTA",
+          "risk": "L0"
+        },
+        {
+          "id": "OTA_PLAN",
+          "name": "升级预约",
+          "alias": "定时升级",
+          "goal": "查看升级限制",
+          "role": "单车车主",
+          "condition": "已绑定支持对应能力的车辆",
+          "object": "OTA",
+          "risk": "L4"
+        },
+        {
+          "id": "OTA_PROGRESS",
+          "name": "升级进度",
+          "alias": "更新状态",
+          "goal": "查看现有升级状态",
+          "role": "单车车主",
+          "condition": "已绑定支持对应能力的车辆",
+          "object": "OTA",
+          "risk": "L0"
+        },
+        {
+          "id": "OTA_HISTORY",
+          "name": "升级历史",
+          "alias": "版本记录",
+          "goal": "核对过往版本",
+          "role": "单车车主",
+          "condition": "已绑定支持对应能力的车辆",
+          "object": "OTA",
+          "risk": "L0"
+        },
+        {
+          "id": "ADAS",
+          "name": "智驾功能",
+          "alias": "智驾助手",
+          "goal": "查看适用条件",
+          "role": "单车车主",
+          "condition": "已绑定支持对应能力的车辆",
+          "object": "OTA",
+          "risk": "L0"
+        },
+        {
+          "id": "TRAINING",
+          "name": "安全学习",
+          "alias": "智驾课堂",
+          "goal": "核对学习要求",
+          "role": "单车车主",
+          "condition": "已绑定支持对应能力的车辆",
+          "object": "OTA",
+          "risk": "L0"
+        },
+        {
+          "id": "SUBSCRIBE",
+          "name": "软件订阅",
+          "alias": "功能开通",
+          "goal": "核对使用期限",
+          "role": "单车车主",
+          "condition": "已绑定支持对应能力的车辆",
+          "object": "OTA",
+          "risk": "L3"
+        }
+      ]
+    },
+    {
+      "name": "社区与用户运营",
+      "entries": [
+        "社区",
+        "发现",
+        "互动"
+      ],
+      "origin": "补充候选",
+      "items": [
+        {
+          "id": "FEED",
+          "name": "推荐信息流",
+          "alias": "精选",
+          "goal": "识别内容类型",
+          "role": "已登录潜客",
+          "condition": "可访问社区",
+          "object": "公共页面",
+          "risk": "L0"
+        },
+        {
+          "id": "TOPIC",
+          "name": "话题",
+          "alias": "广场",
+          "goal": "查看话题聚合",
+          "role": "已登录潜客",
+          "condition": "可访问社区",
+          "object": "公共页面",
+          "risk": "L0"
+        },
+        {
+          "id": "CLUB",
+          "name": "车友圈",
+          "alias": "俱乐部",
+          "goal": "查看加入条件",
+          "role": "已登录潜客",
+          "condition": "可访问社区",
+          "object": "公共页面",
+          "risk": "L2"
+        },
+        {
+          "id": "POST",
+          "name": "帖子详情",
+          "alias": "动态",
+          "goal": "查看图文正文",
+          "role": "已登录潜客",
+          "condition": "可访问社区",
+          "object": "公共页面",
+          "risk": "L0"
+        },
+        {
+          "id": "VIDEO",
+          "name": "视频",
+          "alias": "直播",
+          "goal": "查看播放控件",
+          "role": "已登录潜客",
+          "condition": "可访问社区",
+          "object": "公共页面",
+          "risk": "L0"
+        },
+        {
+          "id": "CREATE",
+          "name": "内容发布",
+          "alias": "发帖",
+          "goal": "核对创作工具",
+          "role": "已登录潜客",
+          "condition": "可访问社区",
+          "object": "公共页面",
+          "risk": "L2"
+        },
+        {
+          "id": "COMMENT",
+          "name": "评论",
+          "alias": "回复",
+          "goal": "查看回复层级",
+          "role": "已登录潜客",
+          "condition": "可访问社区",
+          "object": "公共页面",
+          "risk": "L2"
+        },
+        {
+          "id": "LIKE",
+          "name": "点赞",
+          "alias": "喜欢",
+          "goal": "识别互动反馈入口",
+          "role": "已登录潜客",
+          "condition": "可访问社区",
+          "object": "公共页面",
+          "risk": "L2"
+        },
+        {
+          "id": "SAVE",
+          "name": "收藏",
+          "alias": "稍后看",
+          "goal": "查找收藏列表",
+          "role": "已登录潜客",
+          "condition": "可访问社区",
+          "object": "公共页面",
+          "risk": "L2"
+        },
+        {
+          "id": "FOLLOW",
+          "name": "关注",
+          "alias": "订阅作者",
+          "goal": "查看关注关系",
+          "role": "已登录潜客",
+          "condition": "可访问社区",
+          "object": "公共页面",
+          "risk": "L2"
+        },
+        {
+          "id": "EVENT",
+          "name": "活动列表",
+          "alias": "同城活动",
+          "goal": "核对活动日期",
+          "role": "已登录潜客",
+          "condition": "已有活动",
+          "object": "活动报名",
+          "risk": "L0"
+        },
+        {
+          "id": "JOIN_EVENT",
+          "name": "活动报名",
+          "alias": "立即参与",
+          "goal": "查看参与条件",
+          "role": "已登录潜客",
+          "condition": "开放报名",
+          "object": "活动报名",
+          "risk": "L2"
+        },
+        {
+          "id": "MY_EVENT",
+          "name": "我的活动",
+          "alias": "报名记录",
+          "goal": "核对报名状态",
+          "role": "已登录潜客",
+          "condition": "已有报名记录",
+          "object": "活动报名",
+          "risk": "L0"
+        }
+      ]
+    },
+    {
+      "name": "商城与会员权益",
+      "entries": [
+        "商城",
+        "会员",
+        "我的"
+      ],
+      "origin": "补充候选",
+      "items": [
+        {
+          "id": "CATALOG",
+          "name": "商品分类",
+          "alias": "全部商品",
+          "goal": "按品类找商品",
+          "role": "已登录潜客",
+          "condition": "可访问权益中心",
+          "object": "公共页面",
+          "risk": "L0"
+        },
+        {
+          "id": "PRODUCT",
+          "name": "商品详情",
+          "alias": "好物",
+          "goal": "核对规格",
+          "role": "已登录潜客",
+          "condition": "可访问权益中心",
+          "object": "公共页面",
+          "risk": "L0"
+        },
+        {
+          "id": "CART",
+          "name": "购物车",
+          "alias": "购物袋",
+          "goal": "查看已有商品",
+          "role": "已登录潜客",
+          "condition": "可访问权益中心",
+          "object": "公共页面",
+          "risk": "L2"
+        },
+        {
+          "id": "CHECKOUT",
+          "name": "结算",
+          "alias": "确认订单",
+          "goal": "查看结算信息",
+          "role": "已登录潜客",
+          "condition": "可访问权益中心",
+          "object": "公共页面",
+          "risk": "L3"
+        },
+        {
+          "id": "SHOP_ORDER",
+          "name": "商城订单",
+          "alias": "我的购物",
+          "goal": "查看订单进度",
+          "role": "已登录潜客",
+          "condition": "已有订单",
+          "object": "商城订单",
+          "risk": "L0"
+        },
+        {
+          "id": "SHIPMENT",
+          "name": "物流信息",
+          "alias": "查看物流",
+          "goal": "查看配送进度",
+          "role": "已登录潜客",
+          "condition": "已发货",
+          "object": "商城订单",
+          "risk": "L0"
+        },
+        {
+          "id": "REFUND",
+          "name": "退换售后",
+          "alias": "申请退款",
+          "goal": "核对售后条件",
+          "role": "已登录潜客",
+          "condition": "存在可售后订单",
+          "object": "商城订单",
+          "risk": "L3"
+        },
+        {
+          "id": "MEMBER",
+          "name": "会员等级",
+          "alias": "成长值",
+          "goal": "核对升级规则",
+          "role": "已登录潜客",
+          "condition": "可访问权益中心",
+          "object": "公共页面",
+          "risk": "L0"
+        },
+        {
+          "id": "POINTS",
+          "name": "积分账户",
+          "alias": "积分明细",
+          "goal": "查看积分有效期",
+          "role": "已登录潜客",
+          "condition": "可访问权益中心",
+          "object": "公共页面",
+          "risk": "L0"
+        },
+        {
+          "id": "REDEEM",
+          "name": "积分兑换",
+          "alias": "积分商城",
+          "goal": "查看兑换要求",
+          "role": "已登录潜客",
+          "condition": "可访问权益中心",
+          "object": "公共页面",
+          "risk": "L3"
+        },
+        {
+          "id": "COUPON",
+          "name": "优惠券",
+          "alias": "卡券包",
+          "goal": "核对可用范围",
+          "role": "已登录潜客",
+          "condition": "可访问权益中心",
+          "object": "公共页面",
+          "risk": "L0"
+        },
+        {
+          "id": "CHECKIN",
+          "name": "每日签到",
+          "alias": "签到领奖",
+          "goal": "查看连续签到规则",
+          "role": "已登录潜客",
+          "condition": "可访问权益中心",
+          "object": "公共页面",
+          "risk": "L2"
+        }
+      ]
+    },
+    {
+      "name": "个人中心与公共能力",
+      "entries": [
+        "我的",
+        "设置",
+        "首页"
+      ],
+      "origin": "补充候选",
+      "items": [
+        {
+          "id": "ONBOARD",
+          "name": "首次引导",
+          "alias": "新手指南",
+          "goal": "查看首次启动选项",
+          "role": "首次安装用户",
+          "condition": "首次启动",
+          "object": "公共页面",
+          "risk": "L2"
+        },
+        {
+          "id": "LOGIN",
+          "name": "注册登录",
+          "alias": "手机登录",
+          "goal": "查看可用登录方式",
+          "role": "未登录游客",
+          "condition": "未登录",
+          "object": "公共页面",
+          "risk": "L2"
+        },
+        {
+          "id": "PROFILE",
+          "name": "个人资料",
+          "alias": "编辑资料",
+          "goal": "查看字段范围",
+          "role": "已登录潜客",
+          "condition": "当前身份可见",
+          "object": "公共页面",
+          "risk": "L2"
+        },
+        {
+          "id": "ACCOUNT",
+          "name": "账号安全",
+          "alias": "账号管理",
+          "goal": "查看安全设置项",
+          "role": "已登录潜客",
+          "condition": "当前身份可见",
+          "object": "公共页面",
+          "risk": "L2"
+        },
+        {
+          "id": "PRIVACY",
+          "name": "隐私管理",
+          "alias": "授权管理",
+          "goal": "核对授权用途",
+          "role": "已登录潜客",
+          "condition": "当前身份可见",
+          "object": "公共页面",
+          "risk": "L2"
+        },
+        {
+          "id": "SEARCH",
+          "name": "全局搜索",
+          "alias": "搜一搜",
+          "goal": "查看分类结果",
+          "role": "已登录潜客",
+          "condition": "当前身份可见",
+          "object": "公共页面",
+          "risk": "L1"
+        },
+        {
+          "id": "MESSAGE",
+          "name": "消息中心",
+          "alias": "通知",
+          "goal": "区分业务通知类型",
+          "role": "已登录潜客",
+          "condition": "已登录",
+          "object": "消息",
+          "risk": "L2"
+        },
+        {
+          "id": "SUPPORT",
+          "name": "帮助中心",
+          "alias": "常见问题",
+          "goal": "查询业务规则",
+          "role": "已登录潜客",
+          "condition": "当前身份可见",
+          "object": "公共页面",
+          "risk": "L0"
+        },
+        {
+          "id": "SETTINGS",
+          "name": "通用设置",
+          "alias": "偏好",
+          "goal": "查看设置项",
+          "role": "已登录潜客",
+          "condition": "当前身份可见",
+          "object": "公共页面",
+          "risk": "L0"
+        },
+        {
+          "id": "ABOUT",
+          "name": "关于应用",
+          "alias": "关于我们",
+          "goal": "核对客户端版本",
+          "role": "已登录潜客",
+          "condition": "当前身份可见",
+          "object": "公共页面",
+          "risk": "L0"
+        },
+        {
+          "id": "FEEDBACK",
+          "name": "意见反馈",
+          "alias": "问题反馈",
+          "goal": "查看反馈入口",
+          "role": "已登录潜客",
+          "condition": "当前身份可见",
+          "object": "公共页面",
+          "risk": "L2"
+        }
+      ]
+    }
+  ]
+}
