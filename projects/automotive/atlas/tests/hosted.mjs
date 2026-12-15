@@ -1,0 +1,158 @@
+import { frameIndex } from "../src/frames.js";
+import { chromium } from "playwright";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+const url = new URL("./", process.argv[2]).href;
+const browser = await chromium.launch(
+  process.env.ATLAS_PROXY ? { proxy: { server: process.env.ATLAS_PROXY } } : {},
+);
+try {
+  const page = await browser.newPage({
+    viewport: { width: 1440, height: 880 },
+    permissions: ["clipboard-write", "clipboard-read"],
+  });
+  page.setDefaultTimeout(9000);
+  const errors = [];
+  page.on("pageerror", (err) => errors.push(err.message));
+  const response = await page.goto(url, {
+    waitUntil: "domcontentloaded",
+    timeout: 35000,
+  });
+  assert.equal(response.status(), 200);
+  const $ = (s) => page.locator(s);
+  const quick = page.getByLabel("重点路径");
+  await $(".mindTile.tab").nth(4).waitFor();
+  const data = await $("#data").textContent();
+  const local = readFileSync("output/可转发·去敏工作台.html", "utf8")
+    .split('id="data">')[1]
+    .split("</script>")[0];
+  const { online, media, ...core } = JSON.parse(data);
+  assert(online);
+  assert.deepEqual({ ...core, media: {} }, JSON.parse(local));
+  const lookup = frameIndex(core.data);
+  let seen = 0,
+    missing = 0;
+  for (const r of Object.values(core.routes)) {
+    for (const n of r.items) {
+      const { frames } = lookup(n);
+      if (!n.stateId) {
+        assert.equal(n.status, "待补");
+        missing++;
+        continue;
+      }
+      assert.equal(frames[0].state, n.stateId);
+      for (const f of frames)
+        assert.match(media[f.id][0], /^p\/[a-f0-9]{32}\.webp$/);
+      seen++;
+    }
+  }
+  assert.equal(seen, 350);
+  assert.equal(missing, 4);
+  assert.equal(Object.values(media).filter((x) => x[2]).length, 11);
+  const verify = async (state) => {
+    const id = core.data.evidence.find((e) => e.state === state).id;
+    const img = $(".screenDeck img");
+    await img.waitFor();
+    assert.equal(await img.getAttribute("src"), media[id][0]);
+    await img.evaluate((el) => el.decode());
+    assert(
+      await img.evaluate((el) => {
+        const box = el.getBoundingClientRect();
+        return (
+          el.naturalWidth >= 530 && box.top >= 0 && box.bottom <= innerHeight
+        );
+      }),
+    );
+  };
+  assert.equal(await $(".mindTile.tab").count(), 5);
+  const capture = async (name) => {
+    if (process.env.QA_DIR) {
+      await page.waitForTimeout(400);
+      await page.screenshot({ path: process.env.QA_DIR + "/" + name + ".png" });
+    }
+  };
+  await capture("home");
+  await $('[data-node="r06-170"]').first().click();
+  await verify("S1544");
+  await $('[data-node="r06-202"]').first().click();
+  await verify("S1547");
+  const choose = async (id) => {
+    await quick.selectOption(id);
+    await page.waitForURL((u) => u.hash.includes("entry=" + id));
+  };
+  await choose("r06-145");
+  await verify("S1841");
+  await page.getByLabel("下一幅画面").click();
+  await verify("S1794");
+  assert.match(await $(".pairIA").innerText(), /S1794[^]*S1841/);
+  assert.equal(await $(".trace").count(), 0);
+  await choose("r06-103");
+  assert.match(await $(".pairIA").innerText(), /S1897[^]*S1900/);
+  await choose("r06-205");
+  await verify("S1559");
+  await $(".screenOpen").click();
+  await $(".lens img").evaluate((i) => i.decode());
+  await page.getByLabel("下一张截图").click();
+  await $(".lens img").evaluate((i) => i.decode());
+  await page.keyboard.press("ArrowLeft");
+  assert.match(await $(".lensNav").innerText(), /S1559/);
+  await page.keyboard.press("Escape");
+  assert.match(
+    await $(".infoIA").innerText(),
+    /未录到返回[^]*点击分享试驾报告[^]*等待半屏海报预览/,
+  );
+  await capture("report");
+  const menu = () => $(".export>button").click();
+  await menu();
+  await page.getByText("复制当前路径链接（含截图）", { exact: true }).click();
+  assert.equal(
+    await page.evaluate(() => navigator.clipboard.readText()),
+    page.url(),
+  );
+  await menu();
+  const [download] = await Promise.all([
+    page.waitForEvent("download", { timeout: 20000 }),
+    $(".offline").click(),
+  ]);
+  assert(
+    readFileSync(await download.path()).equals(
+      readFileSync("output/鸿蒙智行·去敏分享包.zip"),
+    ),
+  );
+  await page.getByRole("button", { name: "未绑车", exact: true }).click();
+  await choose("r03-66");
+  await verify("S24");
+  assert.match(await $(".infoIA").innerText(), /T24[^]*T25/);
+  await choose("r03-145");
+  await verify("S62");
+  assert.match(await $(".infoIA").innerText(), /T62[^]*T63/);
+  await page.setViewportSize({ width: 390, height: 830 });
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await $(".mobileInfo").waitFor();
+  assert((await page.url()).includes("entry=r03-145"));
+  await verify("S62");
+  await capture("mobile");
+  await $(".screenOpen").click();
+  await $(".lens img").evaluate((i) => i.decode());
+  await page.getByLabel("关闭截图").click();
+  await $(".crumbs button").first().click();
+  assert.equal(await $(".five article").count(), 5);
+  await page.getByLabel("采样批次").selectOption("r04");
+  await $('[data-node="r04-0"]').first().click();
+  assert.equal(await $(".screenDeck img").count(), 0);
+  await $(".missingShot").waitFor();
+  await page.goto(url + "share.html#platform=Android&batch=r06&entry=r06-205", {
+    waitUntil: "domcontentloaded",
+    timeout: 30000,
+  });
+  await $(".mobileInfo").waitFor();
+  assert.equal(await $("img").count(), 0);
+  assert.deepEqual(JSON.parse(await $("#data").textContent()).media, {});
+  assert.deepEqual(errors, []);
+  console.log(
+    url,
+    "350 matched, 4 missing, zoom, mobile and safe split, five tabs, paired states, T24/T62, report, copy, ZIP byte match, mobile URL + home OK",
+  );
+} finally {
+  await browser.close();
+}

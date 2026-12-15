@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
-    "test": "node tests/ui.mjs"
+    "test": "node tests/ui.mjs && node tests/paths.mjs && node tests/model.mjs && node tests/mind.mjs"
   },
   "dependencies": {
     "@dagrejs/dagre": "1.1.5",

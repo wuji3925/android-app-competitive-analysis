@@ -1,13 +1,4 @@
-import {
-  Tree,
-  Board,
-  Crumbs,
-  Summary,
-  route,
-  chain,
-  name as navName,
-  navigationModel,
-} from "./navigation";
+import { Explorer, EntrySearch, useNavigator } from "./navigation";
 import React, { useState as state, useMemo, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -59,24 +50,17 @@ import {
   Focus,
 } from "lucide-react";
 import Graph from "./graph";
-import {
-  colors,
-  status,
-  index,
-  check,
-  sync,
-  poster,
-  listCSV,
-  gapCSV,
-} from "./model";
+import { frameIndex } from "./frames";
+import { colors, status, index, check, sync, poster } from "./model";
 import "./style.css";
 const {
   data: base,
   mode,
+  online = false,
   media,
-  tree,
-  overview,
+  routes,
 } = JSON.parse(document.querySelector("#data").textContent);
+const framesFor = frameIndex(base);
 const safe = mode === "safe",
   types = ["功能架构", "页面架构", "任务流程", "截图地图", "覆盖矩阵"],
   icons = [
@@ -147,9 +131,6 @@ function App() {
     [past, setPast] = state([]),
     [future, setFuture] = state([]),
     [view, V] = state(1),
-    [pos, setPos] = state(null),
-    [bound, setBound] = state(true),
-    [near, setNear] = state(false),
     [domain, D] = state(""),
     [id, I] = state(""),
     [q, Q] = state(""),
@@ -158,8 +139,8 @@ function App() {
     [role, R] = state(""),
     [opened, O] = state([]),
     [modal, M] = state(""),
-    [left, L] = state(innerWidth > 900),
-    [right, H] = state(innerWidth > 1120),
+    [left, L] = state(innerWidth >= 1180),
+    [right, H] = state(innerWidth > 1150),
     [msg, N] = state(""),
     [limit, B] = state(60),
     [focus, U] = state(""),
@@ -215,20 +196,13 @@ function App() {
   const supported =
     d.app.id === base.app.id &&
     d.app.version === base.app.version &&
-    tree.every(
-      (n) =>
-        n.anchors.every(
-          (i) => images[i] && n.pages.includes(images[i].screen),
-        ) &&
-        n.pages.every((k) => pages[k]) &&
-        (n.links.length || images[n.code]),
-    );
+    d.app.platform === base.app.platform;
   const gallery = useMemo(
     () =>
       ev.filter((x) => {
         let t = states[x.state];
         return (
-          (!supported || safe || role || media[x.id]) &&
+          (!supported || (safe && !online) || role || media[x.id]) &&
           (!role || x.role === role) &&
           (!tab || t.tab === tab) &&
           (!domain ||
@@ -302,42 +276,46 @@ function App() {
     }
   }
   const browsing = view === 1 && supported;
-  const current = supported ? tree[pos] : undefined;
-  const model = navigationModel(
-    supported ? tree : [],
-    current,
-    bound,
-    images,
-    states,
-    ed,
-    openNode,
-  );
-  function openNode(n, variant = bound) {
-    const b = n?.col === 2 ? navName(chain(tree, n)[0]) === "爱车" : variant;
-    setBound(b);
-    setPos(n?.id ?? null);
-    setNear(false);
+  function activate() {
+    Z("");
+    if (innerWidth > 1150 && (online || !safe)) H(true);
     V(1);
     Q("");
     T("");
     D("");
-    R("");
     F("");
-    const i = n
-      ? images[
-          navigationModel(tree, n, b, images, states, ed, openNode).frame(n)
-        ]?.screen
-      : "";
-    U(i);
-    I(i);
+    U("");
+    I("");
+    R("");
     if (innerWidth < 901) {
       L(false);
       H(false);
     }
   }
+  const model = useNavigator({ scopes: routes, doc, push, activate, browsing });
+  const record = framesFor(model.current);
+  const lensIndex = browsing
+    ? record.frames.findIndex((x) => x.id === lens)
+    : -1;
+  const stepLens = (delta) =>
+    Z(
+      record.frames[
+        (lensIndex + delta + record.frames.length) % record.frames.length
+      ].id,
+    );
+  useEffect(() => {
+    if (lensIndex < 0) return;
+    const onkey = (e) => {
+      if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+        e.preventDefault();
+        stepLens(e.key === "ArrowLeft" ? -1 : 1);
+      }
+    };
+    window.addEventListener("keydown", onkey);
+    return () => window.removeEventListener("keydown", onkey);
+  }, [lensIndex, model.current]);
   function jump(v, a = "") {
-    setPos(null);
-    setNear(false);
+    if (v === 1) model.reset();
     V(v);
     I("");
     D(a);
@@ -377,19 +355,22 @@ function App() {
     }
     if (pages[i] || (images[i] && view !== 3)) {
       const key = pages[i] ? i : x.screen;
-      const choices = tree.filter((n) => n.pages.includes(key));
       const chosen =
-        choices.find((n) => n.anchors.includes(i)) ||
-        choices.find((n) => n.col === current?.col) ||
-        choices[0];
-      if (supported && chosen) openNode(chosen);
-      else {
-        V(1);
-        setNear(true);
-        setPos(null);
+        model.android &&
+        (images[i]
+          ? model.all.find((n) => n.frames.includes(i))
+          : model.all.find((n) => n.pageId === key));
+      if (supported && chosen) {
+        model.go(chosen);
+        return;
+      }
+      if (supported) {
+        V(3);
         T("");
         D("");
-      }
+        R("");
+        Q(images[i] ? i : pages[key]?.name || "");
+      } else V(1);
       U(key);
     }
     if (jobs[i]) {
@@ -522,6 +503,14 @@ function App() {
     if (!file) return;
     try {
       let a = JSON.parse(await file.text());
+      if (a.schema === "hima.routes.v1") {
+        if (!supported) throw Error("请先恢复鸿蒙智行工作台");
+        if (confirm("载入导航结构，替换本地入口修订？可撤销。")) {
+          model.load(a);
+          note("已载入导航结构");
+        }
+        return;
+      }
       let data = check(a.data || a);
       if (
         safe &&
@@ -555,8 +544,12 @@ function App() {
     }
   }
   function save() {
-    download(JSON.stringify(doc, null, 1), d.app.name + "-研究快照.json");
-    note("已导出可恢复的 JSON 快照");
+    if (!model.android) {
+      note("当前平台尚未采集，未导出 Android 资料");
+      return;
+    }
+    download(model.json(), "鸿蒙智行-页面架构.json");
+    note("已保存去敏导航结构，不含截图和个人备注");
   }
   const shot = (x) =>
     d.app.id === base.app.id &&
@@ -658,7 +651,7 @@ function App() {
             );
         }
       }
-    } else if (view === 1 && (!supported || near)) {
+    } else if (view === 1 && !supported) {
       if (pages[focus]) {
         let a = pages[focus],
           linked = new Set([focus]);
@@ -755,7 +748,7 @@ function App() {
       });
     }
     return { nodes, edges, home, journey };
-  }, [d, domain, view, filter, focus, tab, role, job, q, near, supported]);
+  }, [d, domain, view, filter, focus, tab, role, job, q, supported]);
   const scope = [view, domain, focus, job, tab, role].join("/");
   function graphClick(n) {
     if (n.id.startsWith("M-")) {
@@ -775,7 +768,6 @@ function App() {
     inspect(n.id);
   }
   function navigation() {
-    if (browsing) return <Tree model={model} />;
     if (view === 2)
       return (
         <>
@@ -909,7 +901,6 @@ function App() {
     );
   }
   function detail() {
-    if (browsing && !cur) return <Summary model={model} />;
     if (f)
       return (
         <>
@@ -961,7 +952,11 @@ function App() {
           ) : (
             <div className="redact">
               <ShieldCheck />
-              {safe ? "去敏版不含截图" : "旧版本仅保留索引"}
+              {online
+                ? "该画面未关联页面节点"
+                : safe
+                  ? "去敏版不含截图"
+                  : "旧版本仅保留索引"}
             </div>
           )}
           <p>
@@ -1028,43 +1023,6 @@ function App() {
             {p.tabs.join(" / ")} · {p.kind}
           </small>
           <p>{p.goal}</p>
-          {browsing && current && (
-            <>
-              {current.pages.length > 1 && (
-                <>
-                  <h4>同一入口的页面状态</h4>
-                  {current.pages.map((k) =>
-                    row(
-                      pages[k],
-                      () => {
-                        U(k);
-                        inspect(k);
-                      },
-                      images[pages[k].evidence[0]]?.role,
-                    ),
-                  )}
-                </>
-              )}
-              {current.links.length > 0 && (
-                <>
-                  <h4>入口记录</h4>
-                  {current.links.map(
-                    (k) =>
-                      ed[k] && (
-                        <div key={k}>
-                          {row(
-                            { id: k, name: k + " · " + ed[k].action },
-                            () => inspect(ed[k].evidence.at(-1)),
-                            ed[k].condition,
-                          )}
-                          {imageList(ed[k].evidence)}
-                        </div>
-                      ),
-                  )}
-                </>
-              )}
-            </>
-          )}
           <h4>关联画面</h4>
           {imageList(
             p.evidence.filter((i) => !role || images[i].role === role),
@@ -1187,7 +1145,12 @@ function App() {
           </div>
           <h2>{d.app.name}</h2>
           <small>
-            {d.app.date}　{safe ? "去敏分享版" : "绑车核查 · 离线车辆"}
+            {d.app.date}　
+            {online
+              ? "线上截图版"
+              : safe
+                ? "去敏分享版"
+                : "绑车核查 · 离线车辆"}
           </small>
           <div className="stats">
             {[
@@ -1235,9 +1198,11 @@ function App() {
           个补充入口单列。已验证仅指达成只读或预览目标，未覆盖表示样本内未定位。
         </p>
         <p>
-          {safe
-            ? "转发版仅展示结构和状态，已移除截图与个案细节。"
-            : "私有截图来自 r07，历史资料仅保留索引。"}
+          {online
+            ? "线上展示已匹配的页面截图，去敏离线包不含图片。"
+            : safe
+              ? "转发版仅展示结构和状态，已移除截图与个案细节。"
+              : "私有截图来自 r07，历史资料仅保留索引。"}
         </p>
       </>
     );
@@ -1279,20 +1244,51 @@ function App() {
       J(base.journeys[0]?.id);
     }
   };
+  const overview = modal === "poster" && browsing ? model.svg() : "";
   const downloadMap = () =>
     download(
-      browsing ? overview : poster(d),
-      browsing ? "底部导航全景.svg" : "全景信息架构.svg",
+      browsing ? model.svg() : poster(base),
+      browsing ? "底部导航全景.svg" : "功能全景.svg",
     );
+  const hosted =
+    safe &&
+    /^https?:$/.test(location.protocol) &&
+    /\/(?:index\.html|share\.html)?$/.test(location.pathname);
+  async function copyRoute() {
+    if (model.trailList.some((t) => t.status === "人工待核")) {
+      note("当前路径含本地修订，请用去敏 JSON 分享");
+      return;
+    }
+    const link =
+      new URL(online ? "./" : "./share.html", location.href).href +
+      location.hash;
+    try {
+      await navigator.clipboard.writeText(link);
+      note(
+        online
+          ? "已复制含实机截图的公开链接，不含本地修订"
+          : "已复制去敏链接，不含本地修订",
+      );
+    } catch {
+      prompt("复制线上路径，链接不包含本地修订", link);
+    }
+  }
   const exportMenu = [
-    ["研究快照 · JSON", save],
-    ["功能清单 · CSV", () => download(listCSV(d), "功能清单.csv")],
-    ["待补测任务 · CSV", () => download(gapCSV(d), "补测任务.csv")],
-    ["全景图 · SVG", () => download(poster(d), "全景信息架构.svg")],
-    ...(supported
-      ? [["底部导航全景 · SVG", () => download(overview, "底部导航全景.svg")]]
+    ...(hosted && browsing
+      ? [
+          [
+            online ? "复制当前路径链接（含截图）" : "复制当前路径链接",
+            copyRoute,
+          ],
+        ]
       : []),
-    ["编辑图 · Draw.io", () => download(poster(d, true), "信息架构.drawio")],
+    ["页面架构 · 去敏 JSON", save],
+    ["当前批次全景 · SVG", () => download(model.svg(), "五栏导航.svg")],
+    ["功能基线 · SVG", () => download(poster(base), "功能全景.svg")],
+    [
+      "功能基线 · Draw.io",
+      () => download(poster(base, true), "信息架构.drawio"),
+    ],
   ];
   useEffect(() => {
     let key = (e) => {
@@ -1309,7 +1305,7 @@ function App() {
     };
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
-  }, [doc]);
+  }, [doc, model.where]);
   return (
     <div className="app" onClick={() => menu && A(false)}>
       <header>
@@ -1327,7 +1323,13 @@ function App() {
         <div className="search">
           <Search />
           <input
-            placeholder="搜索入口、功能、页面、图号"
+            placeholder={
+              innerWidth < 620
+                ? "搜索"
+                : browsing
+                  ? "搜索入口、页面、编号"
+                  : "搜索功能、页面、图号"
+            }
             value={q}
             onChange={(e) => Q(e.target.value)}
           />
@@ -1338,70 +1340,66 @@ function App() {
           )}
           {q && (
             <div className="results">
-              {supported && (
-                <div className="navresults">
-                  {tree
-                    .filter((n) =>
-                      matches([navName(n), n.note, n.code].join(" ")),
-                    )
-                    .slice(0, 10)
-                    .map((n) =>
-                      row(
-                        { id: "path" + n.id, name: route(tree, n) },
-                        () => openNode(n),
-                        n.note,
-                      ),
-                    )}
-                </div>
+              {browsing ? (
+                <EntrySearch m={model} q={q} />
+              ) : (
+                <>
+                  {[
+                    ["功能", fs],
+                    ["页面", ps],
+                    ["任务", js],
+                    ["画面", ev],
+                  ].map(([k, a]) => {
+                    let rows = a
+                      .filter((x) =>
+                        matches(
+                          x.id +
+                            " " +
+                            (x.name || states[x.state]?.state || "") +
+                            " " +
+                            (x.goal || ""),
+                        ),
+                      )
+                      .slice(0, 6);
+                    return rows.length ? (
+                      <div key={k}>
+                        <small>{k}</small>
+                        {rows.map((x) =>
+                          row({
+                            ...x,
+                            name: x.name || x.id + " " + pages[x.screen]?.name,
+                          }),
+                        )}
+                      </div>
+                    ) : null;
+                  })}
+                  <button
+                    onClick={() => {
+                      V(3);
+                      T("");
+                      D("");
+                      R("");
+                      B(60);
+                      document.activeElement.blur();
+                    }}
+                  >
+                    筛选匹配画面
+                  </button>
+                </>
               )}
-              {[
-                ["功能", fs],
-                ["页面", ps],
-                ["任务", js],
-                ["画面", ev],
-              ].map(([k, a]) => {
-                let rows = a
-                  .filter((x) =>
-                    matches(
-                      x.id +
-                        " " +
-                        (x.name || states[x.state]?.state || "") +
-                        " " +
-                        (x.goal || ""),
-                    ),
-                  )
-                  .slice(0, 6);
-                return rows.length ? (
-                  <div key={k}>
-                    <small>{k}</small>
-                    {rows.map((x) =>
-                      row({
-                        ...x,
-                        name: x.name || x.id + " " + pages[x.screen]?.name,
-                      }),
-                    )}
-                  </div>
-                ) : null;
-              })}
-              <button
-                onClick={() => {
-                  V(3);
-                  T("");
-                  D("");
-                  R("");
-                  B(60);
-                  document.activeElement.blur();
-                }}
-              >
-                筛选匹配画面
-              </button>
             </div>
           )}
         </div>
         <div className="spacer" />
         <span className="badge">
           <ShieldCheck />
-          {safe ? "去敏版" : mode === "local" ? "本地研究" : "仅自己"}
+          {online
+            ? "含实机截图"
+            : safe
+              ? "去敏版"
+              : mode === "local"
+                ? "本地研究"
+                : "仅自己"}
         </span>
         <Button
           icon={Undo2}
@@ -1445,13 +1443,13 @@ function App() {
           />
           {menu && (
             <div className="dropdown">
-              {mode === "owner" && (
+              {hosted && (
                 <a
                   className="offline"
-                  href="./share.html"
-                  download="可转发·去敏工作台.html"
+                  href="./atlas-safe.zip"
+                  download="鸿蒙智行·去敏分享包.zip"
                 >
-                  下载去敏离线版
+                  下载去敏离线包
                 </a>
               )}
               {exportMenu.map(([t, act]) => (
@@ -1488,280 +1486,265 @@ function App() {
           icon={PanelRight}
           title="详情"
           action={() => {
+            if (browsing && !model.current) {
+              M("poster");
+              return;
+            }
             H(!right);
             if (innerWidth < 901) L(false);
           }}
         />
       </nav>
-      <main>
-        {left && (
-          <aside>
-            <h3>
-              {
-                [
-                  "功能目录",
-                  "底部 Tab 与页面",
-                  "任务目录",
-                  "入口筛选",
-                  "业务域",
-                ][view]
-              }
-              {view === 0 && (
-                <Button icon={Plus} title="新增功能" action={() => create()} />
-              )}
-            </h3>
-            <button
-              className={
-                "home " +
-                (!domain && !tab && !focus && view !== 2 ? "active" : "")
-              }
-              onClick={() => jump(view)}
-            >
-              <Layers3 />
-              {browsing
-                ? "底部导航"
-                : view === 2
-                  ? "全部任务"
-                  : "全部" + ["功能", "页面", "", "画面", "功能"][view]}
-              <small>
+      {browsing ? (
+        <Explorer
+          layout={doc.layout}
+          place={(k, pos) =>
+            push(
+              { ...doc, layout: { ...doc.layout, [k]: pos } },
+              "调整导图位置",
+            )
+          }
+          m={model}
+          left={left}
+          right={right}
+          L={L}
+          H={H}
+          zoom={Z}
+          shot={shot}
+          record={record}
+          withPictures={online || !safe}
+          safe={safe}
+          poster={() => M("poster")}
+        />
+      ) : (
+        <main>
+          {left && (
+            <aside>
+              <h3>
                 {
                   [
-                    fs.length,
-                    browsing ? 5 : ps.length,
-                    js.length,
-                    gallery.length,
-                    fs.length,
+                    "功能目录",
+                    "底部 Tab 与页面",
+                    "任务目录",
+                    "入口筛选",
+                    "业务域",
                   ][view]
                 }
-              </small>
-            </button>
-            <div className="scroll">{navigation()}</div>
-            <button className="poster" onClick={() => M("poster")}>
-              <Network />
-              {browsing ? "底部导航全景图" : "全景信息架构图"}
-              <Maximize2 />
-            </button>
-          </aside>
-        )}
-        <section>
-          <div className="bar">
-            {browsing ? (
-              <>
-                <Crumbs model={model} />
-                {near && (
-                  <button className="backnav" onClick={() => openNode(current)}>
-                    返回层级
-                  </button>
+                {view === 0 && (
+                  <Button
+                    icon={Plus}
+                    title="新增功能"
+                    action={() => create()}
+                  />
                 )}
-              </>
-            ) : (
-              <>
-                <button onClick={() => jump(view)}>{types[view]}</button>
-                <ChevronRight />
-                <b>
-                  {selected?.name ||
-                    pages[focus]?.name ||
-                    (view === 2 ? j?.name : tab || "全景")}
-                </b>
-              </>
-            )}
-            <div className="spacer" />
-            {browsing && !near && (
-              <div className="variants">
-                {[true, false].map((v) => (
-                  <button
-                    aria-pressed={v === bound}
-                    key={String(v)}
-                    onClick={() => {
-                      if (v !== bound)
-                        openNode(
-                          current?.col === 2
-                            ? tree.find(
-                                (n) =>
-                                  n.root &&
-                                  n.col === 2 &&
-                                  navName(n) === (v ? "爱车" : "购车"),
-                              )
-                            : current,
-                          v,
-                        );
-                    }}
-                  >
-                    {v ? "已绑车" : "未绑车"}
-                  </button>
-                ))}
-              </div>
-            )}
-            {(view === 0 || view === 4) && (
-              <select
-                aria-label="验证状态"
-                value={filter}
-                onChange={(e) => {
-                  F(e.target.value);
-                  if (view === 0 && !domain) V(4);
-                }}
+              </h3>
+              <button
+                className={
+                  "home " +
+                  (!domain && !tab && !focus && view !== 2 ? "active" : "")
+                }
+                onClick={() => jump(view)}
               >
-                <option value="">全部状态</option>
-                {Object.keys(status).map((s) => (
-                  <option key={s}>{s}</option>
-                ))}
-              </select>
-            )}
-            {((view === 1 && !browsing) || view === 3) && (
-              <select
-                value={role}
-                aria-label="样本"
-                onChange={(e) => {
-                  R(e.target.value);
-                  U("");
-                  I("");
-                  T("");
-                  B(60);
-                }}
-              >
-                <option value="">全部样本</option>
-                {[...new Set(ev.map((x) => x.role))].map((x) => (
-                  <option key={x}>{x}</option>
-                ))}
-              </select>
-            )}
-            {view === 3 && (
-              <select
-                aria-label="筛选业务域"
-                value={domain}
-                onChange={(e) => {
-                  D(e.target.value);
-                  B(60);
-                }}
-              >
-                <option value="">全部业务</option>
-                {ds.map((x) => (
-                  <option key={x.id} value={x.id}>
-                    {x.name}
-                  </option>
-                ))}
-              </select>
-            )}
-            {view === 0 && domain ? (
-              <Button title="返回全景" icon={Focus} action={() => jump(0)} />
-            ) : (
-              <Button
-                title="全景图"
-                icon={Maximize2}
-                action={() => M("poster")}
-              />
-            )}
-          </div>
-          {browsing && !near && (
-            <Board
-              key={String(pos) + bound}
-              model={model}
-              safe={safe}
-              shot={shot}
-              inspect={inspect}
-              zoom={Z}
-              graph={() => setNear(true)}
-            />
+                <Layers3 />
+                {browsing
+                  ? "底部导航"
+                  : view === 2
+                    ? "全部任务"
+                    : "全部" + ["功能", "页面", "", "画面", "功能"][view]}
+                <small>
+                  {
+                    [
+                      fs.length,
+                      browsing ? 5 : ps.length,
+                      js.length,
+                      gallery.length,
+                      fs.length,
+                    ][view]
+                  }
+                </small>
+              </button>
+              <div className="scroll">{navigation()}</div>
+              <button className="poster" onClick={() => M("poster")}>
+                <Network />
+                {browsing ? "底部导航全景图" : "全景信息架构图"}
+                <Maximize2 />
+              </button>
+            </aside>
           )}
-          {view < 3 && (!browsing || near) && (
-            <Graph
-              graph={map}
-              select={graphClick}
-              current={id}
-              layout={doc.layout}
-              scope={scope}
-              place={(k, pos) =>
-                push(
-                  { ...doc, layout: { ...doc.layout, [k]: pos } },
-                  "调整节点位置",
-                )
-              }
-            />
-          )}
-          {view === 3 && (
-            <div className="gallery scroll">
-              <div className="cap">
-                {gallery.length} 条画面索引 ·{" "}
-                {safe ? "图像已移除" : "选择画面查看状态及来源"}
-              </div>
-              {gallery.slice(0, limit).map((x) => (
-                <button
-                  className={id === x.id ? "chosen" : ""}
-                  key={x.id}
-                  onClick={() => {
-                    inspect(x.id);
+          <section>
+            <div className="bar">
+              <button onClick={() => jump(view)}>{types[view]}</button>
+              <ChevronRight />
+              <b>
+                {selected?.name ||
+                  pages[focus]?.name ||
+                  (view === 2 ? j?.name : tab || "全景")}
+              </b>
+              <div className="spacer" />
+              {(view === 0 || view === 4) && (
+                <select
+                  aria-label="验证状态"
+                  value={filter}
+                  onChange={(e) => {
+                    F(e.target.value);
+                    if (view === 0 && !domain) V(4);
                   }}
                 >
-                  {shot(x.id) ? (
-                    <img loading="lazy" src={shot(x.id)} />
-                  ) : (
-                    <div className="placeholder">
-                      <ShieldCheck />
-                      仅保留索引
-                    </div>
-                  )}
-                  <b>{pages[x.screen].name}</b>
-                  <small>
-                    {x.id} · {states[x.state].tab}
-                  </small>
-                </button>
-              ))}
-              {limit < gallery.length && (
-                <button className="more" onClick={() => B(limit + 100)}>
-                  加载更多
-                </button>
+                  <option value="">全部状态</option>
+                  {Object.keys(status).map((s) => (
+                    <option key={s}>{s}</option>
+                  ))}
+                </select>
+              )}
+              {((view === 1 && !browsing) || view === 3) && (
+                <select
+                  value={role}
+                  aria-label="样本"
+                  onChange={(e) => {
+                    R(e.target.value);
+                    U("");
+                    I("");
+                    T("");
+                    B(60);
+                  }}
+                >
+                  <option value="">全部样本</option>
+                  {[...new Set(ev.map((x) => x.role))].map((x) => (
+                    <option key={x}>{x}</option>
+                  ))}
+                </select>
+              )}
+              {view === 3 && (
+                <select
+                  aria-label="筛选业务域"
+                  value={domain}
+                  onChange={(e) => {
+                    D(e.target.value);
+                    B(60);
+                  }}
+                >
+                  <option value="">全部业务</option>
+                  {ds.map((x) => (
+                    <option key={x.id} value={x.id}>
+                      {x.name}
+                    </option>
+                  ))}
+                </select>
+              )}
+              {view === 0 && domain ? (
+                <Button title="返回全景" icon={Focus} action={() => jump(0)} />
+              ) : (
+                <Button
+                  title="全景图"
+                  icon={Maximize2}
+                  action={() => M("poster")}
+                />
               )}
             </div>
-          )}
-          {view === 4 && (
-            <div className="scroll matrix">
-              <div className="cap">
-                行业项已验证 {verified.length} / {seen.length}　 ·　 当前{" "}
-                {found.length} 项
-              </div>
-              <table>
-                <thead>
-                  <tr>
-                    {["功能名称", "模块", "核查目标", "状态", "证据"].map(
-                      (x) => (
-                        <th key={x}>{x}</th>
-                      ),
+            {view < 3 && (
+              <Graph
+                graph={map}
+                select={graphClick}
+                current={id}
+                layout={doc.layout}
+                scope={scope}
+                place={(k, pos) =>
+                  push(
+                    { ...doc, layout: { ...doc.layout, [k]: pos } },
+                    "调整节点位置",
+                  )
+                }
+              />
+            )}
+            {view === 3 && (
+              <div className="gallery scroll">
+                <div className="cap">
+                  {gallery.length} 条画面索引 ·{" "}
+                  {online
+                    ? "已关联页面的实机截图"
+                    : safe
+                      ? "图像已移除"
+                      : "选择画面查看状态及来源"}
+                </div>
+                {gallery.slice(0, limit).map((x) => (
+                  <button
+                    className={id === x.id ? "chosen" : ""}
+                    key={x.id}
+                    onClick={() => {
+                      inspect(x.id);
+                    }}
+                  >
+                    {shot(x.id) ? (
+                      <img loading="lazy" src={shot(x.id)} />
+                    ) : (
+                      <div className="placeholder">
+                        <ShieldCheck />
+                        仅保留索引
+                      </div>
                     )}
-                  </tr>
-                </thead>
-                <tbody>
-                  {found.map((x) => (
-                    <tr
-                      className={x.id === id ? "active" : ""}
-                      key={x.id}
-                      onClick={() => inspect(x.id)}
-                    >
-                      <td>{x.name}</td>
-                      <td>{mods[x.parent].name}</td>
-                      <td>{x.goal}</td>
-                      <td>
-                        <Pill s={x.status} />
-                      </td>
-                      <td>{x.evidence.length}</td>
+                    <b>{pages[x.screen].name}</b>
+                    <small>
+                      {x.id} · {states[x.state].tab}
+                    </small>
+                  </button>
+                ))}
+                {limit < gallery.length && (
+                  <button className="more" onClick={() => B(limit + 100)}>
+                    加载更多
+                  </button>
+                )}
+              </div>
+            )}
+            {view === 4 && (
+              <div className="scroll matrix">
+                <div className="cap">
+                  行业项已验证 {verified.length} / {seen.length}　 ·　 当前{" "}
+                  {found.length} 项
+                </div>
+                <table>
+                  <thead>
+                    <tr>
+                      {["功能名称", "模块", "核查目标", "状态", "证据"].map(
+                        (x) => (
+                          <th key={x}>{x}</th>
+                        ),
+                      )}
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                  </thead>
+                  <tbody>
+                    {found.map((x) => (
+                      <tr
+                        className={x.id === id ? "active" : ""}
+                        key={x.id}
+                        onClick={() => inspect(x.id)}
+                      >
+                        <td>{x.name}</td>
+                        <td>{mods[x.parent].name}</td>
+                        <td>{x.goal}</td>
+                        <td>
+                          <Pill s={x.status} />
+                        </td>
+                        <td>{x.evidence.length}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </section>
+          {right && (
+            <aside className="right">
+              <h3>
+                {cur ? "节点详情" : view === 2 ? "流程详情" : "研究概览"}
+                <Button icon={X} title="关闭详情" action={() => H(false)} />
+              </h3>
+              <div className="scroll detail" key={id + view + job}>
+                {detail()}
+              </div>
+            </aside>
           )}
-        </section>
-        {right && (
-          <aside className="right">
-            <h3>
-              {cur ? "节点详情" : view === 2 ? "流程详情" : "研究概览"}
-              <Button icon={X} title="关闭详情" action={() => H(false)} />
-            </h3>
-            <div className="scroll detail" key={id + view + job}>
-              {detail()}
-            </div>
-          </aside>
-        )}
-      </main>
+        </main>
+      )}
       {modal && (
         <div
           className="shade"
@@ -1789,7 +1772,7 @@ function App() {
                   <img
                     src={
                       "data:image/svg+xml;charset=utf-8," +
-                      encodeURIComponent(browsing ? overview : poster(d))
+                      encodeURIComponent(browsing ? overview : poster(base))
                     }
                   />
                 </div>
@@ -1805,7 +1788,7 @@ function App() {
                   </p>
                 )}
                 <p>
-                  修改自动保存于此浏览器。使用「保存」下载可跨设备恢复的 JSON。
+                  修改自动保存在此浏览器。「保存」仅下载去敏导航结构，个人备注与次级工具修改留在本机。
                 </p>
                 <button className="save" onClick={reset}>
                   恢复随附版本
@@ -1953,17 +1936,44 @@ function App() {
       )}
       {lens && (
         <div className="shade lens" onClick={() => Z("")}>
-          <img src={shot(lens)} />
+          <img
+            key={lens}
+            src={shot(lens)}
+            alt={
+              lensIndex >= 0
+                ? model.current.label + " · " + record.frames[lensIndex].title
+                : "实机截图"
+            }
+          />
+          {lensIndex >= 0 && (
+            <div className="lensNav" onClick={(e) => e.stopPropagation()}>
+              {record.frames.length > 1 && (
+                <button aria-label="上一张截图" onClick={() => stepLens(-1)}>
+                  ‹
+                </button>
+              )}
+              <span>
+                {record.frames[lensIndex].title} ·{" "}
+                {record.frames[lensIndex].state}　{lensIndex + 1} /{" "}
+                {record.frames.length}
+              </span>
+              {record.frames.length > 1 && (
+                <button aria-label="下一张截图" onClick={() => stepLens(1)}>
+                  ›
+                </button>
+              )}
+            </div>
+          )}
           <a
             target="_blank"
             rel="noreferrer"
             href={media[lens]?.[1]}
             onClick={(a) => a.stopPropagation()}
           >
-            {lens} · r07 {media[lens]?.[2] ? "· 仅遮挡通知" : ""} ·{" "}
-            {mode === "owner" ? "私有仓库原图" : "查看原图"} <ExternalLink />
+            {lens} {media[lens]?.[2] ? "· 仅遮挡通知" : ""} ·{" "}
+            {online ? "打开大图" : "查看原图"} <ExternalLink />
           </a>
-          <button>
+          <button aria-label="关闭截图">
             <X />
           </button>
         </div>

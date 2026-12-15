@@ -10,6 +10,7 @@ import {
   useViewport,
   applyNodeChanges,
   MarkerType,
+  BaseEdge,
 } from "@xyflow/react";
 import dagre from "@dagrejs/dagre";
 import "@xyflow/react/dist/style.css";
@@ -30,6 +31,7 @@ import {
   LockKeyhole,
   SquareDashedMousePointer,
 } from "lucide-react";
+import { overviewLayout, branchLayout } from "./mind";
 import { status } from "./model";
 function Tile({ data: x, selected }) {
   const I = x.icon || Layers;
@@ -94,7 +96,128 @@ function Tile({ data: x, selected }) {
     </div>
   );
 }
-const nodeTypes = { tile: Tile };
+function MindTile({ data: t, selected }) {
+  const Icon = t.icon || Layers,
+    tab = t.style === "tab",
+    hub = t.style === "app";
+  const Fold = t.children.length ? ChevronDown : ChevronRight;
+  const words = t.entry?.controls?.slice(0, 3) || [];
+  const summary =
+    words.join(" · ").length * 13 > t.width - 18 ? words.slice(0, 2) : words;
+  return (
+    <div
+      className={[
+        "mindTile",
+        t.style,
+        t.link,
+        t.compact ? "compact" : "",
+        selected ? "selected" : t.active ? "ancestor" : "",
+      ].join(" ")}
+      style={{ "--accent": t.color }}
+      data-node={t.entry?.entryId}
+      data-kind={t.style}
+      title={t.name + (t.sub ? " · " + t.sub : "")}
+    >
+      <Handle
+        type="target"
+        position={
+          t.compact ? Position.Left : t.vert ? Position.Top : Position.Left
+        }
+      />
+      <div className="mindRow">
+        {(tab || hub) && <i>{hub ? <Layers /> : <Icon />}</i>}
+        <strong>{t.name}</strong>
+        {tab && <small>0{t.slot + 1}</small>}
+        {!tab && !!t.count && <small>{t.count}</small>}
+        {t.expandable && (
+          <button
+            className="nodrag"
+            title={(t.children.length ? "收起" : "展开") + t.name}
+            onClick={(e) => {
+              e.stopPropagation();
+              t.toggle(t);
+            }}
+          >
+            <Fold />
+          </button>
+        )}
+      </div>
+      {t.sub && <div className="mindSub">{t.sub}</div>}
+      {tab && t.overview && (
+        <div className="mindControls" title={t.entry.controls.join(" · ")}>
+          {summary.join(" · ") || "未采集稳定首页"}
+        </div>
+      )}
+      <Handle
+        type="source"
+        position={t.vert ? Position.Bottom : Position.Right}
+        style={tab && t.overview ? { left: 13 } : undefined}
+      />
+    </div>
+  );
+}
+function Rail({ sourceX: x, sourceY: y, targetX: xx, targetY: yy, ...p }) {
+  return (
+    <BaseEdge
+      {...p}
+      path={`M${x},${y}V${yy - 10}Q${x},${yy} ${x + 10},${yy}H${xx}`}
+    />
+  );
+}
+const edgeTypes = { rail: Rail };
+const nodeTypes = { tile: Tile, mind: MindTile };
+function pageLayout(graph, vert, layout, scope, manual, size) {
+  const overview = graph.overview && !vert;
+  const { nodes, edges } = overview
+    ? overviewLayout(graph.tree, size.width, size.height)
+    : branchLayout(
+        graph.tree,
+        graph.overview ? !vert : vert,
+        !graph.overview && !vert,
+      );
+  return {
+    nodes: nodes.map((t) => ({
+      id: t.id,
+      type: "mind",
+      width: t.width,
+      height: t.height,
+      position: (manual && layout[scope + vert + t.id]) || t.position,
+      data: {
+        ...t,
+        vert: graph.overview ? !vert : vert,
+        overview,
+        icon: graph.icons[t.slot],
+        toggle: graph.toggle,
+      },
+    })),
+    edges: edges.map(([source, target, kind, color, active, rail]) => {
+      const stroke = kind === "pending" ? "#bc925d" : color;
+      return {
+        id: source + "::" + target,
+        source,
+        target,
+        type: rail ? "rail" : "default",
+        className: "relation-" + kind,
+        style: {
+          stroke,
+          strokeWidth: active ? 2.7 : kind === "directory" ? 2.15 : 1.7,
+          strokeDasharray: kind === "pending" ? "5 5" : undefined,
+          opacity: active ? 1 : 0.74,
+        },
+        markerEnd:
+          kind === "observed"
+            ? {
+                type: MarkerType.ArrowClosed,
+                color: stroke,
+                width: 15,
+                height: 15,
+              }
+            : undefined,
+      };
+    }),
+  };
+}
+
 function Map({ graph, select, current, layout, place, scope }) {
   const api = useReactFlow(),
     { zoom } = useViewport();
@@ -102,7 +225,29 @@ function Map({ graph, select, current, layout, place, scope }) {
     [full, setFull] = useState(false),
     [manual, setManual] = useState(true);
   const ref = useRef(null);
+  const [size, resize] = useState({ width: 0, height: 0 });
+  useEffect(() => {
+    if (!graph.mind || !ref.current) return;
+    const observer = new ResizeObserver(([entry]) => {
+      const { width, height } = entry.contentRect;
+      if (graph.overview)
+        graph.setLimit(
+          height < 395 ? 1 : height < 550 ? 2 : height < 610 ? 3 : 4,
+        );
+      else
+        graph.setLimit(
+          Math.max(2, Math.min(7, Math.floor((height - 120) / 70))),
+        );
+      resize((old) =>
+        old.width === width && old.height === height ? old : { width, height },
+      );
+    });
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, [graph.mind, graph.overview]);
+
   const { nodes, edges } = useMemo(() => {
+    if (graph.mind) return pageLayout(graph, vert, layout, scope, manual, size);
     let ns = graph.nodes.map((x) => ({
       id: x.id,
       type: "tile",
@@ -199,31 +344,108 @@ function Map({ graph, select, current, layout, place, scope }) {
       if (manual && layout[scope + vert + n.id])
         n.position = layout[scope + vert + n.id];
     return { nodes: ns, edges: es };
-  }, [graph, vert, manual, layout, scope]);
+  }, [graph, vert, manual, layout, scope, size]);
   const [live, setLive] = useState(nodes);
   useEffect(() => setLive(nodes), [nodes]);
   function fit() {
+    if (
+      graph.mind &&
+      manual &&
+      nodes.some((n) => layout[scope + vert + n.id])
+    ) {
+      api.fitView({ padding: 0.1, maxZoom: 1.08 });
+      return;
+    }
+    if (graph.mind && graph.overview && !vert) {
+      const box = ref.current?.getBoundingClientRect();
+      if (!box) return;
+      const w = Math.max(...nodes.map((n) => n.position.x + n.width));
+      const h = Math.max(...nodes.map((n) => n.position.y + n.height));
+      const scale = Math.max(
+        0.94,
+        Math.min(1.1, (box.width - 22) / w, (box.height - 76) / h),
+      );
+      api.setViewport(
+        {
+          x: Math.max(10, (box.width - w * scale) / 2),
+          y: Math.max(8, (box.height - h * scale - 60) / 2),
+          zoom: scale,
+        },
+        { duration: 0 },
+      );
+      return;
+    }
     api.fitView({
       padding: innerWidth < 640 ? 0.16 : 0.07,
       maxZoom: 1.08,
-      duration: 260,
+      duration: graph.mind ? 0 : 260,
     });
   }
   useEffect(() => {
-    let t = setTimeout(() => {
-      if (graph.journey && nodes.length > 3) {
-        const n = nodes[0];
-        api.setCenter(
-          n.position.x + (vert ? 90 : 355),
-          n.position.y + (vert ? 345 : 120),
-          { zoom: 1, duration: 220 },
-        );
-      } else fit();
-    }, 90);
+    let t = setTimeout(
+      () => {
+        if (graph.mind && !graph.overview && current) {
+          const n = nodes.find((t) => t.id === current),
+            box = ref.current.getBoundingClientRect();
+          if (n) {
+            const width = Math.max(...nodes.map((v) => v.position.x + v.width));
+            const height = Math.max(
+              ...nodes.map((v) => v.position.y + v.height),
+            );
+            const z = Math.max(
+              0.98,
+              Math.min(
+                1.08,
+                (box.width - 40) / width,
+                (box.height - 98) / height,
+              ),
+            );
+            const focus = (available, span, center) => {
+              if (span * z <= available - 32) return (available - span * z) / 2;
+              return Math.min(
+                16,
+                Math.max(available - span * z - 16, available / 2 - center * z),
+              );
+            };
+            api.setViewport(
+              {
+                x: focus(box.width, width, n.position.x + n.width / 2),
+                y: focus(
+                  Math.max(100, box.height - 74),
+                  height,
+                  n.position.y + n.height / 2,
+                ),
+                zoom: z,
+              },
+              { duration: 0 },
+            );
+            return;
+          }
+        }
+        if (graph.journey && nodes.length > 3) {
+          const n = nodes[0];
+          api.setCenter(
+            n.position.x + (vert ? 90 : 355),
+            n.position.y + (vert ? 345 : 120),
+            { zoom: 1, duration: 220 },
+          );
+        } else fit();
+      },
+      graph.mind ? 28 : 90,
+    );
     return () => clearTimeout(t);
-  }, [scope, vert, full, manual, nodes.length]);
+  }, [
+    scope,
+    vert,
+    full,
+    manual,
+    nodes.length,
+    graph.mind ? current : null,
+    graph.signature,
+    size,
+  ]);
   useEffect(() => {
-    if (!current) return;
+    if (!current || graph.mind) return;
     let t = setTimeout(() => {
       let n = api.getNode(current);
       if (n && !graph.home && api.getZoom() < 0.7)
@@ -235,13 +457,22 @@ function Map({ graph, select, current, layout, place, scope }) {
     return () => clearTimeout(t);
   }, [current, scope]);
   return (
-    <div className={"canvas " + (full ? "fullscreen" : "")} ref={ref}>
+    <div
+      className={
+        "canvas " + (graph.mind ? "pageMap " : "") + (full ? "fullscreen" : "")
+      }
+      ref={ref}
+    >
       <ReactFlow
         nodes={live.map((n) => ({ ...n, selected: n.id === current }))}
         edges={edges}
         nodeTypes={nodeTypes}
+        edgeTypes={edgeTypes}
         onNodesChange={(cs) => setLive((a) => applyNodeChanges(cs, a))}
-        onNodeClick={(_, n) => select(n.data)}
+        onNodeClick={(_, n) => {
+          if (full && graph.mind && n.data.entry) setFull(false);
+          select(n.data);
+        }}
         onNodeDoubleClick={(_, n) => n.data.open?.()}
         onNodeDragStop={(_, n) => {
           setManual(true);
@@ -256,14 +487,23 @@ function Map({ graph, select, current, layout, place, scope }) {
         proOptions={{ hideAttribution: true }}
       >
         <Background gap={20} size={1.1} color="#d7dfe9" />
-        <MiniMap
-          pannable
-          zoomable
-          position="bottom-right"
-          nodeColor={(n) => n.data.color || "#92a4c3"}
-          style={{ width: 122, height: 76 }}
-        />
+        {(!graph.mind || !graph.overview || vert) && (
+          <MiniMap
+            pannable
+            zoomable
+            position="bottom-right"
+            nodeColor={(n) => n.data.color || "#92a4c3"}
+            style={{ width: 122, height: 76 }}
+          />
+        )}
       </ReactFlow>
+      {graph.mind && (
+        <div className="mindLegend">
+          <span>─ 目录</span>
+          <span>→ 实录</span>
+          <span>┄ 待核 · 缺前后帧</span>
+        </div>
+      )}
       <div className="tools">
         <button title="缩小" onClick={() => api.zoomOut()}>
           <Minus />

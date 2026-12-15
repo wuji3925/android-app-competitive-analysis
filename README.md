@@ -1,8 +1,10 @@
 # Android App Competitive Analysis
 
-[信息架构工作台 · 2026-12-15](projects/automotive/atlas/README.md)　五种视图、全景图及可转发的去敏单文件。Android 3.0.4.260 绑车离线样本按 r06 核查，66/128 项达标。r07 限本地查看原图。
+**[鸿蒙智行 · 在线工作台](https://wuji3925.github.io/android-app-competitive-analysis/)**　[App 版本归档](projects/automotive/竞品知识库/鸿蒙智行/versions/3.0.4.260/atlas/v5/README.md) · [无图版](https://wuji3925.github.io/android-app-competitive-analysis/share.html)　仓库公开，实机截图含个人信息。
 
-**鸿蒙智行 · [r07 私有截图](projects/automotive/竞品知识库/鸿蒙智行/versions/3.0.4.260/packages/HIMA-20261215/r07/README.md)**　2026-12-15 汇总六版 1,036 张原尺寸截图，1,003 张保留原文件，33 张仅遮挡弹出消息通知。含账号与车辆信息。走查报告仍为 r06，核验进度不变。
+[信息架构工作台 · 2026-12-15](projects/automotive/atlas/README.md)　五种视图、全景图及可转发的去敏单文件。Android 3.0.4.260 绑车离线样本按 r06 核查，66/128 项达标。r07 存档现已随仓库公开。
+
+**鸿蒙智行 · [r07 原尺寸截图](projects/automotive/竞品知识库/鸿蒙智行/versions/3.0.4.260/packages/HIMA-20261215/r07/README.md)**　2026-12-15 汇总六版 1,036 张原尺寸截图，1,003 张保留原文件，33 张仅遮挡弹出消息通知。含账号与车辆信息。走查报告仍为 r06，核验进度不变。
 
 这是一个用于 **Android App 真机竞品体验与产品研究** 的通用 Agent Skill。它不绑定单一模型或智能体产品，可供 ChatGPT、Codex、Claude Code，以及其他具备终端和文件/图像处理能力的智能体使用。通过 ADB、截图、UI dump、录屏、多模态评审和结构化研究，把 App 体验沉淀为可复用的功能清单、用户任务旅程、竞品对比、体验诊断、版本演进和优化建议。
 
