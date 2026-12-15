@@ -1,0 +1,255 @@
+.panorama {
+  border-radius: 14px;
+  background: white;
+  border: 1px solid #d6dfed;
+  box-shadow: 0 6px 20px #193b7d08;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.panTools,
+.scaleTools,
+.totals,
+.mapFind,
+.panTools button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.panTools {
+  padding: 10px 14px;
+  justify-content: space-between;
+  background: #f9fbff;
+  border-bottom: 1px solid #dbe4f2;
+  flex-wrap: wrap;
+}
+.panTools,
+.mapHint {
+  font-size: 14px;
+  color: #415877;
+}
+.panTools button {
+  border-radius: 7px;
+  justify-content: center;
+  min-height: 32px;
+  padding: 4px 7px;
+  gap: 5px;
+}
+.panTools button:hover,
+.panTools button[aria-pressed="true"] {
+  background: #e3edff;
+  color: #184cbb;
+}
+.panTools button:disabled {
+  cursor: default;
+}
+.panTools .totals b {
+  font-size: 16px;
+  color: #172e52;
+}
+.totals {
+  gap: 13px;
+}
+.totals span {
+  border-left: 1px solid #d3dcea;
+  padding-left: 12px;
+}
+.panTools .totals button {
+  color: #875313;
+  background: #fff1da;
+  font-size: 13px;
+  min-height: 26px;
+}
+.mapFind {
+  background: white;
+  border: 1px solid #d3ddec;
+  border-radius: 8px;
+  padding: 0 8px;
+  height: 34px;
+  gap: 4px;
+  flex: 1;
+  max-width: 300px;
+  min-width: 182px;
+  color: #4d6383;
+}
+.mapFind input {
+  width: 100%;
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  font: inherit;
+  background: transparent;
+  padding: 5px;
+  font-size: 14px;
+  color: #182d53;
+}
+.mapFind span {
+  font-size: 12px;
+}
+.mapFind button {
+  padding: 3px;
+  min-height: 25px;
+}
+.scaleTools {
+  gap: 2px;
+}
+.scaleTools .saveMap {
+  background: #2154bd;
+  color: white;
+  margin-left: 6px;
+  padding-inline: 12px;
+}
+.scaleTools .saveMap:hover {
+  background: #14449f;
+  color: white;
+}
+.mapSheet {
+  overflow: auto;
+  position: relative;
+  height: clamp(480px, calc(100dvh - 330px), 920px);
+  scrollbar-width: thin;
+  scrollbar-color: #b7c6df #f6f8fc;
+  overflow-anchor: none;
+}
+.svgTree {
+  margin: auto;
+}
+.svgTree svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.svgTree g[data-entry],
+.svgTree .joinCase {
+  cursor: pointer;
+  outline: none;
+}
+.svgTree g[data-entry]:is(:hover, :focus, .matched) rect:first-of-type,
+.svgTree g.joinCase:focus rect {
+  stroke: #235dd8;
+  stroke-width: 2.5px;
+}
+.svgTree g.matched:not(.sharedPort) rect:first-of-type {
+  fill: #fff5c2;
+}
+.svgTree g[data-entry].current rect:first-of-type {
+  stroke: #ff910c;
+  stroke-width: 3.5px;
+}
+.mapHint {
+  font-size: 13px;
+  line-height: 1.5;
+  border-top: 1px solid #e4ebf5;
+  padding: 8px 15px;
+}
+.panorama.enlarged {
+  position: fixed;
+  inset: 0;
+  z-index: 12;
+  border: 0;
+  border-radius: 0;
+}
+.panorama.enlarged .mapSheet {
+  flex: 1;
+  min-height: 0;
+}
+body:has(.enlarged) {
+  overflow: hidden;
+}
+@media (max-width: 1120px) {
+  .panTools {
+    gap: 6px;
+    padding: 8px;
+  }
+  .totals {
+    gap: 6px;
+  }
+  .totals span {
+    padding-left: 6px;
+  }
+  .scaleTools .saveMap {
+    margin: 0;
+  }
+  .scaleTools button {
+    padding-inline: 5px;
+  }
+}
+@media (max-width: 975px) {
+  .panorama .mapSheet {
+    height: 58dvh;
+    min-height: 370px;
+  }
+  .mapFind {
+    max-width: none;
+  }
+  .scaleTools {
+    margin: auto;
+  }
+  .panTools .totals {
+    font-size: 13px;
+  }
+  .panTools .totals button {
+    font-size: 12px;
+  }
+  .treeTitle .switch button {
+    min-width: 0;
+  }
+  .panorama.enlarged .mapSheet {
+    min-height: 0;
+  }
+}
+@media (max-width: 620px) {
+  .mapFind {
+    flex-basis: 100%;
+  }
+  .totals {
+    justify-content: space-between;
+    width: 100%;
+  }
+  .scaleTools {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .scaleTools button {
+    font-size: 13px;
+  }
+  .mapHint {
+    padding: 7px 10px;
+  }
+  .treeTitle .switch {
+    width: 100%;
+    justify-content: space-around;
+  }
+  .treeTitle .switch button {
+    padding-inline: 6px;
+    flex: 1;
+  }
+  .treeTitle .switch button svg {
+    display: none;
+  }
+}
+
+.stickyTabs {
+  height: 0;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin: auto;
+}
+.stickyTabs button {
+  font-size: 14px;
+  font-weight: 620;
+  line-height: 34px;
+  background: #f5f8ff;
+  color: #244575;
+  border-bottom: 1px solid #d6dfed;
+  border-radius: 0;
+}
+.stickyTabs button:hover {
+  background: #eaf1ff;
+}
+.mapFind button {
+  white-space: nowrap;
+}

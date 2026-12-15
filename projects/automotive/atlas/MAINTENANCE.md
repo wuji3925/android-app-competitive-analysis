@@ -2,7 +2,7 @@
 
 ## GitHub Pages 与版本目录
 
-[Pages](https://wuji3925.github.io/android-app-competitive-analysis/) 从同仓库 gh-pages 分支根目录发布。v8 使用主分支的 [鸿蒙智行版本归档](../竞品知识库/鸿蒙智行/versions/3.0.4.260/atlas/v8/) 下的 site 子树。升级时另建修订目录，将 `node site.mjs` 生成的静态目录存为 site，确认含 .nojekyll 与独立 report.html，生成 SHA256SUMS。对照发布分支和存档的 Git 树 ID。原始采集、r07、旧工作台目录独立保留。
+[Pages](https://wuji3925.github.io/android-app-competitive-analysis/) 从同仓库 gh-pages 分支根目录发布。v8 使用主分支的 [鸿蒙智行版本归档](../竞品知识库/鸿蒙智行/versions/3.0.4.260/atlas/v9/) 下的 site 子树。升级时另建修订目录，将 `node site.mjs` 生成的静态目录存为 site，确认含 .nojekyll 与独立 report.html 与三张 map-*.svg，生成 SHA256SUMS。对照发布分支和存档的 Git 树 ID。原始采集、r07、旧工作台目录独立保留。
 
 使用项目路径作为基址。回归需从含项目名的子目录打开，运行 `node tests/readability.mjs` 和 `node tests/hosted.mjs https://wuji3925.github.io/android-app-competitive-analysis/`。工作副本仅保存在浏览器，切换域名需用 JSON 转移。
 

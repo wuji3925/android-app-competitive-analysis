@@ -7,7 +7,7 @@ mkdirSync(path, { recursive: true });
 const url = (name) => pathToFileURL(name).href;
 const brief = url("output/汇报版.html"),
   prev = url(
-    "../竞品知识库/鸿蒙智行/versions/3.0.4.260/atlas/v7/site/report.html",
+    "../竞品知识库/鸿蒙智行/versions/3.0.4.260/atlas/v8/site/report.html",
   );
 const map = "#platform=Android&batch=r06&map=all";
 const browser = await chromium.launch();
@@ -42,7 +42,7 @@ try {
       await page.screenshot({ path: path + "/" + name + "-" + dims + ".png" });
     };
     await p.goto(prev + "#view=home&batch=r03&slot=2");
-    await p.locator(".cases").waitFor();
+    await p.locator(".boardGrid").waitFor();
     assert.equal(await p.locator("img").count(), 0);
     await snap(p, "改前");
     await p.goto(url("output/工作台.html") + map);
@@ -83,7 +83,7 @@ try {
     const initial = await stateSaved();
     assert.equal(
       await el(
-        "img, iframe,input,select,textarea,canvas,form,[contenteditable]",
+        "img, iframe,input:not([type=search]),select,textarea,canvas,form,[contenteditable]",
       ).count(),
       0,
     );
@@ -110,56 +110,107 @@ try {
       });
       assert.deepEqual(failures, []);
     }
-    const wire = async () =>
-      el("path[data-source]").evaluateAll((ps) =>
-        ps.map((p) => p.dataset.source + "=" + p.dataset.target),
-      );
-    await el(".boardGrid").waitFor();
-    for (const [key, third] of [
-      ["r03", "购车"],
-      ["r06", "爱车"],
+
+    const batches = JSON.parse(await el("#brief").textContent()).batches;
+    for (const [key, idx] of [
+      ["r03", 1],
+      ["r06", 0],
+      ["r04", 2],
     ]) {
-      if (key === "r06") await act(".switch button:first-child");
-      await el('.treeTab[data-key^="' + key + '"]')
-        .first()
-        .waitFor({ state: "attached" });
-      assert.deepEqual(await el(".treeTab strong").allTextContents(), [
-        "发现",
-        "精选",
-        third,
-        "服务",
-        "我的",
-      ]);
-      assert.equal(await el(".treeTab:visible").count(), width < 500 ? 1 : 5);
-      if (width > 500)
-        assert(
-          await el(".caseLinks").evaluate(
-            (e) => e.getBoundingClientRect().bottom <= innerHeight,
-          ),
+      await el(".switch button").nth(idx).click();
+      const rows = batches[key].rows;
+      const verify = async (slot = null) => {
+        const expected = rows.filter((n) => slot == null || n.slot === slot);
+        const root = expected.find((n) => n.root);
+        await el('.treeTab[data-entry="' + root.entryId + '"]').waitFor({
+          state: "attached",
+        });
+        const actual = await el(".svgTree svg").evaluate((svg) => {
+          const bounds = svg.getBoundingClientRect();
+          const entries = Array.from(svg.querySelectorAll("[data-entry]"));
+          const clipped = [];
+          const rects = [];
+          for (const n of entries) {
+            const r = n.querySelector("rect").getBoundingClientRect();
+            if (
+              r.top < bounds.top - 1 ||
+              r.bottom > bounds.bottom + 1 ||
+              r.left < bounds.left - 1 ||
+              r.right > bounds.right + 1
+            )
+              clipped.push(n.dataset.entry);
+            for (const a of rects)
+              if (
+                Math.min(a.right, r.right) - Math.max(a.left, r.left) > 0.5 &&
+                Math.min(a.bottom, r.bottom) - Math.max(a.top, r.top) > 0.5
+              )
+                clipped.push(n.dataset.entry + " overlap");
+            rects.push(r);
+          }
+          return {
+            ids: entries.map((n) => n.dataset.entry).sort(),
+            clipped,
+            edges: Array.from(
+              svg.querySelectorAll("path[data-source]"),
+              (n) => n.dataset.source + "=" + n.dataset.target,
+            ).sort(),
+          };
+        });
+        assert.deepEqual(actual.ids, expected.map((n) => n.entryId).sort());
+        assert.deepEqual(
+          actual.edges,
+          expected
+            .filter((n) => n.parentId)
+            .map((n) => n.parentId + "=" + n.entryId)
+            .sort(),
         );
-      assert(!/r0[346]|S\d{3}|待核|T\d{2}/.test(await el("body").innerText()));
-      await geometry();
-      if (key === "r03" && width > 500) {
-        const edges = await wire();
-        assert.equal(edges.length, 20);
-        for (const item of [
-          "r03-64=shared",
-          "r03-110=shared",
-          "r03-110=r03-115",
-          "r03-115=r03-119",
-          "r03-119=r03-120",
-          "r03-181=r03-182",
-        ])
-          assert(edges.includes(item), item);
-        assert.equal(await el(".sharedPage:visible").count(), 1);
-      }
-      await shot(key === "r03" ? "汇报首屏" : "已绑车");
+        assert.deepEqual(actual.clipped, []);
+      };
+      if (width < 500) await el(".tabstrip button").nth(2).tap();
+      await verify(width < 500 ? 2 : null);
+      await shot(
+        key === "r03" ? "汇报首屏" : key === "r06" ? "已绑车" : "独立补采",
+      );
       if (width < 500)
         for (const i of [0, 1, 3, 4, 2]) {
           await el(".tabstrip button").nth(i).tap();
-          await el(".treeTab.ink" + i).waitFor();
-          await geometry();
+          await verify(i);
         }
+      await act(".scaleTools [aria-pressed]");
+      await verify();
+      assert(
+        await el(".mapSheet").evaluate(
+          (e) =>
+            e.scrollWidth <= e.clientWidth + 1 &&
+            e.scrollHeight <= e.clientHeight + 1,
+        ),
+      );
+      await shot("整图-" + key);
+      const [dl] = await Promise.all([
+        q.waitForEvent("download"),
+        act(".saveMap"),
+      ]);
+      assert.deepEqual(
+        readFileSync(await dl.path()),
+        readFileSync("output/全量页面架构-" + key + ".svg"),
+      );
+      await act(".scaleTools [aria-pressed]");
+      if (key === "r04") continue;
+      if (key === "r03") {
+        await act(".totals button");
+        await el(".svgTree .current").waitFor();
+        await act(".mapFind button");
+        await el(".mapFind input").fill("r03-182");
+        if (width < 500)
+          assert.equal(
+            await el(".tabstrip [aria-pressed=true]").innerText(),
+            "我的",
+          );
+        await act(".svgTree .current[data-entry=r03-182]");
+        await el("dialog").waitFor();
+        await close();
+        await el(".mapFind input").fill("");
+      }
       await act(".treeTab.ink2");
       await el(".branchMap").waitFor();
       await geometry();
@@ -202,11 +253,9 @@ try {
       await act(".back");
       await el(".caseLinks").waitFor();
     }
-    await act(".switch button:last-child");
-    if (width < 500) {
-      await el(".tabstrip button").nth(2).tap();
-      await act(".mobileMerge.on");
-    } else await act(".sharedPage");
+    await el(".switch button").nth(1).click();
+    if (width < 500) await act(".caseLinks button:first-child");
+    else await act(".joinCase");
     await el(".join").waitFor();
     await shot("双入口");
     for (const [i, pattern] of [
@@ -288,7 +337,7 @@ try {
     "data:image/png;base64," +
     readFileSync(path + "/" + file + "-1440x900.png").toString("base64");
   await p.setContent(
-    `<style>*{box-sizing:border-box}body{margin:0;background:#e8eef7;display:flex;gap:32px;padding:36px;color:#1d3353;font:22px -apple-system,BlinkMacSystemFont,sans-serif}section{width:908px}b{font-size:28px;margin-right:24px}img{margin-top:22px;display:block;width:100%;border-radius:12px;box-shadow:0 6px 24px #122c5510}small{display:block;font-size:17px;color:#41577a;margin-top:14px}</style><section><b>改前</b>栏目职责卡片<img src="${preview("改前")}"><small>v7 汇报版 · 按职责归纳</small></section><section><b>改后</b>五栏页面层级树<img src="${preview("汇报首屏")}"><small>同一未绑车样本 · 可直接读到四级页面和双入口共用页</small></section>`,
+    `<style>*{box-sizing:border-box}body{margin:0;background:#e8eef7;display:flex;gap:32px;padding:36px;color:#1d3353;font:22px -apple-system,BlinkMacSystemFont,sans-serif}section{width:908px}b{font-size:28px;margin-right:24px}img{margin-top:22px;display:block;width:100%;border-radius:12px;box-shadow:0 6px 24px #122c5510}small{display:block;font-size:17px;color:#41577a;margin-top:14px}</style><section><b>改前</b>代表路径 · 20 项<img src="${preview("改前")}"><small>v8 汇报版 · 仅选取部分分支</small></section><section><b>改后</b>全部 168 项 · 按入口逐条核对<img src="${preview("汇报首屏")}"><small>同一未绑车样本 · 向下滚动查看全部分支，来源缺失项单列</small></section>`,
   );
   await p.screenshot({ path: path + "/首屏对照.png" });
 } finally {

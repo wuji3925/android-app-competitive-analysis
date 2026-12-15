@@ -39,7 +39,7 @@ function route() {
         ? "r06"
         : (!p.batch && view === "home") ||
             p.batch === "r03" ||
-            (p.batch === "r04" && view === "evidence")
+            (p.batch === "r04" && (view === "evidence" || view === "home"))
           ? p.batch || "r03"
           : "r06";
   return {
@@ -48,7 +48,7 @@ function route() {
     slot: [0, 1, 2, 3, 4].includes(Number(p.slot)) ? Number(p.slot) : 2,
     list: p.list,
     focus: p.focus,
-    open: p.open === "1",
+    open: batch !== "r04" && p.open === "1",
     proof:
       view === "plan" || byId.get(p.proof)?.batch === batch
         ? byId.get(p.proof)
@@ -57,7 +57,10 @@ function route() {
 }
 let cur = route();
 function go(view, params = {}) {
-  const batch = cur.batch === "r04" && view !== "evidence" ? "r06" : cur.batch;
+  const batch =
+    cur.batch === "r04" && !["home", "evidence"].includes(view)
+      ? "r06"
+      : cur.batch;
   location.hash = new URLSearchParams({ view, batch, ...params }).toString();
 }
 function proof(n) {
@@ -125,19 +128,21 @@ function Header() {
 function Switch({ appendix = false }) {
   return (
     <div className="switch" aria-label="切换样本">
-      {(appendix ? ["r06", "r03", "r04"] : ["r06", "r03"]).map((k, i) => (
-        <button
-          aria-pressed={cur.batch === k}
-          key={k}
-          onClick={() =>
-            go(cur.view, { batch: k, slot: cur.slot, open: cur.open ? 1 : 0 })
-          }
-        >
-          {cur.batch === k && <Check size={16} strokeWidth={2.5} />}
-          {["已绑车", "未绑车", "独立补采"][i]}
-          {appendix && " · " + k}
-        </button>
-      ))}
+      {(appendix || !cur.open ? ["r06", "r03", "r04"] : ["r06", "r03"]).map(
+        (k, i) => (
+          <button
+            aria-pressed={cur.batch === k}
+            key={k}
+            onClick={() =>
+              go(cur.view, { batch: k, slot: cur.slot, open: cur.open ? 1 : 0 })
+            }
+          >
+            {cur.batch === k && <Check size={16} strokeWidth={2.5} />}
+            {["已绑车", "未绑车", "独立补采"][i]}
+            {appendix && " · " + k}
+          </button>
+        ),
+      )}
     </div>
   );
 }

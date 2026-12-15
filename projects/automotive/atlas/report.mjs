@@ -1,3 +1,4 @@
+import { fullMap } from "./src/report/full-map.js";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import assert from "node:assert/strict";
 import { build } from "esbuild";
@@ -221,3 +222,8 @@ mkdirSync("output", { recursive: true });
 for (const [file, text] of Object.entries({ ...files, "汇报版.html": report }))
   writeFileSync("output/" + file, text);
 console.log("report", all.length, "entries", jobs.length, "checks");
+
+for (const [batch, b] of Object.entries(batches)) {
+  const { svg } = fullMap(b);
+  writeFileSync("output/全量页面架构-" + batch + ".svg", svg);
+}

@@ -97,6 +97,11 @@ assert(
   ),
 );
 writeFileSync(dest + "/report.html", report);
+for (const key of ["r03", "r06", "r04"])
+  copyFileSync(
+    "output/全量页面架构-" + key + ".svg",
+    dest + "/map-" + key + ".svg",
+  );
 writeFileSync(dest + "/.nojekyll", "");
 copyFileSync("output/可转发·去敏工作台.html", dest + "/share.html");
 copyFileSync("output/鸿蒙智行·去敏分享包.zip", dest + "/atlas-safe.zip");

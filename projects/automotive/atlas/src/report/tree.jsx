@@ -1,10 +1,5 @@
 import React, { useLayoutEffect, useRef, useSyncExternalStore } from "react";
 import {
-  Compass,
-  ShoppingBag,
-  CarFront,
-  MapPinned,
-  UserRound,
   ChevronRight,
   ChevronDown,
   ArrowUpRight,
@@ -15,6 +10,7 @@ import {
   GitMerge,
 } from "lucide-react";
 import "./tree.css";
+import { Panorama } from "./panorama";
 
 const narrow = window.matchMedia("(max-width:975px)");
 function watch(change) {
@@ -24,17 +20,7 @@ function watch(change) {
 function useNarrow() {
   return useSyncExternalStore(watch, () => narrow.matches);
 }
-const icons = [Compass, ShoppingBag, CarFront, MapPinned, UserRound];
 const ranks = ["", "一级", "二级", "三级", "四级", "五级", "六级"];
-// Only a selection of actual entry IDs is projected on the overview. Edges
-// below always follow parentId; aliases share only a visual destination.
-const examples = [
-  [2, 3],
-  [61, 62, 63],
-  [71, 72, 66],
-  [115, 119, 120, 145],
-  [180, 181, 182],
-];
 const defaults = [3, 63, 72, 120, 182];
 const localGroups = {
   0: [
@@ -171,154 +157,6 @@ function Facts({ n, show }) {
       <FileSearch size={16} />
       查看证据
     </button>
-  );
-}
-function Hub({ n, h, open }) {
-  const Icon = icons[n.slot];
-  return (
-    <button
-      data-key={n.entryId}
-      data-from="app"
-      className={"treeTab ink" + n.slot}
-      onClick={() => open(n)}
-    >
-      <strong>
-        <Icon size={20} />
-        {n.label}
-        <ChevronRight size={16} />
-      </strong>
-      <span>{h.duty}</span>
-    </button>
-  );
-}
-function Overview({ b, roots, slot, owner, open, choose, show, go }) {
-  const ids = new Map(b.rows.map((n) => [n.entryId, n]));
-  const shared = ["r03-66", "r03-145"].map((id) => ids.get(id));
-  const compact = useNarrow(),
-    short = compact && (slot === 0 || slot === 2);
-  const names = short
-    ? ["首页", "页面", "页面"]
-    : ["首页", "页面", "页面", "页面"];
-  return (
-    <>
-      <Tabs roots={roots} slot={slot} click={choose} />
-      <div className={"iaBoard" + (owner ? " ownerBoard" : "")}>
-        <div className={"boardGrid" + (short && !owner ? " shortBoard" : "")}>
-          <Wires vertical />
-          <div className="hub" data-key="app">
-            <Layers size={19} />
-            鸿蒙智行 App
-          </div>
-          {(owner ? ["首页", "页内可见"] : names).map((kind, i) => (
-            <div key={i} className="rank" style={{ gridRow: i + 2 }}>
-              {(!owner || !i) && <b>{ranks[i + 1]}</b>}
-              {kind}
-            </div>
-          ))}
-          {roots.map((n, i) => (
-            <div
-              key={i}
-              style={{ gridColumn: i + 2 }}
-              className={"slot" + (slot === i ? " on" : "")}
-            >
-              <Hub n={n} h={b.homes[i]} open={open} />
-            </div>
-          ))}
-          {owner
-            ? roots.map((n, i) => (
-                <button
-                  className={"visibleOnly ink" + i + (slot === i ? " on" : "")}
-                  data-key={"visible" + i}
-                  data-from={n.entryId}
-                  data-group="yes"
-                  key={i}
-                  style={{ gridColumn: i + 2 }}
-                  onClick={() => open(n)}
-                >
-                  <small>首页内可见</small>
-                  {b.homes[i].words.map((w) => (
-                    <span key={w}>{w}</span>
-                  ))}
-                </button>
-              ))
-            : examples.map((list, i) =>
-                list.map((code) => {
-                  const n = ids.get("r03-" + code);
-                  const merge = code === 66 || code === 145;
-                  const depth = screenPath(ids, n).length;
-                  return (
-                    <button
-                      key={code}
-                      data-key={n.entryId}
-                      data-from={n.parentId}
-                      style={{ gridColumn: i + 2, gridRow: depth + 1 }}
-                      className={
-                        "land ink" +
-                        i +
-                        (slot === i ? " on" : "") +
-                        (merge
-                          ? " mobileMerge"
-                          : (i === 2 || i === 3) && depth === 2
-                            ? " mobileFork"
-                            : "")
-                      }
-                      onClick={() =>
-                        merge ? go("drive", { batch: "r03" }) : open(n)
-                      }
-                    >
-                      {n.label}
-                    </button>
-                  );
-                }),
-              )}
-          {!owner && (
-            <button
-              className="sharedPage"
-              data-key="shared"
-              data-from={shared.map((n) => n.parentId).join(" ")}
-              onClick={() => go("drive", { batch: "r03" })}
-            >
-              <strong>预约试驾</strong>
-              <span>两栏共用一页</span>
-            </button>
-          )}
-        </div>
-        {owner && (
-          <div className="ownerPath">
-            <b>实录路径</b>
-            {[170, 202, 204].map((id, i) => {
-              const n = ids.get("r06-" + id),
-                state = ids.get("r06-" + (id + 1));
-              return (
-                <React.Fragment key={id}>
-                  {i > 0 && <ArrowRight size={18} />}
-                  <div>
-                    <button onClick={() => open(n)}>
-                      <small>
-                        {ranks[i + 1]} · {n.kind}
-                      </small>
-                      {n.label}
-                    </button>
-                    {i > 0 && (
-                      <button className="inside" onClick={() => show(state)}>
-                        {state.kind} · {state.label}
-                      </button>
-                    )}
-                  </div>
-                </React.Fragment>
-              );
-            })}
-          </div>
-        )}
-        <div className="key">
-          <span>─ 目录</span>
-          <span>→ 实录跳转</span>
-          <span>
-            {owner ? "首页控件仅确认可见" : "点栏目展开分支，点页面查看上下级"}
-          </span>
-        </div>
-      </div>
-    </>
   );
 }
 function Detail({ b, roots, slot, owner, focus, open, choose, back, show }) {
@@ -547,6 +385,7 @@ function Detail({ b, roots, slot, owner, focus, open, choose, back, show }) {
   );
 }
 export function TreeView({ b, cur, go, show, switcher }) {
+  const compact = useNarrow();
   const owner = cur.batch === "r06",
     roots = b.rows.slice(0, 5),
     slot = cur.slot;
@@ -579,8 +418,10 @@ export function TreeView({ b, cur, go, show, switcher }) {
             {cur.open
               ? b.homes[slot].duty + " · " + b.name
               : owner
-                ? "已绑车时第三栏为「爱车」。首页可见内容与已录到的路径分开显示。"
-                : "未绑车时第三栏为「购车」，绑车后为「爱车」。下图展示各栏的代表路径。"}
+                ? "已绑车 · 车辆离线。未录到首页路径的内容单列，只连接有实录的中段。"
+                : cur.batch === "r04"
+                  ? "未绑车独立补采 · 保留五个位置，缺失的首页不借用其他批次。"
+                  : "未绑车时第三栏为「购车」，绑车后为「爱车」。点击栏目聚焦单条分支。"}
           </p>
         </div>
         {switcher}
@@ -589,7 +430,13 @@ export function TreeView({ b, cur, go, show, switcher }) {
         <Detail {...props} />
       ) : (
         <>
-          <Overview {...props} />
+          <Panorama
+            {...props}
+            compact={compact}
+            tabs={(active, click) => (
+              <Tabs roots={roots} slot={active} click={click} />
+            )}
+          />
           <div className="caseLinks">
             <button onClick={() => go("drive", { batch: "r03" })}>
               <GitMerge size={18} />

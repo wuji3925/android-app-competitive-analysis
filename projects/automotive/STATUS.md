@@ -1,5 +1,9 @@
 # 汽车 App 研究
 
+## 2026-12-15 · 鸿蒙智行 v9 · 总图覆盖全量目录
+
+[页面架构](https://wuji3925.github.io/android-app-competitive-analysis/report.html) · [归档](竞品知识库/鸿蒙智行/versions/3.0.4.260/atlas/v9/README.md)。对照 Android 3.0.4.260 的冻结目录，未绑车 168 项、已绑车 142 项、独立补采 44 项。只对有证据的 162、6、0 条操作画箭头。Chromium 在 1440×900、1280×720、390×844 逐项核对入口、连线、手机跨栏定位、整图与 SVG 下载。与 v8 相比只更新 report.html 和新增三个 SVG，研究站、媒体和汇报数据不变。未补采真机或其他端。
+
 ## 2026-12-15 · 鸿蒙智行 v8 · 汇报首页展示页面层级树
 
 [页面架构](https://wuji3925.github.io/android-app-competitive-analysis/report.html) · [归档](竞品知识库/鸿蒙智行/versions/3.0.4.260/atlas/v8/README.md)。在 v7 上只替换 report.html，汇报数据、研究站和截图不变。未绑车默认展示四级代表路径，点栏目或页面展开同级和下级。已绑车区分首页内可见项与已证实跳转。Chromium 通过 1440×900、1280×720、390×844 的节点重叠、角色、双入口合流、分支刷新和证据校验。未增加真机采样。

@@ -39,15 +39,24 @@ try {
   report.on("pageerror", (err) => errors.push(err.message));
   await report.locator(".caseLinks").waitFor();
   assert.equal(report.url(), reportURL);
-  assert.equal(await report.locator("img, #data, form, input").count(), 0);
+  assert.equal(
+    await report.locator("img, #data, form, input:not([type=search])").count(),
+    0,
+  );
   assert.equal(await report.locator(".treeTab:visible").count(), 5);
-  assert.equal(await report.locator("path[data-target=shared]").count(), 2);
+  assert.equal(
+    await report
+      .locator("path[data-target=r03-66],path[data-target=r03-145]")
+      .count(),
+    2,
+  );
+  assert.equal(await report.locator(".svgTree [data-entry]").count(), 168);
   await report.locator(".treeTab.ink3").click();
   await report.locator('[data-entry="r03-120"]').waitFor();
   await report.locator(".back").click();
   await report.locator(".switch button").first().click();
   await report.locator(".treeTab.ink2").filter({ hasText: "爱车" }).waitFor();
-  await report.locator(".switch button").last().click();
+  await report.locator(".switch button").nth(1).click();
   await report.locator(".treeTab.ink2").filter({ hasText: "购车" }).waitFor();
   await report.locator(".caseLinks button").first().click();
   await report.locator(".o1").click();
@@ -60,7 +69,7 @@ try {
   assert.match(await report.locator("dialog").innerText(), /未录到关闭返回/);
   await report.keyboard.press("Escape");
   await report.locator(".brand").click();
-  await report.locator(".boardGrid").waitFor();
+  await report.locator(".svgTree").waitFor();
   assert.equal(await report.locator(".treeTab:visible").count(), 1);
   assert.equal(await report.locator(".tabstrip button:visible").count(), 5);
   await report.close();

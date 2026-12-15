@@ -1,5 +1,6 @@
 """Compare the read-only brief with the frozen directory, archived operations and both CSVs."""
 import csv
+from xml.etree import ElementTree as ET
 import json
 import re
 from pathlib import Path
@@ -35,6 +36,13 @@ for k, expected in {"r06": (7,119,133,131,2), "r03": (103,103,1,1,0), "r04": (1,
     orig = {n["entryId"]:n for n in work["routes"][k]["items"]}
     public = {n["entryId"]:n for n in frozen["routes"][k]["items"]}
     detail = {n["entryId"]:n for n in brief["batches"][k]["rows"]}
+    diagram = ET.parse(out / f"全量页面架构-{k}.svg")
+    attrs = [node.attrib for node in diagram.iter()]
+    assert sorted(a["data-entry"] for a in attrs if "data-entry" in a) == sorted(orig)
+    links = sorted((a["data-source"], a["data-target"]) for a in attrs if "data-source" in a)
+    assert links == sorted((n["parentId"], uid) for uid,n in detail.items() if n.get("parentId"))
+    assert all(detail[uid]["source"] and detail[uid]["events"] for _,uid in links)
+    print(k, len(detail), "entries,", len(links), "observed edges")
     assert orig.keys() == public.keys() == detail.keys() == rows.keys()
     gaps = {t["入口ID"] for t in pending if t["采样"] == k and t["缺口"] in
             ["缺入口点击前后帧","已录局部，缺上游连续入口"]}
