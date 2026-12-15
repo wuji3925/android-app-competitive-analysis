@@ -179,6 +179,7 @@ if (
   Object.values(media).filter((a) => a[2]).length !== 33
 )
   throw Error("检查 r07 清单");
+if (!process.argv[2]) await import("./report.mjs");
 save("工作台.html", html(d, media, "local"));
 
 // 白名单生成转发版。单独保留结构化导航，省去原图、原始文件标识、个案描述和历史来源。

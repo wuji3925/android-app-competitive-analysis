@@ -2265,3 +2265,26 @@ td:first-child {
   max-width: 120px;
   white-space: normal;
 }
+
+header .briefLink {
+  color: #2055c6;
+  font-weight: 600;
+  background: #eef4ff;
+  padding: 6px 10px;
+}
+header .briefLink:hover {
+  background: #dfeaff;
+}
+@media (max-width: 620px) {
+  header:has(.briefLink) {
+    gap: 3px;
+    padding-inline: 6px;
+  }
+  header .briefLink {
+    padding: 6px 4px;
+    font-size: 13px;
+  }
+  header:has(.briefLink) .search {
+    min-width: 36px;
+  }
+}

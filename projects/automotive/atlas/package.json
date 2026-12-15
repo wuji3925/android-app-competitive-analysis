@@ -4,6 +4,8 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
+    "report": "node report.mjs",
+    "test:report": "node tests/report.mjs && python3 -B tests/report.py",
     "test": "node tests/ui.mjs && node tests/paths.mjs && node tests/model.mjs && node tests/mind.mjs"
   },
   "dependencies": {

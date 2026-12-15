@@ -1,5 +1,11 @@
 # 汽车 App 信息架构工作台
 
+## 本地预览 · 只读汇报版
+
+[直接打开汇报版](output/汇报版.html) · [首屏对照](output/汇报版首屏对照.png) · [证据口径与验收](汇报版验收.md) · [优先补证](output/优先补证清单.csv)
+
+本地研究工作台右上角也可打开。汇报只读展示五栏和两个案例，无实机截图，不读取工作副本。运行 `npm run report` 生成，`npm run test:report` 核查。此入口未发布到 GitHub Pages。
+
 ## GitHub Pages · v6 · 2026-12-15
 
 [整栏平铺示例 · 爱车](https://wuji3925.github.io/android-app-competitive-analysis/#platform=Android&batch=r06&entry=r06-80) · [五栏全图](https://wuji3925.github.io/android-app-competitive-analysis/#platform=Android&batch=r06&map=all) · [打开五栏思维导图](https://wuji3925.github.io/android-app-competitive-analysis/) · [购车 T24](https://wuji3925.github.io/android-app-competitive-analysis/#platform=Android&batch=r03&entry=r03-66) · [服务 T62](https://wuji3925.github.io/android-app-competitive-analysis/#platform=Android&batch=r03&entry=r03-145) · [分享海报](https://wuji3925.github.io/android-app-competitive-analysis/#platform=Android&batch=r06&entry=r06-205) · [去敏离线包](https://wuji3925.github.io/android-app-competitive-analysis/atlas-safe.zip)

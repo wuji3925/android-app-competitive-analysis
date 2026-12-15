@@ -1391,6 +1391,17 @@ function App() {
           )}
         </div>
         <div className="spacer" />
+        {mode === "local" && (
+          <a
+            className="briefLink"
+            href="./汇报版.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="打开只读汇报版"
+          >
+            汇报版
+          </a>
+        )}
         <span className="badge">
           <ShieldCheck />
           {online

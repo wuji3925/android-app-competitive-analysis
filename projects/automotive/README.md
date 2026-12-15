@@ -1,5 +1,7 @@
 # 汽车 App 竞品分析
 
+[鸿蒙智行 · 只读汇报版（本地预览）](atlas/output/汇报版.html) · [对照与口径](atlas/汇报版验收.md) · [优先补证](atlas/output/优先补证清单.csv)。下载单文件后离线打开，当前线上工作台不变。
+
 **[鸿蒙智行 · 在线工作台](https://wuji3925.github.io/android-app-competitive-analysis/)**　[五栏平铺](https://wuji3925.github.io/android-app-competitive-analysis/#platform=Android&batch=r06&map=all) · [App 版本归档](竞品知识库/鸿蒙智行/versions/3.0.4.260/atlas/v6/README.md) · [无图版](https://wuji3925.github.io/android-app-competitive-analysis/share.html)　仓库公开，实机截图含个人信息。
 
 [信息架构工作台 · 2026-12-15](atlas/README.md)　按角色、采样批次展开五栏。查看[逐边验收](atlas/页面架构验收.md)与[去敏工作台](atlas/output/可转发·去敏工作台.html)。Android 3.0.4.260 绑车离线样本按 r06 核查，66/128 项达标。本地研究版可查 r07。[工作台 v6](https://wuji3925.github.io/android-app-competitive-analysis/) 已上线，公开展示节点对应的实机画面，另有[无图去敏版](https://wuji3925.github.io/android-app-competitive-analysis/share.html)。
