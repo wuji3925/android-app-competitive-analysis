@@ -1,8 +1,10 @@
 # 鸿蒙智行
 
+**鸿蒙智行 · [r07 私有截图](versions/3.0.4.260/packages/HIMA-20261215/r07/README.md)**　2026-12-15 汇总六版 1,036 张原尺寸截图，1,003 张保留原文件，33 张仅遮挡弹出消息通知。含账号与车辆信息。走查报告仍为 r06，核验进度不变。
+
 ## 当前进度 · 2026-12-15
 
-**部分核验**　Android 3.0.4.260，批次 HIMA-20261215，最新修订 [r06](versions/3.0.4.260/packages/HIMA-20261215/r06/README.md)。本次使用可管理一辆问界 M6、获授权查看两辆 M8 的账号。三辆车均离线，车辆状态只能作为历史快照。
+**部分核验**　Android 3.0.4.260，批次 HIMA-20261215，最新走查 [r06](versions/3.0.4.260/packages/HIMA-20261215/r06/README.md)。本次使用可管理一辆问界 M6、获授权查看两辆 M8 的账号。三辆车均离线，车辆状态只能作为历史快照。
 
 [8 页摘要 PDF](versions/3.0.4.260/packages/HIMA-20261215/r06/绑车账号走查.pdf) · [可编辑 PPTX](versions/3.0.4.260/packages/HIMA-20261215/r06/绑车账号走查.pptx) · [128 项逐项结果](versions/3.0.4.260/packages/HIMA-20261215/r06/128项逐项核查.csv) · [62 项待补证](versions/3.0.4.260/packages/HIMA-20261215/r06/gaps.csv) · [49 条特色入口](versions/3.0.4.260/packages/HIMA-20261215/r06/特色入口.csv)
 
@@ -35,7 +37,7 @@
 | [r03](versions/3.0.4.260/packages/HIMA-20261215/r03/README.md) | 未绑车账号全景走查和独立复核 |
 | [r02](versions/3.0.4.260/packages/HIMA-20261215/r02/README.md) · [r01](versions/3.0.4.260/packages/HIMA-20261215/r01/README.md) | 初次采集与扩展 |
 
-在 GitHub 可直接阅读报告和 CSV。离线看图请下载完整 r06 目录，打开 index.html。[批次索引与校验方法](versions/3.0.4.260/packages/HIMA-20261215/README.md) · [核验数据](versions/3.0.4.260/packages/HIMA-20261215/r06/audit.json)
+在 GitHub 可直接阅读报告和 CSV。查看旧版脱敏图请下载完整 r06 目录，打开 index.html。[批次索引与校验方法](versions/3.0.4.260/packages/HIMA-20261215/README.md) · [核验数据](versions/3.0.4.260/packages/HIMA-20261215/r06/audit.json)
 
 ## 历史导入
 
