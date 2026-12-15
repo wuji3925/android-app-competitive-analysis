@@ -1,0 +1,27 @@
+name: Archive integrity
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          sparse-checkout: |
+            governance
+            scripts
+            tests
+            references
+            agents
+      - name: Validate Skill and archive
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          python3 governance/check.py --base "$BASE"
+          python3 -m unittest discover -s tests
