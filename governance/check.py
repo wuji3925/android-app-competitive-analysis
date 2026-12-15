@@ -35,7 +35,7 @@ def valid_date(s):
         require(False,s+' 日期无效')
 
 def main():
-    files=tree(git('write-tree').decode().strip())
+    files=tree(git('write-tree','--missing-ok').decode().strip())
     def read(p):
         return git('show',':'+p).decode()
     expected=read('governance/skill.sha256').strip()
