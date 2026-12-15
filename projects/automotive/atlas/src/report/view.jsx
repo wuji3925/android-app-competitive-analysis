@@ -2,25 +2,18 @@ import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   Layers,
-  Compass,
-  ShoppingBag,
-  CarFront,
-  MapPinned,
-  UserRound,
   ChevronRight,
   ArrowRight,
-  ArrowLeft,
   ArrowUpRight,
   ChevronDown,
   X,
   Download,
-  FileText,
-  Route,
   CalendarDays,
   Check,
 } from "lucide-react";
 import { protocol } from "./content";
 import "./view.css";
+import { TreeView } from "./tree";
 
 const { batches, jobs, files } = JSON.parse(
   document.getElementById("brief").textContent,
@@ -28,9 +21,9 @@ const { batches, jobs, files } = JSON.parse(
 const byId = new Map(
   Object.values(batches).flatMap((b) => b.rows.map((n) => [n.entryId, n])),
 );
-const icons = [Compass, ShoppingBag, CarFront, MapPinned, UserRound];
+
 const nav = {
-  home: "五栏分工",
+  home: "页面架构",
   drive: "试驾双入口",
   report: "报告与分享",
   evidence: "证据附录",
@@ -44,14 +37,17 @@ function route() {
       ? "r03"
       : view === "report"
         ? "r06"
-        : p.batch === "r03" || (p.batch === "r04" && view === "evidence")
-          ? p.batch
+        : (!p.batch && view === "home") ||
+            p.batch === "r03" ||
+            (p.batch === "r04" && view === "evidence")
+          ? p.batch || "r03"
           : "r06";
   return {
     view,
     batch,
     slot: [0, 1, 2, 3, 4].includes(Number(p.slot)) ? Number(p.slot) : 2,
     list: p.list,
+    focus: p.focus,
     open: p.open === "1",
     proof:
       view === "plan" || byId.get(p.proof)?.batch === batch
@@ -146,176 +142,8 @@ function Switch({ appendix = false }) {
   );
 }
 function Home({ b }) {
-  const { batch, slot, open } = cur;
-  const bound = batch === "r06";
-  const roots = b.rows.slice(0, 5);
-  if (open) return <Structure b={b} root={roots[slot]} />;
   return (
-    <>
-      <section className="intro">
-        <div>
-          <h1>五栏分工，第三栏随绑车状态变化</h1>
-          <p>
-            已绑车用户在「爱车」管理车辆，未绑车用户在「购车」选车、预约试驾。
-          </p>
-        </div>
-        <Switch />
-      </section>
-      <div className="tabstrip">
-        {roots.map((n, i) => (
-          <button
-            key={i}
-            aria-pressed={slot === i}
-            onClick={() => go("home", { slot: i })}
-          >
-            {n.label}
-          </button>
-        ))}
-      </div>
-      <div className="cards">
-        {roots.map((n, i) => {
-          const Icon = icons[i],
-            h = b.homes[i];
-          return (
-            <button
-              key={i}
-              className={"card tone" + i + (slot === i ? " shown" : "")}
-              data-id={n.entryId}
-              onClick={() => go("home", { slot: i, open: 1 })}
-            >
-              <strong>
-                <i>
-                  <Icon />
-                </i>
-                {n.label}
-                <ChevronRight />
-              </strong>
-              <span className="duty">{h.duty}</span>
-              <span className="words">
-                {h.words.map((w) => (
-                  <span key={w}>{w}</span>
-                ))}
-              </span>
-            </button>
-          );
-        })}
-      </div>
-      <p className="scope">
-        Android 3.0.4.260 · {bound ? "已绑车，车辆离线" : "已登录未绑车"}
-        。五栏职责按首页可见内容归纳，点栏目核对实际路径。
-      </p>
-      <div className="caseTitle">
-        <h2>两个试驾案例</h2>
-        <span>分别取自两种账号状态</span>
-      </div>
-      <div className="cases">
-        <button onClick={() => go("drive", { batch: "r03" })}>
-          <span className="caseArt">
-            <Route />
-          </span>
-          <span>
-            <b>未绑车</b>
-            <strong>购车、服务共用一张预约试驾表单</strong>
-            <span>入口不同，返回时各自回到原栏目。</span>
-          </span>
-          <ArrowUpRight />
-        </button>
-        <button onClick={() => go("report", { batch: "r06" })}>
-          <span className="caseArt">
-            <FileText />
-          </span>
-          <span>
-            <b>已绑车</b>
-            <strong>从我的预约回看报告、预览海报</strong>
-            <span>能打开报告，里程与时长仍缺失。</span>
-          </span>
-          <ArrowUpRight />
-        </button>
-      </div>
-    </>
-  );
-}
-function Row({ n, reason = false }) {
-  return (
-    <button className="row" data-entry={n.entryId} onClick={() => proof(n)}>
-      <span>
-        <b>{n.label}</b>
-        {!reason && n.trigger !== n.label && <small>入口「{n.trigger}」</small>}
-        <small>{reason ? n.reason : n.path || n.reason}</small>
-      </span>
-      <em>{n.kind}</em>
-      <ChevronRight size={16} />
-    </button>
-  );
-}
-function Structure({ b, root }) {
-  const slot = root.slot,
-    group = b.rows.filter((n) => n.slot === slot && !n.root);
-  const yes = group.filter((n) => n.traced),
-    missing = group.filter((n) => !n.traced);
-  const groups = [
-    ["首页直达页面", yes.filter((n) => n.page && n.parentId === root.entryId)],
-    ["下级页面", yes.filter((n) => n.page && n.parentId !== root.entryId)],
-    ["页内切换", yes.filter((n) => n.kind === "页内")],
-    ["浮层", yes.filter((n) => n.kind === "浮层")],
-  ];
-  return (
-    <>
-      <section className="intro">
-        <div>
-          <button className="back" onClick={() => go("home", { slot })}>
-            <ArrowLeft size={16} />
-            五栏分工
-          </button>
-          <h1>
-            {root.label} · {b.homes[slot].duty}
-          </h1>
-        </div>
-        <Switch />
-      </section>
-      <div className="tabstrip visible">
-        {b.rows.slice(0, 5).map((r, i) => (
-          <button
-            key={i}
-            aria-pressed={i === slot}
-            onClick={() => go("home", { slot: i, open: 1 })}
-          >
-            {r.label}
-          </button>
-        ))}
-      </div>
-      <div className="legend">
-        <span>
-          {b.name} · 按入口所到的页面或状态分类，路径中的斜线只表示层级。
-        </span>
-        <Evidence n={root}>首页证据</Evidence>
-      </div>
-      <div className="groups">
-        {groups.map(([title, rows]) => (
-          <section key={title}>
-            <h3>
-              {title} <small>{rows.length}</small>
-            </h3>
-            {rows.length ? (
-              rows.map((n) => <Row n={n} key={n.entryId} />)
-            ) : (
-              <p>本批未录到可从首页追溯的{title}。</p>
-            )}
-          </section>
-        ))}
-      </div>
-      {!!missing.length && (
-        <details className="pending">
-          <summary>
-            来源或上游未确认 · {missing.length} 项 <ChevronDown />
-          </summary>
-          <p>按档案中的核查方向暂存，不计作本栏已确认子页。</p>
-          {missing.map((n) => (
-            <Row n={n} reason key={n.entryId} />
-          ))}
-        </details>
-      )}
-    </>
+    <TreeView b={b} cur={cur} go={go} show={proof} switcher={<Switch />} />
   );
 }
 function Case({ drive }) {

@@ -1,5 +1,9 @@
 # 汽车 App 研究
 
+## 2026-12-15 · 鸿蒙智行 v8 · 汇报首页展示页面层级树
+
+[页面架构](https://wuji3925.github.io/android-app-competitive-analysis/report.html) · [归档](竞品知识库/鸿蒙智行/versions/3.0.4.260/atlas/v8/README.md)。在 v7 上只替换 report.html，汇报数据、研究站和截图不变。未绑车默认展示四级代表路径，点栏目或页面展开同级和下级。已绑车区分首页内可见项与已证实跳转。Chromium 通过 1440×900、1280×720、390×844 的节点重叠、角色、双入口合流、分支刷新和证据校验。未增加真机采样。
+
 ## 2026-12-15 · 鸿蒙智行 v7 · GitHub Pages 双入口
 
 [研究工作台](https://wuji3925.github.io/android-app-competitive-analysis/) · [只读汇报版](https://wuji3925.github.io/android-app-competitive-analysis/report.html) · [版本归档](竞品知识库/鸿蒙智行/versions/3.0.4.260/atlas/v7/README.md)。基于 e3550ba 和 4371d49，保留根路径、工作台数据与 673 个预览文件。独立汇报沿用验收单文件。macOS、Node 22、Chromium 已核对项目子路径下的新窗口、角色切换、证据深链、手机布局、工作台全图和离线包。原有采样边界不变。

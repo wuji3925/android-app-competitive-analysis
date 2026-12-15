@@ -7,7 +7,7 @@ mkdirSync(path, { recursive: true });
 const url = (name) => pathToFileURL(name).href;
 const brief = url("output/汇报版.html"),
   prev = url(
-    "../竞品知识库/鸿蒙智行/versions/3.0.4.260/atlas/v6/site/share.html",
+    "../竞品知识库/鸿蒙智行/versions/3.0.4.260/atlas/v7/site/report.html",
   );
 const map = "#platform=Android&batch=r06&map=all";
 const browser = await chromium.launch();
@@ -41,9 +41,8 @@ try {
       );
       await page.screenshot({ path: path + "/" + name + "-" + dims + ".png" });
     };
-    await p.goto(prev + map);
-    await p.locator(".mindTile").nth(147).waitFor();
-    await p.waitForTimeout(500);
+    await p.goto(prev + "#view=home&batch=r03&slot=2");
+    await p.locator(".cases").waitFor();
     assert.equal(await p.locator("img").count(), 0);
     await snap(p, "改前");
     await p.goto(url("output/工作台.html") + map);
@@ -88,60 +87,126 @@ try {
       ).count(),
       0,
     );
+    async function geometry() {
+      const failures = await q.evaluate(() => {
+        const nodes = [...document.querySelectorAll("[data-key]")].filter(
+          (n) => n.offsetWidth,
+        );
+        const pairs = [];
+        for (let i = 0; i < nodes.length; i++) {
+          const a = nodes[i].getBoundingClientRect();
+          if (a.x < 0 || a.right > innerWidth + 1)
+            pairs.push(nodes[i].dataset.key + " offscreen");
+          for (const n of nodes.slice(i + 1)) {
+            const b = n.getBoundingClientRect();
+            if (
+              Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 &&
+              Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1
+            )
+              pairs.push([nodes[i].dataset.key, n.dataset.key]);
+          }
+        }
+        return pairs;
+      });
+      assert.deepEqual(failures, []);
+    }
+    const wire = async () =>
+      el("path[data-source]").evaluateAll((ps) =>
+        ps.map((p) => p.dataset.source + "=" + p.dataset.target),
+      );
+    await el(".boardGrid").waitFor();
     for (const [key, third] of [
-      ["r06", "爱车"],
       ["r03", "购车"],
+      ["r06", "爱车"],
     ]) {
-      if (key === "r03") await act(".switch button:last-child");
-      await el('.card[data-id^="' + key + '"]')
+      if (key === "r06") await act(".switch button:first-child");
+      await el('.treeTab[data-key^="' + key + '"]')
         .first()
         .waitFor({ state: "attached" });
-      assert.deepEqual(await el(".card strong").allTextContents(), [
+      assert.deepEqual(await el(".treeTab strong").allTextContents(), [
         "发现",
         "精选",
         third,
         "服务",
         "我的",
       ]);
-      assert.equal(await el(".card:visible").count(), width < 500 ? 1 : 5);
-      assert.equal(
-        await el(".words>span:visible").count(),
-        width < 500 ? 3 : 15,
-      );
-      assert(
-        await el(".cases").evaluate(
-          (e) => e.getBoundingClientRect().bottom <= innerHeight,
-        ),
-      );
+      assert.equal(await el(".treeTab:visible").count(), width < 500 ? 1 : 5);
+      if (width > 500)
+        assert(
+          await el(".caseLinks").evaluate(
+            (e) => e.getBoundingClientRect().bottom <= innerHeight,
+          ),
+        );
       assert(!/r0[346]|S\d{3}|待核|T\d{2}/.test(await el("body").innerText()));
-      await shot(key === "r06" ? "汇报首屏" : "未绑车");
-      if (width < 500) {
-        for (let i = 0; i < 5; i++) {
-          await el(".tabstrip button").nth(i).tap();
-          await el(".card.tone" + i).waitFor();
-        }
+      await geometry();
+      if (key === "r03" && width > 500) {
+        const edges = await wire();
+        assert.equal(edges.length, 20);
+        for (const item of [
+          "r03-64=shared",
+          "r03-110=shared",
+          "r03-110=r03-115",
+          "r03-115=r03-119",
+          "r03-119=r03-120",
+          "r03-181=r03-182",
+        ])
+          assert(edges.includes(item), item);
+        assert.equal(await el(".sharedPage:visible").count(), 1);
       }
-      if (width < 500) await el(".tabstrip button").nth(2).tap();
-      await act(".card.tone2");
-      await el(".groups").waitFor();
+      await shot(key === "r03" ? "汇报首屏" : "已绑车");
+      if (width < 500)
+        for (const i of [0, 1, 3, 4, 2]) {
+          await el(".tabstrip button").nth(i).tap();
+          await el(".treeTab.ink" + i).waitFor();
+          await geometry();
+        }
+      await act(".treeTab.ink2");
+      await el(".branchMap").waitFor();
+      await geometry();
       if (key === "r06") {
-        assert.equal(await el(".groups .row").count(), 0);
+        assert.equal(await el(".within>div").count(), 3);
+        assert.equal(await el(".branchNode").count(), 1);
         assert.equal(await el(".pending[open]").count(), 0);
         await act(".pending summary");
         await act('[data-entry="r06-103"]');
         assert.match(await el("dialog").innerText(), /了解新车/);
         await close();
+        await el(".tabstrip button").nth(4).click();
+        await el('[data-entry="r06-205"]').waitFor();
+        await geometry();
+        assert.deepEqual(
+          await el(".branchNode small")
+            .allTextContents()
+            .then((a) => a.map((x) => x.split(" · ")[0])),
+          ["一级首页", "二级页面", "页内切换", "三级页面", "浮层"],
+        );
+        await shot("已绑车我的");
       } else {
         await el('[data-entry="r03-66"]').waitFor();
         await q.reload();
-        await el('[data-entry="r03-66"]').waitFor();
+        await el('[data-entry="r03-72"]').waitFor();
         assert.equal(await el('[data-entry^="r06-"]').count(), 0);
         await shot("栏目结构");
+        await act('[data-entry="r03-73"]');
+        await el('[data-entry="r03-74"]').waitFor();
+        await q.reload();
+        await el('[data-entry="r03-74"]').waitFor();
+        await el(".tabstrip button").nth(3).click();
+        await el('[data-entry="r03-120"]').waitFor();
+        await geometry();
+        await shot("服务层级");
+        await act('[data-entry="r03-120"]');
+        await el("dialog").waitFor();
+        await close();
       }
       await act(".back");
-      await el(".cases").waitFor();
+      await el(".caseLinks").waitFor();
     }
-    await act(".cases button:first-child");
+    await act(".switch button:last-child");
+    if (width < 500) {
+      await el(".tabstrip button").nth(2).tap();
+      await act(".mobileMerge.on");
+    } else await act(".sharedPage");
     await el(".join").waitFor();
     await shot("双入口");
     for (const [i, pattern] of [
@@ -211,7 +276,7 @@ try {
     assert.deepEqual(errors, []);
     console.log(
       dims,
-      "100% overview, role, slot, proof reload, cases, metrics, CSV downloads, isolation and v6 map OK",
+      "100% tree layout, role, branches, proof reload, cases, metrics, CSV downloads, isolation and v6 map OK",
     );
     await ctx.close();
   }
@@ -223,7 +288,7 @@ try {
     "data:image/png;base64," +
     readFileSync(path + "/" + file + "-1440x900.png").toString("base64");
   await p.setContent(
-    `<style>*{box-sizing:border-box}body{margin:0;background:#e8eef7;display:flex;gap:32px;padding:36px;color:#1d3353;font:22px -apple-system,BlinkMacSystemFont,sans-serif}section{width:908px}b{font-size:28px;margin-right:24px}img{margin-top:22px;display:block;width:100%;border-radius:12px;box-shadow:0 6px 24px #122c5510}small{display:block;font-size:17px;color:#41577a;margin-top:14px}</style><section><b>原工作台</b>审计全图 · 保留<img src="${preview("改前")}"><small>v6 无图版 · map=all · 同批全部入口，适合放大逐项核查</small></section><section><b>新增汇报版</b>五栏分工 · 只读<img src="${preview("汇报首屏")}"><small>同一已绑车样本 · 每栏三项代表能力，按需查看路径和依据</small></section>`,
+    `<style>*{box-sizing:border-box}body{margin:0;background:#e8eef7;display:flex;gap:32px;padding:36px;color:#1d3353;font:22px -apple-system,BlinkMacSystemFont,sans-serif}section{width:908px}b{font-size:28px;margin-right:24px}img{margin-top:22px;display:block;width:100%;border-radius:12px;box-shadow:0 6px 24px #122c5510}small{display:block;font-size:17px;color:#41577a;margin-top:14px}</style><section><b>改前</b>栏目职责卡片<img src="${preview("改前")}"><small>v7 汇报版 · 按职责归纳</small></section><section><b>改后</b>五栏页面层级树<img src="${preview("汇报首屏")}"><small>同一未绑车样本 · 可直接读到四级页面和双入口共用页</small></section>`,
   );
   await p.screenshot({ path: path + "/首屏对照.png" });
 } finally {
