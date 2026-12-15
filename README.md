@@ -6,6 +6,10 @@
 
 **汽车研究项目入口**　单款 App 洞察、历史材料导入和基于冻结资料包的离线对比，分别按[汽车项目首页](projects/automotive/README.md)选择任务。下文的 A/B/C 是设备与证据取得方式，汽车专题的 A/B 是两种研究任务。
 
+**最新真机研究 · 2026-12-15**　[鸿蒙智行走查进度](projects/automotive/竞品知识库/鸿蒙智行/README.md) · [r06 报告与证据](projects/automotive/竞品知识库/鸿蒙智行/versions/3.0.4.260/packages/HIMA-20261215/r06/README.md) · [待补证清单](projects/automotive/竞品知识库/鸿蒙智行/versions/3.0.4.260/packages/HIMA-20261215/r06/gaps.csv)
+
+Android 3.0.4.260 绑车账号已完成五个模块走查和两轮独立复查。128 项候选中，66 项达到只读或预览目标，62 项仍需补证。
+
 ## 适用场景
 
 适合用于：
