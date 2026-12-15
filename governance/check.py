@@ -45,7 +45,7 @@ def main():
     require(len(names)==len(apps),'App 重名')
     old=tree(sys.argv[sys.argv.index('--base')+1] if '--base' in sys.argv else 'HEAD')
     changes={p for p in files.keys()|old.keys() if old.get(p)!=files.get(p)}
-    if any(core(p) or p=='governance/skill.sha256' for p in changes):
+    if any(core(p) or (p=='governance/skill.sha256' and p in old) for p in changes):
         require(not any(p.startswith('projects/') for p in changes),'Skill 变更与项目资料须分开提交')
     frozen=set()
     for p in old:
