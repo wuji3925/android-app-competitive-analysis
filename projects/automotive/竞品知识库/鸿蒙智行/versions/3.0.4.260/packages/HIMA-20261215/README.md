@@ -6,10 +6,16 @@
 
 [首批 r01](r01/README.md) · [扩展 r02](r02/README.md) · [追加补证 r03](r03/README.md)
 
-在此目录运行 `shasum -a 256 -c checksums.sha256`，覆盖 r02、r03、r04，兼容包内单空格摘要文件。离线浏览请在完整 r03 文件夹内打开 review/index.html。
+在此目录运行 `shasum -a 256 -c checksums.sha256`，覆盖 r02、r03、r04、r05，兼容包内单空格摘要文件。离线浏览请在完整 r03 文件夹内打开 review/index.html。
 
-## 最新补证 r04
+## 行业补证 r04
 
 [38 项逐条记录](r04/README.md) · [待补证及前置条件](r04/gaps.csv) · [累计行业表](r04/industry.csv)
 
 r03 的 38 项待查均已登记，12 项达到当前核查目标，另 26 项保留限制。下载 r04 后打开 index.html 可按结果筛选并逐图核对。r03 报告和复查记录保留原快照。
+
+## 最新补证 r05 · 绑车账号
+
+[三车复查](r05/README.md) · [两账号对照](r05/账号对照.csv) · [累计表](r05/industry.csv)
+
+36 项定点复查，13 项达成只读目标。三车均离线。下载 r05 打开 index.html 查看 75 张脱敏证据。
