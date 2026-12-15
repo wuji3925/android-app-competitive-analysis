@@ -984,3 +984,363 @@ td:first-child {
     min-width: 0;
   }
 }
+/* Bottom-tab navigation */
+.outline {
+  padding: 0 0 22px;
+}
+.trunk {
+  margin-bottom: 5px;
+}
+.twig {
+  margin-left: 10px;
+  border-left: 1px solid #e4e9f2;
+  padding-left: 3px;
+}
+.branch {
+  display: flex;
+  align-items: center;
+  border-radius: 8px;
+  min-height: 36px;
+}
+.branch:hover {
+  background: #f3f6fc;
+}
+.branch > button:first-child,
+.branch > i {
+  width: 22px;
+  flex: none;
+  color: #718098;
+  padding: 3px;
+}
+.branch > button:last-child {
+  flex: 1;
+  min-width: 0;
+  justify-content: start;
+  padding: 8px 6px 8px 1px;
+  text-align: left;
+  line-height: 1.42;
+}
+.branch > button:last-child span {
+  white-space: normal;
+  font-size: 13px;
+}
+.trunk > .branch > button:last-child span {
+  font-size: 15px;
+  font-weight: 600;
+}
+.branch > button:last-child svg {
+  color: var(--accent);
+}
+.branch em {
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  flex: none;
+}
+.branch em.direct {
+  background: var(--accent);
+}
+.branch small {
+  margin-left: auto;
+}
+.crumbs,
+.variants,
+.toolsRow,
+.also {
+  display: flex;
+  align-items: center;
+}
+.crumbs {
+  overflow: auto;
+  scrollbar-width: thin;
+  min-width: 0;
+}
+.crumbs button {
+  font-size: 13px;
+  color: #586983;
+}
+.crumbs button:last-child {
+  color: #1e314f;
+  font-weight: 650;
+}
+.variants {
+  padding: 3px;
+  background: #f0f3f9;
+  border-radius: 10px;
+}
+.variants button {
+  font-size: 12px;
+  color: #627189;
+  padding: 5px 11px;
+}
+.variants [aria-pressed="true"] {
+  background: white;
+  color: #214fbc;
+  box-shadow: 0 1px 3px #19306822;
+  font-weight: 600;
+}
+.board {
+  container-type: inline-size;
+  padding: clamp(16px, 2vw, 36px);
+  background: linear-gradient(160deg, #eef3fd, #f7f9fc 65%);
+  color: #172941;
+}
+.board h1 {
+  font-size: clamp(21px, 3.4cqw, 32px);
+  font-weight: 650;
+  margin: 7px 0;
+  line-height: 1.35;
+}
+.board p,
+.summary p {
+  color: #65738b;
+  font-size: 13px;
+  line-height: 1.85;
+}
+.intro {
+  padding: 10px 0 24px;
+}
+.intro small,
+.point small {
+  color: var(--accent);
+  font-weight: 600;
+  letter-spacing: 0.6px;
+}
+.tileset {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(144px, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+.five {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(8px, 1.5cqw, 20px);
+}
+.navcard,
+.point,
+.endnote {
+  background: white;
+  border: 1px solid #dfe6f2;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px #1e355907;
+}
+.navcard {
+  padding: 10px;
+  display: flex;
+  align-items: stretch;
+  flex-direction: column;
+  min-width: 0;
+  text-align: center;
+}
+.navcard:hover {
+  border-color: var(--accent);
+  box-shadow: 0 6px 15px #1e355912;
+}
+.navcard .openpage {
+  flex-direction: column;
+  gap: 4px;
+  padding: 3px 0 10px;
+  min-height: 69px;
+  white-space: normal;
+}
+.landing .openpage {
+  flex-direction: row;
+  font-size: 17px;
+  color: var(--accent);
+  min-height: 46px;
+  gap: 8px;
+}
+.landing .openpage svg {
+  width: 20px;
+  height: 20px;
+}
+.phone {
+  width: 100%;
+  max-width: 200px;
+  align-self: center;
+  overflow: hidden;
+  aspect-ratio: 1176/2480;
+  border-radius: 10px;
+  padding: 0;
+  position: relative;
+  box-shadow: 0 0 0 1px #26395e12;
+}
+.phone img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.phone svg {
+  display: none;
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  background: #203353bf;
+  color: white;
+  padding: 5px;
+  width: 27px;
+  height: 27px;
+  border-radius: 8px;
+}
+.phone:hover svg {
+  display: block;
+}
+.navcard .enter {
+  color: var(--accent);
+  font-size: 13px;
+  white-space: normal;
+  line-height: 1.4;
+  padding: 9px 0 5px;
+  margin-top: 4px;
+}
+.quick {
+  border-top: 1px solid #e8ecf4;
+  margin-top: 8px;
+  padding-top: 6px;
+  display: grid;
+}
+.quick button {
+  font-size: 12px;
+  white-space: normal;
+  color: #455575;
+  padding: 5px 0;
+}
+.linekey {
+  display: flex;
+  align-items: center;
+  font-size: 11px;
+  color: #697890;
+  gap: 3px;
+}
+.linekey svg {
+  width: 14px;
+  height: 14px;
+}
+.solid {
+  color: var(--accent);
+}
+.point {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 16px 22px;
+}
+.point .phone {
+  width: 82px;
+  flex: none;
+}
+.point h1 {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.point h1 svg {
+  color: var(--accent);
+}
+.toolsRow,
+.also {
+  gap: 5px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.toolsRow button,
+.endnote button,
+.also button,
+.bar .backnav {
+  font-size: 12px;
+  background: #f1f5fc;
+  color: #2756ad;
+  padding: 6px 9px;
+}
+.toolsRow button:hover,
+.also button:hover {
+  background: #e4ecfb;
+}
+.also {
+  color: #63728b;
+  font-size: 12px;
+}
+.also button {
+  background: white;
+  white-space: normal;
+}
+.sectiontitle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 23px 0 14px;
+}
+.endnote {
+  padding: 22px;
+  font-size: 13px;
+}
+.board .footnote {
+  font-size: 12px;
+  margin: 20px 0 4px;
+}
+.summary > button {
+  display: flex;
+  width: 100%;
+  justify-content: start;
+  gap: 10px;
+}
+.summary > button i {
+  height: 6px;
+  border-radius: 6px;
+}
+.summary > button small {
+  margin-left: auto;
+}
+.summary h2 {
+  margin: 8px 0;
+}
+.summary h4 {
+  margin: 24px 0 10px;
+}
+@container (max-width:630px) {
+  .five {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .point {
+    padding: 12px;
+    gap: 14px;
+  }
+  .point .phone {
+    width: 75px;
+  }
+}
+@container (max-width:440px) {
+  .tileset {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .point h1 svg,
+  .toolsRow svg {
+    display: none;
+  }
+  .point p {
+    font-size: 12px;
+  }
+  .toolsRow button {
+    padding: 5px 6px;
+  }
+  .intro {
+    padding: 0 0 16px;
+  }
+}
+@media (max-width: 620px) {
+  .variants button {
+    padding: 5px 7px;
+  }
+  .bar {
+    padding: 0 8px;
+  }
+  .crumbs button {
+    padding: 5px;
+  }
+  .bar > .spacer {
+    flex: auto;
+  }
+}

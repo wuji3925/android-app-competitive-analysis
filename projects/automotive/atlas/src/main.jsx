@@ -1,3 +1,13 @@
+import {
+  Tree,
+  Board,
+  Crumbs,
+  Summary,
+  route,
+  chain,
+  name as navName,
+  navigationModel,
+} from "./navigation";
 import React, { useState as state, useMemo, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -64,6 +74,8 @@ const {
   data: base,
   mode,
   media,
+  tree,
+  overview,
 } = JSON.parse(document.querySelector("#data").textContent);
 const safe = mode === "safe",
   types = ["功能架构", "页面架构", "任务流程", "截图地图", "覆盖矩阵"],
@@ -134,7 +146,10 @@ function App() {
   const [doc, setDoc] = state(load),
     [past, setPast] = state([]),
     [future, setFuture] = state([]),
-    [view, V] = state(0),
+    [view, V] = state(1),
+    [pos, setPos] = state(null),
+    [bound, setBound] = state(true),
+    [near, setNear] = state(false),
     [domain, D] = state(""),
     [id, I] = state(""),
     [q, Q] = state(""),
@@ -197,11 +212,23 @@ function App() {
   const matches = (x) => !q || x.toLowerCase().includes(q.toLowerCase());
   const color = (a) =>
     colors[ds.findIndex((b) => b.id === a) % 10] || "#3562cf";
+  const supported =
+    d.app.id === base.app.id &&
+    d.app.version === base.app.version &&
+    tree.every(
+      (n) =>
+        n.anchors.every(
+          (i) => images[i] && n.pages.includes(images[i].screen),
+        ) &&
+        n.pages.every((k) => pages[k]) &&
+        (n.links.length || images[n.code]),
+    );
   const gallery = useMemo(
     () =>
       ev.filter((x) => {
         let t = states[x.state];
         return (
+          (!supported || safe || role || media[x.id]) &&
           (!role || x.role === role) &&
           (!tab || t.tab === tab) &&
           (!domain ||
@@ -214,7 +241,7 @@ function App() {
           )
         );
       }),
-    [d, q, role, tab, domain],
+    [d, q, role, tab, domain, supported],
   );
   function note(t) {
     N(t);
@@ -274,7 +301,43 @@ function App() {
       return false;
     }
   }
+  const browsing = view === 1 && supported;
+  const current = supported ? tree[pos] : undefined;
+  const model = navigationModel(
+    supported ? tree : [],
+    current,
+    bound,
+    images,
+    states,
+    ed,
+    openNode,
+  );
+  function openNode(n, variant = bound) {
+    const b = n?.col === 2 ? navName(chain(tree, n)[0]) === "爱车" : variant;
+    setBound(b);
+    setPos(n?.id ?? null);
+    setNear(false);
+    V(1);
+    Q("");
+    T("");
+    D("");
+    R("");
+    F("");
+    const i = n
+      ? images[
+          navigationModel(tree, n, b, images, states, ed, openNode).frame(n)
+        ]?.screen
+      : "";
+    U(i);
+    I(i);
+    if (innerWidth < 901) {
+      L(false);
+      H(false);
+    }
+  }
   function jump(v, a = "") {
+    setPos(null);
+    setNear(false);
     V(v);
     I("");
     D(a);
@@ -312,18 +375,22 @@ function App() {
       U(mods[i] ? i : "");
       O([...new Set([...opened, i])]);
     }
-    if (pages[i]) {
-      V(1);
-      U(i);
-      T("");
-      D("");
-    }
-    if (images[i]) {
-      if (view !== 3) {
+    if (pages[i] || (images[i] && view !== 3)) {
+      const key = pages[i] ? i : x.screen;
+      const choices = tree.filter((n) => n.pages.includes(key));
+      const chosen =
+        choices.find((n) => n.anchors.includes(i)) ||
+        choices.find((n) => n.col === current?.col) ||
+        choices[0];
+      if (supported && chosen) openNode(chosen);
+      else {
         V(1);
-        U(x.screen);
+        setNear(true);
+        setPos(null);
+        T("");
         D("");
       }
+      U(key);
     }
     if (jobs[i]) {
       V(2);
@@ -481,7 +548,7 @@ function App() {
         "载入 " + file.name,
       );
       J(data.journeys[0]?.id);
-      jump(0);
+      jump(1);
       O([]);
     } catch (err) {
       alert("无法导入 · " + err.message);
@@ -591,7 +658,7 @@ function App() {
             );
         }
       }
-    } else if (view === 1) {
+    } else if (view === 1 && (!supported || near)) {
       if (pages[focus]) {
         let a = pages[focus],
           linked = new Set([focus]);
@@ -688,7 +755,7 @@ function App() {
       });
     }
     return { nodes, edges, home, journey };
-  }, [d, domain, view, filter, focus, tab, role, job, q]);
+  }, [d, domain, view, filter, focus, tab, role, job, q, near, supported]);
   const scope = [view, domain, focus, job, tab, role].join("/");
   function graphClick(n) {
     if (n.id.startsWith("M-")) {
@@ -708,6 +775,7 @@ function App() {
     inspect(n.id);
   }
   function navigation() {
+    if (browsing) return <Tree model={model} />;
     if (view === 2)
       return (
         <>
@@ -841,6 +909,7 @@ function App() {
     );
   }
   function detail() {
+    if (browsing && !cur) return <Summary model={model} />;
     if (f)
       return (
         <>
@@ -892,7 +961,7 @@ function App() {
           ) : (
             <div className="redact">
               <ShieldCheck />
-              此版本已隐藏图像
+              {safe ? "去敏版不含截图" : "旧版本仅保留索引"}
             </div>
           )}
           <p>
@@ -959,6 +1028,44 @@ function App() {
             {p.tabs.join(" / ")} · {p.kind}
           </small>
           <p>{p.goal}</p>
+          {browsing && current && (
+            <>
+              {current.pages.length > 1 && (
+                <>
+                  <h4>同一入口的页面状态</h4>
+                  {current.pages.map((k) =>
+                    row(
+                      pages[k],
+                      () => {
+                        U(k);
+                        inspect(k);
+                      },
+                      images[pages[k].evidence[0]]?.role,
+                    ),
+                  )}
+                </>
+              )}
+              {current.links.length > 0 && (
+                <>
+                  <h4>入口记录</h4>
+                  {current.links.map(
+                    (k) =>
+                      ed[k] && (
+                        <div key={k}>
+                          {row(
+                            { id: k, name: k + " · " + ed[k].action },
+                            () => inspect(ed[k].evidence.at(-1)),
+                            ed[k].condition,
+                          )}
+                          {imageList(ed[k].evidence)}
+                        </div>
+                      ),
+                  )}
+                </>
+              )}
+            </>
+          )}
+          <h4>关联画面</h4>
           {imageList(
             p.evidence.filter((i) => !role || images[i].role === role),
           )}
@@ -1130,7 +1237,7 @@ function App() {
         <p>
           {safe
             ? "转发版仅展示结构和状态，已移除截图与个案细节。"
-            : "路径来自连续操作。历史截图仅供本地查阅。"}
+            : "私有截图来自 r07，历史资料仅保留索引。"}
         </p>
       </>
     );
@@ -1167,16 +1274,24 @@ function App() {
   const reset = () => {
     if (confirm("回到随附数据？本次操作可撤销。")) {
       push(empty, "恢复基线");
-      jump(0);
+      jump(1);
       M("");
       J(base.journeys[0]?.id);
     }
   };
+  const downloadMap = () =>
+    download(
+      browsing ? overview : poster(d),
+      browsing ? "底部导航全景.svg" : "全景信息架构.svg",
+    );
   const exportMenu = [
     ["研究快照 · JSON", save],
     ["功能清单 · CSV", () => download(listCSV(d), "功能清单.csv")],
     ["待补测任务 · CSV", () => download(gapCSV(d), "补测任务.csv")],
     ["全景图 · SVG", () => download(poster(d), "全景信息架构.svg")],
+    ...(supported
+      ? [["底部导航全景 · SVG", () => download(overview, "底部导航全景.svg")]]
+      : []),
     ["编辑图 · Draw.io", () => download(poster(d, true), "信息架构.drawio")],
   ];
   useEffect(() => {
@@ -1198,7 +1313,7 @@ function App() {
   return (
     <div className="app" onClick={() => menu && A(false)}>
       <header>
-        <button className="brand" onClick={() => jump(0)}>
+        <button className="brand" onClick={() => jump(1)}>
           <span className="logo">
             <Layers3 size={21} />
           </span>
@@ -1212,7 +1327,7 @@ function App() {
         <div className="search">
           <Search />
           <input
-            placeholder="搜索功能、页面、图号"
+            placeholder="搜索入口、功能、页面、图号"
             value={q}
             onChange={(e) => Q(e.target.value)}
           />
@@ -1223,6 +1338,22 @@ function App() {
           )}
           {q && (
             <div className="results">
+              {supported && (
+                <div className="navresults">
+                  {tree
+                    .filter((n) =>
+                      matches([navName(n), n.note, n.code].join(" ")),
+                    )
+                    .slice(0, 10)
+                    .map((n) =>
+                      row(
+                        { id: "path" + n.id, name: route(tree, n) },
+                        () => openNode(n),
+                        n.note,
+                      ),
+                    )}
+                </div>
+              )}
               {[
                 ["功能", fs],
                 ["页面", ps],
@@ -1342,12 +1473,12 @@ function App() {
           }}
         />
         <div className="tabs">
-          {types.map((v, i) => (
+          {[1, 0, 2, 3, 4].map((i) => (
             <Button
-              key={v}
+              key={i}
               icon={views[i]}
-              title={v}
-              text={v}
+              title={types[i]}
+              text={types[i]}
               style={view === i ? "on" : ""}
               action={() => jump(i)}
             />
@@ -1366,7 +1497,15 @@ function App() {
         {left && (
           <aside>
             <h3>
-              {["功能目录", "页面目录", "任务目录", "入口筛选", "业务域"][view]}
+              {
+                [
+                  "功能目录",
+                  "底部 Tab 与页面",
+                  "任务目录",
+                  "入口筛选",
+                  "业务域",
+                ][view]
+              }
               {view === 0 && (
                 <Button icon={Plus} title="新增功能" action={() => create()} />
               )}
@@ -1379,31 +1518,80 @@ function App() {
               onClick={() => jump(view)}
             >
               <Layers3 />
-              {view === 2
-                ? "全部任务"
-                : "全部" + ["功能", "页面", "", "画面", "功能"][view]}
+              {browsing
+                ? "底部导航"
+                : view === 2
+                  ? "全部任务"
+                  : "全部" + ["功能", "页面", "", "画面", "功能"][view]}
               <small>
-                {[fs.length, ps.length, js.length, ev.length, fs.length][view]}
+                {
+                  [
+                    fs.length,
+                    browsing ? 5 : ps.length,
+                    js.length,
+                    gallery.length,
+                    fs.length,
+                  ][view]
+                }
               </small>
             </button>
             <div className="scroll">{navigation()}</div>
             <button className="poster" onClick={() => M("poster")}>
               <Network />
-              全景信息架构图
+              {browsing ? "底部导航全景图" : "全景信息架构图"}
               <Maximize2 />
             </button>
           </aside>
         )}
         <section>
           <div className="bar">
-            <button onClick={() => jump(view)}>{types[view]}</button>
-            <ChevronRight />
-            <b>
-              {selected?.name ||
-                pages[focus]?.name ||
-                (view === 2 ? j?.name : tab || "全景")}
-            </b>
+            {browsing ? (
+              <>
+                <Crumbs model={model} />
+                {near && (
+                  <button className="backnav" onClick={() => openNode(current)}>
+                    返回层级
+                  </button>
+                )}
+              </>
+            ) : (
+              <>
+                <button onClick={() => jump(view)}>{types[view]}</button>
+                <ChevronRight />
+                <b>
+                  {selected?.name ||
+                    pages[focus]?.name ||
+                    (view === 2 ? j?.name : tab || "全景")}
+                </b>
+              </>
+            )}
             <div className="spacer" />
+            {browsing && !near && (
+              <div className="variants">
+                {[true, false].map((v) => (
+                  <button
+                    aria-pressed={v === bound}
+                    key={String(v)}
+                    onClick={() => {
+                      if (v !== bound)
+                        openNode(
+                          current?.col === 2
+                            ? tree.find(
+                                (n) =>
+                                  n.root &&
+                                  n.col === 2 &&
+                                  navName(n) === (v ? "爱车" : "购车"),
+                              )
+                            : current,
+                          v,
+                        );
+                    }}
+                  >
+                    {v ? "已绑车" : "未绑车"}
+                  </button>
+                ))}
+              </div>
+            )}
             {(view === 0 || view === 4) && (
               <select
                 aria-label="验证状态"
@@ -1419,7 +1607,7 @@ function App() {
                 ))}
               </select>
             )}
-            {(view === 1 || view === 3) && (
+            {((view === 1 && !browsing) || view === 3) && (
               <select
                 value={role}
                 aria-label="样本"
@@ -1464,7 +1652,18 @@ function App() {
               />
             )}
           </div>
-          {view < 3 && (
+          {browsing && !near && (
+            <Board
+              key={String(pos) + bound}
+              model={model}
+              safe={safe}
+              shot={shot}
+              inspect={inspect}
+              zoom={Z}
+              graph={() => setNear(true)}
+            />
+          )}
+          {view < 3 && (!browsing || near) && (
             <Graph
               graph={map}
               select={graphClick}
@@ -1573,7 +1772,7 @@ function App() {
               {
                 {
                   edit: "编辑节点与关系",
-                  poster: "全景信息架构图",
+                  poster: browsing ? "底部导航全景图" : "全景信息架构图",
                   data: "应用与版本",
                   history: "修订记录",
                   more: "全部关联画面",
@@ -1583,14 +1782,14 @@ function App() {
             </h2>
             {modal === "poster" && (
               <>
-                <button className="blue" onClick={exportMenu[3][1]}>
+                <button className="blue" onClick={downloadMap}>
                   下载 SVG
                 </button>
                 <div className="scroll">
                   <img
                     src={
                       "data:image/svg+xml;charset=utf-8," +
-                      encodeURIComponent(poster(d))
+                      encodeURIComponent(browsing ? overview : poster(d))
                     }
                   />
                 </div>
@@ -1761,8 +1960,8 @@ function App() {
             href={media[lens]?.[1]}
             onClick={(a) => a.stopPropagation()}
           >
-            {lens} · {mode === "owner" ? "私有仓库原图" : "查看原图"}{" "}
-            <ExternalLink />
+            {lens} · r07 {media[lens]?.[2] ? "· 仅遮挡通知" : ""} ·{" "}
+            {mode === "owner" ? "私有仓库原图" : "查看原图"} <ExternalLink />
           </a>
           <button>
             <X />

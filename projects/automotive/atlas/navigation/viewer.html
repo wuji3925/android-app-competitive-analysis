@@ -1,0 +1,70 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>鸿蒙智行 · 页面导航全景</title>
+<style>
+*{box-sizing:border-box}body{margin:0;height:100dvh;font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#152947;background:#e3e9f1;display:flex;flex-direction:column}button,input,select{background:white;border:1px solid #dae3ed;color:inherit;font:inherit;border-radius:8px;padding:7px 12px;white-space:nowrap}button,select{cursor:pointer}button:hover{color:#1954c7;background:#f0f5ff}header,nav{display:flex;align-items:center;gap:8px;background:white;padding:11px 16px;border-bottom:1px solid #d8e1ec;overflow:auto;flex:none}header strong{font-size:16px;margin-right:12px;white-space:nowrap}header input{width:240px;background:#f4f7fb}header span{font-size:13px;color:#4c6382;white-space:nowrap}header .auto{margin-left:auto}nav{padding-block:6px}nav button{border:0;color:#415575;font-weight:550}nav small{margin-left:auto;white-space:nowrap;font-size:13px;color:#637692}
+main{flex:1;min-height:0;display:flex}#stage{overflow:auto;flex:1;overscroll-behavior:none;cursor:grab;user-select:none}#stage:active{cursor:grabbing}svg{display:block;margin:0 auto;background:white}svg .node{cursor:pointer}svg .node:hover rect:first-child,.node.same rect:first-child{fill:#d8eaff;fill-opacity:.72}.node.match rect:first-child{fill:#ffe59c}.node.chosen rect:first-child{fill:#c6dfff;stroke:#2866da;stroke-width:2}#panel{width:370px;overflow-y:auto;background:white;padding:18px 21px;box-shadow:-4px 0 22px #10294c0a;border-left:1px solid #d4dee9}
+h2,h3,p{margin:0 0 12px}h2{font-size:22px}h3{font-size:15px;margin:24px 0 8px}p{font-size:14px;color:#4f627b}#panel small{color:#637898;font-size:12px;display:block;line-height:1.7}.breadcrumb{padding:10px 12px;background:#eef4fd;border-radius:9px;margin:8px 0 12px;line-height:1.7;color:#295599}.target{display:block;width:100%;text-align:left;border:0;border-radius:0;border-bottom:1px solid #e2e8f1;white-space:normal;padding:10px 0}.target b{font-weight:560}.target small{margin-top:4px}#close{float:right;border:0;padding:4px 9px}.minor{border-radius:7px;display:inline-block;font-size:13px;background:#f1f4f9;padding:4px 8px;margin:0 5px 6px 0}#num{min-width:46px;text-align:center}#count{min-width:46px}#down{background:#2053b7;color:white}button:disabled{opacity:.5}button:focus-visible,input:focus-visible{outline:2px solid #4986e7}#panel select{max-width:100%;margin:5px 0}
+@media(max-width:820px){header{flex-wrap:wrap;padding:8px;gap:5px}header strong,nav small{display:none}header input{width:126px;min-width:112px;flex:1}header button{padding:6px 8px}#down{display:none}header{gap:3px;padding:7px 4px}header button{padding:6px}#num,#count{min-width:30px}header input{padding:6px 4px;width:110px;min-width:90px}#panel{position:absolute;bottom:0;left:0;right:0;max-height:42vh;width:auto;border-top:1px solid #ccd7e7}nav{padding-inline:4px}nav button{padding:6px 8px}}
+</style><header><strong>鸿蒙智行 · 导航图</strong><input type="search" placeholder="搜索页面或 T / E 编号" aria-label="搜索"><span id="count"></span><button id="next" hidden>下一处</button><button class="auto" id="minus" aria-label="缩小">−</button><span id="num"></span><button id="plus" aria-label="放大">＋</button><button id="fit">全图</button><button id="wide">适宽</button><button id="down">下载 SVG</button></header>
+<nav><small>点击页面看入口与去向，拖动画布平移。编号可在原走查包中核对。</small></nav>
+<main><div id="stage"><!-- MAP --></div><aside id="panel" hidden></aside></main>
+<script>
+const d=/*DATA*/, $=s=>document.querySelector(s),svg=$('svg'),stage=$('#stage'),panel=$('#panel'),q=$('input'),nodes=d.nodes,els=Array.from(document.querySelectorAll('.node')),src=new XMLSerializer().serializeToString(svg)
+let z=1,active=null,results=[],idx=0,drag=null,moved=false,role='全部',dir='全部'
+function zoom(k,x=stage.clientWidth/2,y=stage.clientHeight/2){
+ const X=(stage.scrollLeft+x)/z,Y=(stage.scrollTop+y)/z
+ z=Math.max(.06,Math.min(2.6,k));svg.style.width=d.w*z+'px';svg.style.height=d.h*z+'px';$('#num').textContent=Math.round(z*100)+'%'
+ stage.scrollTo(X*z-x,Y*z-y)
+}
+function focusAt(x,y){stage.scrollTo({left:x*z-stage.clientWidth/2,top:y*z-stage.clientHeight*(innerWidth<=820&&!panel.hidden?.27:.46)})}
+function fit(wide){closePanel();zoom(Math.min(stage.clientWidth/d.w,wide?10:stage.clientHeight/d.h));stage.scrollTo(0,0)}
+function closePanel(){panel.hidden=true;active=null;els.forEach(el=>el.classList.remove('chosen','same'))}
+function section(i){closePanel();zoom(Math.min(.79,stage.clientWidth/684));stage.scrollTo((55+i*685+330)*z-stage.clientWidth/2,251*z)}
+d.tabs.forEach((title,i)=>{let b=document.createElement('button');b.textContent=title;b.onclick=()=>section(i);$('nav').insertBefore(b,$('nav small'))})
+$('#plus').onclick=()=>zoom(z*1.26);$('#minus').onclick=()=>zoom(z/1.26);$('#fit').onclick=()=>fit(false);$('#wide').onclick=()=>fit(true)
+$('#down').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([src],{type:'image/svg+xml'}));a.download='鸿蒙智行·底部导航全景.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+function trail(n){let a=[];while(n){a.unshift(n.label);n=nodes[n.parent]}return a.join(' › ')}
+function detail(n,center=true){
+ active=n;panel.hidden=false
+ let family=nodes.filter(x=>x.pages.some(p=>n.pages.includes(p)))
+ els.forEach(el=>{const id=+el.dataset.n;el.classList.toggle('chosen',id===n.id);el.classList.toggle('same',id!==n.id&&family.some(x=>x.id===id))})
+ const list=d.events.filter(e=>n.pages.includes(e.a)||n.pages.includes(e.b)).sort((a,b)=>+n.links.includes(b.id)-+n.links.includes(a.id))
+ const controls=[...new Set(n.pages.flatMap(p=>d.controls[p]||[]))]
+ panel.innerHTML='<button id="close" aria-label="关闭详情">✕</button><small>'+d.tabs[n.col]+'　/　'+n.section+'</small><h2>'+n.label+'</h2><div class="breadcrumb">'+trail(n)+'</div><p>'+(n.root?'底部 Tab 对应首页':n.links.length?'有操作记录 · '+n.links.join('、'):'按截图归组，未证实从图中上一级直接跳入')+'</p><small>画面参考　'+[...new Set([n.code,...n.anchors].filter(t=>t.startsWith('E')))].join('、')+'</small>'
+ $('#close').onclick=closePanel
+ if(family.length>1){
+ panel.insertAdjacentHTML('beforeend','<h3>同页的其他位置</h3>')
+ family.filter(x=>x!==n).forEach(x=>{let b=document.createElement('button');b.className='target';b.textContent=d.tabs[x.col]+' / '+trail(x);b.onclick=()=>detail(x);panel.appendChild(b)})
+ }
+ panel.insertAdjacentHTML('beforeend','<h3>操作明细 · '+list.length+'</h3><small>同页记录按账号汇总，含滚动、等待和返回。单击记录可定位相关页面。</small><select aria-label="账号" id="role"><option>全部</option><option>已登录未绑车</option><option>已绑车 · 离线</option></select> <select id="dir" aria-label="方向"><option>全部</option><option>进入</option><option>离开</option><option>返回</option><option>页内</option></select><div id="op"></div><h3>页面可见内容</h3>'+controls.map(c=>'<span class="minor">'+escape(c)+'</span>').join('')+'<p>图中归并同类页面。入口因车型、业务状态和账号不同而异。</p>')
+ const op=$('#op')
+ function draw(){op.innerHTML='';for(let e of list){
+ const enter=n.pages.includes(e.b),other=enter?e.a:e.b
+ if(role!=='全部'&&e.role!==role||dir!=='全部'&&!(dir===e.way||dir==='进入'&&enter&&e.a!==e.b||dir==='离开'&&!enter))continue
+ const b=document.createElement('button');b.className='target'
+ b.innerHTML='<b>'+escape(d.pages[e.a])+' → '+escape(d.pages[e.b])+'</b><small>'+e.id+' · '+escape(e.action)+' · '+e.way+'<br>'+e.role+'　'+e.pics.join(' / ')+'</small>'
+ let dest=nodes.find(x=>x.pages.includes(other)&&x.col===n.col)||nodes.find(x=>x.pages.includes(other))
+ if(dest&&dest.id!==n.id)b.onclick=()=>detail(dest);else b.style.cursor='default'
+ op.appendChild(b)
+ }if(!op.childElementCount)op.innerHTML='<p>此条件下没有连续操作记录。</p>'}
+ $('#role').value=role;$('#dir').value=dir;$('#role').onchange=e=>{role=e.target.value;draw()};$('#dir').onchange=e=>{dir=e.target.value;draw()};draw()
+ if(center){zoom(Math.max(z,Math.min(.71,stage.clientWidth/695)));focusAt(385+685*n.col,n.y)}
+ panel.scrollTop=0
+}
+els.forEach(el=>el.onclick=()=>{if(!moved)detail(nodes[+el.dataset.n])})
+stage.addEventListener('pointerdown',e=>{moved=false;if(e.pointerType==='mouse'&&e.button===0)drag=[e.clientX,e.clientY,stage.scrollLeft,stage.scrollTop]})
+window.addEventListener('pointermove',e=>{if(!drag)return;let dx=e.clientX-drag[0],dy=e.clientY-drag[1];if(Math.hypot(dx,dy)>5)moved=true;if(moved)stage.scrollTo(drag[2]-dx,drag[3]-dy)})
+window.addEventListener('pointerup',()=>drag=null)
+stage.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();zoom(z*Math.exp(-e.deltaY*.006),e.clientX-stage.getBoundingClientRect().left,e.clientY-stage.getBoundingClientRect().top)},{passive:false})
+function hit(){if(!results.length)return;detail(results[idx]);$('#count').textContent=(idx+1)+' / '+results.length}
+function search(){
+ let key=q.value.trim().toLowerCase();idx=0;closePanel()
+ results=key?nodes.filter(n=>[n.label,n.note,n.section,n.code,...n.anchors,...n.links].join(' ').toLowerCase().includes(key)):[]
+ if(/^[et]\d+$/.test(key)){const event=d.events.find(e=>e.id.toLowerCase()===key||e.pics.some(p=>p.toLowerCase()===key));results=nodes.filter(n=>[n.code,...n.anchors,...n.links].includes(key.toUpperCase()));if(!results.length){const k=d.byEvidence[key.toUpperCase()]||event?.b;if(k)results=nodes.filter(n=>n.pages.includes(k))}}else{results.sort((a,b)=>Number(b.label===key)-Number(a.label===key))}
+ els.forEach(el=>el.classList.toggle('match',results.some(n=>n.id===+el.dataset.n)))
+ $('#count').textContent=key?'未找到':'';$('#next').hidden=results.length<2;hit()
+}
+q.oninput=e=>{if(!e.isComposing)search()};q.oncompositionend=search;$('#next').onclick=()=>{idx=(idx+1)%results.length;hit()}
+window.onkeydown=e=>{if(e.key==='Enter'&&document.activeElement===q&&results.length)$('#next').click();if(e.key==='Escape'){q.value='';search()}}
+fit(true)
+</script></html>

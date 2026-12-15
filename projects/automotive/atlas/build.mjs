@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { build } from "esbuild";
 import {
   mkdirSync,
@@ -43,38 +44,60 @@ const result = await build({
 const [css, js] = ["css", "js"].map(
   (ext) => result.outputFiles.find((x) => x.path.endsWith("." + ext)).text,
 );
-function html(data, media, mode) {
-  const payload = JSON.stringify({ data, media, mode }).replaceAll(
-    "<",
-    "\\u003c",
-  );
+const navigation = JSON.parse(readFileSync("data/navigation.json"));
+const navSvg = readFileSync(out + "鸿蒙智行·底部导航全景.svg", "utf8");
+function html(data, media, mode, tree = navigation, overview = navSvg) {
+  const payload = JSON.stringify({
+    data,
+    media,
+    mode,
+    tree,
+    overview,
+  }).replaceAll("<", "\\u003c");
   return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>信息架构工作台 · ${mode === "safe" ? "分享版" : "研究版"}</title><style>${css}</style></head><body><div id="root"></div><script type="application/json" id="data">${payload}</script><script>${js.replace(/<\/script/gi, "<\\/script")}</script></body></html>`;
 }
 let media = {},
   hosted = {};
 rmSync("dist", { force: true, recursive: true });
 mkdirSync("dist/p", { recursive: true });
+const reviewed =
+  d.app.id === "HIMA" &&
+  d.app.batch === "HIMA-20261215" &&
+  d.app.version === "3.0.4.260";
+if (!reviewed) throw Error("需配置该批次私有图片及导航清单");
+const dir = ".private/r07-540/",
+  manifest = JSON.parse(readFileSync(dir + "index.json"));
+const revision = "217f2737cb30c6c33e2d834b90249d558519246d";
 for (const e of d.evidence) {
-  const path = e.path.split("/").map(encodeURIComponent).join("/"),
-    file = e.sha.slice(0, 20) + ".webp";
-  media[e.id] = ["../../" + path, "../../" + path];
-  // Only the local original link can resolve to the private r07 variant.
+  if (!/^E[0-9]+$/.test(e.id)) continue;
+  const x = manifest[e.id];
   if (
-    d.app.id === "HIMA" &&
-    d.app.batch === "HIMA-20261215" &&
-    /^E[0-9]+$/.test(e.id) &&
-    /\/r0[1-6]\/screens\//.test(path)
-  ) {
-    media[e.id][1] =
-      "../../" + path.replace(/\/r0[1-6]\/screens\//, "/r07/screens/");
-  }
-  if (e.revision === "legacy" || e.id.endsWith("-r01")) continue;
-  copyFileSync(".private/thumbs/" + file, "dist/p/" + file);
+    !x ||
+    x.path !== e.path.replace(/\/r0[1-6]\/screens\//, "/r07/screens/") ||
+    !x.path.endsWith("/r07/screens/" + e.id + ".png")
+  )
+    throw Error(e.id);
+  const path = x.path.split("/").map(encodeURIComponent).join("/"),
+    file = x.sha + ".webp";
+  if (
+    createHash("sha256")
+      .update(readFileSync(dir + file))
+      .digest("hex") !== x.preview
+  )
+    throw Error("重新生成预览 " + e.id);
+  media[e.id] = ["../../" + path, "../../" + path, x.notification];
+  copyFileSync(dir + file, "dist/p/" + file);
   hosted[e.id] = [
     "p/" + file,
-    `https://github.com/wuji3925/android-app-competitive-analysis/blob/${d.app.source}/projects/automotive/${path}`,
+    `https://github.com/wuji3925/android-app-competitive-analysis/blob/${revision}/projects/automotive/${path}`,
+    x.notification,
   ];
 }
+if (
+  Object.keys(media).length !== 1036 ||
+  Object.values(media).filter((a) => a[2]).length !== 33
+)
+  throw Error("检查 r07 清单");
 save("工作台.html", html(d, media, "local"));
 writeFileSync("dist/index.html", html(d, hosted, "owner"));
 // 白名单生成转发版。单独保留结构化导航，省去原图、原始文件标识、个案描述和历史来源。
@@ -145,10 +168,19 @@ S.gaps = S.functions
     target: f.id,
     evidence: f.evidence,
   }));
-const safe = html(check(S), {}, "safe");
+const safeTree = navigation.map((n) => ({
+  ...n,
+  anchors: ids(n.anchors),
+  code: ref[n.code] || n.code,
+}));
+const safeSvg = navSvg
+  .replace(/(?<![#A-Za-z0-9])E[0-9]+(?![A-Za-z0-9])/g, (x) => ref[x] || x)
+  .replace("E 为截图", "R 为画面索引");
+const safe = html(check(S), {}, "safe", safeTree, safeSvg);
+save("底部导航·去敏.svg", safeSvg);
 if (
   /微信图片|竞品知识库|github.com\/wuji|data:image\/(png|jpeg|webp)|(?<![a-z0-9])1[3-9]\d{9}(?![a-z0-9])/.test(
-    JSON.stringify(S),
+    JSON.stringify([S, safeTree, safeSvg]),
   )
 )
   throw Error("检查分享内容");
