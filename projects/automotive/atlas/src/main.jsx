@@ -1391,10 +1391,10 @@ function App() {
           )}
         </div>
         <div className="spacer" />
-        {mode === "local" && (
+        {(mode === "local" || online) && (
           <a
             className="briefLink"
-            href="./汇报版.html"
+            href={online ? "./report.html" : "./汇报版.html"}
             target="_blank"
             rel="noopener noreferrer"
             title="打开只读汇报版"

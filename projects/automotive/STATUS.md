@@ -1,5 +1,9 @@
 # 汽车 App 研究
 
+## 2026-12-15 · 鸿蒙智行 v7 · GitHub Pages 双入口
+
+[研究工作台](https://wuji3925.github.io/android-app-competitive-analysis/) · [只读汇报版](https://wuji3925.github.io/android-app-competitive-analysis/report.html) · [版本归档](竞品知识库/鸿蒙智行/versions/3.0.4.260/atlas/v7/README.md)。基于 e3550ba 和 4371d49，保留根路径、工作台数据与 673 个预览文件。独立汇报沿用验收单文件。macOS、Node 22、Chromium 已核对项目子路径下的新窗口、角色切换、证据深链、手机布局、工作台全图和离线包。原有采样边界不变。
+
 ## 2026-12-15 · 鸿蒙智行只读汇报版 · 未发布
 
 [汇报预览](atlas/output/汇报版.html) · [证据口径](atlas/汇报版验收.md)。基于 2ed73da 与 Pages e3550ba，原有研究工作台增加本地入口。单文件读取固定基线，不含截图，不读写编辑记录。macOS、Node 22、离线 Chromium 在 1440×900、1280×720、390×844 验收。核对 354 项目录、634 条原始操作、三个批次的 CSV 分母和两条案例链。原工作台回归通过。未做真人限时理解测试、手机真机验收或新一轮实机补证。

@@ -88,6 +88,16 @@ writeFileSync(
     .replace("<head>", '<head><link rel="icon" href="data:,">')
     .replace("工作台 · 分享版", "工作台 · 页面截图"),
 );
+// Standalone report only. Never attach the research payload or preview manifest.
+const report = readFileSync("output/汇报版.html", "utf8");
+assert(report.includes('id="brief"') && !report.includes('id="data"'));
+assert(
+  !/竞品知识库|\/Users\/|\/r07\/|data:image|\.(png|webp|jpg)|<img\b|[a-f0-9]{64}/i.test(
+    report,
+  ),
+);
+writeFileSync(dest + "/report.html", report);
+writeFileSync(dest + "/.nojekyll", "");
 copyFileSync("output/可转发·去敏工作台.html", dest + "/share.html");
 copyFileSync("output/鸿蒙智行·去敏分享包.zip", dest + "/atlas-safe.zip");
 console.error({

@@ -28,6 +28,37 @@ try {
     .split("</script>")[0];
   const { online, media, ...core } = JSON.parse(data);
   assert(online);
+  const reportURL = new URL("report.html", url).href;
+  const link = $(".briefLink");
+  assert.equal(await link.evaluate((a) => a.href), reportURL);
+  const [report] = await Promise.all([
+    page.waitForEvent("popup"),
+    link.click(),
+  ]);
+  report.setDefaultTimeout(12000);
+  report.on("pageerror", (err) => errors.push(err.message));
+  await report.locator(".cases").waitFor();
+  assert.equal(report.url(), reportURL);
+  assert.equal(await report.locator("img, #data, form, input").count(), 0);
+  assert.equal(await report.locator(".card:visible").count(), 5);
+  await report.locator(".switch button").last().click();
+  await report.locator(".card.tone2").filter({ hasText: "购车" }).waitFor();
+  await report.locator(".cases button").first().click();
+  await report.locator(".o1").click();
+  await report.reload({ waitUntil: "domcontentloaded" });
+  assert.match(await report.locator("dialog").innerText(), /T62[\s\S]*T63/);
+  await report.keyboard.press("Escape");
+  await report.setViewportSize({ width: 390, height: 844 });
+  await report.locator(".intro .next").click();
+  await report.locator(".s4").click();
+  assert.match(await report.locator("dialog").innerText(), /未录到关闭返回/);
+  await report.keyboard.press("Escape");
+  await report.locator(".brand").click();
+  await report.locator(".cards").waitFor();
+  assert.equal(await report.locator(".card:visible").count(), 1);
+  assert.equal(await report.locator(".tabstrip button:visible").count(), 5);
+  await report.close();
+  console.log("Independent report link, role, deep link, evidence, phone OK");
   assert.deepEqual({ ...core, media: {} }, JSON.parse(local));
   const lookup = frameIndex(core.data);
   let seen = 0,

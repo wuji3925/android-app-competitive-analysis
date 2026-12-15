@@ -1,12 +1,12 @@
 # 汽车 App 信息架构工作台
 
-## 本地预览 · 只读汇报版
+## 只读汇报版
 
-[直接打开汇报版](output/汇报版.html) · [首屏对照](output/汇报版首屏对照.png) · [证据口径与验收](汇报版验收.md) · [优先补证](output/优先补证清单.csv)
+[只读汇报版](https://wuji3925.github.io/android-app-competitive-analysis/report.html) · [离线单文件](output/汇报版.html) · [首屏对照](output/汇报版首屏对照.png) · [证据口径与验收](汇报版验收.md) · [优先补证](output/优先补证清单.csv)
 
-本地研究工作台右上角也可打开。汇报只读展示五栏和两个案例，无实机截图，不读取工作副本。运行 `npm run report` 生成，`npm run test:report` 核查。此入口未发布到 GitHub Pages。
+线上及本地研究工作台右上角均可打开。汇报只读展示五栏和两个案例，无实机截图，不读取工作副本。运行 `npm run report` 生成，`npm run test:report` 核查。
 
-## GitHub Pages · v6 · 2026-12-15
+## GitHub Pages · v7 · 2026-12-15
 
 [整栏平铺示例 · 爱车](https://wuji3925.github.io/android-app-competitive-analysis/#platform=Android&batch=r06&entry=r06-80) · [五栏全图](https://wuji3925.github.io/android-app-competitive-analysis/#platform=Android&batch=r06&map=all) · [打开五栏思维导图](https://wuji3925.github.io/android-app-competitive-analysis/) · [购车 T24](https://wuji3925.github.io/android-app-competitive-analysis/#platform=Android&batch=r03&entry=r03-66) · [服务 T62](https://wuji3925.github.io/android-app-competitive-analysis/#platform=Android&batch=r03&entry=r03-145) · [分享海报](https://wuji3925.github.io/android-app-competitive-analysis/#platform=Android&batch=r06&entry=r06-205) · [去敏离线包](https://wuji3925.github.io/android-app-competitive-analysis/atlas-safe.zip)
 
@@ -26,7 +26,7 @@
 
 「新增入口」和详情中的「编辑 / 移动入口」修改本地工作副本。使用「保存」导出去敏导航 JSON，「导入」恢复。个人笔记与次级工具修订留在本地。功能架构、任务流程、截图地图与覆盖矩阵仍可在上方切换。研究版相对路径读取 r07，请保留 atlas 和竞品知识库的目录关系。个人截图不随分享包分发。
 
-[鸿蒙智行 App 归档](../竞品知识库/鸿蒙智行/versions/3.0.4.260/atlas/v6/README.md)保存当前发布文件。线上 v6 公开展示含个人信息的截图。对外分享结构时使用[无图去敏版](https://wuji3925.github.io/android-app-competitive-analysis/share.html)或离线包。旧版[合并样本导航图](navigation/README.md)和[既有业务审计](AUDIT.md)仅作历史参照。
+[鸿蒙智行 App 归档](../竞品知识库/鸿蒙智行/versions/3.0.4.260/atlas/v7/README.md)保存当前发布文件。线上 v7 公开展示含个人信息的截图。对外分享结构时使用[无图去敏版](https://wuji3925.github.io/android-app-competitive-analysis/share.html)或离线包。旧版[合并样本导航图](navigation/README.md)和[既有业务审计](AUDIT.md)仅作历史参照。
 
 ## 重建与核查
 
