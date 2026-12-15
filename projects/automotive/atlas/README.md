@@ -1,8 +1,8 @@
 # 汽车 App 信息架构工作台
 
-## GitHub Pages · v5 · 2026-12-15
+## GitHub Pages · v6 · 2026-12-15
 
-[打开五栏思维导图](https://wuji3925.github.io/android-app-competitive-analysis/) · [购车 T24](https://wuji3925.github.io/android-app-competitive-analysis/#platform=Android&batch=r03&entry=r03-66) · [服务 T62](https://wuji3925.github.io/android-app-competitive-analysis/#platform=Android&batch=r03&entry=r03-145) · [分享海报](https://wuji3925.github.io/android-app-competitive-analysis/#platform=Android&batch=r06&entry=r06-205) · [去敏离线包](https://wuji3925.github.io/android-app-competitive-analysis/atlas-safe.zip)
+[整栏平铺示例 · 爱车](https://wuji3925.github.io/android-app-competitive-analysis/#platform=Android&batch=r06&entry=r06-80) · [五栏全图](https://wuji3925.github.io/android-app-competitive-analysis/#platform=Android&batch=r06&map=all) · [打开五栏思维导图](https://wuji3925.github.io/android-app-competitive-analysis/) · [购车 T24](https://wuji3925.github.io/android-app-competitive-analysis/#platform=Android&batch=r03&entry=r03-66) · [服务 T62](https://wuji3925.github.io/android-app-competitive-analysis/#platform=Android&batch=r03&entry=r03-145) · [分享海报](https://wuji3925.github.io/android-app-competitive-analysis/#platform=Android&batch=r06&entry=r06-205) · [去敏离线包](https://wuji3925.github.io/android-app-competitive-analysis/atlas-safe.zip)
 
 点目录、思维导图或分栏里的页面节点，电脑右侧或手机底部立即显示目标截图。点图放大，用左右箭头切换关联画面，Esc 关闭。缺少该批次截图的首页标待补。线上链接含实机个人信息。
 
@@ -12,15 +12,15 @@
 
 ## 本地迭代 · Android 3.0.4.260
 
-桌面打开「页面架构」默认显示思维导图。点 Tab 或页面进入分支，点节点右边的箭头折叠或展开。长列表根据可用高度每组显示 2 至 7 项，上一组和下一组切换。画布支持拖动、缩放、横纵布局和全屏。窄屏默认分栏下钻，右上方可以换成导图。导出 SVG 会展开当前批次所有分支。拖动仅调整位置，移动目录归属使用「编辑 / 移动入口」。
+从「页面架构」点任意 Tab，一次显示该栏全部层级。点「全部平铺」可以看同批次的五栏全图。滚轮或双指缩放，拖动空白处移动视野。点节点选中，双击节点放大至至少 100%。点「适应画布」重新看全图。全屏时右上角可放大当前截图。窄屏默认分栏，点「思维导图」切换。导出 SVG 会展开当前批次所有分支。拖动仅调整位置，移动目录归属使用「编辑 / 移动入口」。
 
-[预览](output/思维导图预览.png) · [绑车导图](output/页面导图-r06.svg) · [未绑车导图](output/页面导图-r03.svg) · [补采导图](output/页面导图-r04.svg)
+[总览](output/思维导图预览.png) · [平铺预览](output/栏目平铺预览.png) · [绑车导图](output/页面导图-r06.svg) · [未绑车导图](output/页面导图-r03.svg) · [补采导图](output/页面导图-r04.svg)
 
 选择角色与采样批次。五个底部位置始终按发现、精选、爱车或购车、服务、我的排序。未绑车 r03 搜索「预约试驾」可比较 T24、T62。已绑车 r06 从「我的 → 我的预约 → 试驾报告列表 → 试驾报告正文 → 分享海报」逐步核对。r04 为独立补采，缺首页时显示待补。其他端尚未采样。
 
 「新增入口」和详情中的「编辑 / 移动入口」修改本地工作副本。使用「保存」导出去敏导航 JSON，「导入」恢复。个人笔记与次级工具修订留在本地。功能架构、任务流程、截图地图与覆盖矩阵仍可在上方切换。研究版相对路径读取 r07，请保留 atlas 和竞品知识库的目录关系。个人截图不随分享包分发。
 
-[鸿蒙智行 App 归档](../竞品知识库/鸿蒙智行/versions/3.0.4.260/atlas/v5/README.md)保存当前发布文件。线上 v5 公开展示含个人信息的截图。对外分享结构时使用[无图去敏版](https://wuji3925.github.io/android-app-competitive-analysis/share.html)或离线包。旧版[合并样本导航图](navigation/README.md)和[既有业务审计](AUDIT.md)仅作历史参照。
+[鸿蒙智行 App 归档](../竞品知识库/鸿蒙智行/versions/3.0.4.260/atlas/v6/README.md)保存当前发布文件。线上 v6 公开展示含个人信息的截图。对外分享结构时使用[无图去敏版](https://wuji3925.github.io/android-app-competitive-analysis/share.html)或离线包。旧版[合并样本导航图](navigation/README.md)和[既有业务审计](AUDIT.md)仅作历史参照。
 
 ## 重建与核查
 

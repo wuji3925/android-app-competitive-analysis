@@ -72,8 +72,39 @@ try {
     }
   };
   await capture("home");
+  const pause = () => page.waitForTimeout(400);
+  const tool = (title) => $('.pageMap .tools [title="' + title + '"]').click();
+  await page.getByText("全部平铺", { exact: true }).click();
+  await pause();
+  assert.equal(await $(".mindTile[data-node]").count(), 142);
+  assert.equal(await $(".mindTile.tab").count(), 5);
+  assert.match(page.url(), /map=all/);
+  const zoomText = () => $(".pageMap .tools span").innerText();
+  const initialScale = await zoomText();
+  await $('[data-node="r06-205"]').click();
+  await verify("S1559");
+  await pause();
+  assert.equal(await zoomText(), initialScale);
+  const rect = await $(".pageMap").boundingBox();
+  const selected = await $(".mindTile.selected").boundingBox();
+  assert(selected.x + selected.width / 2 <= rect.x + rect.width);
+  await $(".crumbs button").first().click();
+  await pause();
   await $('[data-node="r06-170"]').first().click();
   await verify("S1544");
+  await pause();
+  assert.equal(await $(".mindTile[data-node]").count(), 59);
+  await tool("全屏");
+  await pause();
+  await $('[data-node="r06-205"]').dblclick();
+  await pause();
+  assert.equal(await zoomText(), "100%");
+  await $(".fullShot").click();
+  await $(".lens img").evaluate((i) => i.decode());
+  await page.keyboard.press("Escape");
+  await tool("全屏");
+  await pause();
+  assert.equal(await $(".mindTile[data-node]").count(), 59);
   await $('[data-node="r06-202"]').first().click();
   await verify("S1547");
   const choose = async (id) => {
@@ -137,6 +168,15 @@ try {
   await page.getByLabel("关闭截图").click();
   await $(".crumbs button").first().click();
   assert.equal(await $(".five article").count(), 5);
+  await page.getByRole("button", { name: "思维导图", exact: true }).click();
+  await pause();
+  await $(".mindTile.tab").last().click();
+  await pause();
+  assert.equal(await $(".mindTile[data-node]").count(), 68);
+  await tool("放大");
+  await pause();
+  await $(".crumbs button").first().click();
+  await page.getByRole("button", { name: "分栏", exact: true }).click();
   await page.getByLabel("采样批次").selectOption("r04");
   await $('[data-node="r04-0"]').first().click();
   assert.equal(await $(".screenDeck img").count(), 0);
@@ -151,7 +191,7 @@ try {
   assert.deepEqual(errors, []);
   console.log(
     url,
-    "350 matched, 4 missing, zoom, mobile and safe split, five tabs, paired states, T24/T62, report, copy, ZIP byte match, mobile URL + home OK",
+    "spread + fullscreen + mobile map, 350 matched, 4 missing, zoom, mobile and safe split, five tabs, paired states, T24/T62, report, copy, ZIP byte match, mobile URL + home OK",
   );
 } finally {
   await browser.close();

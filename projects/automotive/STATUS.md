@@ -1,5 +1,9 @@
 # 汽车 App 研究
 
+## 2026-12-15 · 鸿蒙智行工作台 v6 · 页面导图平铺
+
+[五栏全图](https://wuji3925.github.io/android-app-competitive-analysis/#platform=Android&batch=r06&map=all) · [品牌归档](竞品知识库/鸿蒙智行/versions/3.0.4.260/atlas/v6/README.md) · [验收](atlas/页面架构验收.md)。基于 46ed10e 的 Android 3.0.4.260 数据。点栏目展开所有层级，点节点保留缩放，双击定位。macOS、Node 22、Chromium 核对三批 15 栏的节点与布局、五档宽度、截图浏览、离线包及 634 条操作。673 张预览与 v5 校验值一致。未补采，其他平台仍未核。
+
 ## 2026-12-15 · 鸿蒙智行工作台 v5 迁移至 GitHub Pages
 
 [在线工作台](https://wuji3925.github.io/android-app-competitive-analysis/) · [品牌归档](竞品知识库/鸿蒙智行/versions/3.0.4.260/atlas/v5/README.md) · [验收](atlas/页面架构验收.md)。按所有者确认将原仓库设为公开。原站 v4 保留，公开工作台以 GitHub Pages 为主入口。仓库存档中含 r07 原尺寸画面，Pages 使用 673 张预览。可转发离线包无媒体。

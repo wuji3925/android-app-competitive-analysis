@@ -24,14 +24,14 @@ import {
   LayoutGrid,
   Grip,
   ChevronRight,
-  ChevronDown,
+  LocateFixed,
   Layers,
   PanelTop,
   Link2,
   LockKeyhole,
   SquareDashedMousePointer,
 } from "lucide-react";
-import { overviewLayout, branchLayout } from "./mind";
+import { overviewLayout, branchLayout, spreadLayout } from "./mind";
 import { status } from "./model";
 function Tile({ data: x, selected }) {
   const I = x.icon || Layers;
@@ -100,7 +100,6 @@ function MindTile({ data: t, selected }) {
   const Icon = t.icon || Layers,
     tab = t.style === "tab",
     hub = t.style === "app";
-  const Fold = t.children.length ? ChevronDown : ChevronRight;
   const words = t.entry?.controls?.slice(0, 3) || [];
   const summary =
     words.join(" · ").length * 13 > t.width - 18 ? words.slice(0, 2) : words;
@@ -121,7 +120,11 @@ function MindTile({ data: t, selected }) {
       <Handle
         type="target"
         position={
-          t.compact ? Position.Left : t.vert ? Position.Top : Position.Left
+          t.compact
+            ? Position.Left
+            : t.vert || t.up
+              ? Position.Top
+              : Position.Left
         }
       />
       <div className="mindRow">
@@ -129,18 +132,6 @@ function MindTile({ data: t, selected }) {
         <strong>{t.name}</strong>
         {tab && <small>0{t.slot + 1}</small>}
         {!tab && !!t.count && <small>{t.count}</small>}
-        {t.expandable && (
-          <button
-            className="nodrag"
-            title={(t.children.length ? "收起" : "展开") + t.name}
-            onClick={(e) => {
-              e.stopPropagation();
-              t.toggle(t);
-            }}
-          >
-            <Fold />
-          </button>
-        )}
       </div>
       {t.sub && <div className="mindSub">{t.sub}</div>}
       {tab && t.overview && (
@@ -150,7 +141,7 @@ function MindTile({ data: t, selected }) {
       )}
       <Handle
         type="source"
-        position={t.vert ? Position.Bottom : Position.Right}
+        position={t.vert || t.down ? Position.Bottom : Position.Right}
         style={tab && t.overview ? { left: 13 } : undefined}
       />
     </div>
@@ -164,17 +155,36 @@ function Rail({ sourceX: x, sourceY: y, targetX: xx, targetY: yy, ...p }) {
     />
   );
 }
-const edgeTypes = { rail: Rail };
+function ColumnRail({
+  sourceX: x,
+  sourceY: y,
+  targetX: xx,
+  targetY: yy,
+  data,
+  ...edge
+}) {
+  if (data.header)
+    return (
+      <BaseEdge {...edge} path={`M ${x} ${y} V ${y + 38} H ${xx} V ${yy}`} />
+    );
+  const top = data.top,
+    join = xx - 18;
+  return (
+    <BaseEdge
+      {...edge}
+      path={`M ${x} ${y} H ${x + 16} V ${top} H ${join} V ${yy} H ${xx}`}
+    />
+  );
+}
+const edgeTypes = { rail: Rail, columnRail: ColumnRail };
 const nodeTypes = { tile: Tile, mind: MindTile };
 function pageLayout(graph, vert, layout, scope, manual, size) {
   const overview = graph.overview && !vert;
   const { nodes, edges } = overview
     ? overviewLayout(graph.tree, size.width, size.height)
-    : branchLayout(
-        graph.tree,
-        graph.overview ? !vert : vert,
-        !graph.overview && !vert,
-      );
+    : !graph.overview && !vert
+      ? spreadLayout(graph.tree, innerWidth >= 920)
+      : branchLayout(graph.tree, graph.overview ? !vert : vert);
   return {
     nodes: nodes.map((t) => ({
       id: t.id,
@@ -187,7 +197,6 @@ function pageLayout(graph, vert, layout, scope, manual, size) {
         vert: graph.overview ? !vert : vert,
         overview,
         icon: graph.icons[t.slot],
-        toggle: graph.toggle,
       },
     })),
     edges: edges.map(([source, target, kind, color, active, rail]) => {
@@ -196,7 +205,8 @@ function pageLayout(graph, vert, layout, scope, manual, size) {
         id: source + "::" + target,
         source,
         target,
-        type: rail ? "rail" : "default",
+        type: rail === true ? "rail" : rail ? "columnRail" : "default",
+        data: rail && rail !== true ? rail : undefined,
         className: "relation-" + kind,
         style: {
           stroke,
@@ -233,10 +243,6 @@ function Map({ graph, select, current, layout, place, scope }) {
       if (graph.overview)
         graph.setLimit(
           height < 395 ? 1 : height < 550 ? 2 : height < 610 ? 3 : 4,
-        );
-      else
-        graph.setLimit(
-          Math.max(2, Math.min(7, Math.floor((height - 120) / 70))),
         );
       resize((old) =>
         old.width === width && old.height === height ? old : { width, height },
@@ -347,7 +353,39 @@ function Map({ graph, select, current, layout, place, scope }) {
   }, [graph, vert, manual, layout, scope, size]);
   const [live, setLive] = useState(nodes);
   useEffect(() => setLive(nodes), [nodes]);
+  const spread = graph.mind && !graph.overview;
+  const centerNode = (n, scale = 1) => {
+    const { width, height } = ref.current.getBoundingClientRect();
+    api.setViewport(
+      {
+        x: width / 2 - (n.position.x + n.width / 2) * scale,
+        y: (height - 66) / 2 - (n.position.y + n.height / 2) * scale,
+        zoom: scale,
+      },
+      { duration: 0 },
+    );
+  };
   function fit() {
+    if (spread) {
+      const { width, height } = ref.current.getBoundingClientRect();
+      const left = Math.min(...nodes.map((n) => n.position.x)),
+        top = Math.min(...nodes.map((n) => n.position.y));
+      const w = Math.max(...nodes.map((n) => n.position.x + n.width)) - left;
+      const h = Math.max(...nodes.map((n) => n.position.y + n.height)) - top;
+      const z = Math.max(
+        0.015,
+        Math.min(1.08, (width - 40) / w, (height - 108) / h),
+      );
+      api.setViewport(
+        {
+          x: (width - w * z) / 2 - left * z,
+          y: (height - 72 - h * z) / 2 - top * z,
+          zoom: z,
+        },
+        { duration: 0 },
+      );
+      return;
+    }
     if (
       graph.mind &&
       manual &&
@@ -362,7 +400,7 @@ function Map({ graph, select, current, layout, place, scope }) {
       const w = Math.max(...nodes.map((n) => n.position.x + n.width));
       const h = Math.max(...nodes.map((n) => n.position.y + n.height));
       const scale = Math.max(
-        0.94,
+        0.02,
         Math.min(1.1, (box.width - 22) / w, (box.height - 76) / h),
       );
       api.setViewport(
@@ -381,47 +419,33 @@ function Map({ graph, select, current, layout, place, scope }) {
       duration: graph.mind ? 0 : 260,
     });
   }
+  // Only fit on entering a diagram or explicitly rearranging it. Clicking a
+  // sibling must not undo the user's pan and zoom. Search and URL links locate
+  // a specific frame, whereas opening a tab presents the whole tree.
+  const prior = useRef("");
   useEffect(() => {
     let t = setTimeout(
       () => {
-        if (graph.mind && !graph.overview && current) {
-          const n = nodes.find((t) => t.id === current),
-            box = ref.current.getBoundingClientRect();
-          if (n) {
-            const width = Math.max(...nodes.map((v) => v.position.x + v.width));
-            const height = Math.max(
-              ...nodes.map((v) => v.position.y + v.height),
-            );
-            const z = Math.max(
-              0.98,
-              Math.min(
-                1.08,
-                (box.width - 40) / width,
-                (box.height - 98) / height,
-              ),
-            );
-            const focus = (available, span, center) => {
-              if (span * z <= available - 32) return (available - span * z) / 2;
-              return Math.min(
-                16,
-                Math.max(available - span * z - 16, available / 2 - center * z),
-              );
-            };
-            api.setViewport(
-              {
-                x: focus(box.width, width, n.position.x + n.width / 2),
-                y: focus(
-                  Math.max(100, box.height - 74),
-                  height,
-                  n.position.y + n.height / 2,
-                ),
-                zoom: z,
-              },
-              { duration: 0 },
-            );
-            return;
+        if (spread) {
+          const key = [scope, vert, manual, full, nodes.length].join(":");
+          const selected = nodes.find((n) => n.id === current);
+          if (graph.locate && selected && !full) centerNode(selected);
+          else if (key !== prior.current) fit();
+          else if (selected && !full) {
+            // Opening the inspector narrows the canvas. Keep the selection
+            // visible without rescaling the rest of the diagram.
+            const { width, height } = ref.current.getBoundingClientRect();
+            const v = api.getViewport();
+            const x = v.x + (selected.position.x + selected.width / 2) * v.zoom;
+            const y =
+              v.y + (selected.position.y + selected.height / 2) * v.zoom;
+            if (x < 0 || x > width || y < 0 || y > height)
+              centerNode(selected, v.zoom);
           }
+          prior.current = key;
+          return;
         }
+        prior.current = "";
         if (graph.journey && nodes.length > 3) {
           const n = nodes[0];
           api.setCenter(
@@ -442,7 +466,8 @@ function Map({ graph, select, current, layout, place, scope }) {
     nodes.length,
     graph.mind ? current : null,
     graph.signature,
-    size,
+    graph.locate,
+    spread ? null : size,
   ]);
   useEffect(() => {
     if (!current || graph.mind) return;
@@ -459,7 +484,10 @@ function Map({ graph, select, current, layout, place, scope }) {
   return (
     <div
       className={
-        "canvas " + (graph.mind ? "pageMap " : "") + (full ? "fullscreen" : "")
+        "canvas " +
+        (graph.mind ? "pageMap " : "") +
+        (spread ? "spreadMap " : "") +
+        (full ? "fullscreen" : "")
       }
       ref={ref}
     >
@@ -470,16 +498,17 @@ function Map({ graph, select, current, layout, place, scope }) {
         edgeTypes={edgeTypes}
         onNodesChange={(cs) => setLive((a) => applyNodeChanges(cs, a))}
         onNodeClick={(_, n) => {
-          if (full && graph.mind && n.data.entry) setFull(false);
           select(n.data);
         }}
-        onNodeDoubleClick={(_, n) => n.data.open?.()}
+        onNodeDoubleClick={(_, n) =>
+          spread ? centerNode(n, Math.max(1, api.getZoom())) : n.data.open?.()
+        }
         onNodeDragStop={(_, n) => {
           setManual(true);
           place(scope + vert + n.id, n.position);
         }}
         nodesConnectable={false}
-        minZoom={0.045}
+        minZoom={graph.mind ? 0.015 : 0.1}
         maxZoom={2.8}
         fitView
         fitViewOptions={{ padding: 0.07, maxZoom: 1.08 }}
@@ -497,6 +526,7 @@ function Map({ graph, select, current, layout, place, scope }) {
           />
         )}
       </ReactFlow>
+      {full && graph.preview}
       {graph.mind && (
         <div className="mindLegend">
           <span>─ 目录</span>
@@ -515,6 +545,17 @@ function Map({ graph, select, current, layout, place, scope }) {
         <button title="适应画布" onClick={fit}>
           <Scan />
         </button>
+        {spread && (
+          <button
+            title="定位选中节点 · 100%"
+            aria-label="定位选中节点"
+            onClick={() =>
+              centerNode(nodes.find((n) => n.id === current) || nodes[0])
+            }
+          >
+            <LocateFixed />
+          </button>
+        )}
         <button title="切换横纵布局" onClick={() => setV(!vert)}>
           <Network style={{ transform: vert ? "" : "rotate(-90deg)" }} />
         </button>

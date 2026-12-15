@@ -30,6 +30,7 @@ function readHash() {
     platform: ports.includes(p) ? p : "Android",
     batch: Object.hasOwn(roles, b) ? b : "r06",
     entryId: q.get("entry") || "",
+    spread: q.get("map") === "all",
   };
 }
 export function useNavigator({ scopes, doc, push, activate, browsing }) {
@@ -44,8 +45,18 @@ export function useNavigator({ scopes, doc, push, activate, browsing }) {
   const current = android ? model.map.get(entryId) : null;
   const trail = model.trail(current),
     tab = trail[0]?.slot;
-  function go(n, b = batch, p = platform) {
-    setWhere({ batch: b, platform: p, entryId: n?.entryId || "" });
+  function go(n, b = batch, p = platform, fromCanvas = false) {
+    setWhere({
+      batch: b,
+      platform: p,
+      entryId: n?.entryId || "",
+      spread:
+        !!n &&
+        b === batch &&
+        where.spread &&
+        (fromCanvas || !model.roots.includes(n)),
+      fromCanvas,
+    });
     activate();
   }
   useEffect(() => {
@@ -65,9 +76,10 @@ export function useNavigator({ scopes, doc, push, activate, browsing }) {
       tab: tab == null ? "" : model.roots[tab].label,
       entry: current?.entryId || "",
     });
+    if (android && where.spread) hash.set("map", "all");
     if (location.hash !== "#" + hash)
       history.replaceState(null, "", "#" + hash);
-  }, [browsing, platform, batch, current?.entryId, tab]);
+  }, [browsing, platform, batch, current?.entryId, tab, where.spread]);
   function commit(edit) {
     const next = [...edits, edit],
       after = routeModel(scopes[batch], next);
@@ -92,7 +104,12 @@ export function useNavigator({ scopes, doc, push, activate, browsing }) {
     platform,
     commit,
     load,
-    reset: () => setWhere({ ...where, entryId: "" }),
+    spread: !!where.spread,
+    showAll: () => {
+      setWhere({ ...where, spread: true, fromCanvas: true });
+      activate();
+    },
+    reset: () => setWhere({ ...where, entryId: "", spread: false }),
     json: () =>
       JSON.stringify(
         snapshot(scopes, edits, {
@@ -762,58 +779,37 @@ function Editor({ m, type, close }) {
     </div>
   );
 }
-function PageMind({ m, layout, place }) {
-  const [state, set] = useState({ folded: [], extra: [], offsets: {} });
-  const here = [
-    m.batch,
-    m.current?.entryId,
-    m.path && m.current ? m.path(m.current) : "",
-  ].join("/");
-  const local =
-    state.here === here ? state : { folded: [], extra: [], offsets: {} };
-  const change = (patch) => set({ ...local, ...patch, here });
-  function toggle(t) {
-    const open = !!t.children.length;
-    change({
-      folded: open
-        ? [...local.folded, t.id]
-        : local.folded.filter((id) => id !== t.id),
-      extra: open
-        ? local.extra.filter((id) => id !== t.id)
-        : [...local.extra, t.id],
-    });
-  }
-  function choose(t) {
-    if (t.owner) {
-      change({ offsets: { ...local.offsets, [t.owner]: t.offset } });
-      return;
-    }
-    if (t.style === "folder") {
-      toggle(t);
-      return;
-    }
-    if (t.entry === m.current && t.expandable) {
-      toggle(t);
-      return;
-    }
-    set({});
-    m.go(t.entry || t.root);
-  }
+function PageMind({ m, layout, place, preview }) {
   const [limit, setLimit] = useState(4);
-  const tree = mindTree(m, { ...local, limit });
-  const signature = here + limit + JSON.stringify(local);
+  const overview = !m.current && !m.spread;
+  const tree = mindTree(m, { complete: m.spread, limit });
   const layoutKey =
-    "pages/" + m.batch + "/" + (m.current ? m.tab : "overview") + "/";
+    "spread-v6/" +
+    m.batch +
+    "/" +
+    (m.spread ? "all" : overview ? "overview" : m.tab) +
+    "/";
+  function choose(t) {
+    if (t.style === "app") {
+      if (m.spread) m.go();
+      else m.showAll();
+      return;
+    }
+    if (t.style === "folder") return;
+    m.go(t.entry || t.root, m.batch, m.platform, true);
+  }
   return (
     <Graph
       graph={{
         tree,
         mind: true,
+        preview,
         setLimit,
         icons,
-        overview: !m.current,
-        toggle,
-        signature,
+        overview,
+        locate:
+          !m.where.fromCanvas && m.current && m.current !== m.roots[m.tab],
+        signature: overview ? limit : null,
       }}
       select={choose}
       current={m.current?.entryId}
@@ -839,7 +835,7 @@ export function Explorer({
   poster,
 }) {
   const [form, F] = useState("");
-  const [mind, setMind] = useState(() => innerWidth >= 920);
+  const [mind, setMind] = useState(() => m.spread || innerWidth >= 920);
   const count = m.stats();
 
   useEffect(() => {
@@ -956,7 +952,13 @@ export function Explorer({
                 <button aria-pressed={mind} onClick={() => setMind(true)}>
                   思维导图
                 </button>
-                <button aria-pressed={!mind} onClick={() => setMind(false)}>
+                <button
+                  aria-pressed={!mind}
+                  onClick={() => {
+                    if (m.spread) m.go();
+                    setMind(false);
+                  }}
+                >
                   分栏
                 </button>
               </div>
@@ -992,7 +994,14 @@ export function Explorer({
           mind ? (
             <>
               <div className="mindHeader">
-                <h2>底部导航总览</h2>
+                <h2>{m.spread ? "五栏全图" : "底部导航总览"}</h2>
+                <button
+                  className="spreadAll"
+                  onClick={() => (m.spread ? m.go() : m.showAll())}
+                >
+                  <Layers3 />
+                  {m.spread ? "返回五栏总览" : "全部平铺"}
+                </button>
                 <div
                   className="readingStats"
                   title="同批次按页面去重。可达要求从首页逐边有记录。入口按入口 ID 计数。"
@@ -1014,7 +1023,6 @@ export function Explorer({
                   </span>
                 </div>
               </div>
-              <PageMind m={m} layout={layout} place={place} />
               {withPictures &&
                 m.scope.global.map((t) => (
                   <button
@@ -1054,15 +1062,17 @@ export function Explorer({
               </button>
               <small>
                 {mind
-                  ? "点击节点进入下级，点箭头收起或展开"
+                  ? (m.spread ? "五栏" : r.label) +
+                    " · " +
+                    (m.spread
+                      ? m.all.length
+                      : m.all.filter((x) => x.slot === m.tab).length) +
+                    " 个节点已平铺　" +
+                    (innerWidth < 920 ? "双指缩放" : "滚轮缩放，双击定位")
                   : "─ 目录　→ 实录　┄ 缺前后帧"}
               </small>
             </div>
-            {mind ? (
-              <PageMind m={m} layout={layout} place={place} />
-            ) : (
-              <Columns m={m} />
-            )}
+            {!mind && <Columns m={m} />}
             {withPictures && !right && (
               <Screens
                 key={n.entryId}
@@ -1077,6 +1087,29 @@ export function Explorer({
               {n.label} · {n.status}　查看详情 <ChevronRight />
             </button>
           </>
+        )}
+        {m.android && mind && (
+          <PageMind
+            m={m}
+            layout={layout}
+            place={place}
+            preview={
+              n &&
+              withPictures &&
+              record?.frames?.[0] &&
+              shot(record.frames[0].id) && (
+                <button
+                  className="fullShot"
+                  aria-label={"查看截图 · " + n.label}
+                  onClick={() => zoom(record.frames[0].id)}
+                >
+                  <img alt="" src={shot(record.frames[0].id)} />
+                  <span>{n.label}</span>
+                  <Maximize2 size={14} />
+                </button>
+              )
+            }
+          />
         )}
       </section>
       {m.android && n && right && (

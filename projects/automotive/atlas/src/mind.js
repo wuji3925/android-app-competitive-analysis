@@ -4,7 +4,7 @@ import { esc } from "./model.js";
 // The same occurrence tree drives the live mind map and the complete vector export.
 // "Pending" is a visual filing group only. It never receives an entry or page ID.
 export function mindTree(m, options = {}) {
-  const { complete = false, folded = [], extra = [], offsets = {} } = options;
+  const { complete = false } = options;
   const trail = m.trailList || [],
     selected = m.current;
   const home = !complete && !selected;
@@ -98,79 +98,115 @@ export function mindTree(m, options = {}) {
     });
     return root;
   }
-  const automatic = new Set(trail.map((t) => t.entryId));
-  if (selected && trail[0].status === "归属待核")
-    automatic.add("pending-" + m.roots[m.tab].entryId);
-  const open = (k) =>
-    complete ||
-    (!folded.includes(k) && (automatic.has(k) || extra.includes(k)));
-  function connect(parent, choices) {
-    // Window long sibling lists without dropping any entry from the directory, search or full export.
-    const size = options.limit ?? 7,
-      focus = choices.findIndex((x) => trail.includes(x.entry));
-    const start = complete
-      ? 0
-      : Math.min(
-          Math.floor((choices.length - 1) / size) * size,
-          offsets[parent.id] ?? Math.floor(Math.max(0, focus) / size) * size,
-        );
-    const slice = complete
-      ? choices
-      : choices.slice(Math.max(0, start), Math.max(0, start) + size);
-    parent.children = slice;
-    for (const child of slice) {
-      if (child.style === "folder") {
-        child.expandable = true;
-        if (open(child.id))
-          connect(
-            child,
-            m.pending(child.root).map((n) => item(n)),
-          );
-      } else if (child.entry) {
-        const kids = m.children(child.entry).map((n) => item(n));
-        child.expandable = !!kids.length;
-        if (kids.length && open(child.id)) connect(child, kids);
+  // The live branch and the complete export visit exactly the same entries.
+  // Selection only highlights a path. It never changes the shape of this tree.
+  function expand(entry, tab = false) {
+    const node = item(entry, tab);
+    node.children = m.children(entry).map((child) => expand(child));
+    if (tab && m.pending(entry).length) {
+      const pending = group(entry);
+      pending.children = m.pending(entry).map((child) => expand(child));
+      node.children.push(pending);
+    }
+    return node;
+  }
+  if (!complete) return expand(m.roots[m.tab], true);
+  root.children = m.roots.map((r) => expand(r, true));
+  return root;
+}
+
+// Wrap large runs of sibling leaves onto parallel rails. Each node is still
+// connected directly to its real parent, with no synthetic intermediate pages.
+export function spreadLayout(top, wide = true) {
+  // Keep the five tabs in app order. On wide screens each subtree has its
+  // own horizontal space, avoiding a single very tall strip of entries.
+  if (top.style === "app" && wide) {
+    const hub = { ...top, width: 210, height: 64, down: true };
+    const nodes = [hub],
+      edges = [];
+    let x = 0;
+    for (const tab of top.children) {
+      const branch = spreadLayout(tab);
+      let width = 0;
+      for (const n of branch.nodes) {
+        width = Math.max(width, n.position.x + n.width);
+        n.position.x += x;
+        n.position.y += 140;
+        if (n.style === "tab") n.up = true;
+        nodes.push(n);
       }
+      edges.push([
+        hub.id,
+        tab.id,
+        "directory",
+        tab.color,
+        tab.active,
+        { header: true },
+      ]);
+      for (const edge of branch.edges) {
+        if (edge[5]) edge[5].top += 140;
+        edges.push(edge);
+      }
+      x += width + 94;
     }
-    if (!complete && choices.length > size) {
-      const page = (title, offset) => ({
-        id: "pager-" + parent.id + "-" + offset,
-        style: "more",
-        color: parent.color,
-        slot: parent.slot,
-        link: "directory",
-        name: title,
-        offset,
-        owner: parent.id,
-        children: [],
+    hub.position = { x: (x - 94 - hub.width) / 2, y: 0 };
+    return { nodes, edges };
+  }
+  const nodes = [],
+    edges = [];
+  const pitch = 260,
+    step = 78;
+  let cursor = 0;
+  function place(t, depth) {
+    const width = t.style === "tab" ? 218 : 210,
+      height = 64;
+    const x = depth * pitch;
+    const node = { ...t, width, height };
+    nodes.push(node);
+    const children = t.children;
+    const leaves = children.filter((c) => !c.children.length);
+    const wrap = t.style === "folder" && leaves.length > 7;
+    const points = [];
+    for (const c of children) {
+      if (wrap && !c.children.length) continue;
+      edges.push([t.id, c.id, c.link, c.color, c.active]);
+      points.push(place(c, depth + 1));
+    }
+    if (wrap) {
+      const columns = Math.ceil(Math.sqrt(leaves.length / 3));
+      const rows = Math.ceil(leaves.length / columns);
+      const top = cursor + 28;
+      const mid = top + ((rows - 1) * step) / 2 + height / 2;
+      leaves.forEach((child, i) => {
+        const col = Math.floor(i / rows);
+        const y = top + (i % rows) * step;
+        nodes.push({
+          ...child,
+          width: 210,
+          height,
+          position: { x: x + (col + 1) * pitch, y },
+        });
+        edges.push([
+          t.id,
+          child.id,
+          child.link,
+          child.color,
+          child.active,
+          { top: top - 20 },
+        ]);
       });
-      if (start > 0) slice.unshift(page("上一组", start - size));
-      if (start + size < choices.length)
-        slice.push(
-          page(
-            "下一组 · 还有 " + (choices.length - start - size) + " 项",
-            start + size,
-          ),
-        );
+      cursor = top + rows * step + 12;
+      points.push(mid);
     }
+    const center = points.length
+      ? (points[0] + points.at(-1)) / 2
+      : cursor + height / 2;
+    if (!points.length) cursor += step;
+    node.position = { x, y: center - height / 2 };
+    return center;
   }
-  const tabs = complete ? m.roots : [m.roots[m.tab]];
-  for (const r of tabs) {
-    const t = item(r, true);
-    const kids = m.children(r).map((n) => item(n));
-    const pending = m.pending(r);
-    if (pending.length) {
-      const g = group(r);
-      if (!complete && (!kids.length || trail[0]?.status === "归属待核"))
-        automatic.add(g.id);
-      if (!complete && trail[0]?.status === "归属待核") kids.unshift(g);
-      else kids.push(g);
-    }
-    if (!folded.includes(t.id) || complete) connect(t, kids);
-    t.expandable = !!kids.length;
-    root.children.push(t);
-  }
-  return complete ? root : root.children[0];
+  place(top, 0);
+  return { nodes, edges };
 }
 
 // Compute fixed slot order instead of letting the graph library reorder bottom tabs.
