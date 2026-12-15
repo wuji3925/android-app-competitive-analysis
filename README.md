@@ -1,10 +1,28 @@
 # Android App Competitive Analysis
 
-**[鸿蒙智行 · 在线工作台](https://wuji3925.github.io/android-app-competitive-analysis/)** · [只读汇报版](https://wuji3925.github.io/android-app-competitive-analysis/report.html)　[五栏平铺](https://wuji3925.github.io/android-app-competitive-analysis/#platform=Android&batch=r06&map=all) · [App 版本归档](projects/automotive/竞品知识库/鸿蒙智行/versions/3.0.4.260/atlas/v9/README.md) · [无图版](https://wuji3925.github.io/android-app-competitive-analysis/share.html)　仓库公开，实机截图含个人信息。
+**[安装 Skill](#安装到-codex) · [通用流程](SKILL.md) · [各 App 资料总览](projects/automotive/竞品知识库/README.md) · [同步与命名规范](governance/README.md)**
 
-[信息架构工作台 · 2026-12-15](projects/automotive/atlas/README.md)　五种视图、全景图及可转发的去敏单文件。Android 3.0.4.260 绑车离线样本按 r06 核查，66/128 项达标。r07 存档现已随仓库公开。
+用通用 Android Skill 做真机走查、证据归档和竞品分析。只安装工具可跳过整个 projects 目录。
 
-**鸿蒙智行 · [r07 原尺寸截图](projects/automotive/竞品知识库/鸿蒙智行/versions/3.0.4.260/packages/HIMA-20261215/r07/README.md)**　2026-12-15 汇总六版 1,036 张原尺寸截图，1,003 张保留原文件，33 张仅遮挡弹出消息通知。含账号与车辆信息。走查报告仍为 r06，核验进度不变。
+```mermaid
+flowchart LR
+  S["通用 Skill"] --> T["汽车研究"]
+  T --> A["单 App 档案"]
+  T --> B["跨品牌比较"]
+  A --> V["应用版本"]
+  A --> H["历史导入"]
+  V --> P["走查批次及修订 rNN"]
+  V --> W["工作台快照 vN"]
+  P --> B
+```
+
+| 入口 | 适合的任务 |
+|---|---|
+| [鸿蒙智行](projects/automotive/竞品知识库/鸿蒙智行/README.md) | [在线工作台](https://wuji3925.github.io/android-app-competitive-analysis/) · [只读汇报](https://wuji3925.github.io/android-app-competitive-analysis/report.html) · [五栏平铺](https://wuji3925.github.io/android-app-competitive-analysis/#platform=Android&batch=r06&map=all) · [无图版](https://wuji3925.github.io/android-app-competitive-analysis/share.html) |
+| [理想汽车](projects/automotive/竞品知识库/理想汽车/README.md) | 回看购车与试驾历史资料 |
+| [汽车专题](projects/automotive/README.md) | [当前进度](projects/automotive/STATUS.md) · [下一步](projects/automotive/ROADMAP.md) · [版本和证据索引](projects/automotive/竞品知识库/README.md) |
+
+> 仓库公开。鸿蒙智行 r07 的 1,036 张截图及部分工作台画面含个人信息。对外演示优先使用无图版。
 
 这是一个用于 **Android App 真机竞品体验与产品研究** 的通用 Agent Skill。它不绑定单一模型或智能体产品，可供 ChatGPT、Codex、Claude Code，以及其他具备终端和文件/图像处理能力的智能体使用。通过 ADB、截图、UI dump、录屏、多模态评审和结构化研究，把 App 体验沉淀为可复用的功能清单、用户任务旅程、竞品对比、体验诊断、版本演进和优化建议。
 
@@ -100,6 +118,12 @@ adb shell wm size
 ```text
 android-app-competitive-analysis/
   SKILL.md
+  tests/
+  governance/
+  projects/automotive/
+    竞品知识库/
+    comparisons/
+    atlas/
   scripts/
     discovery.py
     explorer.py
@@ -133,11 +157,12 @@ android-app-competitive-analysis/
 
 ## 安装到 Codex
 
-将仓库放到 Codex skills 目录：
+首次安装仅检出工具文件，研究材料留在 GitHub。
 
 ```bash
-cd ~/.codex/skills
-git clone https://github.com/wuji3925/android-app-competitive-analysis.git
+mkdir -p ~/.codex/skills && cd ~/.codex/skills
+git clone --filter=blob:none --sparse https://github.com/wuji3925/android-app-competitive-analysis.git &&
+cd android-app-competitive-analysis && git sparse-checkout set agents references scripts tests
 ```
 
 如果本地已经存在该目录：
@@ -152,8 +177,9 @@ git pull
 个人级安装：
 
 ```bash
-git clone https://github.com/wuji3925/android-app-competitive-analysis.git \
-  ~/.claude/skills/android-app-competitive-analysis
+git clone --filter=blob:none --sparse https://github.com/wuji3925/android-app-competitive-analysis.git \
+  ~/.claude/skills/android-app-competitive-analysis &&
+git -C ~/.claude/skills/android-app-competitive-analysis sparse-checkout set agents references scripts tests
 ```
 
 项目级安装可放到：
@@ -168,7 +194,7 @@ Claude Code 可通过 `/android-app-competitive-analysis` 调用，也可以用�
 
 ## 安装到其他智能体
 
-- 支持 Agent Skills 或 `SKILL.md`：把整个仓库安装到该平台规定的 Skill 目录。
+- 支持 Agent Skills 或 `SKILL.md`：把 SKILL.md、agents、references、scripts 和 tests 按原结构安装到该平台规定的 Skill 目录。
 - 支持项目指令但不支持 Skill 自动发现：将 `SKILL.md` 作为任务指令加载，并保持 `references/` 相对路径可访问。
 - 通过 MCP 提供工具：将终端、文件和图像能力接入可信 MCP，再用本仓库承载分析流程。
 - 只有聊天能力：采用 B/C 模式，由人工提供截图、录屏、UI XML 和命令结果。
