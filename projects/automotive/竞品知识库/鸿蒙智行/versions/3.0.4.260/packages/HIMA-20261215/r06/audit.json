@@ -1,0 +1,30 @@
+{
+  "scope_sha256": "8f9c8fedf248e81896caa807c7e028a032d975f6f8346024a3b35f33fcc16a55",
+  "modules": 5,
+  "total": 128,
+  "goal_met": 66,
+  "partial": 29,
+  "guide_only": 6,
+  "prerequisite": 17,
+  "not_found": 9,
+  "manual": 1,
+  "followups": 62,
+  "secondary_entries": 49,
+  "images": 322,
+  "distinct_images": 295,
+  "continuous_cases": 4,
+  "edges": 24,
+  "independent_reports": [
+    "最终入口复查.md",
+    "最终任务复查.md"
+  ],
+  "status": "部分核验",
+  "offline_tests": [
+    "image hashes",
+    "route continuity",
+    "sqlite integrity",
+    "browser filters and evidence",
+    "pptx notes",
+    "internal links"
+  ]
+}
