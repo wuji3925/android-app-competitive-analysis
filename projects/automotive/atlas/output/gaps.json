@@ -1,0 +1,1300 @@
+[
+ {
+  "id": "G-STORY",
+  "target": "F-STORY",
+  "name": "车主故事",
+  "reason": "投稿身份未核实",
+  "task": "需认证标记或专栏",
+  "evidence": [
+   "E1757",
+   "E1759"
+  ],
+  "status": "部分验证"
+ },
+ {
+  "id": "G-CLUB",
+  "target": "F-CLUB",
+  "name": "车友圈",
+  "reason": "未找到独立车友圈入圈条件",
+  "task": "需开放社群或邀请",
+  "evidence": [
+   "E1733",
+   "E1754"
+  ],
+  "status": "未覆盖"
+ },
+ {
+  "id": "G-COMMENT",
+  "target": "F-COMMENT",
+  "name": "评论",
+  "reason": "未核实多级回复，评论身份已遮蔽",
+  "task": "需有展开回复的公开帖子",
+  "evidence": [
+   "E1726",
+   "E1760"
+  ],
+  "status": "部分验证"
+ },
+ {
+  "id": "G-FOLLOW",
+  "target": "F-FOLLOW",
+  "name": "关注",
+  "reason": "未核完关注清单",
+  "task": "需进入关系列表，个人信息受限",
+  "evidence": [
+   "E1686",
+   "E1697",
+   "E2425"
+  ],
+  "status": "部分验证"
+ },
+ {
+  "id": "G-JOIN_EVENT",
+  "target": "F-JOIN_EVENT",
+  "name": "活动报名",
+  "reason": "报名资格未完整核实",
+  "task": "需活动细则，停止于报名按钮",
+  "evidence": [
+   "E1750",
+   "E1751"
+  ],
+  "status": "部分验证"
+ },
+ {
+  "id": "G-STORES",
+  "target": "F-STORES",
+  "name": "门店查询",
+  "reason": "未见完整服务范围",
+  "task": "需门店服务目录与区域",
+  "evidence": [
+   "E1882",
+   "E1888",
+   "E2180"
+  ],
+  "status": "部分验证"
+ },
+ {
+  "id": "G-DRIVE_TIME",
+  "target": "F-DRIVE_TIME",
+  "name": "时间选择",
+  "reason": "维保日期不能挪用",
+  "task": "需开放排期门店或可改期记录",
+  "evidence": [
+   "E1841",
+   "E1851"
+  ],
+  "status": "未覆盖"
+ },
+ {
+  "id": "G-HOME_DRIVE",
+  "target": "F-HOME_DRIVE",
+  "name": "上门试驾",
+  "reason": "未见上门范围",
+  "task": "需支持上门的地区及规则",
+  "evidence": [
+   "E1841",
+   "E1851"
+  ],
+  "status": "未覆盖"
+ },
+ {
+  "id": "G-RESCHEDULE",
+  "target": "F-RESCHEDULE",
+  "name": "取消改约",
+  "reason": "无改期入口",
+  "task": "需可改期预约",
+  "evidence": [
+   "E1547",
+   "E1566"
+  ],
+  "status": "条件受限"
+ },
+ {
+  "id": "G-DRIVE_REVIEW",
+  "target": "F-DRIVE_REVIEW",
+  "name": "试驾评价",
+  "reason": "未见待评价记录",
+  "task": "需评价期内完成的试驾",
+  "evidence": [
+   "E1549",
+   "E1554"
+  ],
+  "status": "条件受限"
+ },
+ {
+  "id": "G-DRIVE_DATA",
+  "target": "F-DRIVE_DATA",
+  "name": "驾驶数据",
+  "reason": "年度节省为估算",
+  "task": "需有采集数据的报告",
+  "evidence": [
+   "E1553"
+  ],
+  "status": "条件受限"
+ },
+ {
+  "id": "G-DEPOSIT",
+  "target": "F-DEPOSIT",
+  "name": "意向金",
+  "reason": "通用说明",
+  "task": "需目标车型当期协议",
+  "evidence": [
+   "E1921",
+   "E1922"
+  ],
+  "status": "仅说明"
+ },
+ {
+  "id": "G-CONFIRM",
+  "target": "F-CONFIRM",
+  "name": "大定",
+  "reason": "缺实际锁单页",
+  "task": "需有效订单及适用条款",
+  "evidence": [
+   "E1921",
+   "E1922"
+  ],
+  "status": "仅说明"
+ },
+ {
+  "id": "G-CONTRACT",
+  "target": "F-CONTRACT",
+  "name": "购车合同",
+  "reason": "无法定位本人合同",
+  "task": "需有签约记录的订单",
+  "evidence": [
+   "E2067",
+   "E1925"
+  ],
+  "status": "条件受限"
+ },
+ {
+  "id": "G-PRODUCTION",
+  "target": "F-PRODUCTION",
+  "name": "排产进度",
+  "reason": "缺生产中订单",
+  "task": "需排产中的订单",
+  "evidence": [
+   "E2067",
+   "E1922"
+  ],
+  "status": "条件受限"
+ },
+ {
+  "id": "G-DELIVERY_TRACK",
+  "target": "F-DELIVERY_TRACK",
+  "name": "物流追踪",
+  "reason": "无预计到达时间",
+  "task": "需已发运订单",
+  "evidence": [
+   "E2067",
+   "E1925"
+  ],
+  "status": "条件受限"
+ },
+ {
+  "id": "G-DELIVERY_SITE",
+  "target": "F-DELIVERY_SITE",
+  "name": "交付中心",
+  "reason": "未见本单地点",
+  "task": "需已分配交付中心的订单",
+  "evidence": [
+   "E1639",
+   "E2052"
+  ],
+  "status": "部分验证"
+ },
+ {
+  "id": "G-DELIVERY_TIME",
+  "target": "F-DELIVERY_TIME",
+  "name": "提车预约",
+  "reason": "没有可选日期",
+  "task": "需进入交付排期",
+  "evidence": [
+   "E1925"
+  ],
+  "status": "条件受限"
+ },
+ {
+  "id": "G-DELIVERY_DOCS",
+  "target": "F-DELIVERY_DOCS",
+  "name": "提车资料",
+  "reason": "未核实特定订单",
+  "task": "需订单对应交付清单",
+  "evidence": [
+   "E1639",
+   "E2052"
+  ],
+  "status": "仅说明"
+ },
+ {
+  "id": "G-BALANCE",
+  "target": "F-BALANCE",
+  "name": "尾款支付",
+  "reason": "无本人尾款条件",
+  "task": "需待付尾款订单",
+  "evidence": [
+   "E1927",
+   "E1639"
+  ],
+  "status": "仅说明"
+ },
+ {
+  "id": "G-INSURANCE",
+  "target": "F-INSURANCE",
+  "name": "保险服务",
+  "reason": "无本人可选报价",
+  "task": "需有效保单或本人授权报价",
+  "evidence": [
+   "E1802",
+   "E1929"
+  ],
+  "status": "部分验证"
+ },
+ {
+  "id": "G-INSPECTION",
+  "target": "F-INSPECTION",
+  "name": "验车交接",
+  "reason": "缺逐项验车表",
+  "task": "需待验车订单",
+  "evidence": [
+   "E1925",
+   "E2052"
+  ],
+  "status": "部分验证"
+ },
+ {
+  "id": "G-OWNER_VERIFY",
+  "target": "F-OWNER_VERIFY",
+  "name": "车主认证",
+  "reason": "既有状态不能还原首次认证要求",
+  "task": "需未认证车辆与本人预留号码",
+  "evidence": [
+   "E1426",
+   "E1430"
+  ],
+  "status": "部分验证"
+ },
+ {
+  "id": "G-LOCK",
+  "target": "F-LOCK",
+  "name": "远程车锁",
+  "reason": "离线图标无法证明实际锁止状态",
+  "task": "需在线且有明确状态反馈，不点车锁",
+  "evidence": [
+   "E1365",
+   "E1463",
+   "E1477"
+  ],
+  "status": "部分验证"
+ },
+ {
+  "id": "G-WINDOW",
+  "target": "F-WINDOW",
+  "name": "车窗",
+  "reason": "不能证明快捷键控制范围",
+  "task": "需手机端只读范围说明或演示车",
+  "evidence": [
+   "E1477",
+   "E1618",
+   "E1620",
+   "E1623"
+  ],
+  "status": "部分验证"
+ },
+ {
+  "id": "G-TRUNK",
+  "target": "F-TRUNK",
+  "name": "后备厢",
+  "reason": "未验证手机按钮的执行条件",
+  "task": "需安全演示环境",
+  "evidence": [
+   "E1477",
+   "E1607",
+   "E1612",
+   "E1615",
+   "E1616"
+  ],
+  "status": "部分验证"
+ },
+ {
+  "id": "G-CHARGE_FILTER",
+  "target": "F-CHARGE_FILTER",
+  "name": "站点筛选",
+  "reason": "半透明层含位置已撤图，未证明筛选结果",
+  "task": "需无敏感背景复验",
+  "evidence": [
+   "E1869",
+   "E2393"
+  ],
+  "status": "部分验证"
+ },
+ {
+  "id": "G-SWAP",
+  "target": "F-SWAP",
+  "name": "换电服务",
+  "reason": "未见换电排队",
+  "task": "需支持换电的车型及站点",
+  "evidence": [
+   "E1794",
+   "E1869"
+  ],
+  "status": "未覆盖"
+ },
+ {
+  "id": "G-RANGE",
+  "target": "F-RANGE",
+  "name": "续航电量",
+  "reason": "未显示续航计算标准",
+  "task": "需可读的续航模式说明",
+  "evidence": [
+   "E1365",
+   "E1463",
+   "E1469"
+  ],
+  "status": "部分验证"
+ },
+ {
+  "id": "G-SCAN_CHARGE",
+  "target": "F-SCAN_CHARGE",
+  "name": "扫码充电",
+  "reason": "无目标桩",
+  "task": "需在场设备、相机与本人确认",
+  "evidence": [
+   "E1869",
+   "E2477"
+  ],
+  "status": "部分验证"
+ },
+ {
+  "id": "G-CHARGE_LIVE",
+  "target": "F-CHARGE_LIVE",
+  "name": "充电进度",
+  "reason": "没有进行中的会话",
+  "task": "需已有充电任务，未发起充电",
+  "evidence": [
+   "E1469",
+   "E1533",
+   "E1457"
+  ],
+  "status": "条件受限"
+ },
+ {
+  "id": "G-HOME_CHARGER",
+  "target": "F-HOME_CHARGER",
+  "name": "家充桩",
+  "reason": "未进入设备配对",
+  "task": "需适配设备与授权二维码",
+  "evidence": [
+   "E1806",
+   "E1807",
+   "E2214"
+  ],
+  "status": "部分验证"
+ },
+ {
+  "id": "G-ROUTE",
+  "target": "F-ROUTE",
+  "name": "路线规划",
+  "reason": "未展示行程路线，共享截图遮蔽地图及地址",
+  "task": "需非敏感测试起终点和兼容导航",
+  "evidence": [
+   "E1474"
+  ],
+  "status": "部分验证"
+ },
+ {
+  "id": "G-SEND_ROUTE",
+  "target": "F-SEND_ROUTE",
+  "name": "地址发送到车",
+  "reason": "未见发送目的地到车的接收对象确认页",
+  "task": "需支持流转的手机导航及配对车辆",
+  "evidence": [
+   "E1427",
+   "E1474"
+  ],
+  "status": "部分验证"
+ },
+ {
+  "id": "G-PARK",
+  "target": "F-PARK",
+  "name": "停车服务",
+  "reason": "无免费时长等信息",
+  "task": "需公布停车条款的场站",
+  "evidence": [
+   "E1869",
+   "E2379"
+  ],
+  "status": "部分验证"
+ },
+ {
+  "id": "G-SERVICE_STORE",
+  "target": "F-SERVICE_STORE",
+  "name": "服务网点",
+  "reason": "未证所有门店均支持",
+  "task": "需指定门店逐项核实",
+  "evidence": [
+   "E1888",
+   "E2180",
+   "E1409"
+  ],
+  "status": "部分验证"
+ },
+ {
+  "id": "G-REPAIR",
+  "target": "F-REPAIR",
+  "name": "故障报修",
+  "reason": "该表单不代表独立故障报修的材料要求",
+  "task": "需专用报修表单",
+  "evidence": [
+   "E1498",
+   "E1502",
+   "E1504"
+  ],
+  "status": "部分验证"
+ },
+ {
+  "id": "G-PICKUP",
+  "target": "F-PICKUP",
+  "name": "取送车",
+  "reason": "未覆盖全部门店及后续步骤",
+  "task": "需提供取送车的门店及覆盖范围说明",
+  "evidence": [
+   "E1409",
+   "E1497",
+   "E1504"
+  ],
+  "status": "未覆盖"
+ },
+ {
+  "id": "G-SERVICE_TRACK",
+  "target": "F-SERVICE_TRACK",
+  "name": "维修进度",
+  "reason": "无在办工单",
+  "task": "需有进行中的服务单",
+  "evidence": [
+   "E1437",
+   "E1440",
+   "E1443"
+  ],
+  "status": "条件受限"
+ },
+ {
+  "id": "G-SERVICE_HISTORY",
+  "target": "F-SERVICE_HISTORY",
+  "name": "维保记录",
+  "reason": "保养计划不能替代历史记录",
+  "task": "需已有完结工单及可见权限",
+  "evidence": [
+   "E1440",
+   "E1443",
+   "E1493"
+  ],
+  "status": "条件受限"
+ },
+ {
+  "id": "G-WARRANTY",
+  "target": "F-WARRANTY",
+  "name": "质保政策",
+  "reason": "不能套用至M6或M8",
+  "task": "按各车年款和适用手册复验",
+  "evidence": [
+   "E2149",
+   "E2152",
+   "E2153"
+  ],
+  "status": "仅说明"
+ },
+ {
+  "id": "G-OTA_VERSION",
+  "target": "F-OTA_VERSION",
+  "name": "软件版本",
+  "reason": "离线零值疑为占位，无法核实真实版本",
+  "task": "需在线车辆及有效版本号",
+  "evidence": [
+   "E1367",
+   "E1383",
+   "E1391",
+   "E1399"
+  ],
+  "status": "部分验证"
+ },
+ {
+  "id": "G-OTA_PLAN",
+  "target": "F-OTA_PLAN",
+  "name": "升级预约",
+  "reason": "未见可用升级包",
+  "task": "需有预约权限和待安装任务",
+  "evidence": [
+   "E1383"
+  ],
+  "status": "条件受限"
+ },
+ {
+  "id": "G-OTA_PROGRESS",
+  "target": "F-OTA_PROGRESS",
+  "name": "升级进度",
+  "reason": "没有进行中任务",
+  "task": "需已有升级任务",
+  "evidence": [
+   "E1383"
+  ],
+  "status": "条件受限"
+ },
+ {
+  "id": "G-OTA_HISTORY",
+  "target": "F-OTA_HISTORY",
+  "name": "升级历史",
+  "reason": "无法确认既往安装版本",
+  "task": "需可查升级历史的车主样本",
+  "evidence": [
+   "E1383"
+  ],
+  "status": "条件受限"
+ },
+ {
+  "id": "G-ADAS",
+  "target": "F-ADAS",
+  "name": "智驾功能",
+  "reason": "未核实全部适用条件",
+  "task": "需匹配硬件及有效权益，未开通",
+  "evidence": [
+   "E1535",
+   "E1536"
+  ],
+  "status": "部分验证"
+ },
+ {
+  "id": "G-TRAINING",
+  "target": "F-TRAINING",
+  "name": "安全学习",
+  "reason": "已通过态看不到初考门槛",
+  "task": "需未参加考试的账号",
+  "evidence": [
+   "E1577",
+   "E1586",
+   "E1589"
+  ],
+  "status": "部分验证"
+ },
+ {
+  "id": "G-TRIP",
+  "target": "F-TRIP",
+  "name": "行程记录",
+  "reason": "无法查看单次历史路程",
+  "task": "需有行驶记录且可访问行程明细的车辆",
+  "evidence": [
+   "E1367",
+   "E1374",
+   "E1375",
+   "E1377",
+   "E1524",
+   "E1391",
+   "E1399"
+  ],
+  "status": "条件受限"
+ },
+ {
+  "id": "G-CONSUMPTION",
+  "target": "F-CONSUMPTION",
+  "name": "能耗分析",
+  "reason": "平均值和充电统计都无法证明多期能耗趋势",
+  "task": "需有连续行程且支持趋势分析的样本",
+  "evidence": [
+   "E1393",
+   "E1400",
+   "E1379",
+   "E1380",
+   "E1381",
+   "E1530"
+  ],
+  "status": "部分验证"
+ },
+ {
+  "id": "G-DASH",
+  "target": "F-DASH",
+  "name": "行车记录仪",
+  "reason": "未读取录像",
+  "task": "需本人授权测试片段",
+  "evidence": [
+   "E2315",
+   "E2318",
+   "E2323"
+  ],
+  "status": "仅说明"
+ },
+ {
+  "id": "G-CART",
+  "target": "F-CART",
+  "name": "购物车",
+  "reason": "未找到购物车列表",
+  "task": "需支持加购的商品及已有记录",
+  "evidence": [
+   "E1765",
+   "E1767",
+   "E1784"
+  ],
+  "status": "未覆盖"
+ },
+ {
+  "id": "G-CHECKOUT",
+  "target": "F-CHECKOUT",
+  "name": "结算",
+  "reason": "不能确认是否产生交易",
+  "task": "需安全的测试订单或本人办理",
+  "evidence": [
+   "E1784",
+   "E1788"
+  ],
+  "status": "需本人"
+ },
+ {
+  "id": "G-SHOP_ORDER",
+  "target": "F-SHOP_ORDER",
+  "name": "商城订单",
+  "reason": "无有效商品配送节点",
+  "task": "需有效订单",
+  "evidence": [
+   "E1449",
+   "E2085",
+   "E2127"
+  ],
+  "status": "部分验证"
+ },
+ {
+  "id": "G-SHIPMENT",
+  "target": "F-SHIPMENT",
+  "name": "物流信息",
+  "reason": "抽查未取得已发货样本",
+  "task": "需有物流轨迹的实物订单",
+  "evidence": [
+   "E1449"
+  ],
+  "status": "条件受限"
+ },
+ {
+  "id": "G-REFUND",
+  "target": "F-REFUND",
+  "name": "退换售后",
+  "reason": "无法复原售后资格与时限",
+  "task": "需可申请售后的商品订单",
+  "evidence": [
+   "E2078",
+   "E2126",
+   "E2127",
+   "E2129",
+   "E2131"
+  ],
+  "status": "部分验证"
+ },
+ {
+  "id": "G-MEMBER",
+  "target": "F-MEMBER",
+  "name": "会员等级",
+  "reason": "无本品牌会员晋级规则",
+  "task": "需已开放的会员中心",
+  "evidence": [
+   "E1596",
+   "E1675",
+   "E2208"
+  ],
+  "status": "未覆盖"
+ },
+ {
+  "id": "G-REDEEM",
+  "target": "F-REDEEM",
+  "name": "积分兑换",
+  "reason": "无可用积分",
+  "task": "需积分余额与适用订单",
+  "evidence": [
+   "E1673",
+   "E1679",
+   "E1724"
+  ],
+  "status": "部分验证"
+ },
+ {
+  "id": "G-COUPON",
+  "target": "F-COUPON",
+  "name": "优惠券",
+  "reason": "缺券面范围",
+  "task": "需有效券及适用商品",
+  "evidence": [
+   "E1544",
+   "E1596",
+   "E1750"
+  ],
+  "status": "未覆盖"
+ },
+ {
+  "id": "G-CHECKIN",
+  "target": "F-CHECKIN",
+  "name": "每日签到",
+  "reason": "活动可能限时",
+  "task": "需有效签到活动",
+  "evidence": [
+   "E1675",
+   "E1677",
+   "E1754"
+  ],
+  "status": "未覆盖"
+ },
+ {
+  "id": "G-ONBOARD",
+  "target": "F-ONBOARD",
+  "name": "首次引导",
+  "reason": "首次启动状态不可复现",
+  "task": "需干净测试设备，未清数据",
+  "evidence": [
+   "E1544",
+   "E1627"
+  ],
+  "status": "条件受限"
+ },
+ {
+  "id": "G-LOGIN",
+  "target": "F-LOGIN",
+  "name": "注册登录",
+  "reason": "不退出本人账号",
+  "task": "需未登录独立会话",
+  "evidence": [
+   "E1627",
+   "E1655"
+  ],
+  "status": "条件受限"
+ },
+ {
+  "id": "G-PROFILE",
+  "target": "F-PROFILE",
+  "name": "个人资料",
+  "reason": "头像外跳系统账号，未继续",
+  "task": "个人资料编辑需本人操作",
+  "evidence": [
+   "E1686",
+   "E1649"
+  ],
+  "status": "部分验证"
+ },
+ {
+  "id": "G-U106",
+  "target": "U106",
+  "name": "邀请好友",
+  "reason": "对外邀请",
+  "task": "由本人按实际需求操作，研究不触发",
+  "evidence": [
+   "E5"
+  ],
+  "status": "需人工操作"
+ },
+ {
+  "id": "G-U110",
+  "target": "U110",
+  "name": "服务热线",
+  "reason": "可能外呼",
+  "task": "由本人按实际需求操作，研究不触发",
+  "evidence": [
+   "E6"
+  ],
+  "status": "需人工操作"
+ },
+ {
+  "id": "G-U113",
+  "target": "U113",
+  "name": "手机认证",
+  "reason": "身份认证",
+  "task": "由本人按实际需求操作，研究不触发",
+  "evidence": [
+   "E8"
+  ],
+  "status": "需人工操作"
+ },
+ {
+  "id": "G-U117",
+  "target": "U117",
+  "name": "收货地址",
+  "reason": "私人收货地址",
+  "task": "由本人按实际需求操作，研究不触发",
+  "evidence": [
+   "E8"
+  ],
+  "status": "需人工操作"
+ },
+ {
+  "id": "G-U121",
+  "target": "U121",
+  "name": "检查更新",
+  "reason": "更新流程可能跳到安装器",
+  "task": "由本人按实际需求操作，研究不触发",
+  "evidence": [
+   "E8"
+  ],
+  "status": "需人工操作"
+ },
+ {
+  "id": "G-U124",
+  "target": "U124",
+  "name": "退出登录",
+  "reason": "退出账号",
+  "task": "由本人按实际需求操作，研究不触发",
+  "evidence": [
+   "E8"
+  ],
+  "status": "需人工操作"
+ },
+ {
+  "id": "G-U125",
+  "target": "U125",
+  "name": "扫码充电",
+  "reason": "相机权限与充电操作",
+  "task": "由本人按实际需求操作，研究不触发",
+  "evidence": [
+   "E17"
+  ],
+  "status": "需人工操作"
+ },
+ {
+  "id": "G-U128",
+  "target": "U128",
+  "name": "道路救援",
+  "reason": "真实救援请求",
+  "task": "由本人按实际需求操作，研究不触发",
+  "evidence": [
+   "E18"
+  ],
+  "status": "需人工操作"
+ },
+ {
+  "id": "G-U135",
+  "target": "U135",
+  "name": "立即定制",
+  "reason": "订单配置可能写入",
+  "task": "由本人按实际需求操作，研究不触发",
+  "evidence": [
+   "E33"
+  ],
+  "status": "需人工操作"
+ },
+ {
+  "id": "G-U136",
+  "target": "U136",
+  "name": "解锁购车福利",
+  "reason": "可能领取权益或留资",
+  "task": "由本人按实际需求操作，研究不触发",
+  "evidence": [
+   "E33"
+  ],
+  "status": "需人工操作"
+ },
+ {
+  "id": "G-U137",
+  "target": "U137",
+  "name": "邀请好友试驾",
+  "reason": "发送邀请",
+  "task": "由本人按实际需求操作，研究不触发",
+  "evidence": [
+   "E33"
+  ],
+  "status": "需人工操作"
+ },
+ {
+  "id": "G-U138",
+  "target": "U138",
+  "name": "分享试驾报告",
+  "reason": "个人报告外发",
+  "task": "由本人按实际需求操作，研究不触发",
+  "evidence": [
+   "E33"
+  ],
+  "status": "需人工操作"
+ },
+ {
+  "id": "G-U139",
+  "target": "U139",
+  "name": "立即购买",
+  "reason": "交易入口",
+  "task": "由本人按实际需求操作，研究不触发",
+  "evidence": [
+   "E45"
+  ],
+  "status": "需人工操作"
+ },
+ {
+  "id": "G-U140",
+  "target": "U140",
+  "name": "立即定购",
+  "reason": "交易入口",
+  "task": "由本人按实际需求操作，研究不触发",
+  "evidence": [
+   "E57"
+  ],
+  "status": "需人工操作"
+ },
+ {
+  "id": "G-U141",
+  "target": "U141",
+  "name": "一键预约",
+  "reason": "提交预约",
+  "task": "由本人按实际需求操作，研究不触发",
+  "evidence": [
+   "E62"
+  ],
+  "status": "需人工操作"
+ },
+ {
+  "id": "G-U142",
+  "target": "U142",
+  "name": "立即报名",
+  "reason": "活动报名",
+  "task": "由本人按实际需求操作，研究不触发",
+  "evidence": [
+   "E72"
+  ],
+  "status": "需人工操作"
+ },
+ {
+  "id": "G-U150",
+  "target": "U150",
+  "name": "再次订购",
+  "reason": "再次下单",
+  "task": "由本人按实际需求操作，研究不触发",
+  "evidence": [
+   "E104"
+  ],
+  "status": "需人工操作"
+ },
+ {
+  "id": "G-U151",
+  "target": "U151",
+  "name": "添加车辆",
+  "reason": "车辆绑定",
+  "task": "由本人按实际需求操作，研究不触发",
+  "evidence": [
+   "E100"
+  ],
+  "status": "需人工操作"
+ },
+ {
+  "id": "G-B591",
+  "target": "B591",
+  "name": "官网",
+  "reason": "站外跳转未验证",
+  "task": "由本人核对已读状态或外部应用",
+  "evidence": [
+   "E147"
+  ],
+  "status": "需人工操作"
+ },
+ {
+  "id": "G-B592",
+  "target": "B592",
+  "name": "新浪微博",
+  "reason": "站外跳转未验证",
+  "task": "由本人核对已读状态或外部应用",
+  "evidence": [
+   "E147"
+  ],
+  "status": "需人工操作"
+ },
+ {
+  "id": "G-B593",
+  "target": "B593",
+  "name": "分享APP",
+  "reason": "身份、权限或写入风险",
+  "task": "本人按业务需求处理",
+  "evidence": [
+   "E147"
+  ],
+  "status": "需人工操作"
+ },
+ {
+  "id": "G-B594",
+  "target": "B594",
+  "name": "设置安全码",
+  "reason": "身份、权限或写入风险",
+  "task": "本人按业务需求处理",
+  "evidence": [
+   "E150"
+  ],
+  "status": "需人工操作"
+ },
+ {
+  "id": "G-B595",
+  "target": "B595",
+  "name": "校验远控安全码",
+  "reason": "身份、权限或写入风险",
+  "task": "本人按业务需求处理",
+  "evidence": [
+   "E150"
+  ],
+  "status": "需人工操作"
+ },
+ {
+  "id": "G-B596",
+  "target": "B596",
+  "name": "开启指纹验证",
+  "reason": "身份、权限或写入风险",
+  "task": "本人按业务需求处理",
+  "evidence": [
+   "E150"
+  ],
+  "status": "需人工操作"
+ },
+ {
+  "id": "G-B597",
+  "target": "B597",
+  "name": "撤销服务授权",
+  "reason": "身份、权限或写入风险",
+  "task": "本人按业务需求处理",
+  "evidence": [
+   "E164"
+  ],
+  "status": "需人工操作"
+ },
+ {
+  "id": "G-B598",
+  "target": "B598",
+  "name": "注销服务",
+  "reason": "身份、权限或写入风险",
+  "task": "本人按业务需求处理",
+  "evidence": [
+   "E164"
+  ],
+  "status": "需人工操作"
+ },
+ {
+  "id": "G-B599",
+  "target": "B599",
+  "name": "选择品牌参加考试",
+  "reason": "身份、权限或写入风险",
+  "task": "本人按业务需求处理",
+  "evidence": [
+   "E179"
+  ],
+  "status": "需人工操作"
+ },
+ {
+  "id": "G-B602",
+  "target": "B602",
+  "name": "获取验证码",
+  "reason": "身份、权限或写入风险",
+  "task": "本人按业务需求处理",
+  "evidence": [
+   "E199"
+  ],
+  "status": "需人工操作"
+ },
+ {
+  "id": "G-B603",
+  "target": "B603",
+  "name": "提交卖车信息",
+  "reason": "身份、权限或写入风险",
+  "task": "本人按业务需求处理",
+  "evidence": [
+   "E199"
+  ],
+  "status": "需人工操作"
+ },
+ {
+  "id": "G-B604",
+  "target": "B604",
+  "name": "同意授权",
+  "reason": "身份、权限或写入风险",
+  "task": "本人按业务需求处理",
+  "evidence": [
+   "E203"
+  ],
+  "status": "需人工操作"
+ },
+ {
+  "id": "G-B605",
+  "target": "B605",
+  "name": "扫码充电",
+  "reason": "身份、权限或写入风险",
+  "task": "本人按业务需求处理",
+  "evidence": [
+   "E214"
+  ],
+  "status": "需人工操作"
+ },
+ {
+  "id": "G-B610",
+  "target": "B610",
+  "name": "拨打电话",
+  "reason": "身份、权限或写入风险",
+  "task": "本人按业务需求处理",
+  "evidence": [
+   "E222"
+  ],
+  "status": "需人工操作"
+ },
+ {
+  "id": "G-B613",
+  "target": "B613",
+  "name": "开通信用支付",
+  "reason": "身份、权限或写入风险",
+  "task": "本人按业务需求处理",
+  "evidence": [
+   "E233"
+  ],
+  "status": "需人工操作"
+ },
+ {
+  "id": "G-B618",
+  "target": "B618",
+  "name": "系统消息",
+  "reason": "打开可能改变已读状态",
+  "task": "由本人核对已读状态或外部应用",
+  "evidence": [
+   "E278"
+  ],
+  "status": "需人工操作"
+ },
+ {
+  "id": "G-B619",
+  "target": "B619",
+  "name": "点赞消息",
+  "reason": "打开可能改变已读状态",
+  "task": "由本人核对已读状态或外部应用",
+  "evidence": [
+   "E278"
+  ],
+  "status": "需人工操作"
+ },
+ {
+  "id": "G-B620",
+  "target": "B620",
+  "name": "车辆消息",
+  "reason": "打开可能改变已读状态",
+  "task": "由本人核对已读状态或外部应用",
+  "evidence": [
+   "E278"
+  ],
+  "status": "需人工操作"
+ },
+ {
+  "id": "G-B621",
+  "target": "B621",
+  "name": "互动消息",
+  "reason": "打开可能改变已读状态",
+  "task": "由本人核对已读状态或外部应用",
+  "evidence": [
+   "E278"
+  ],
+  "status": "需人工操作"
+ },
+ {
+  "id": "G-B622",
+  "target": "B622",
+  "name": "发送提问",
+  "reason": "身份、权限或写入风险",
+  "task": "本人按业务需求处理",
+  "evidence": [
+   "E287"
+  ],
+  "status": "需人工操作"
+ },
+ {
+  "id": "G-B623",
+  "target": "B623",
+  "name": "发动态",
+  "reason": "身份、权限或写入风险",
+  "task": "本人按业务需求处理",
+  "evidence": [
+   "E310"
+  ],
+  "status": "需人工操作"
+ },
+ {
+  "id": "G-B624",
+  "target": "B624",
+  "name": "发文章",
+  "reason": "身份、权限或写入风险",
+  "task": "本人按业务需求处理",
+  "evidence": [
+   "E310"
+  ],
+  "status": "需人工操作"
+ },
+ {
+  "id": "G-B625",
+  "target": "B625",
+  "name": "扫一扫",
+  "reason": "身份、权限或写入风险",
+  "task": "本人按业务需求处理",
+  "evidence": [
+   "E310"
+  ],
+  "status": "需人工操作"
+ },
+ {
+  "id": "G-B627",
+  "target": "B627",
+  "name": "立即购买",
+  "reason": "身份、权限或写入风险",
+  "task": "本人按业务需求处理",
+  "evidence": [
+   "E321"
+  ],
+  "status": "需人工操作"
+ },
+ {
+  "id": "G-B631",
+  "target": "B631",
+  "name": "微信支付授权书",
+  "reason": "身份、权限或写入风险",
+  "task": "本人按业务需求处理",
+  "evidence": [
+   "E402"
+  ],
+  "status": "需人工操作"
+ },
+ {
+  "id": "G-B640",
+  "target": "B640",
+  "name": "联系门店",
+  "reason": "身份、权限或写入风险",
+  "task": "本人按业务需求处理",
+  "evidence": [
+   "E490"
+  ],
+  "status": "需人工操作"
+ },
+ {
+  "id": "G-B641",
+  "target": "B641",
+  "name": "预约试驾",
+  "reason": "身份、权限或写入风险",
+  "task": "本人按业务需求处理",
+  "evidence": [
+   "E490"
+  ],
+  "status": "需人工操作"
+ },
+ {
+  "id": "G-J111",
+  "target": "J111",
+  "name": "查看积分商品详情",
+  "reason": "中间帧加载或脱敏遮挡，不能完整复原点击目标",
+  "task": "复测稳定前态，保留非敏感控件",
+  "status": "部分验证",
+  "evidence": [
+   "E637",
+   "E638",
+   "E639",
+   "E642"
+  ]
+ },
+ {
+  "id": "G-J112",
+  "target": "J112",
+  "name": "查看去充电入口的地图搜索栏",
+  "reason": "中间帧加载或脱敏遮挡，不能完整复原点击目标",
+  "task": "复测稳定前态，保留非敏感控件",
+  "status": "部分验证",
+  "evidence": [
+   "E646",
+   "E647",
+   "E649"
+  ]
+ }
+]

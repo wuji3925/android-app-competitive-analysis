@@ -1,0 +1,727 @@
+{
+  "竞品知识库/鸿蒙智行/evidence/20261208_unknown-version_unknown-role_import/screenshots/购车/微信图片_20261203223500_98_87.jpg": {
+    "tab": "历史专题",
+    "group": "购车订单",
+    "page": "修改配置",
+    "state": "配置下段，轮毂、套件、座舱和选装，协议已勾选",
+    "controls": [
+      "返回",
+      "客服",
+      "更改轮毂",
+      "更改套件",
+      "更改座舱",
+      "更改选装",
+      "汽车订购协议",
+      "车辆订购隐私声明",
+      "价格明细",
+      "交付说明",
+      "下一步"
+    ],
+    "kind": "页面",
+    "confidence": "高",
+    "review": "核对改配后的权益变化和可恢复条件，勿更改真实订单。",
+    "goal": "复核已选车辆配置，检查改配对权益与价格的影响",
+    "items": [
+      "OPTIONS",
+      "PRICE",
+      "ORDER"
+    ]
+  },
+  "竞品知识库/鸿蒙智行/evidence/20261208_unknown-version_unknown-role_import/screenshots/购车/微信图片_20261203223500_99_87.jpg": {
+    "tab": "历史专题",
+    "group": "购车订单",
+    "page": "修改配置",
+    "state": "配置上段，车辆预览、车型、电池包和外观，协议已勾选",
+    "controls": [
+      "返回",
+      "客服",
+      "重新配置",
+      "更改车型",
+      "更改电池包",
+      "更改外观",
+      "汽车订购协议",
+      "车辆订购隐私声明",
+      "价格明细",
+      "交付说明",
+      "下一步"
+    ],
+    "kind": "页面",
+    "confidence": "高",
+    "review": "需在测试订单核对改配限制及重新配置的保留范围。",
+    "goal": "复核已选车辆配置，检查改配对权益与价格的影响",
+    "items": [
+      "OPTIONS",
+      "COLOR",
+      "PRICE",
+      "ORDER"
+    ]
+  },
+  "竞品知识库/鸿蒙智行/evidence/20261208_unknown-version_unknown-role_import/screenshots/购车/微信图片_20261203223500_100_87.jpg": {
+    "tab": "历史专题",
+    "group": "购车订单",
+    "page": "订单详情 · 购买与上牌",
+    "state": "待锁定，已付定金，页面显示加载遮罩",
+    "controls": [
+      "返回",
+      "取消订单",
+      "修改配置"
+    ],
+    "kind": "弹窗",
+    "confidence": "中",
+    "review": "补加载结束画面，确认可操作项与锁单限制。",
+    "goal": "查看购车方式、提车信息与订单操作入口",
+    "items": [
+      "ORDER",
+      "CONFIRM",
+      "DELIVERY_SITE"
+    ]
+  },
+  "竞品知识库/鸿蒙智行/evidence/20261208_unknown-version_unknown-role_import/screenshots/购车/微信图片_20261203223500_101_87.jpg": {
+    "tab": "历史专题",
+    "group": "购车订单",
+    "page": "订单详情 · 车辆与门店",
+    "state": "待锁定，车辆摘要与商品推荐区域可见",
+    "controls": [
+      "返回",
+      "分享",
+      "生成海报",
+      "更多",
+      "商品卡片",
+      "修改订单",
+      "订单状态",
+      "服务说明和资质证照"
+    ],
+    "kind": "页面",
+    "confidence": "高",
+    "review": "核查推荐区出现条件，确认订单状态按钮的目标。",
+    "goal": "核对订单进度、车辆配置、门店、提车地点和订单资料",
+    "items": [
+      "ORDER",
+      "OPTIONS",
+      "PRODUCT"
+    ]
+  },
+  "竞品知识库/鸿蒙智行/evidence/20261208_unknown-version_unknown-role_import/screenshots/购车/微信图片_20261203223500_102_87.jpg": {
+    "tab": "购车",
+    "group": "购车订单",
+    "page": "购车首页",
+    "state": "订单待锁定，展示提交订单、待锁定、待交接三阶段",
+    "controls": [
+      "车型选择",
+      "分享",
+      "详情",
+      "新手攻略",
+      "打电话",
+      "更多",
+      "商品卡片",
+      "车辆配置表",
+      "金融试算器",
+      "发现",
+      "精选",
+      "购车",
+      "服务",
+      "我的"
+    ],
+    "kind": "页面",
+    "confidence": "高",
+    "review": "需核实购车 Tab 与爱车 Tab 随账号或业务状态切换的规则。",
+    "goal": "查看当前购车进度、联系顾问并查询购车工具",
+    "items": [
+      "ORDER",
+      "CONTACT",
+      "SPECS",
+      "FINANCE"
+    ]
+  },
+  "竞品知识库/鸿蒙智行/evidence/20261208_unknown-version_unknown-role_import/screenshots/购车/微信图片_20261203223500_103_87.jpg": {
+    "tab": "爱车",
+    "group": "购车订单",
+    "page": "车辆与订单选择",
+    "state": "爱车选择层展开，含默认车辆、被授权车辆与支付中订单",
+    "controls": [
+      "车辆下拉",
+      "扫一扫",
+      "消息",
+      "车辆卡片",
+      "支付中订单卡片",
+      "发现",
+      "精选",
+      "爱车",
+      "服务",
+      "我的"
+    ],
+    "kind": "半屏",
+    "confidence": "高",
+    "review": "核实订单卡片点击目标，不推断与购车 Tab 的转换。",
+    "goal": "查看多车、授权标记及支付中的购车订单",
+    "items": [
+      "SWITCH_CAR",
+      "AUTHORIZE",
+      "ORDER"
+    ]
+  },
+  "竞品知识库/鸿蒙智行/evidence/20261208_unknown-version_unknown-role_import/screenshots/购车/微信图片_20261203223500_104_87.jpg": {
+    "tab": "历史专题",
+    "group": "购车订单",
+    "page": "订单详情 · 车辆与门店",
+    "state": "待锁定，门店距离已有数值，显示提车用户中心",
+    "controls": [
+      "返回",
+      "分享",
+      "生成海报",
+      "打电话",
+      "导航",
+      "修改订单",
+      "订单状态",
+      "服务说明和资质证照"
+    ],
+    "kind": "页面",
+    "confidence": "高",
+    "review": "核对门店导航是否外跳，排除定位权限差异。",
+    "goal": "核对订单进度、车辆配置、门店、提车地点和订单资料",
+    "items": [
+      "ORDER",
+      "DELIVERY_SITE",
+      "STORES"
+    ]
+  },
+  "竞品知识库/鸿蒙智行/evidence/20261208_unknown-version_unknown-role_import/screenshots/购车/微信图片_20261203223500_105_87.jpg": {
+    "tab": "历史专题",
+    "group": "购车订单",
+    "page": "订单详情 · 车辆与门店",
+    "state": "详情下段，显示定金、车主、购买人及上牌资料",
+    "controls": [
+      "返回",
+      "分享",
+      "打电话",
+      "导航",
+      "复制订单号",
+      "修改订单",
+      "订单状态",
+      "服务说明和资质证照"
+    ],
+    "kind": "页面",
+    "confidence": "高",
+    "review": "用脱敏样本核实资料修改范围与权限。",
+    "goal": "核对订单进度、车辆配置、门店、提车地点和订单资料",
+    "items": [
+      "ORDER",
+      "CONFIRM"
+    ]
+  },
+  "竞品知识库/鸿蒙智行/evidence/20261208_unknown-version_unknown-role_import/screenshots/购车/微信图片_20261203223500_106_87.jpg": {
+    "tab": "历史专题",
+    "group": "购车订单",
+    "page": "购车订单海报",
+    "state": "待锁定海报，附车型图和二维码",
+    "controls": [
+      "关闭",
+      "分享"
+    ],
+    "kind": "页面",
+    "confidence": "高",
+    "review": "不解析二维码，确认分享前是否可预览或隐藏个人字段。",
+    "goal": "用海报展示车型和订单进度",
+    "items": [
+      "ORDER"
+    ]
+  },
+  "竞品知识库/鸿蒙智行/evidence/20261208_unknown-version_unknown-role_import/screenshots/购车/微信图片_20261203223500_107_87.jpg": {
+    "tab": "历史专题",
+    "group": "购车订单",
+    "page": "订单详情 · 车辆与门店",
+    "state": "待锁定，门店距离为占位符，显示提车用户中心",
+    "controls": [
+      "返回",
+      "分享",
+      "生成海报",
+      "打电话",
+      "导航",
+      "修改订单",
+      "订单状态",
+      "服务说明和资质证照"
+    ],
+    "kind": "页面",
+    "confidence": "高",
+    "review": "距离占位原因未知，需核对加载状态和权限。",
+    "goal": "核对订单进度、车辆配置、门店、提车地点和订单资料",
+    "items": [
+      "ORDER",
+      "DELIVERY_SITE",
+      "STORES"
+    ]
+  },
+  "竞品知识库/鸿蒙智行/evidence/20261208_unknown-version_unknown-role_import/screenshots/购车/微信图片_20261203223500_108_87.jpg": {
+    "tab": "历史专题",
+    "group": "购车下订",
+    "page": "支付结果",
+    "state": "支付成功，显示付款金额",
+    "controls": [
+      "返回",
+      "关闭",
+      "返回首页",
+      "查看订单"
+    ],
+    "kind": "页面",
+    "confidence": "中",
+    "review": "单图无法确认对应订单与款项类型，需脱敏记录比对。",
+    "goal": "确认支付结果并提供订单查询入口",
+    "items": [
+      "ORDER",
+      "CONFIRM"
+    ]
+  },
+  "竞品知识库/鸿蒙智行/evidence/20261208_unknown-version_unknown-role_import/screenshots/购车/微信图片_20261203223500_109_87.jpg": {
+    "tab": "历史专题",
+    "group": "购车下订",
+    "page": "确认订单",
+    "state": "整页长图，已选门店与上牌信息，显示价格明细、权益及协议勾选",
+    "controls": [
+      "返回",
+      "关闭",
+      "体验中心",
+      "全款",
+      "贷款",
+      "提车用户中心",
+      "个人",
+      "企业",
+      "上牌城市",
+      "证件类型",
+      "发票",
+      "交付礼包详情",
+      "ADS权益详情",
+      "资质证照",
+      "汽车订购协议",
+      "车辆订购隐私声明",
+      "支付定金"
+    ],
+    "kind": "页面",
+    "confidence": "高",
+    "review": "须用脱敏样本核实字段校验及权益详情，不发起真实订单。",
+    "goal": "填写购车与上牌资料，核对配置、价格、权益和订购条款",
+    "items": [
+      "ORDER",
+      "CONFIRM",
+      "PRICE",
+      "BENEFITS",
+      "DELIVERY_SITE"
+    ]
+  },
+  "竞品知识库/鸿蒙智行/evidence/20261208_unknown-version_unknown-role_import/screenshots/购车/微信图片_20261203223500_110_87.jpg": {
+    "tab": "历史专题",
+    "group": "购车下订",
+    "page": "确认订单",
+    "state": "详情中段，个人上牌资料已填，显示车型图及价格明细",
+    "controls": [
+      "返回",
+      "关闭",
+      "个人",
+      "企业",
+      "上牌城市",
+      "证件类型",
+      "支付定金"
+    ],
+    "kind": "页面",
+    "confidence": "高",
+    "review": "核对企业上牌与个人上牌的字段差异。",
+    "goal": "填写购车与上牌资料，核对配置、价格、权益和订购条款",
+    "items": [
+      "ORDER",
+      "CONFIRM",
+      "PRICE"
+    ]
+  },
+  "竞品知识库/鸿蒙智行/evidence/20261208_unknown-version_unknown-role_import/screenshots/购车/微信图片_20261203223500_111_87.jpg": {
+    "tab": "历史专题",
+    "group": "购车下订",
+    "page": "确认订单",
+    "state": "已选门店与提车用户中心，出现请阅读并勾选服务条款提示",
+    "controls": [
+      "返回",
+      "关闭",
+      "体验中心",
+      "全款",
+      "贷款",
+      "提车用户中心",
+      "个人",
+      "企业",
+      "上牌城市",
+      "支付定金"
+    ],
+    "kind": "页面",
+    "confidence": "高",
+    "review": "需核对提示触发条件及消失后表单保留情况。",
+    "goal": "填写购车与上牌资料，核对配置、价格、权益和订购条款",
+    "items": [
+      "ORDER",
+      "CONFIRM",
+      "DELIVERY_SITE"
+    ]
+  },
+  "竞品知识库/鸿蒙智行/evidence/20261208_unknown-version_unknown-role_import/screenshots/购车/微信图片_20261203223500_112_87.jpg": {
+    "tab": "历史专题",
+    "group": "购车下订",
+    "page": "确认订单",
+    "state": "待选体验中心、提车用户中心及上牌城市，证件号待填",
+    "controls": [
+      "返回",
+      "关闭",
+      "体验中心",
+      "全款",
+      "贷款",
+      "提车用户中心",
+      "个人",
+      "企业",
+      "上牌城市",
+      "证件类型",
+      "证件号码",
+      "支付定金"
+    ],
+    "kind": "页面",
+    "confidence": "高",
+    "review": "核实必填项、门店与提车城市联动，不提交。",
+    "goal": "填写购车与上牌资料，核对配置、价格、权益和订购条款",
+    "items": [
+      "ORDER",
+      "CONFIRM",
+      "DELIVERY_SITE"
+    ]
+  },
+  "竞品知识库/鸿蒙智行/evidence/20261208_unknown-version_unknown-role_import/screenshots/购车/微信图片_20261203223500_113_87.jpg": {
+    "tab": "历史专题",
+    "group": "配置与权益",
+    "page": "购车权益选择",
+    "state": "交付礼包已选，已选权益计数为一项",
+    "controls": [
+      "返回",
+      "关闭",
+      "交付礼包",
+      "ADS权益",
+      "查看详情",
+      "已选权益",
+      "下一步"
+    ],
+    "kind": "页面",
+    "confidence": "高",
+    "review": "核对礼包适用版本、互斥关系及有效期。",
+    "goal": "查看交付礼包和辅助驾驶权益的选择情况",
+    "items": [
+      "BENEFITS"
+    ]
+  },
+  "竞品知识库/鸿蒙智行/evidence/20261208_unknown-version_unknown-role_import/screenshots/购车/微信图片_20261203223500_114_87.jpg": {
+    "tab": "历史专题",
+    "group": "配置与权益",
+    "page": "配置预览价格明细",
+    "state": "明细展开，显示轮毂收费与待生效优惠，底部可进行下一步",
+    "controls": [
+      "返回",
+      "关闭",
+      "关闭明细",
+      "收起总价",
+      "下一步"
+    ],
+    "kind": "弹窗",
+    "confidence": "中",
+    "review": "核实明细所在页面和权益生效条件，不以预计总价推断成交价。",
+    "goal": "核对预览配置中的分项收费、待生效优惠与预计总价",
+    "items": [
+      "PRICE",
+      "OPTIONS",
+      "BENEFITS"
+    ]
+  },
+  "竞品知识库/鸿蒙智行/evidence/20261208_unknown-version_unknown-role_import/screenshots/购车/微信图片_20261203223500_115_87.jpg": {
+    "tab": "历史专题",
+    "group": "配置与权益",
+    "page": "车辆配置预览",
+    "state": "配置下段，显示内饰、轮毂、套件、座舱及选装",
+    "controls": [
+      "返回",
+      "关闭",
+      "更改内饰",
+      "更改轮毂",
+      "更改套件",
+      "更改座舱",
+      "更改选装",
+      "价格明细",
+      "交付说明",
+      "下一步"
+    ],
+    "kind": "页面",
+    "confidence": "高",
+    "review": "核对更改单项后是否保留其他已选项。",
+    "goal": "复查配置汇总和预计总价，返回修改选项",
+    "items": [
+      "OPTIONS",
+      "PRICE"
+    ]
+  },
+  "竞品知识库/鸿蒙智行/evidence/20261208_unknown-version_unknown-role_import/screenshots/购车/微信图片_20261203223500_116_87.jpg": {
+    "tab": "历史专题",
+    "group": "配置与权益",
+    "page": "车辆配置预览",
+    "state": "配置上段，显示外观预览、车型、电池和外观色",
+    "controls": [
+      "返回",
+      "关闭",
+      "重新配置",
+      "更改车型",
+      "更改电池包",
+      "更改外观",
+      "价格明细",
+      "交付说明",
+      "下一步"
+    ],
+    "kind": "页面",
+    "confidence": "高",
+    "review": "核对重新配置是否需要二次确认。",
+    "goal": "复查配置汇总和预计总价，返回修改选项",
+    "items": [
+      "OPTIONS",
+      "PRICE",
+      "COLOR"
+    ]
+  },
+  "竞品知识库/鸿蒙智行/evidence/20261208_unknown-version_unknown-role_import/screenshots/购车/微信图片_20261203223500_117_87.jpg": {
+    "tab": "历史专题",
+    "group": "配置与权益",
+    "page": "选配价格明细",
+    "state": "明细下段，显示待生效优惠及生效条件，底部可预览配置",
+    "controls": [
+      "返回",
+      "关闭",
+      "关闭明细",
+      "收起总价",
+      "预览配置"
+    ],
+    "kind": "弹窗",
+    "confidence": "高",
+    "review": "需核实优惠适用条件及预览配置的目标页。",
+    "goal": "在预览配置前核对选配费用和预估优惠",
+    "items": [
+      "PRICE",
+      "OPTIONS",
+      "BENEFITS"
+    ]
+  },
+  "竞品知识库/鸿蒙智行/evidence/20261208_unknown-version_unknown-role_import/screenshots/购车/微信图片_20261203223500_118_87.jpg": {
+    "tab": "历史专题",
+    "group": "配置与权益",
+    "page": "选配价格明细",
+    "state": "明细上段，显示车型基础价格与各项费用，底部可预览配置",
+    "controls": [
+      "返回",
+      "关闭",
+      "关闭明细",
+      "收起总价",
+      "预览配置"
+    ],
+    "kind": "弹窗",
+    "confidence": "高",
+    "review": "核查不同配置的价格联动与费用口径。",
+    "goal": "在预览配置前核对选配费用和预估优惠",
+    "items": [
+      "PRICE",
+      "OPTIONS"
+    ]
+  },
+  "竞品知识库/鸿蒙智行/evidence/20261208_unknown-version_unknown-role_import/screenshots/购车/微信图片_20261203223500_119_87.jpg": {
+    "tab": "历史专题",
+    "group": "配置与权益",
+    "page": "车辆选配",
+    "state": "车型标签选中，显示版本差异、起价与整车预览",
+    "controls": [
+      "返回",
+      "关闭",
+      "车型",
+      "电池",
+      "外观",
+      "内饰",
+      "轮毂",
+      "套件",
+      "座舱",
+      "版本卡片",
+      "下一步"
+    ],
+    "kind": "页面",
+    "confidence": "高",
+    "review": "核对版本可选范围及后续配置的可用性。",
+    "goal": "按车型版本和配置类别选择车辆方案",
+    "items": [
+      "MODEL_DETAIL",
+      "OPTIONS",
+      "SPECS"
+    ]
+  },
+  "竞品知识库/鸿蒙智行/evidence/20261208_unknown-version_unknown-role_import/screenshots/购车/微信图片_20261203223500_120_87.jpg": {
+    "tab": "历史专题",
+    "group": "展厅与购车工具",
+    "page": "智选购车",
+    "state": "享界 V8 长图，覆盖品牌车系、购车权益、在售版本、指南与门店",
+    "controls": [
+      "返回",
+      "分享",
+      "品牌",
+      "车系",
+      "产品详情",
+      "预约试驾",
+      "立即定购",
+      "打电话",
+      "购车指南",
+      "车辆配置表",
+      "金融试算器",
+      "购车攻略",
+      "置换服务",
+      "门店",
+      "更多",
+      "联系门店"
+    ],
+    "kind": "页面",
+    "confidence": "高",
+    "review": "核实长图中工具、门店及顾问入口的真实跳转目标。",
+    "goal": "查找车系、车型卖点、购车权益、购车工具与线下门店",
+    "items": [
+      "SHOWROOM",
+      "MODEL_LIST",
+      "MODEL_DETAIL",
+      "BENEFITS",
+      "SPECS",
+      "FINANCE",
+      "STORES",
+      "CONTACT",
+      "BOOK_DRIVE"
+    ]
+  },
+  "竞品知识库/鸿蒙智行/evidence/20261208_unknown-version_unknown-role_import/screenshots/购车/微信图片_20261203223500_121_87.jpg": {
+    "tab": "历史专题",
+    "group": "展厅与购车工具",
+    "page": "智选购车",
+    "state": "购车顾问及购车权益区域，显示活动期限和权益细则",
+    "controls": [
+      "返回",
+      "打电话"
+    ],
+    "kind": "页面",
+    "confidence": "高",
+    "review": "核对当期适用车型，历史活动不能代替现行条款。",
+    "goal": "查找车系、车型卖点、购车权益、购车工具与线下门店",
+    "items": [
+      "CONTACT",
+      "BENEFITS"
+    ]
+  },
+  "竞品知识库/鸿蒙智行/evidence/20261208_unknown-version_unknown-role_import/screenshots/购车/微信图片_20261203223500_122_87.jpg": {
+    "tab": "历史专题",
+    "group": "展厅与购车工具",
+    "page": "智选购车",
+    "state": "展厅首屏，享界 V8 选中，显示价格、权益与卖点",
+    "controls": [
+      "返回",
+      "分享",
+      "品牌",
+      "车系",
+      "产品详情",
+      "预约试驾",
+      "立即定购"
+    ],
+    "kind": "页面",
+    "confidence": "高",
+    "review": "需核实试驾与定购是否继承所选车系。",
+    "goal": "查找车系、车型卖点、购车权益、购车工具与线下门店",
+    "items": [
+      "SHOWROOM",
+      "MODEL_LIST",
+      "MODEL_DETAIL",
+      "BENEFITS",
+      "BOOK_DRIVE"
+    ]
+  },
+  "竞品知识库/鸿蒙智行/evidence/20261208_unknown-version_unknown-role_import/screenshots/试驾报告/微信图片_20261203230529_155_87.jpg": {
+    "tab": "历史专题",
+    "group": "试驾报告",
+    "page": "试驾报告",
+    "state": "报告欢迎页，显示顾问信息及上滑提示",
+    "controls": [
+      "返回",
+      "分享",
+      "联系顾问",
+      "上滑了解试驾详情"
+    ],
+    "kind": "页面",
+    "confidence": "高",
+    "review": "缺报告列表入口及关联记录，无法证明与其他页的连续性。",
+    "goal": "回顾试驾车型与驾驶数据，了解配置并接洽顾问",
+    "items": [
+      "TEST_DRIVE_REPORT",
+      "CONTACT",
+      "REPORT_SHARE"
+    ]
+  },
+  "竞品知识库/鸿蒙智行/evidence/20261208_unknown-version_unknown-role_import/screenshots/试驾报告/微信图片_20261203230529_156_87.jpg": {
+    "tab": "历史专题",
+    "group": "试驾报告",
+    "page": "试驾报告",
+    "state": "车型页，显示日期、门店、车系与外观色",
+    "controls": [
+      "返回",
+      "分享",
+      "翻页提示"
+    ],
+    "kind": "页面",
+    "confidence": "高",
+    "review": "需以脱敏试驾记录比对试驾车型。",
+    "goal": "回顾试驾车型与驾驶数据，了解配置并接洽顾问",
+    "items": [
+      "TEST_DRIVE_REPORT",
+      "REPORT_SHARE"
+    ]
+  },
+  "竞品知识库/鸿蒙智行/evidence/20261208_unknown-version_unknown-role_import/screenshots/试驾报告/微信图片_20261203230529_157_87.jpg": {
+    "tab": "历史专题",
+    "group": "试驾报告",
+    "page": "试驾报告",
+    "state": "数据页，里程、用时、电耗和平均时速为空，年度节省为估算",
+    "controls": [
+      "返回",
+      "分享",
+      "节省说明",
+      "翻页提示"
+    ],
+    "kind": "页面",
+    "confidence": "高",
+    "review": "需查看有采集数据的报告，不能用节省估算补全空值。",
+    "goal": "回顾试驾车型与驾驶数据，了解配置并接洽顾问",
+    "items": [
+      "TEST_DRIVE_REPORT",
+      "DRIVE_DATA",
+      "REPORT_SHARE"
+    ]
+  },
+  "竞品知识库/鸿蒙智行/evidence/20261208_unknown-version_unknown-role_import/screenshots/试驾报告/微信图片_20261203230529_158_87.jpg": {
+    "tab": "历史专题",
+    "group": "试驾报告",
+    "page": "试驾报告",
+    "state": "配置推荐页，提供定制、福利、邀请和报告分享入口",
+    "controls": [
+      "返回",
+      "分享",
+      "配置卡片",
+      "查看更多",
+      "立即定制",
+      "立即解锁隐藏福利",
+      "邀请好友试驾",
+      "分享试驾报告"
+    ],
+    "kind": "页面",
+    "confidence": "高",
+    "review": "核对定制入口、福利条件和分享预览，不实际发送。",
+    "goal": "回顾试驾车型与驾驶数据，了解配置并接洽顾问",
+    "items": [
+      "TEST_DRIVE_REPORT",
+      "REPORT_SHARE",
+      "MODEL_DETAIL",
+      "OPTIONS"
+    ]
+  }
+}

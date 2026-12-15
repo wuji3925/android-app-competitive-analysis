@@ -1,0 +1,9512 @@
+[
+ {
+  "id": "T1545",
+  "entry": "A1545",
+  "source": "S1544",
+  "target": "S1545",
+  "action": "上滑",
+  "condition": "已绑车 · 离线",
+  "direction": "页内",
+  "evidence": [
+   "E1544",
+   "E1545"
+  ],
+  "status": "操作记录",
+  "revision": "r06"
+ },
+ {
+  "id": "T1546",
+  "entry": "A1546",
+  "source": "S1545",
+  "target": "S1546",
+  "action": "点击 48,76",
+  "condition": "已绑车 · 离线",
+  "direction": "前往",
+  "evidence": [
+   "E1545",
+   "E1546"
+  ],
+  "status": "操作记录",
+  "revision": "r06"
+ },
+ {
+  "id": "T1547",
+  "entry": "A1547",
+  "source": "S1546",
+  "target": "S1547",
+  "action": "等候",
+  "condition": "已绑车 · 离线",
+  "direction": "前往",
+  "evidence": [
+   "E1546",
+   "E1547"
+  ],
+  "status": "操作记录",
+  "revision": "r06"
+ },
+ {
+  "id": "T1548",
+  "entry": "A1548",
+  "source": "S1547",
+  "target": "S1548",
+  "action": "点击 111,54",
+  "condition": "已绑车 · 离线",
+  "direction": "页内",
+  "evidence": [
+   "E1547",
+   "E1548"
+  ],
+  "status": "操作记录",
+  "revision": "r06"
+ },
+ {
+  "id": "T1549",
+  "entry": "A1549",
+  "source": "S1548",
+  "target": "S1549",
+  "action": "等候",
+  "condition": "已绑车 · 离线",
+  "direction": "页内",
+  "evidence": [
+   "E1548",
+   "E1549"
+  ],
+  "status": "操作记录",
+  "revision": "r06"
+ },
+ {
+  "id": "T1550",
+  "entry": "A1550",
+  "source": "S1549",
+  "target": "S1550",
+  "action": "点击 83,85",
+  "condition": "已绑车 · 离线",
+  "direction": "前往",
+  "evidence": [
+   "E1549",
+   "E1550"
+  ],
+  "status": "操作记录",
+  "revision": "r06"
+ },
+ {
+  "id": "T1551",
+  "entry": "A1551",
+  "source": "S1550",
+  "target": "S1551",
+  "action": "等候",
+  "condition": "已绑车 · 离线",
+  "direction": "前往",
+  "evidence": [
+   "E1550",
+   "E1551"
+  ],
+  "status": "操作记录",
+  "revision": "r06"
+ },
+ {
+  "id": "T1552",
+  "entry": "A1552",
+  "source": "S1551",
+  "target": "S1552",
+  "action": "上滑",
+  "condition": "已绑车 · 离线",
+  "direction": "页内",
+  "evidence": [
+   "E1551",
+   "E1552"
+  ],
+  "status": "操作记录",
+  "revision": "r06"
+ },
+ {
+  "id": "T1553",
+  "entry": "A1553",
+  "source": "S1552",
+  "target": "S1553",
+  "action": "上滑",
+  "condition": "已绑车 · 离线",
+  "direction": "页内",
+  "evidence": [
+   "E1552",
+   "E1553"
+  ],
+  "status": "操作记录",
+  "revision": "r06"
+ },
+ {
+  "id": "T1554",
+  "entry": "A1554",
+  "source": "S1553",
+  "target": "S1554",
+  "action": "上滑",
+  "condition": "已绑车 · 离线",
+  "direction": "页内",
+  "evidence": [
+   "E1553",
+   "E1554"
+  ],
+  "status": "操作记录",
+  "revision": "r06"
+ },
+ {
+  "id": "T1555",
+  "entry": "A1555",
+  "source": "S1554",
+  "target": "S1555",
+  "action": "上滑",
+  "condition": "已绑车 · 离线",
+  "direction": "页内",
+  "evidence": [
+   "E1554",
+   "E1555"
+  ],
+  "status": "操作记录",
+  "revision": "r06"
+ },
+ {
+  "id": "T1556",
+  "entry": "A1556",
+  "source": "S1555",
+  "target": "S1556",
+  "action": "上滑",
+  "condition": "已绑车 · 离线",
+  "direction": "页内",
+  "evidence": [
+   "E1555",
+   "E1556"
+  ],
+  "status": "操作记录",
+  "revision": "r06"
+ },
+ {
+  "id": "T1557",
+  "entry": "A1557",
+  "source": "S1556",
+  "target": "S1557",
+  "action": "上滑",
+  "condition": "已绑车 · 离线",
+  "direction": "页内",
+  "evidence": [
+   "E1556",
+   "E1557"
+  ],
+  "status": "操作记录",
+  "revision": "r06"
+ },
+ {
+  "id": "T1558",
+  "entry": "A1558",
+  "source": "S1557",
+  "target": "S1558",
+  "action": "点击 119,340",
+  "condition": "已绑车 · 离线",
+  "direction": "页内",
+  "evidence": [
+   "E1557",
+   "E1558"
+  ],
+  "status": "操作记录",
+  "revision": "r06"
+ },
+ {
+  "id": "T1559",
+  "entry": "A1559",
+  "source": "S1558",
+  "target": "S1559",
+  "action": "等候",
+  "condition": "已绑车 · 离线",
+  "direction": "前往",
+  "evidence": [
+   "E1558",
+   "E1559"
+  ],
+  "status": "操作记录",
+  "revision": "r06"
+ },
+ {
+  "id": "T1498",
+  "entry": "A1498",
+  "source": "S1497",
+  "target": "S1498",
+  "action": "点击 84,164",
+  "condition": "已绑车 · 离线",
+  "direction": "页内",
+  "evidence": [
+   "E1497",
+   "E1498"
+  ],
+  "status": "操作记录",
+  "revision": "r06"
+ },
+ {
+  "id": "T1499",
+  "entry": "A1499",
+  "source": "S1498",
+  "target": "S1499",
+  "action": "点击 86,343",
+  "condition": "已绑车 · 离线",
+  "direction": "前往",
+  "evidence": [
+   "E1498",
+   "E1499"
+  ],
+  "status": "操作记录",
+  "revision": "r06"
+ },
+ {
+  "id": "T1500",
+  "entry": "A1500",
+  "source": "S1499",
+  "target": "S1500",
+  "action": "等候",
+  "condition": "已绑车 · 离线",
+  "direction": "页内",
+  "evidence": [
+   "E1499",
+   "E1500"
+  ],
+  "status": "操作记录",
+  "revision": "r06"
+ },
+ {
+  "id": "T1501",
+  "entry": "A1501",
+  "source": "S1500",
+  "target": "S1501",
+  "action": "点击 58,80",
+  "condition": "已绑车 · 离线",
+  "direction": "页内",
+  "evidence": [
+   "E1500",
+   "E1501"
+  ],
+  "status": "操作记录",
+  "revision": "r06"
+ },
+ {
+  "id": "T1502",
+  "entry": "A1502",
+  "source": "S1501",
+  "target": "S1502",
+  "action": "点击 45,295",
+  "condition": "已绑车 · 离线",
+  "direction": "页内",
+  "evidence": [
+   "E1501",
+   "E1502"
+  ],
+  "status": "操作记录",
+  "revision": "r06"
+ },
+ {
+  "id": "T1503",
+  "entry": "A1503",
+  "source": "S1502",
+  "target": "S1503",
+  "action": "点击 124,343",
+  "condition": "已绑车 · 离线",
+  "direction": "前往",
+  "evidence": [
+   "E1502",
+   "E1503"
+  ],
+  "status": "操作记录",
+  "revision": "r06"
+ },
+ {
+  "id": "T1504",
+  "entry": "A1504",
+  "source": "S1503",
+  "target": "S1504",
+  "action": "等候",
+  "condition": "已绑车 · 离线",
+  "direction": "页内",
+  "evidence": [
+   "E1503",
+   "E1504"
+  ],
+  "status": "操作记录",
+  "revision": "r06"
+ },
+ {
+  "id": "T1785",
+  "entry": "A1785",
+  "source": "S1784",
+  "target": "S1785",
+  "action": "点击 25,273",
+  "condition": "已绑车 · 离线",
+  "direction": "页内",
+  "evidence": [
+   "E1784",
+   "E1785"
+  ],
+  "status": "操作记录",
+  "revision": "r06"
+ },
+ {
+  "id": "T1786",
+  "entry": "A1786",
+  "source": "S1785",
+  "target": "S1786",
+  "action": "点击 56,272",
+  "condition": "已绑车 · 离线",
+  "direction": "页内",
+  "evidence": [
+   "E1785",
+   "E1786"
+  ],
+  "status": "操作记录",
+  "revision": "r06"
+ },
+ {
+  "id": "T2",
+  "entry": "A2",
+  "source": "S1",
+  "target": "S2",
+  "action": "精选",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E1",
+   "E2"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T3",
+  "entry": "A3",
+  "source": "S2",
+  "target": "S3",
+  "action": "购车",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E2",
+   "E3"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T4",
+  "entry": "A4",
+  "source": "S3",
+  "target": "S4",
+  "action": "服务",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E3",
+   "E4"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T5",
+  "entry": "A5",
+  "source": "S4",
+  "target": "S5",
+  "action": "我的",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E4",
+   "E5"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T6",
+  "entry": "A6",
+  "source": "S5",
+  "target": "S6",
+  "action": "上滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E5",
+   "E6"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T7",
+  "entry": "A7",
+  "source": "S6",
+  "target": "S7",
+  "action": "再次上滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E6",
+   "E7"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T8",
+  "entry": "A8",
+  "source": "S7",
+  "target": "S8",
+  "action": "设置",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E7",
+   "E8"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T9",
+  "entry": "A9",
+  "source": "S8",
+  "target": "S9",
+  "action": "系统返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E8",
+   "E9"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T10",
+  "entry": "A10",
+  "source": "S9",
+  "target": "S10",
+  "action": "帮助中心",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E9",
+   "E10"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T11",
+  "entry": "A11",
+  "source": "S10",
+  "target": "S11",
+  "action": "购车指南",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E10",
+   "E11"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T12",
+  "entry": "A12",
+  "source": "S11",
+  "target": "S12",
+  "action": "系统返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E11",
+   "E12"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T13",
+  "entry": "A13",
+  "source": "S12",
+  "target": "S13",
+  "action": "系统返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E12",
+   "E13"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T14",
+  "entry": "A14",
+  "source": "S13",
+  "target": "S14",
+  "action": "预约试驾",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E13",
+   "E14"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T15",
+  "entry": "A15",
+  "source": "S14",
+  "target": "S15",
+  "action": "系统返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E14",
+   "E15"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T18",
+  "entry": "A18",
+  "source": "S17",
+  "target": "S18",
+  "action": "上滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E17",
+   "E18"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T19",
+  "entry": "A19",
+  "source": "S18",
+  "target": "S19",
+  "action": "我的",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E18",
+   "E19"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T20",
+  "entry": "A20",
+  "source": "S19",
+  "target": "S20",
+  "action": "预约试驾",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E19",
+   "E20"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T21",
+  "entry": "A21",
+  "source": "S20",
+  "target": "S21",
+  "action": "试驾报告",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E20",
+   "E21"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T22",
+  "entry": "A22",
+  "source": "S21",
+  "target": "S22",
+  "action": "系统返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E21",
+   "E22"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T23",
+  "entry": "A23",
+  "source": "S22",
+  "target": "S23",
+  "action": "购车",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E22",
+   "E23"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T24",
+  "entry": "A24",
+  "source": "S23",
+  "target": "S24",
+  "action": "预约试驾",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E23",
+   "E24"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T25",
+  "entry": "A25",
+  "source": "S24",
+  "target": "S25",
+  "action": "系统返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E24",
+   "E25"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T26",
+  "entry": "A26",
+  "source": "S25",
+  "target": "S26",
+  "action": "我的",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E25",
+   "E26"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T27",
+  "entry": "A27",
+  "source": "S26",
+  "target": "S27",
+  "action": "预约试驾",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E26",
+   "E27"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T28",
+  "entry": "A28",
+  "source": "S27",
+  "target": "S28",
+  "action": "试驾报告",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E27",
+   "E28"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T30",
+  "entry": "A30",
+  "source": "S28",
+  "target": "S30",
+  "action": "首条报告",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E28",
+   "E30"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T31",
+  "entry": "A31",
+  "source": "S30",
+  "target": "S31",
+  "action": "上滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E30",
+   "E31"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T32",
+  "entry": "A32",
+  "source": "S31",
+  "target": "S32",
+  "action": "上滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E31",
+   "E32"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T33",
+  "entry": "A33",
+  "source": "S32",
+  "target": "S33",
+  "action": "上滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E32",
+   "E33"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T34",
+  "entry": "A34",
+  "source": "S33",
+  "target": "S34",
+  "action": "再次上滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E33",
+   "E34"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T40",
+  "entry": "A40",
+  "source": "S39",
+  "target": "S40",
+  "action": "系统返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E39",
+   "E40"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T41",
+  "entry": "A41",
+  "source": "S40",
+  "target": "S41",
+  "action": "精选",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E40",
+   "E41"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T42",
+  "entry": "A42",
+  "source": "S41",
+  "target": "S42",
+  "action": "分类图标",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E41",
+   "E42"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T43",
+  "entry": "A43",
+  "source": "S42",
+  "target": "S43",
+  "action": "充电补能",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E42",
+   "E43"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T44",
+  "entry": "A44",
+  "source": "S43",
+  "target": "S44",
+  "action": "系统返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E43",
+   "E44"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T45",
+  "entry": "A45",
+  "source": "S44",
+  "target": "S45",
+  "action": "家充桩卡片",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E44",
+   "E45"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T46",
+  "entry": "A46",
+  "source": "S45",
+  "target": "S46",
+  "action": "上滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E45",
+   "E46"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T47",
+  "entry": "A47",
+  "source": "S46",
+  "target": "S47",
+  "action": "系统返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E46",
+   "E47"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T48",
+  "entry": "A48",
+  "source": "S47",
+  "target": "S48",
+  "action": "发现",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E47",
+   "E48"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T49",
+  "entry": "A49",
+  "source": "S48",
+  "target": "S49",
+  "action": "车型菜单",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E48",
+   "E49"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T50",
+  "entry": "A50",
+  "source": "S49",
+  "target": "S50",
+  "action": "横滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E49",
+   "E50"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T51",
+  "entry": "A51",
+  "source": "S50",
+  "target": "S51",
+  "action": "关闭",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E50",
+   "E51"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T52",
+  "entry": "A52",
+  "source": "S51",
+  "target": "S52",
+  "action": "快捷区左滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E51",
+   "E52"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T53",
+  "entry": "A53",
+  "source": "S52",
+  "target": "S53",
+  "action": "搜索框",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E52",
+   "E53"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T54",
+  "entry": "A54",
+  "source": "S53",
+  "target": "S54",
+  "action": "系统返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E53",
+   "E54"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T55",
+  "entry": "A55",
+  "source": "S54",
+  "target": "S55",
+  "action": "系统返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E54",
+   "E55"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T56",
+  "entry": "A56",
+  "source": "S55",
+  "target": "S56",
+  "action": "购车",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E55",
+   "E56"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T57",
+  "entry": "A57",
+  "source": "S56",
+  "target": "S57",
+  "action": "问界",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E56",
+   "E57"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T58",
+  "entry": "A58",
+  "source": "S57",
+  "target": "S58",
+  "action": "产品详情",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E57",
+   "E58"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T59",
+  "entry": "A59",
+  "source": "S58",
+  "target": "S59",
+  "action": "上滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E58",
+   "E59"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T60",
+  "entry": "A60",
+  "source": "S59",
+  "target": "S60",
+  "action": "系统返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E59",
+   "E60"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T61",
+  "entry": "A61",
+  "source": "S60",
+  "target": "S61",
+  "action": "服务",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E60",
+   "E61"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T62",
+  "entry": "A62",
+  "source": "S61",
+  "target": "S62",
+  "action": "预约试驾",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E61",
+   "E62"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T63",
+  "entry": "A63",
+  "source": "S62",
+  "target": "S63",
+  "action": "系统返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E62",
+   "E63"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T64",
+  "entry": "A64",
+  "source": "S63",
+  "target": "S64",
+  "action": "智选购车",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E63",
+   "E64"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T65",
+  "entry": "A65",
+  "source": "S64",
+  "target": "S65",
+  "action": "系统返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E64",
+   "E65"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T66",
+  "entry": "A66",
+  "source": "S65",
+  "target": "S66",
+  "action": "体验中心",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E65",
+   "E66"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T67",
+  "entry": "A67",
+  "source": "S66",
+  "target": "S67",
+  "action": "全部品牌",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E66",
+   "E67"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T68",
+  "entry": "A68",
+  "source": "S67",
+  "target": "S68",
+  "action": "系统返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E67",
+   "E68"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T69",
+  "entry": "A69",
+  "source": "S68",
+  "target": "S69",
+  "action": "系统返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E68",
+   "E69"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T70",
+  "entry": "A70",
+  "source": "S69",
+  "target": "S70",
+  "action": "发现",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E69",
+   "E70"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T71",
+  "entry": "A71",
+  "source": "S70",
+  "target": "S71",
+  "action": "动态",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E70",
+   "E71"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T72",
+  "entry": "A72",
+  "source": "S71",
+  "target": "S72",
+  "action": "广场",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E71",
+   "E72"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T73",
+  "entry": "A73",
+  "source": "S72",
+  "target": "S73",
+  "action": "购车攻略",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E72",
+   "E73"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T74",
+  "entry": "A74",
+  "source": "S73",
+  "target": "S74",
+  "action": "系统返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E73",
+   "E74"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T75",
+  "entry": "A75",
+  "source": "S74",
+  "target": "S75",
+  "action": "推荐",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E74",
+   "E75"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T76",
+  "entry": "A76",
+  "source": "S75",
+  "target": "S76",
+  "action": "快捷区右滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E75",
+   "E76"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T77",
+  "entry": "A77",
+  "source": "S76",
+  "target": "S77",
+  "action": "官方公告",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E76",
+   "E77"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T78",
+  "entry": "A78",
+  "source": "S77",
+  "target": "S78",
+  "action": "积分公告",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E77",
+   "E78"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T79",
+  "entry": "A79",
+  "source": "S78",
+  "target": "S79",
+  "action": "系统返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E78",
+   "E79"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T80",
+  "entry": "A80",
+  "source": "S79",
+  "target": "S80",
+  "action": "系统返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E79",
+   "E80"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T81",
+  "entry": "A81",
+  "source": "S80",
+  "target": "S81",
+  "action": "热门活动",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E80",
+   "E81"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T82",
+  "entry": "A82",
+  "source": "S81",
+  "target": "S82",
+  "action": "双12活动",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E81",
+   "E82"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T83",
+  "entry": "A83",
+  "source": "S82",
+  "target": "S83",
+  "action": "系统返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E82",
+   "E83"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T84",
+  "entry": "A84",
+  "source": "S83",
+  "target": "S84",
+  "action": "系统返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E83",
+   "E84"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T85",
+  "entry": "A85",
+  "source": "S84",
+  "target": "S85",
+  "action": "我的",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E84",
+   "E85"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T86",
+  "entry": "A86",
+  "source": "S85",
+  "target": "S86",
+  "action": "车主指南",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E85",
+   "E86"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T87",
+  "entry": "A87",
+  "source": "S86",
+  "target": "S87",
+  "action": "用户手册",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E86",
+   "E87"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T88",
+  "entry": "A88",
+  "source": "S87",
+  "target": "S88",
+  "action": "系统返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E87",
+   "E88"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T89",
+  "entry": "A89",
+  "source": "S88",
+  "target": "S89",
+  "action": "车主权益",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E88",
+   "E89"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T90",
+  "entry": "A90",
+  "source": "S89",
+  "target": "S90",
+  "action": "系统返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E89",
+   "E90"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T91",
+  "entry": "A91",
+  "source": "S90",
+  "target": "S91",
+  "action": "车屏互联",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E90",
+   "E91"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T92",
+  "entry": "A92",
+  "source": "S91",
+  "target": "S92",
+  "action": "系统返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E91",
+   "E92"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T93",
+  "entry": "A93",
+  "source": "S92",
+  "target": "S93",
+  "action": "下滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E92",
+   "E93"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T94",
+  "entry": "A94",
+  "source": "S93",
+  "target": "S94",
+  "action": "我的订单",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E93",
+   "E94"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T95",
+  "entry": "A95",
+  "source": "S94",
+  "target": "S95",
+  "action": "系统返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E94",
+   "E95"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T96",
+  "entry": "A96",
+  "source": "S95",
+  "target": "S96",
+  "action": "我的车辆",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E95",
+   "E96"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T97",
+  "entry": "A97",
+  "source": "S96",
+  "target": "S97",
+  "action": "系统返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E96",
+   "E97"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T98",
+  "entry": "A98",
+  "source": "S97",
+  "target": "S98",
+  "action": "我的活动",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E97",
+   "E98"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T99",
+  "entry": "A99",
+  "source": "S98",
+  "target": "S99",
+  "action": "系统返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E98",
+   "E99"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T100",
+  "entry": "A100",
+  "source": "S99",
+  "target": "S100",
+  "action": "我的车辆",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E99",
+   "E100"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T101",
+  "entry": "A101",
+  "source": "S100",
+  "target": "S101",
+  "action": "等待加载",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E100",
+   "E101"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T102",
+  "entry": "A102",
+  "source": "S101",
+  "target": "S102",
+  "action": "系统返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E101",
+   "E102"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T103",
+  "entry": "A103",
+  "source": "S102",
+  "target": "S103",
+  "action": "我的订单",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E102",
+   "E103"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T104",
+  "entry": "A104",
+  "source": "S103",
+  "target": "S104",
+  "action": "购车订单",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E103",
+   "E104"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T105",
+  "entry": "A105",
+  "source": "S104",
+  "target": "S105",
+  "action": "系统返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E104",
+   "E105"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T106",
+  "entry": "A106",
+  "source": "S105",
+  "target": "S106",
+  "action": "系统返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E105",
+   "E106"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T107",
+  "entry": "A107",
+  "source": "S106",
+  "target": "S107",
+  "action": "发现",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E106",
+   "E107"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T109",
+  "entry": "A109",
+  "source": "S108",
+  "target": "S109",
+  "action": "我的",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E108",
+   "E109"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T110",
+  "entry": "A110",
+  "source": "S109",
+  "target": "S110",
+  "action": "我的订单",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E109",
+   "E110"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T111",
+  "entry": "A111",
+  "source": "S110",
+  "target": "S111",
+  "action": "购车订单",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E110",
+   "E111"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T112",
+  "entry": "A112",
+  "source": "S111",
+  "target": "S112",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E111",
+   "E112"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T113",
+  "entry": "A113",
+  "source": "S112",
+  "target": "S113",
+  "action": "精选订单",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E112",
+   "E113"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T114",
+  "entry": "A114",
+  "source": "S113",
+  "target": "S114",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E113",
+   "E114"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T115",
+  "entry": "A115",
+  "source": "S114",
+  "target": "S115",
+  "action": "软件订单",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E114",
+   "E115"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T116",
+  "entry": "A116",
+  "source": "S115",
+  "target": "S116",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E115",
+   "E116"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T117",
+  "entry": "A117",
+  "source": "S116",
+  "target": "S117",
+  "action": "服务订单",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E116",
+   "E117"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T118",
+  "entry": "A118",
+  "source": "S117",
+  "target": "S118",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E117",
+   "E118"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T119",
+  "entry": "A119",
+  "source": "S118",
+  "target": "S119",
+  "action": "维保订单",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E118",
+   "E119"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T120",
+  "entry": "A120",
+  "source": "S119",
+  "target": "S120",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E119",
+   "E120"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T121",
+  "entry": "A121",
+  "source": "S120",
+  "target": "S121",
+  "action": "充电订单",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E120",
+   "E121"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T122",
+  "entry": "A122",
+  "source": "S121",
+  "target": "S122",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E121",
+   "E122"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T123",
+  "entry": "A123",
+  "source": "S122",
+  "target": "S123",
+  "action": "占位订单",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E122",
+   "E123"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T124",
+  "entry": "A124",
+  "source": "S123",
+  "target": "S124",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E123",
+   "E124"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T125",
+  "entry": "A125",
+  "source": "S124",
+  "target": "S125",
+  "action": "购车订单",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E124",
+   "E125"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T126",
+  "entry": "A126",
+  "source": "S125",
+  "target": "S126",
+  "action": "订单历史",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E125",
+   "E126"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T127",
+  "entry": "A127",
+  "source": "S126",
+  "target": "S127",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E126",
+   "E127"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T128",
+  "entry": "A128",
+  "source": "S127",
+  "target": "S128",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E127",
+   "E128"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T129",
+  "entry": "A129",
+  "source": "S128",
+  "target": "S129",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E128",
+   "E129"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T131",
+  "entry": "A131",
+  "source": "S129",
+  "target": "S131",
+  "action": "浏览记录",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E129",
+   "E131"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T132",
+  "entry": "A132",
+  "source": "S131",
+  "target": "S132",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E131",
+   "E132"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T134",
+  "entry": "A134",
+  "source": "S132",
+  "target": "S134",
+  "action": "我的积分",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E132",
+   "E134"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T135",
+  "entry": "A135",
+  "source": "S134",
+  "target": "S135",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E134",
+   "E135"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T137",
+  "entry": "A137",
+  "source": "S135",
+  "target": "S137",
+  "action": "我的家充桩",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E135",
+   "E137"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T138",
+  "entry": "A138",
+  "source": "S137",
+  "target": "S138",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E137",
+   "E138"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T139",
+  "entry": "A139",
+  "source": "S138",
+  "target": "S139",
+  "action": "上滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E138",
+   "E139"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T141",
+  "entry": "A141",
+  "source": "S139",
+  "target": "S141",
+  "action": "新手考试加载",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E139",
+   "E141"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T142",
+  "entry": "A142",
+  "source": "S141",
+  "target": "S142",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E141",
+   "E142"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T144",
+  "entry": "A144",
+  "source": "S142",
+  "target": "S144",
+  "action": "意见反馈",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E142",
+   "E144"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T145",
+  "entry": "A145",
+  "source": "S144",
+  "target": "S145",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E144",
+   "E145"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T147",
+  "entry": "A147",
+  "source": "S145",
+  "target": "S147",
+  "action": "关于我们",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E145",
+   "E147"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T148",
+  "entry": "A148",
+  "source": "S147",
+  "target": "S148",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E147",
+   "E148"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T149",
+  "entry": "A149",
+  "source": "S148",
+  "target": "S149",
+  "action": "设置",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E148",
+   "E149"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T150",
+  "entry": "A150",
+  "source": "S149",
+  "target": "S150",
+  "action": "安全管理",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E149",
+   "E150"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T151",
+  "entry": "A151",
+  "source": "S150",
+  "target": "S151",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E150",
+   "E151"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T152",
+  "entry": "A152",
+  "source": "S151",
+  "target": "S152",
+  "action": "隐私管理",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E151",
+   "E152"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T153",
+  "entry": "A153",
+  "source": "S152",
+  "target": "S153",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E152",
+   "E153"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T154",
+  "entry": "A154",
+  "source": "S153",
+  "target": "S154",
+  "action": "通知设置",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E153",
+   "E154"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T155",
+  "entry": "A155",
+  "source": "S154",
+  "target": "S155",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E154",
+   "E155"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T156",
+  "entry": "A156",
+  "source": "S155",
+  "target": "S156",
+  "action": "语音设置",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E155",
+   "E156"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T157",
+  "entry": "A157",
+  "source": "S156",
+  "target": "S157",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E156",
+   "E157"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T158",
+  "entry": "A158",
+  "source": "S157",
+  "target": "S158",
+  "action": "视频设置",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E157",
+   "E158"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T159",
+  "entry": "A159",
+  "source": "S158",
+  "target": "S159",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E158",
+   "E159"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T161",
+  "entry": "A161",
+  "source": "S159",
+  "target": "S161",
+  "action": "车辆管理",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E159",
+   "E161"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T162",
+  "entry": "A162",
+  "source": "S161",
+  "target": "S162",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E161",
+   "E162"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T164",
+  "entry": "A164",
+  "source": "S162",
+  "target": "S164",
+  "action": "服务管理",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E162",
+   "E164"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T165",
+  "entry": "A165",
+  "source": "S164",
+  "target": "S165",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E164",
+   "E165"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T167",
+  "entry": "A167",
+  "source": "S165",
+  "target": "S167",
+  "action": "资质与规则",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E165",
+   "E167"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T168",
+  "entry": "A168",
+  "source": "S167",
+  "target": "S168",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E167",
+   "E168"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T169",
+  "entry": "A169",
+  "source": "S168",
+  "target": "S169",
+  "action": "通知设置",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E168",
+   "E169"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T170",
+  "entry": "A170",
+  "source": "S169",
+  "target": "S170",
+  "action": "上滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E169",
+   "E170"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T171",
+  "entry": "A171",
+  "source": "S170",
+  "target": "S171",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E170",
+   "E171"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T172",
+  "entry": "A172",
+  "source": "S171",
+  "target": "S172",
+  "action": "隐私管理",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E171",
+   "E172"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T173",
+  "entry": "A173",
+  "source": "S172",
+  "target": "S173",
+  "action": "内容推荐加载",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E172",
+   "E173"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T174",
+  "entry": "A174",
+  "source": "S173",
+  "target": "S174",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E173",
+   "E174"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T175",
+  "entry": "A175",
+  "source": "S174",
+  "target": "S175",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E174",
+   "E175"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T176",
+  "entry": "A176",
+  "source": "S175",
+  "target": "S176",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E175",
+   "E176"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T179",
+  "entry": "A179",
+  "source": "S176",
+  "target": "S179",
+  "action": "新手考试",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E176",
+   "E179"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T180",
+  "entry": "A180",
+  "source": "S179",
+  "target": "S180",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E179",
+   "E180"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T182",
+  "entry": "A182",
+  "source": "S180",
+  "target": "S182",
+  "action": "服务",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E180",
+   "E182"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T186",
+  "entry": "A186",
+  "source": "S182",
+  "target": "S186",
+  "action": "金融试算器",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E182",
+   "E186"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T187",
+  "entry": "A187",
+  "source": "S186",
+  "target": "S187",
+  "action": "上滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E186",
+   "E187"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T188",
+  "entry": "A188",
+  "source": "S187",
+  "target": "S188",
+  "action": "上滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E187",
+   "E188"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T189",
+  "entry": "A189",
+  "source": "S188",
+  "target": "S189",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E188",
+   "E189"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T190",
+  "entry": "A190",
+  "source": "S189",
+  "target": "S190",
+  "action": "车险",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E189",
+   "E190"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T194",
+  "entry": "A194",
+  "source": "S190",
+  "target": "S194",
+  "action": "服务",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E190",
+   "E194"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T195",
+  "entry": "A195",
+  "source": "S194",
+  "target": "S195",
+  "action": "车险",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E194",
+   "E195"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T197",
+  "entry": "A197",
+  "source": "S195",
+  "target": "S197",
+  "action": "服务",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E195",
+   "E197"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T199",
+  "entry": "A199",
+  "source": "S197",
+  "target": "S199",
+  "action": "置换服务",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E197",
+   "E199"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T200",
+  "entry": "A200",
+  "source": "S199",
+  "target": "S200",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E199",
+   "E200"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T203",
+  "entry": "A203",
+  "source": "S200",
+  "target": "S203",
+  "action": "尊出行",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E200",
+   "E203"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T204",
+  "entry": "A204",
+  "source": "S203",
+  "target": "S204",
+  "action": "取消授权弹窗",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E203",
+   "E204"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T206",
+  "entry": "A206",
+  "source": "S204",
+  "target": "S206",
+  "action": "我的家充桩",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E204",
+   "E206"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T207",
+  "entry": "A207",
+  "source": "S206",
+  "target": "S207",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E206",
+   "E207"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T209",
+  "entry": "A209",
+  "source": "S207",
+  "target": "S209",
+  "action": "车主指南加载",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E207",
+   "E209"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T210",
+  "entry": "A210",
+  "source": "S209",
+  "target": "S210",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E209",
+   "E210"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T211",
+  "entry": "A211",
+  "source": "S210",
+  "target": "S211",
+  "action": "下滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E210",
+   "E211"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T214",
+  "entry": "A214",
+  "source": "S211",
+  "target": "S214",
+  "action": "我的充电",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E211",
+   "E214"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T217",
+  "entry": "A217",
+  "source": "S214",
+  "target": "S217",
+  "action": "充电地图",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E214",
+   "E217"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T218",
+  "entry": "A218",
+  "source": "S217",
+  "target": "S218",
+  "action": "筛选",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E217",
+   "E218"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T219",
+  "entry": "A219",
+  "source": "S218",
+  "target": "S219",
+  "action": "上滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E218",
+   "E219"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T220",
+  "entry": "A220",
+  "source": "S219",
+  "target": "S220",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E219",
+   "E220"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T222",
+  "entry": "A222",
+  "source": "S220",
+  "target": "S222",
+  "action": "站点详情",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E220",
+   "E222"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T223",
+  "entry": "A223",
+  "source": "S222",
+  "target": "S223",
+  "action": "上滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E222",
+   "E223"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T224",
+  "entry": "A224",
+  "source": "S223",
+  "target": "S224",
+  "action": "收费标准",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E223",
+   "E224"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T225",
+  "entry": "A225",
+  "source": "S224",
+  "target": "S225",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E224",
+   "E225"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T227",
+  "entry": "A227",
+  "source": "S225",
+  "target": "S227",
+  "action": "交流",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E225",
+   "E227"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T228",
+  "entry": "A228",
+  "source": "S227",
+  "target": "S228",
+  "action": "概况",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E227",
+   "E228"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T230",
+  "entry": "A230",
+  "source": "S228",
+  "target": "S230",
+  "action": "返回地图",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E228",
+   "E230"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T231",
+  "entry": "A231",
+  "source": "S230",
+  "target": "S231",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E230",
+   "E231"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T232",
+  "entry": "A232",
+  "source": "S231",
+  "target": "S232",
+  "action": "上滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E231",
+   "E232"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T233",
+  "entry": "A233",
+  "source": "S232",
+  "target": "S233",
+  "action": "支付设置",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E232",
+   "E233"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T234",
+  "entry": "A234",
+  "source": "S233",
+  "target": "S234",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E233",
+   "E234"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T252",
+  "entry": "A252",
+  "source": "S250",
+  "target": "S252",
+  "action": "停车减免",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E250",
+   "E252"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T253",
+  "entry": "A253",
+  "source": "S252",
+  "target": "S253",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E252",
+   "E253"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T255",
+  "entry": "A255",
+  "source": "S253",
+  "target": "S255",
+  "action": "通知设置",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E253",
+   "E255"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T256",
+  "entry": "A256",
+  "source": "S255",
+  "target": "S256",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E255",
+   "E256"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T258",
+  "entry": "A258",
+  "source": "S256",
+  "target": "S258",
+  "action": "家充记录",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E256",
+   "E258"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T259",
+  "entry": "A259",
+  "source": "S258",
+  "target": "S259",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E258",
+   "E259"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T261",
+  "entry": "A261",
+  "source": "S259",
+  "target": "S261",
+  "action": "申请发票",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E259",
+   "E261"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T263",
+  "entry": "A263",
+  "source": "S261",
+  "target": "S263",
+  "action": "开票记录",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E261",
+   "E263"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T264",
+  "entry": "A264",
+  "source": "S263",
+  "target": "S264",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E263",
+   "E264"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T265",
+  "entry": "A265",
+  "source": "S264",
+  "target": "S265",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E264",
+   "E265"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T267",
+  "entry": "A267",
+  "source": "S265",
+  "target": "S267",
+  "action": "充电指南",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E265",
+   "E267"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T268",
+  "entry": "A268",
+  "source": "S267",
+  "target": "S268",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E267",
+   "E268"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T270",
+  "entry": "A270",
+  "source": "S268",
+  "target": "S270",
+  "action": "支付账单",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E268",
+   "E270"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T271",
+  "entry": "A271",
+  "source": "S270",
+  "target": "S271",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E270",
+   "E271"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T272",
+  "entry": "A272",
+  "source": "S271",
+  "target": "S272",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E271",
+   "E272"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T274",
+  "entry": "A274",
+  "source": "S272",
+  "target": "S274",
+  "action": "最优站点",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E272",
+   "E274"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T275",
+  "entry": "A275",
+  "source": "S274",
+  "target": "S275",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E274",
+   "E275"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T276",
+  "entry": "A276",
+  "source": "S275",
+  "target": "S276",
+  "action": "发现",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E275",
+   "E276"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T278",
+  "entry": "A278",
+  "source": "S276",
+  "target": "S278",
+  "action": "消息",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E276",
+   "E278"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T279",
+  "entry": "A279",
+  "source": "S278",
+  "target": "S279",
+  "action": "消息搜索",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E278",
+   "E279"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T280",
+  "entry": "A280",
+  "source": "S279",
+  "target": "S280",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E279",
+   "E280"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T281",
+  "entry": "A281",
+  "source": "S280",
+  "target": "S281",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E280",
+   "E281"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T283",
+  "entry": "A283",
+  "source": "S281",
+  "target": "S283",
+  "action": "官方运营会话",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E281",
+   "E283"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T284",
+  "entry": "A284",
+  "source": "S283",
+  "target": "S284",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E283",
+   "E284"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T285",
+  "entry": "A285",
+  "source": "S284",
+  "target": "S285",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E284",
+   "E285"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T287",
+  "entry": "A287",
+  "source": "S285",
+  "target": "S287",
+  "action": "智能助手",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E285",
+   "E287"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T288",
+  "entry": "A288",
+  "source": "S287",
+  "target": "S288",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E287",
+   "E288"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T289",
+  "entry": "A289",
+  "source": "S288",
+  "target": "S289",
+  "action": "左滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E288",
+   "E289"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T291",
+  "entry": "A291",
+  "source": "S289",
+  "target": "S291",
+  "action": "积分商城",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E289",
+   "E291"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T292",
+  "entry": "A292",
+  "source": "S291",
+  "target": "S292",
+  "action": "发现",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E291",
+   "E292"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T295",
+  "entry": "A295",
+  "source": "S292",
+  "target": "S295",
+  "action": "升级尝鲜",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E292",
+   "E295"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T297",
+  "entry": "A297",
+  "source": "S295",
+  "target": "S297",
+  "action": "升级公告",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E295",
+   "E297"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T298",
+  "entry": "A298",
+  "source": "S297",
+  "target": "S298",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E297",
+   "E298"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T299",
+  "entry": "A299",
+  "source": "S298",
+  "target": "S299",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E298",
+   "E299"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T303",
+  "entry": "A303",
+  "source": "S299",
+  "target": "S303",
+  "action": "置换补贴",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E299",
+   "E303"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T304",
+  "entry": "A304",
+  "source": "S303",
+  "target": "S304",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E303",
+   "E304"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T307",
+  "entry": "A307",
+  "source": "S304",
+  "target": "S307",
+  "action": "车友社群",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E304",
+   "E307"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T308",
+  "entry": "A308",
+  "source": "S307",
+  "target": "S308",
+  "action": "上滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E307",
+   "E308"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T309",
+  "entry": "A309",
+  "source": "S308",
+  "target": "S309",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E308",
+   "E309"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T310",
+  "entry": "A310",
+  "source": "S309",
+  "target": "S310",
+  "action": "发布",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E309",
+   "E310"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T311",
+  "entry": "A311",
+  "source": "S310",
+  "target": "S311",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E310",
+   "E311"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T312",
+  "entry": "A312",
+  "source": "S311",
+  "target": "S312",
+  "action": "精选",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E311",
+   "E312"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T314",
+  "entry": "A314",
+  "source": "S312",
+  "target": "S314",
+  "action": "商品搜索",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E312",
+   "E314"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T316",
+  "entry": "A316",
+  "source": "S314",
+  "target": "S316",
+  "action": "ETC热词",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E314",
+   "E316"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T319",
+  "entry": "A319",
+  "source": "S316",
+  "target": "S319",
+  "action": "商品详情",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E316",
+   "E319"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T320",
+  "entry": "A320",
+  "source": "S319",
+  "target": "S320",
+  "action": "适配车型",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E319",
+   "E320"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T321",
+  "entry": "A321",
+  "source": "S320",
+  "target": "S321",
+  "action": "已选规格",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E320",
+   "E321"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T322",
+  "entry": "A322",
+  "source": "S321",
+  "target": "S322",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E321",
+   "E322"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T323",
+  "entry": "A323",
+  "source": "S322",
+  "target": "S323",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E322",
+   "E323"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T324",
+  "entry": "A324",
+  "source": "S323",
+  "target": "S324",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E323",
+   "E324"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T325",
+  "entry": "A325",
+  "source": "S324",
+  "target": "S325",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E324",
+   "E325"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T326",
+  "entry": "A326",
+  "source": "S325",
+  "target": "S326",
+  "action": "购车",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E325",
+   "E326"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T327",
+  "entry": "A327",
+  "source": "S326",
+  "target": "S327",
+  "action": "上滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E326",
+   "E327"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T328",
+  "entry": "A328",
+  "source": "S327",
+  "target": "S328",
+  "action": "上滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E327",
+   "E328"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T329",
+  "entry": "A329",
+  "source": "S328",
+  "target": "S329",
+  "action": "上滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E328",
+   "E329"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T331",
+  "entry": "A331",
+  "source": "S329",
+  "target": "S331",
+  "action": "上滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E329",
+   "E331"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T334",
+  "entry": "A334",
+  "source": "S331",
+  "target": "S334",
+  "action": "车辆配置表",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E331",
+   "E334"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T337",
+  "entry": "A337",
+  "source": "S334",
+  "target": "S337",
+  "action": "智界RX",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E334",
+   "E337"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T338",
+  "entry": "A338",
+  "source": "S337",
+  "target": "S338",
+  "action": "上滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E337",
+   "E338"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T339",
+  "entry": "A339",
+  "source": "S338",
+  "target": "S339",
+  "action": "左滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E338",
+   "E339"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T340",
+  "entry": "A340",
+  "source": "S339",
+  "target": "S340",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E339",
+   "E340"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T341",
+  "entry": "A341",
+  "source": "S340",
+  "target": "S341",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E340",
+   "E341"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T346",
+  "entry": "A346",
+  "source": "S341",
+  "target": "S346",
+  "action": "金融试算器",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E341",
+   "E346"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T348",
+  "entry": "A348",
+  "source": "S346",
+  "target": "S348",
+  "action": "查看详情",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E346",
+   "E348"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T349",
+  "entry": "A349",
+  "source": "S348",
+  "target": "S349",
+  "action": "上滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E348",
+   "E349"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T350",
+  "entry": "A350",
+  "source": "S349",
+  "target": "S350",
+  "action": "关闭计算结果",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E349",
+   "E350"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T351",
+  "entry": "A351",
+  "source": "S350",
+  "target": "S351",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E350",
+   "E351"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T354",
+  "entry": "A354",
+  "source": "S351",
+  "target": "S354",
+  "action": "购车攻略",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E351",
+   "E354"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T356",
+  "entry": "A356",
+  "source": "S354",
+  "target": "S356",
+  "action": "定购",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E354",
+   "E356"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T358",
+  "entry": "A358",
+  "source": "S356",
+  "target": "S358",
+  "action": "提车",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E356",
+   "E358"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T359",
+  "entry": "A359",
+  "source": "S358",
+  "target": "S359",
+  "action": "上滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E358",
+   "E359"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T360",
+  "entry": "A360",
+  "source": "S359",
+  "target": "S360",
+  "action": "上滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E359",
+   "E360"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T361",
+  "entry": "A361",
+  "source": "S360",
+  "target": "S361",
+  "action": "上滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E360",
+   "E361"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T362",
+  "entry": "A362",
+  "source": "S361",
+  "target": "S362",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E361",
+   "E362"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T363",
+  "entry": "A363",
+  "source": "S362",
+  "target": "S363",
+  "action": "下滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E362",
+   "E363"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T364",
+  "entry": "A364",
+  "source": "S363",
+  "target": "S364",
+  "action": "下滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E363",
+   "E364"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T365",
+  "entry": "A365",
+  "source": "S364",
+  "target": "S365",
+  "action": "下滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E364",
+   "E365"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T366",
+  "entry": "A366",
+  "source": "S365",
+  "target": "S366",
+  "action": "发现",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E365",
+   "E366"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T367",
+  "entry": "A367",
+  "source": "S366",
+  "target": "S367",
+  "action": "我的",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E366",
+   "E367"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T368",
+  "entry": "A368",
+  "source": "S367",
+  "target": "S368",
+  "action": "设置",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E367",
+   "E368"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T369",
+  "entry": "A369",
+  "source": "S368",
+  "target": "S369",
+  "action": "隐私管理",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E368",
+   "E369"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T373",
+  "entry": "A373",
+  "source": "S369",
+  "target": "S373",
+  "action": "内容推荐服务",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E369",
+   "E373"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T374",
+  "entry": "A374",
+  "source": "S373",
+  "target": "S374",
+  "action": "上滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E373",
+   "E374"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T375",
+  "entry": "A375",
+  "source": "S374",
+  "target": "S375",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E374",
+   "E375"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T377",
+  "entry": "A377",
+  "source": "S375",
+  "target": "S377",
+  "action": "关注与粉丝列表",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E375",
+   "E377"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T378",
+  "entry": "A378",
+  "source": "S377",
+  "target": "S378",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E377",
+   "E378"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T380",
+  "entry": "A380",
+  "source": "S378",
+  "target": "S380",
+  "action": "黑名单",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E378",
+   "E380"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T381",
+  "entry": "A381",
+  "source": "S380",
+  "target": "S381",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E380",
+   "E381"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T382",
+  "entry": "A382",
+  "source": "S381",
+  "target": "S382",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E381",
+   "E382"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T383",
+  "entry": "A383",
+  "source": "S382",
+  "target": "S383",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E382",
+   "E383"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T384",
+  "entry": "A384",
+  "source": "S383",
+  "target": "S384",
+  "action": "帮助中心",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E383",
+   "E384"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T386",
+  "entry": "A386",
+  "source": "S384",
+  "target": "S386",
+  "action": "交付指南",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E384",
+   "E386"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T387",
+  "entry": "A387",
+  "source": "S386",
+  "target": "S387",
+  "action": "交付中心查询",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E386",
+   "E387"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T388",
+  "entry": "A388",
+  "source": "S387",
+  "target": "S388",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E387",
+   "E388"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T389",
+  "entry": "A389",
+  "source": "S388",
+  "target": "S389",
+  "action": "车主权益",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E388",
+   "E389"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T390",
+  "entry": "A390",
+  "source": "S389",
+  "target": "S390",
+  "action": "查询权益",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E389",
+   "E390"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T391",
+  "entry": "A391",
+  "source": "S390",
+  "target": "S391",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E390",
+   "E391"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T392",
+  "entry": "A392",
+  "source": "S391",
+  "target": "S392",
+  "action": "华为家充桩",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E391",
+   "E392"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T393",
+  "entry": "A393",
+  "source": "S392",
+  "target": "S393",
+  "action": "家充桩型号",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E392",
+   "E393"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T394",
+  "entry": "A394",
+  "source": "S393",
+  "target": "S394",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E393",
+   "E394"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T395",
+  "entry": "A395",
+  "source": "S394",
+  "target": "S395",
+  "action": "App玩转指引",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E394",
+   "E395"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T396",
+  "entry": "A396",
+  "source": "S395",
+  "target": "S396",
+  "action": "支持车型",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E395",
+   "E396"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T397",
+  "entry": "A397",
+  "source": "S396",
+  "target": "S397",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E396",
+   "E397"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T398",
+  "entry": "A398",
+  "source": "S397",
+  "target": "S398",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E397",
+   "E398"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T399",
+  "entry": "A399",
+  "source": "S398",
+  "target": "S399",
+  "action": "关于我们",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E398",
+   "E399"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T402",
+  "entry": "A402",
+  "source": "S399",
+  "target": "S402",
+  "action": "应用协议",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E399",
+   "E402"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T405",
+  "entry": "A405",
+  "source": "S402",
+  "target": "S405",
+  "action": "用户协议",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E402",
+   "E405"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T406",
+  "entry": "A406",
+  "source": "S405",
+  "target": "S406",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E405",
+   "E406"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T407",
+  "entry": "A407",
+  "source": "S406",
+  "target": "S407",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E406",
+   "E407"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T410",
+  "entry": "A410",
+  "source": "S407",
+  "target": "S410",
+  "action": "第三方共享信息清单",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E407",
+   "E410"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T411",
+  "entry": "A411",
+  "source": "S410",
+  "target": "S411",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E410",
+   "E411"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T414",
+  "entry": "A414",
+  "source": "S411",
+  "target": "S414",
+  "action": "第三方SDK列表",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E411",
+   "E414"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T415",
+  "entry": "A415",
+  "source": "S414",
+  "target": "S415",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E414",
+   "E415"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T418",
+  "entry": "A418",
+  "source": "S415",
+  "target": "S418",
+  "action": "收集个人信息清单",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E415",
+   "E418"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T419",
+  "entry": "A419",
+  "source": "S418",
+  "target": "S419",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E418",
+   "E419"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T420",
+  "entry": "A420",
+  "source": "S419",
+  "target": "S420",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E419",
+   "E420"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T421",
+  "entry": "A421",
+  "source": "S420",
+  "target": "S421",
+  "action": "下滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E420",
+   "E421"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T422",
+  "entry": "A422",
+  "source": "S421",
+  "target": "S422",
+  "action": "我的积分",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E421",
+   "E422"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T425",
+  "entry": "A425",
+  "source": "S422",
+  "target": "S425",
+  "action": "积分规则",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E422",
+   "E425"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T426",
+  "entry": "A426",
+  "source": "S425",
+  "target": "S426",
+  "action": "上滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E425",
+   "E426"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T427",
+  "entry": "A427",
+  "source": "S426",
+  "target": "S427",
+  "action": "上滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E426",
+   "E427"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T428",
+  "entry": "A428",
+  "source": "S427",
+  "target": "S428",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E427",
+   "E428"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T430",
+  "entry": "A430",
+  "source": "S428",
+  "target": "S430",
+  "action": "积分精选好物",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E428",
+   "E430"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T431",
+  "entry": "A431",
+  "source": "S430",
+  "target": "S431",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E430",
+   "E431"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T432",
+  "entry": "A432",
+  "source": "S431",
+  "target": "S432",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E431",
+   "E432"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T433",
+  "entry": "A433",
+  "source": "S432",
+  "target": "S433",
+  "action": "服务",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E432",
+   "E433"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T435",
+  "entry": "A435",
+  "source": "S433",
+  "target": "S435",
+  "action": "最优站点",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E433",
+   "E435"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T436",
+  "entry": "A436",
+  "source": "S435",
+  "target": "S436",
+  "action": "站点详情",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E435",
+   "E436"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T438",
+  "entry": "A438",
+  "source": "S436",
+  "target": "S438",
+  "action": "直流",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E436",
+   "E438"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T439",
+  "entry": "A439",
+  "source": "S438",
+  "target": "S439",
+  "action": "概况",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E438",
+   "E439"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T440",
+  "entry": "A440",
+  "source": "S439",
+  "target": "S440",
+  "action": "上滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E439",
+   "E440"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T442",
+  "entry": "A442",
+  "source": "S440",
+  "target": "S442",
+  "action": "用户评价",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E440",
+   "E442"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T443",
+  "entry": "A443",
+  "source": "S442",
+  "target": "S443",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E442",
+   "E443"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T446",
+  "entry": "A446",
+  "source": "S443",
+  "target": "S446",
+  "action": "站点问号",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E443",
+   "E446"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T447",
+  "entry": "A447",
+  "source": "S446",
+  "target": "S447",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E446",
+   "E447"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T448",
+  "entry": "A448",
+  "source": "S447",
+  "target": "S448",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E447",
+   "E448"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T449",
+  "entry": "A449",
+  "source": "S448",
+  "target": "S449",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E448",
+   "E449"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T450",
+  "entry": "A450",
+  "source": "S449",
+  "target": "S450",
+  "action": "上滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E449",
+   "E450"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T452",
+  "entry": "A452",
+  "source": "S450",
+  "target": "S452",
+  "action": "车主指南",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E450",
+   "E452"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T453",
+  "entry": "A453",
+  "source": "S452",
+  "target": "S453",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E452",
+   "E453"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T455",
+  "entry": "A455",
+  "source": "S453",
+  "target": "S455",
+  "action": "金融试算器",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E453",
+   "E455"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T456",
+  "entry": "A456",
+  "source": "S455",
+  "target": "S456",
+  "action": "上滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E455",
+   "E456"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T457",
+  "entry": "A457",
+  "source": "S456",
+  "target": "S457",
+  "action": "贷款期数",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E456",
+   "E457"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T458",
+  "entry": "A458",
+  "source": "S457",
+  "target": "S458",
+  "action": "关闭期数",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E457",
+   "E458"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T459",
+  "entry": "A459",
+  "source": "S458",
+  "target": "S459",
+  "action": "方案类型",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E458",
+   "E459"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T460",
+  "entry": "A460",
+  "source": "S459",
+  "target": "S460",
+  "action": "关闭方案",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E459",
+   "E460"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T461",
+  "entry": "A461",
+  "source": "S460",
+  "target": "S461",
+  "action": "金融机构",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E460",
+   "E461"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T462",
+  "entry": "A462",
+  "source": "S461",
+  "target": "S462",
+  "action": "关闭机构",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E461",
+   "E462"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T463",
+  "entry": "A463",
+  "source": "S462",
+  "target": "S463",
+  "action": "贷款方式",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E462",
+   "E463"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T464",
+  "entry": "A464",
+  "source": "S463",
+  "target": "S464",
+  "action": "关闭方式",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E463",
+   "E464"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T465",
+  "entry": "A465",
+  "source": "S464",
+  "target": "S465",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E464",
+   "E465"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T466",
+  "entry": "A466",
+  "source": "S465",
+  "target": "S466",
+  "action": "购车",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E465",
+   "E466"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T467",
+  "entry": "A467",
+  "source": "S466",
+  "target": "S467",
+  "action": "上滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E466",
+   "E467"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T468",
+  "entry": "A468",
+  "source": "S467",
+  "target": "S468",
+  "action": "上滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E467",
+   "E468"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T469",
+  "entry": "A469",
+  "source": "S468",
+  "target": "S469",
+  "action": "上滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E468",
+   "E469"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T472",
+  "entry": "A472",
+  "source": "S469",
+  "target": "S472",
+  "action": "车辆配置表",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E469",
+   "E472"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T474",
+  "entry": "A474",
+  "source": "S472",
+  "target": "S474",
+  "action": "智界RX",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E472",
+   "E474"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T475",
+  "entry": "A475",
+  "source": "S474",
+  "target": "S475",
+  "action": "快速上滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E474",
+   "E475"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T476",
+  "entry": "A476",
+  "source": "S475",
+  "target": "S476",
+  "action": "快速上滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E475",
+   "E476"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T477",
+  "entry": "A477",
+  "source": "S476",
+  "target": "S477",
+  "action": "快速上滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E476",
+   "E477"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T479",
+  "entry": "A479",
+  "source": "S477",
+  "target": "S479",
+  "action": "快速上滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E477",
+   "E479"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T480",
+  "entry": "A480",
+  "source": "S479",
+  "target": "S480",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E479",
+   "E480"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T481",
+  "entry": "A481",
+  "source": "S480",
+  "target": "S481",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E480",
+   "E481"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T485",
+  "entry": "A485",
+  "source": "S481",
+  "target": "S485",
+  "action": "置换服务",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E481",
+   "E485"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T486",
+  "entry": "A486",
+  "source": "S485",
+  "target": "S486",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E485",
+   "E486"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T490",
+  "entry": "A490",
+  "source": "S486",
+  "target": "S490",
+  "action": "门店更多",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E486",
+   "E490"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T491",
+  "entry": "A491",
+  "source": "S490",
+  "target": "S491",
+  "action": "类型筛选",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E490",
+   "E491"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T492",
+  "entry": "A492",
+  "source": "S491",
+  "target": "S492",
+  "action": "取消筛选",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E491",
+   "E492"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T493",
+  "entry": "A493",
+  "source": "S492",
+  "target": "S493",
+  "action": "城市选择",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E492",
+   "E493"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T494",
+  "entry": "A494",
+  "source": "S493",
+  "target": "S494",
+  "action": "关闭城市",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E493",
+   "E494"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T495",
+  "entry": "A495",
+  "source": "S494",
+  "target": "S495",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E494",
+   "E495"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T496",
+  "entry": "A496",
+  "source": "S495",
+  "target": "S496",
+  "action": "发现",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E495",
+   "E496"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T498",
+  "entry": "A498",
+  "source": "S497",
+  "target": "S498",
+  "action": "我的",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E497",
+   "E498"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T500",
+  "entry": "A500",
+  "source": "S498",
+  "target": "S500",
+  "action": "个人资料",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E498",
+   "E500"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T501",
+  "entry": "A501",
+  "source": "S500",
+  "target": "S501",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E500",
+   "E501"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T502",
+  "entry": "A502",
+  "source": "S501",
+  "target": "S502",
+  "action": "上滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E501",
+   "E502"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T503",
+  "entry": "A503",
+  "source": "S502",
+  "target": "S503",
+  "action": "意见反馈",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E502",
+   "E503"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T505",
+  "entry": "A505",
+  "source": "S503",
+  "target": "S505",
+  "action": "反馈记录",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E503",
+   "E505"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T506",
+  "entry": "A506",
+  "source": "S505",
+  "target": "S506",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E505",
+   "E506"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T507",
+  "entry": "A507",
+  "source": "S506",
+  "target": "S507",
+  "action": "购车咨询",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E506",
+   "E507"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T508",
+  "entry": "A508",
+  "source": "S507",
+  "target": "S508",
+  "action": "保存提示",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E507",
+   "E508"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T530",
+  "entry": "A530",
+  "source": "S529",
+  "target": "S530",
+  "action": "问题类型",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E529",
+   "E530"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T531",
+  "entry": "A531",
+  "source": "S530",
+  "target": "S531",
+  "action": "交付服务",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E530",
+   "E531"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T532",
+  "entry": "A532",
+  "source": "S531",
+  "target": "S532",
+  "action": "问题类型",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E531",
+   "E532"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T533",
+  "entry": "A533",
+  "source": "S532",
+  "target": "S533",
+  "action": "车辆控制",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E532",
+   "E533"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T534",
+  "entry": "A534",
+  "source": "S533",
+  "target": "S534",
+  "action": "问题类型",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E533",
+   "E534"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T535",
+  "entry": "A535",
+  "source": "S534",
+  "target": "S535",
+  "action": "辅助驾驶",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E534",
+   "E535"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T536",
+  "entry": "A536",
+  "source": "S535",
+  "target": "S536",
+  "action": "问题类型",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E535",
+   "E536"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T537",
+  "entry": "A537",
+  "source": "S536",
+  "target": "S537",
+  "action": "软件升级",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E536",
+   "E537"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T538",
+  "entry": "A538",
+  "source": "S537",
+  "target": "S538",
+  "action": "问题类型",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E537",
+   "E538"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T539",
+  "entry": "A539",
+  "source": "S538",
+  "target": "S539",
+  "action": "App使用",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E538",
+   "E539"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T540",
+  "entry": "A540",
+  "source": "S539",
+  "target": "S540",
+  "action": "问题类型",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E539",
+   "E540"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T541",
+  "entry": "A541",
+  "source": "S540",
+  "target": "S541",
+  "action": "充电服务",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E540",
+   "E541"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T542",
+  "entry": "A542",
+  "source": "S541",
+  "target": "S542",
+  "action": "问题类型",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E541",
+   "E542"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T543",
+  "entry": "A543",
+  "source": "S542",
+  "target": "S543",
+  "action": "电话咨询",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E542",
+   "E543"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T544",
+  "entry": "A544",
+  "source": "S543",
+  "target": "S544",
+  "action": "问题类型",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E543",
+   "E544"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T545",
+  "entry": "A545",
+  "source": "S544",
+  "target": "S545",
+  "action": "车机应用",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E544",
+   "E545"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T546",
+  "entry": "A546",
+  "source": "S545",
+  "target": "S546",
+  "action": "问题类型",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E545",
+   "E546"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T547",
+  "entry": "A547",
+  "source": "S546",
+  "target": "S547",
+  "action": "维修保养",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E546",
+   "E547"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T548",
+  "entry": "A548",
+  "source": "S547",
+  "target": "S548",
+  "action": "问题类型",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E547",
+   "E548"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T549",
+  "entry": "A549",
+  "source": "S548",
+  "target": "S549",
+  "action": "其他",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E548",
+   "E549"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T550",
+  "entry": "A550",
+  "source": "S549",
+  "target": "S550",
+  "action": "问题类型",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E549",
+   "E550"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T551",
+  "entry": "A551",
+  "source": "S550",
+  "target": "S551",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E550",
+   "E551"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T552",
+  "entry": "A552",
+  "source": "S551",
+  "target": "S552",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E551",
+   "E552"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T553",
+  "entry": "A553",
+  "source": "S552",
+  "target": "S553",
+  "action": "不保存",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E552",
+   "E553"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T554",
+  "entry": "A554",
+  "source": "S553",
+  "target": "S554",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E553",
+   "E554"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T555",
+  "entry": "A555",
+  "source": "S554",
+  "target": "S555",
+  "action": "关于我们",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E554",
+   "E555"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T556",
+  "entry": "A556",
+  "source": "S555",
+  "target": "S556",
+  "action": "应用协议",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E555",
+   "E556"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T558",
+  "entry": "A558",
+  "source": "S556",
+  "target": "S558",
+  "action": "隐私声明",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E556",
+   "E558"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T559",
+  "entry": "A559",
+  "source": "S558",
+  "target": "S559",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E558",
+   "E559"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T561",
+  "entry": "A561",
+  "source": "S559",
+  "target": "S561",
+  "action": "自动充电协议",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E559",
+   "E561"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T562",
+  "entry": "A562",
+  "source": "S561",
+  "target": "S562",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E561",
+   "E562"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T563",
+  "entry": "A563",
+  "source": "S562",
+  "target": "S563",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E562",
+   "E563"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T564",
+  "entry": "A564",
+  "source": "S563",
+  "target": "S564",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E563",
+   "E564"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T566",
+  "entry": "A566",
+  "source": "S564",
+  "target": "S566",
+  "action": "服务",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E564",
+   "E566"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T568",
+  "entry": "A568",
+  "source": "S566",
+  "target": "S568",
+  "action": "车主指南",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E566",
+   "E568"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T570",
+  "entry": "A570",
+  "source": "S568",
+  "target": "S570",
+  "action": "首次用车",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E568",
+   "E570"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T571",
+  "entry": "A571",
+  "source": "S570",
+  "target": "S571",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E570",
+   "E571"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T573",
+  "entry": "A573",
+  "source": "S571",
+  "target": "S573",
+  "action": "中控屏基础操作",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E571",
+   "E573"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T574",
+  "entry": "A574",
+  "source": "S573",
+  "target": "S574",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E573",
+   "E574"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T575",
+  "entry": "A575",
+  "source": "S574",
+  "target": "S575",
+  "action": "智慧互联",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E574",
+   "E575"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T576",
+  "entry": "A576",
+  "source": "S575",
+  "target": "S576",
+  "action": "上滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E575",
+   "E576"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T577",
+  "entry": "A577",
+  "source": "S576",
+  "target": "S577",
+  "action": "辅助驾驶",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E576",
+   "E577"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T578",
+  "entry": "A578",
+  "source": "S577",
+  "target": "S578",
+  "action": "上滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E577",
+   "E578"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T579",
+  "entry": "A579",
+  "source": "S578",
+  "target": "S579",
+  "action": "精彩应用",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E578",
+   "E579"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T580",
+  "entry": "A580",
+  "source": "S579",
+  "target": "S580",
+  "action": "上滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E579",
+   "E580"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T581",
+  "entry": "A581",
+  "source": "S580",
+  "target": "S581",
+  "action": "OTA升级",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E580",
+   "E581"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T582",
+  "entry": "A582",
+  "source": "S581",
+  "target": "S582",
+  "action": "上滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E581",
+   "E582"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T584",
+  "entry": "A584",
+  "source": "S582",
+  "target": "S584",
+  "action": "升级说明",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E582",
+   "E584"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T585",
+  "entry": "A585",
+  "source": "S584",
+  "target": "S585",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E584",
+   "E585"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T586",
+  "entry": "A586",
+  "source": "S585",
+  "target": "S586",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E585",
+   "E586"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T587",
+  "entry": "A587",
+  "source": "S586",
+  "target": "S587",
+  "action": "下滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E586",
+   "E587"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T588",
+  "entry": "A588",
+  "source": "S587",
+  "target": "S588",
+  "action": "我的充电",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E587",
+   "E588"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T589",
+  "entry": "A589",
+  "source": "S588",
+  "target": "S589",
+  "action": "上滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E588",
+   "E589"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T590",
+  "entry": "A590",
+  "source": "S589",
+  "target": "S590",
+  "action": "支付账单",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E589",
+   "E590"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T591",
+  "entry": "A591",
+  "source": "S590",
+  "target": "S591",
+  "action": "支付",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E590",
+   "E591"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T592",
+  "entry": "A592",
+  "source": "S591",
+  "target": "S592",
+  "action": "退款",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E591",
+   "E592"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T593",
+  "entry": "A593",
+  "source": "S592",
+  "target": "S593",
+  "action": "月份",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E592",
+   "E593"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T594",
+  "entry": "A594",
+  "source": "S593",
+  "target": "S594",
+  "action": "取消时间选择",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E593",
+   "E594"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T595",
+  "entry": "A595",
+  "source": "S594",
+  "target": "S595",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E594",
+   "E595"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T596",
+  "entry": "A596",
+  "source": "S595",
+  "target": "S596",
+  "action": "充电指南",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E595",
+   "E596"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T598",
+  "entry": "A598",
+  "source": "S596",
+  "target": "S598",
+  "action": "充电服务文章",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E596",
+   "E598"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T599",
+  "entry": "A599",
+  "source": "S598",
+  "target": "S599",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E598",
+   "E599"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T600",
+  "entry": "A600",
+  "source": "S599",
+  "target": "S600",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E599",
+   "E600"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T602",
+  "entry": "A602",
+  "source": "S600",
+  "target": "S602",
+  "action": "充电地图",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E600",
+   "E602"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T604",
+  "entry": "A604",
+  "source": "S602",
+  "target": "S604",
+  "action": "地图目的地搜索",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E602",
+   "E604"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T605",
+  "entry": "A605",
+  "source": "S604",
+  "target": "S605",
+  "action": "返回地图",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E604",
+   "E605"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T606",
+  "entry": "A606",
+  "source": "S605",
+  "target": "S606",
+  "action": "综合排序",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E605",
+   "E606"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T607",
+  "entry": "A607",
+  "source": "S606",
+  "target": "S607",
+  "action": "取消排序",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E606",
+   "E607"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T608",
+  "entry": "A608",
+  "source": "S607",
+  "target": "S608",
+  "action": "筛选",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E607",
+   "E608"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T609",
+  "entry": "A609",
+  "source": "S608",
+  "target": "S609",
+  "action": "确定筛选",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E608",
+   "E609"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T610",
+  "entry": "A610",
+  "source": "S609",
+  "target": "S610",
+  "action": "站点详情",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E609",
+   "E610"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T611",
+  "entry": "A611",
+  "source": "S610",
+  "target": "S611",
+  "action": "停车费用",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E610",
+   "E611"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T612",
+  "entry": "A612",
+  "source": "S611",
+  "target": "S612",
+  "action": "关闭说明",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E611",
+   "E612"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T615",
+  "entry": "A615",
+  "source": "S612",
+  "target": "S615",
+  "action": "点击后上滑，未保留中间帧",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E612",
+   "E615"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T617",
+  "entry": "A617",
+  "source": "S615",
+  "target": "S617",
+  "action": "站点图片",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E615",
+   "E617"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T618",
+  "entry": "A618",
+  "source": "S617",
+  "target": "S618",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E617",
+   "E618"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T620",
+  "entry": "A620",
+  "source": "S618",
+  "target": "S620",
+  "action": "图形展示",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E618",
+   "E620"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T621",
+  "entry": "A621",
+  "source": "S620",
+  "target": "S621",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E620",
+   "E621"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T622",
+  "entry": "A622",
+  "source": "S621",
+  "target": "S622",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E621",
+   "E622"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T623",
+  "entry": "A623",
+  "source": "S622",
+  "target": "S623",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E622",
+   "E623"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T624",
+  "entry": "A624",
+  "source": "S623",
+  "target": "S624",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E623",
+   "E624"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T625",
+  "entry": "A625",
+  "source": "S624",
+  "target": "S625",
+  "action": "发现",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E624",
+   "E625"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T627",
+  "entry": "A627",
+  "source": "S626",
+  "target": "S627",
+  "action": "精选",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E626",
+   "E627"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T629",
+  "entry": "A629",
+  "source": "S627",
+  "target": "S629",
+  "action": "商品搜索",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E627",
+   "E629"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T630",
+  "entry": "A630",
+  "source": "S629",
+  "target": "S630",
+  "action": "历史词",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E629",
+   "E630"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T632",
+  "entry": "A632",
+  "source": "S630",
+  "target": "S632",
+  "action": "第二件ETC商品",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E630",
+   "E632"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T633",
+  "entry": "A633",
+  "source": "S632",
+  "target": "S633",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E632",
+   "E633"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T634",
+  "entry": "A634",
+  "source": "S633",
+  "target": "S634",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E633",
+   "E634"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T635",
+  "entry": "A635",
+  "source": "S634",
+  "target": "S635",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E634",
+   "E635"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T636",
+  "entry": "A636",
+  "source": "S635",
+  "target": "S636",
+  "action": "我的",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E635",
+   "E636"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T637",
+  "entry": "A637",
+  "source": "S636",
+  "target": "S637",
+  "action": "下滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E636",
+   "E637"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T638",
+  "entry": "A638",
+  "source": "S637",
+  "target": "S638",
+  "action": "我的积分加载",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E637",
+   "E638"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T639",
+  "entry": "A639",
+  "source": "S638",
+  "target": "S639",
+  "action": "积分精选好物",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E638",
+   "E639"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T642",
+  "entry": "A642",
+  "source": "S639",
+  "target": "S642",
+  "action": "积分商品详情",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E639",
+   "E642"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T643",
+  "entry": "A643",
+  "source": "S642",
+  "target": "S643",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E642",
+   "E643"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T644",
+  "entry": "A644",
+  "source": "S643",
+  "target": "S644",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E643",
+   "E644"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T645",
+  "entry": "A645",
+  "source": "S644",
+  "target": "S645",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E644",
+   "E645"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T646",
+  "entry": "A646",
+  "source": "S645",
+  "target": "S646",
+  "action": "我的订单",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E645",
+   "E646"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T647",
+  "entry": "A647",
+  "source": "S646",
+  "target": "S647",
+  "action": "充电订单",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E646",
+   "E647"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T649",
+  "entry": "A649",
+  "source": "S647",
+  "target": "S649",
+  "action": "去充电",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E647",
+   "E649"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T650",
+  "entry": "A650",
+  "source": "S649",
+  "target": "S650",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E649",
+   "E650"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T651",
+  "entry": "A651",
+  "source": "S650",
+  "target": "S651",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E650",
+   "E651"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T652",
+  "entry": "A652",
+  "source": "S651",
+  "target": "S652",
+  "action": "精选订单",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E651",
+   "E652"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T655",
+  "entry": "A655",
+  "source": "S652",
+  "target": "S655",
+  "action": "售后空白",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E652",
+   "E655"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T656",
+  "entry": "A656",
+  "source": "S655",
+  "target": "S656",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E655",
+   "E656"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T657",
+  "entry": "A657",
+  "source": "S656",
+  "target": "S657",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E656",
+   "E657"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T658",
+  "entry": "A658",
+  "source": "S657",
+  "target": "S658",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E657",
+   "E658"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T659",
+  "entry": "A659",
+  "source": "S658",
+  "target": "S659",
+  "action": "发现",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E658",
+   "E659"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T660",
+  "entry": "A660",
+  "source": "S659",
+  "target": "S660",
+  "action": "广场",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E659",
+   "E660"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T663",
+  "entry": "A663",
+  "source": "S660",
+  "target": "S663",
+  "action": "购车攻略",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E660",
+   "E663"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T666",
+  "entry": "A666",
+  "source": "S663",
+  "target": "S666",
+  "action": "车型卡片",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E663",
+   "E666"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T667",
+  "entry": "A667",
+  "source": "S666",
+  "target": "S667",
+  "action": "上滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E666",
+   "E667"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T668",
+  "entry": "A668",
+  "source": "S667",
+  "target": "S668",
+  "action": "快速上滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E667",
+   "E668"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T669",
+  "entry": "A669",
+  "source": "S668",
+  "target": "S669",
+  "action": "快速上滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E668",
+   "E669"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T670",
+  "entry": "A670",
+  "source": "S669",
+  "target": "S670",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E669",
+   "E670"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T671",
+  "entry": "A671",
+  "source": "S670",
+  "target": "S671",
+  "action": "提车",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E670",
+   "E671"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T672",
+  "entry": "A672",
+  "source": "S671",
+  "target": "S672",
+  "action": "上滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E671",
+   "E672"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T673",
+  "entry": "A673",
+  "source": "S672",
+  "target": "S673",
+  "action": "上滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E672",
+   "E673"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T676",
+  "entry": "A676",
+  "source": "S673",
+  "target": "S676",
+  "action": "保险了解更多",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E673",
+   "E676"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T679",
+  "entry": "A679",
+  "source": "S676",
+  "target": "S679",
+  "action": "智界系列",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E676",
+   "E679"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T681",
+  "entry": "A681",
+  "source": "S679",
+  "target": "S681",
+  "action": "保险服务",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E679",
+   "E681"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T683",
+  "entry": "A683",
+  "source": "S681",
+  "target": "S683",
+  "action": "家充服务包",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E681",
+   "E683"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T685",
+  "entry": "A685",
+  "source": "S683",
+  "target": "S685",
+  "action": "使用说明书",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E683",
+   "E685"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T686",
+  "entry": "A686",
+  "source": "S685",
+  "target": "S686",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E685",
+   "E686"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T687",
+  "entry": "A687",
+  "source": "S686",
+  "target": "S687",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E686",
+   "E687"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T688",
+  "entry": "A688",
+  "source": "S687",
+  "target": "S688",
+  "action": "我的",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E687",
+   "E688"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T689",
+  "entry": "A689",
+  "source": "S688",
+  "target": "S689",
+  "action": "我的订单",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E688",
+   "E689"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T690",
+  "entry": "A690",
+  "source": "S689",
+  "target": "S690",
+  "action": "精选订单",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E689",
+   "E690"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T692",
+  "entry": "A692",
+  "source": "S690",
+  "target": "S692",
+  "action": "退换/退款",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E690",
+   "E692"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T694",
+  "entry": "A694",
+  "source": "S692",
+  "target": "S694",
+  "action": "售后申请",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E692",
+   "E694"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T696",
+  "entry": "A696",
+  "source": "S694",
+  "target": "S696",
+  "action": "退款进度",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E694",
+   "E696"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T697",
+  "entry": "A697",
+  "source": "S696",
+  "target": "S697",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E696",
+   "E697"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T698",
+  "entry": "A698",
+  "source": "S697",
+  "target": "S698",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E697",
+   "E698"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T699",
+  "entry": "A699",
+  "source": "S698",
+  "target": "S699",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E698",
+   "E699"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T700",
+  "entry": "A700",
+  "source": "S699",
+  "target": "S700",
+  "action": "发现",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E699",
+   "E700"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T701",
+  "entry": "A701",
+  "source": "S700",
+  "target": "S701",
+  "action": "推荐",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E700",
+   "E701"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T706",
+  "entry": "A706",
+  "source": "S701",
+  "target": "S706",
+  "action": "置换补贴",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E701",
+   "E706"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T708",
+  "entry": "A708",
+  "source": "S706",
+  "target": "S708",
+  "action": "选择旧车",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E706",
+   "E708"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T709",
+  "entry": "A709",
+  "source": "S708",
+  "target": "S709",
+  "action": "关闭车型",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E708",
+   "E709"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T712",
+  "entry": "A712",
+  "source": "S709",
+  "target": "S712",
+  "action": "认证二手车",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E709",
+   "E712"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T713",
+  "entry": "A713",
+  "source": "S712",
+  "target": "S713",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E712",
+   "E713"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T715",
+  "entry": "A715",
+  "source": "S713",
+  "target": "S715",
+  "action": "意向车型",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E713",
+   "E715"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T716",
+  "entry": "A716",
+  "source": "S715",
+  "target": "S716",
+  "action": "取消意向车型选择",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E715",
+   "E716"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T718",
+  "entry": "A718",
+  "source": "S716",
+  "target": "S718",
+  "action": "意向门店",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E716",
+   "E718"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T719",
+  "entry": "A719",
+  "source": "S718",
+  "target": "S719",
+  "action": "关闭置换",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E718",
+   "E719"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T721",
+  "entry": "A721",
+  "source": "S720",
+  "target": "S721",
+  "action": "广场",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E720",
+   "E721"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T724",
+  "entry": "A724",
+  "source": "S721",
+  "target": "S724",
+  "action": "购车攻略",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E721",
+   "E724"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T727",
+  "entry": "A727",
+  "source": "S724",
+  "target": "S727",
+  "action": "智界V",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E724",
+   "E727"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T728",
+  "entry": "A728",
+  "source": "S727",
+  "target": "S728",
+  "action": "上滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E727",
+   "E728"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T729",
+  "entry": "A729",
+  "source": "S728",
+  "target": "S729",
+  "action": "快速上滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E728",
+   "E729"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T730",
+  "entry": "A730",
+  "source": "S729",
+  "target": "S730",
+  "action": "快速上滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E729",
+   "E730"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T733",
+  "entry": "A733",
+  "source": "S730",
+  "target": "S733",
+  "action": "查看更多",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E730",
+   "E733"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T734",
+  "entry": "A734",
+  "source": "S733",
+  "target": "S734",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E733",
+   "E734"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T735",
+  "entry": "A735",
+  "source": "S734",
+  "target": "S735",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E734",
+   "E735"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T736",
+  "entry": "A736",
+  "source": "S735",
+  "target": "S736",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E735",
+   "E736"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T738",
+  "entry": "A738",
+  "source": "S736",
+  "target": "S738",
+  "action": "服务",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E736",
+   "E738"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T739",
+  "entry": "A739",
+  "source": "S738",
+  "target": "S739",
+  "action": "我的充电",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E738",
+   "E739"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T740",
+  "entry": "A740",
+  "source": "S739",
+  "target": "S740",
+  "action": "上滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E739",
+   "E740"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T741",
+  "entry": "A741",
+  "source": "S740",
+  "target": "S741",
+  "action": "充电指南",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E740",
+   "E741"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T743",
+  "entry": "A743",
+  "source": "S741",
+  "target": "S743",
+  "action": "充电服务文章",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E741",
+   "E743"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T745",
+  "entry": "A745",
+  "source": "S743",
+  "target": "S745",
+  "action": "查询附近充电站",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E743",
+   "E745"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T746",
+  "entry": "A746",
+  "source": "S745",
+  "target": "S746",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E745",
+   "E746"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T747",
+  "entry": "A747",
+  "source": "S746",
+  "target": "S747",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E746",
+   "E747"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T748",
+  "entry": "A748",
+  "source": "S747",
+  "target": "S748",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E747",
+   "E748"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T749",
+  "entry": "A749",
+  "source": "S748",
+  "target": "S749",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E748",
+   "E749"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T750",
+  "entry": "A750",
+  "source": "S749",
+  "target": "S750",
+  "action": "上滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E749",
+   "E750"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T753",
+  "entry": "A753",
+  "source": "S750",
+  "target": "S753",
+  "action": "车主指南",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E750",
+   "E753"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T755",
+  "entry": "A755",
+  "source": "S753",
+  "target": "S755",
+  "action": "版本选择",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E753",
+   "E755"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T756",
+  "entry": "A756",
+  "source": "S755",
+  "target": "S756",
+  "action": "关闭",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E755",
+   "E756"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T758",
+  "entry": "A758",
+  "source": "S756",
+  "target": "S758",
+  "action": "车型侧栏",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E756",
+   "E758"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T759",
+  "entry": "A759",
+  "source": "S758",
+  "target": "S759",
+  "action": "上滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E758",
+   "E759"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T760",
+  "entry": "A760",
+  "source": "S759",
+  "target": "S760",
+  "action": "关闭侧栏",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E759",
+   "E760"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T762",
+  "entry": "A762",
+  "source": "S760",
+  "target": "S762",
+  "action": "手册搜索",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E760",
+   "E762"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T763",
+  "entry": "A763",
+  "source": "S762",
+  "target": "S763",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E762",
+   "E763"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T764",
+  "entry": "A764",
+  "source": "S763",
+  "target": "S764",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E763",
+   "E764"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T765",
+  "entry": "A765",
+  "source": "S764",
+  "target": "S765",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E764",
+   "E765"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T766",
+  "entry": "A766",
+  "source": "S765",
+  "target": "S766",
+  "action": "发现",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E765",
+   "E766"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T767",
+  "entry": "A767",
+  "source": "S766",
+  "target": "S767",
+  "action": "我的",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E766",
+   "E767"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T769",
+  "entry": "A769",
+  "source": "S767",
+  "target": "S769",
+  "action": "个人资料",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E767",
+   "E769"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T771",
+  "entry": "A771",
+  "source": "S769",
+  "target": "S771",
+  "action": "个人主页齿轮",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E769",
+   "E771"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T772",
+  "entry": "A772",
+  "source": "S771",
+  "target": "S772",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E771",
+   "E772"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T774",
+  "entry": "A774",
+  "source": "S772",
+  "target": "S774",
+  "action": "相册",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E772",
+   "E774"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T775",
+  "entry": "A775",
+  "source": "S774",
+  "target": "S775",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E774",
+   "E775"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T776",
+  "entry": "A776",
+  "source": "S775",
+  "target": "S776",
+  "action": "发现",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E775",
+   "E776"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T777",
+  "entry": "A777",
+  "source": "S776",
+  "target": "S777",
+  "action": "推荐",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E776",
+   "E777"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T783",
+  "entry": "A783",
+  "source": "S778",
+  "target": "S783",
+  "action": "置换补贴",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E778",
+   "E783"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T784",
+  "entry": "A784",
+  "source": "S783",
+  "target": "S784",
+  "action": "旧车品牌",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E783",
+   "E784"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T786",
+  "entry": "A786",
+  "source": "S784",
+  "target": "S786",
+  "action": "品牌搜索",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E784",
+   "E786"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T787",
+  "entry": "A787",
+  "source": "S786",
+  "target": "S787",
+  "action": "收起键盘",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E786",
+   "E787"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T788",
+  "entry": "A788",
+  "source": "S787",
+  "target": "S788",
+  "action": "关闭品牌",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E787",
+   "E788"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T790",
+  "entry": "A790",
+  "source": "S788",
+  "target": "S790",
+  "action": "认证二手车",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E788",
+   "E790"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T793",
+  "entry": "A793",
+  "source": "S790",
+  "target": "S793",
+  "action": "七大品质与服务承诺",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E790",
+   "E793"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T795",
+  "entry": "A795",
+  "source": "S793",
+  "target": "S795",
+  "action": "关闭说明",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E793",
+   "E795"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T796",
+  "entry": "A796",
+  "source": "S795",
+  "target": "S796",
+  "action": "关闭置换",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E795",
+   "E796"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T797",
+  "entry": "A797",
+  "source": "S796",
+  "target": "S797",
+  "action": "服务",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E796",
+   "E797"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T798",
+  "entry": "A798",
+  "source": "S797",
+  "target": "S798",
+  "action": "下滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E797",
+   "E798"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T800",
+  "entry": "A800",
+  "source": "S798",
+  "target": "S800",
+  "action": "最优站点",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E798",
+   "E800"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T801",
+  "entry": "A801",
+  "source": "S800",
+  "target": "S801",
+  "action": "综合排序",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E800",
+   "E801"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T803",
+  "entry": "A803",
+  "source": "S801",
+  "target": "S803",
+  "action": "距离优先",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E801",
+   "E803"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T804",
+  "entry": "A804",
+  "source": "S803",
+  "target": "S804",
+  "action": "排序菜单",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E803",
+   "E804"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T806",
+  "entry": "A806",
+  "source": "S804",
+  "target": "S806",
+  "action": "价格优先",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E804",
+   "E806"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T807",
+  "entry": "A807",
+  "source": "S806",
+  "target": "S807",
+  "action": "排序菜单",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E806",
+   "E807"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T808",
+  "entry": "A808",
+  "source": "S807",
+  "target": "S808",
+  "action": "综合排序",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E807",
+   "E808"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T809",
+  "entry": "A809",
+  "source": "S808",
+  "target": "S809",
+  "action": "筛选",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E808",
+   "E809"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T810",
+  "entry": "A810",
+  "source": "S809",
+  "target": "S810",
+  "action": "华为超充",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E809",
+   "E810"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T812",
+  "entry": "A812",
+  "source": "S810",
+  "target": "S812",
+  "action": "确认筛选",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E810",
+   "E812"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T813",
+  "entry": "A813",
+  "source": "S812",
+  "target": "S813",
+  "action": "筛选",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E812",
+   "E813"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T814",
+  "entry": "A814",
+  "source": "S813",
+  "target": "S814",
+  "action": "取消华为超充",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E813",
+   "E814"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T816",
+  "entry": "A816",
+  "source": "S814",
+  "target": "S816",
+  "action": "确认恢复",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E814",
+   "E816"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T817",
+  "entry": "A817",
+  "source": "S816",
+  "target": "S817",
+  "action": "站点详情",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E816",
+   "E817"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T818",
+  "entry": "A818",
+  "source": "S817",
+  "target": "S818",
+  "action": "上滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E817",
+   "E818"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T819",
+  "entry": "A819",
+  "source": "S818",
+  "target": "S819",
+  "action": "用户评价",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E818",
+   "E819"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T821",
+  "entry": "A821",
+  "source": "S819",
+  "target": "S821",
+  "action": "干净整洁标签",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E819",
+   "E821"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T822",
+  "entry": "A822",
+  "source": "S821",
+  "target": "S822",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E821",
+   "E822"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T824",
+  "entry": "A824",
+  "source": "S822",
+  "target": "S824",
+  "action": "图例首图",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E822",
+   "E824"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T825",
+  "entry": "A825",
+  "source": "S824",
+  "target": "S825",
+  "action": "图例第二张",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E824",
+   "E825"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T826",
+  "entry": "A826",
+  "source": "S825",
+  "target": "S826",
+  "action": "图例第三张",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E825",
+   "E826"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T827",
+  "entry": "A827",
+  "source": "S826",
+  "target": "S827",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E826",
+   "E827"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T828",
+  "entry": "A828",
+  "source": "S827",
+  "target": "S828",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E827",
+   "E828"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T829",
+  "entry": "A829",
+  "source": "S828",
+  "target": "S829",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E828",
+   "E829"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T830",
+  "entry": "A830",
+  "source": "S829",
+  "target": "S830",
+  "action": "发现",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E829",
+   "E830"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T831",
+  "entry": "A831",
+  "source": "S830",
+  "target": "S831",
+  "action": "广场",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E830",
+   "E831"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T834",
+  "entry": "A834",
+  "source": "S831",
+  "target": "S834",
+  "action": "购车攻略",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E831",
+   "E834"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T835",
+  "entry": "A835",
+  "source": "S834",
+  "target": "S835",
+  "action": "提车",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E834",
+   "E835"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T836",
+  "entry": "A836",
+  "source": "S835",
+  "target": "S836",
+  "action": "上滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E835",
+   "E836"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T837",
+  "entry": "A837",
+  "source": "S836",
+  "target": "S837",
+  "action": "上滑",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E836",
+   "E837"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T839",
+  "entry": "A839",
+  "source": "S837",
+  "target": "S839",
+  "action": "了解更多",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E837",
+   "E839"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T843",
+  "entry": "A843",
+  "source": "S839",
+  "target": "S843",
+  "action": "智界服务支持",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E839",
+   "E843"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T845",
+  "entry": "A845",
+  "source": "S843",
+  "target": "S845",
+  "action": "使用说明书",
+  "condition": "已登录未绑车",
+  "direction": "页内",
+  "evidence": [
+   "E843",
+   "E845"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T846",
+  "entry": "A846",
+  "source": "S845",
+  "target": "S846",
+  "action": "车型下拉",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E845",
+   "E846"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T848",
+  "entry": "A848",
+  "source": "S846",
+  "target": "S848",
+  "action": "智界V9",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E846",
+   "E848"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T849",
+  "entry": "A849",
+  "source": "S848",
+  "target": "S849",
+  "action": "车型下拉",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E848",
+   "E849"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T851",
+  "entry": "A851",
+  "source": "S849",
+  "target": "S851",
+  "action": "恢复智界新S7",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E849",
+   "E851"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T852",
+  "entry": "A852",
+  "source": "S851",
+  "target": "S852",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E851",
+   "E852"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T853",
+  "entry": "A853",
+  "source": "S852",
+  "target": "S853",
+  "action": "返回",
+  "condition": "已登录未绑车",
+  "direction": "返回",
+  "evidence": [
+   "E852",
+   "E853"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ },
+ {
+  "id": "T854",
+  "entry": "A854",
+  "source": "S853",
+  "target": "S854",
+  "action": "推荐",
+  "condition": "已登录未绑车",
+  "direction": "前往",
+  "evidence": [
+   "E853",
+   "E854"
+  ],
+  "status": "操作记录",
+  "revision": "r03"
+ }
+]

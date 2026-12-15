@@ -1,0 +1,21 @@
+{
+  "name": "automotive-ia-atlas",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node tests/ui.mjs"
+  },
+  "dependencies": {
+    "@dagrejs/dagre": "1.1.5",
+    "@xyflow/react": "12.10.0",
+    "lucide-react": "0.562.0",
+    "react": "19.2.3",
+    "react-dom": "19.2.3"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.2",
+    "playwright": "1.58.2",
+    "prettier": "3.8.1"
+  }
+}

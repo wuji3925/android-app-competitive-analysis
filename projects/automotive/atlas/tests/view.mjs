@@ -1,0 +1,10 @@
+import { chromium } from "playwright";
+let b = await chromium.launch();
+let p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+p.on("pageerror", (e) => console.log(e.message, e.stack));
+p.on("console", (m) => console.log(m.text().slice(0, 200)));
+await p.goto("http://127.0.0.1:8241/");
+await p.waitForTimeout(900);
+console.log((await p.locator("body").innerText()).slice(0, 230));
+await p.screenshot({ path: "output/playwright/desktop.png" });
+await b.close();

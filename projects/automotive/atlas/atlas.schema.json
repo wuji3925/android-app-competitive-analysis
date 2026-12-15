@@ -1,0 +1,654 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Automotive IA 1",
+  "type": "object",
+  "required": [
+    "schema",
+    "app",
+    "evidence",
+    "domains",
+    "modules",
+    "functions",
+    "screens",
+    "states",
+    "entries",
+    "edges",
+    "journeys",
+    "gaps"
+  ],
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "app": {
+      "$ref": "#/$defs/App"
+    },
+    "domains": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/BusinessDomain"
+      }
+    },
+    "modules": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/FunctionModule"
+      }
+    },
+    "functions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Function"
+      }
+    },
+    "screens": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Screen"
+      }
+    },
+    "states": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ScreenState"
+      }
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/EntryPoint"
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/NavigationEdge"
+      }
+    },
+    "journeys": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/UserJourney"
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Evidence"
+      }
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/CoverageGap"
+      }
+    }
+  },
+  "$defs": {
+    "App": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "version",
+        "platform",
+        "date",
+        "source",
+        "batch"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "platform": {
+          "type": "string",
+          "enum": [
+            "Android",
+            "iOS",
+            "HarmonyOS",
+            "WAP",
+            "微信小程序",
+            "未知"
+          ]
+        },
+        "date": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "batch": {
+          "type": "string"
+        }
+      }
+    },
+    "BusinessDomain": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "goal",
+        "chain"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string"
+        },
+        "goal": {
+          "type": "string"
+        },
+        "chain": {
+          "type": "string"
+        }
+      }
+    },
+    "FunctionModule": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "parent"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string"
+        },
+        "parent": {
+          "type": "string"
+        }
+      }
+    },
+    "Function": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "goal",
+        "parent",
+        "desc",
+        "condition",
+        "follow",
+        "role",
+        "vehicle",
+        "business",
+        "source",
+        "version",
+        "status",
+        "confidence",
+        "review",
+        "note",
+        "industry",
+        "evidence",
+        "related",
+        "screens",
+        "aliases"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string"
+        },
+        "goal": {
+          "type": "string"
+        },
+        "parent": {
+          "type": "string"
+        },
+        "desc": {
+          "type": "string"
+        },
+        "condition": {
+          "type": "string"
+        },
+        "follow": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "vehicle": {
+          "type": "string"
+        },
+        "business": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "已验证",
+            "部分验证",
+            "条件受限",
+            "仅说明",
+            "未覆盖",
+            "需本人",
+            "入口可见",
+            "待验证"
+          ]
+        },
+        "confidence": {
+          "type": "string"
+        },
+        "review": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "industry": {
+          "type": "boolean"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "related": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "screens": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "context": {
+          "type": "string"
+        },
+        "risk": {
+          "type": "string"
+        }
+      }
+    },
+    "Screen": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "goal",
+        "tabs",
+        "groups",
+        "evidence"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "goal": {
+          "type": "string"
+        },
+        "tabs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "groups": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "ScreenState": {
+      "type": "object",
+      "required": [
+        "id",
+        "screen",
+        "evidence",
+        "role",
+        "tab",
+        "group",
+        "state",
+        "controls",
+        "confidence",
+        "review",
+        "domains",
+        "inferredDomain",
+        "attribution",
+        "businessState",
+        "vehicle"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "screen": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "role": {
+          "type": "string"
+        },
+        "tab": {
+          "type": "string"
+        },
+        "group": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        },
+        "controls": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "confidence": {
+          "type": "string"
+        },
+        "review": {
+          "type": "string"
+        },
+        "domains": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "inferredDomain": {
+          "type": "string"
+        },
+        "attribution": {
+          "type": "string"
+        },
+        "businessState": {
+          "type": "string"
+        },
+        "vehicle": {
+          "type": "string"
+        }
+      }
+    },
+    "EntryPoint": {
+      "type": "object",
+      "required": [
+        "id",
+        "state",
+        "name",
+        "evidence",
+        "status"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "state": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "status": {
+          "type": "string"
+        }
+      }
+    },
+    "NavigationEdge": {
+      "type": "object",
+      "required": [
+        "id",
+        "source",
+        "target",
+        "action",
+        "condition",
+        "direction",
+        "evidence",
+        "status"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "entry": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "target": {
+          "type": "string"
+        },
+        "action": {
+          "type": "string"
+        },
+        "condition": {
+          "type": "string"
+        },
+        "direction": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "status": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "string"
+        }
+      }
+    },
+    "UserJourney": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "path",
+        "evidence",
+        "status",
+        "role",
+        "limit"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string"
+        },
+        "start": {
+          "type": "string"
+        },
+        "end": {
+          "type": "string"
+        },
+        "path": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "status": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "string"
+        }
+      }
+    },
+    "Evidence": {
+      "type": "object",
+      "required": [
+        "id",
+        "path",
+        "sha",
+        "revision",
+        "original",
+        "aliases",
+        "role",
+        "platform",
+        "version",
+        "sameAs",
+        "screen",
+        "state"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "path": {
+          "type": "string"
+        },
+        "sha": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "revision": {
+          "type": "string"
+        },
+        "original": {
+          "type": "string"
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "role": {
+          "type": "string"
+        },
+        "platform": {
+          "type": "string",
+          "enum": [
+            "Android",
+            "iOS",
+            "HarmonyOS",
+            "WAP",
+            "微信小程序",
+            "未知"
+          ]
+        },
+        "version": {
+          "type": "string"
+        },
+        "sameAs": {
+          "type": "string"
+        },
+        "screen": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        }
+      }
+    },
+    "CoverageGap": {
+      "type": "object",
+      "required": [
+        "id",
+        "target",
+        "name",
+        "reason",
+        "task",
+        "evidence",
+        "status"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "task": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "status": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
