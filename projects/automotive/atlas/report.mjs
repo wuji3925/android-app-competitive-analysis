@@ -1,3 +1,5 @@
+import { buildPages, pageFields, pageIndex } from "./src/report/page-model.js";
+import { pageDiagram } from "./src/report/page-diagram.js";
 import { fullMap } from "./src/report/full-map.js";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import assert from "node:assert/strict";
@@ -184,7 +186,11 @@ const checklist = jobs.map((j) => ({
   protocol,
   batch: j.title === "第三栏角色差异" ? "r06、r03 分开" : j.batch,
 }));
+const books = Object.fromEntries(
+  Object.entries(batches).map(([k, b]) => [k, buildPages(db, k, b)]),
+);
 const files = {
+  "页面主表.csv": csv(pageIndex(books), pageFields),
   "汇报证据明细.csv": csv(flat, fields),
   "优先补证清单.csv": csv(checklist, {
     priority: "顺序",
@@ -198,7 +204,7 @@ const files = {
     protocol: "采集方法",
   }),
 };
-const data = JSON.stringify({ batches, jobs, files }).replaceAll(
+const data = JSON.stringify({ batches, jobs, files, books }).replaceAll(
   "<",
   "\\u003c",
 );
@@ -221,9 +227,14 @@ const report = `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><m
 mkdirSync("output", { recursive: true });
 for (const [file, text] of Object.entries({ ...files, "汇报版.html": report }))
   writeFileSync("output/" + file, text);
+writeFileSync("output/页面框架.json", JSON.stringify(books, null, 2));
 console.log("report", all.length, "entries", jobs.length, "checks");
 
 for (const [batch, b] of Object.entries(batches)) {
+  writeFileSync(
+    "output/页面层级-" + batch + ".svg",
+    pageDiagram(books[batch]).svg,
+  );
   const { svg } = fullMap(b);
   writeFileSync("output/全量页面架构-" + batch + ".svg", svg);
 }

@@ -407,12 +407,18 @@ export function TreeView({ b, cur, go, show, switcher }) {
   };
   return (
     <section className="treeView">
+      <button
+        className="ledgerLink"
+        onClick={() => go("home", { slot, ledger: 0 })}
+      >
+        ‹ 返回页面架构
+      </button>
       <div className="treeTitle">
         <div>
           <h1>
             {cur.open
               ? roots[slot].label + " · 页面层级"
-              : "鸿蒙智行 App 信息架构"}
+              : "原入口图 · 按操作记录展开"}
           </h1>
           <p>
             {cur.open

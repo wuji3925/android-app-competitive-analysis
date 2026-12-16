@@ -102,6 +102,12 @@ for (const key of ["r03", "r06", "r04"])
     "output/全量页面架构-" + key + ".svg",
     dest + "/map-" + key + ".svg",
   );
+for (const key of ["r03", "r06", "r04"])
+  copyFileSync(
+    "output/页面层级-" + key + ".svg",
+    dest + "/pages-" + key + ".svg",
+  );
+copyFileSync("output/页面主表.csv", dest + "/pages.csv");
 writeFileSync(dest + "/.nojekyll", "");
 copyFileSync("output/可转发·去敏工作台.html", dest + "/share.html");
 copyFileSync("output/鸿蒙智行·去敏分享包.zip", dest + "/atlas-safe.zip");

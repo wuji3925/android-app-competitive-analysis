@@ -7,7 +7,7 @@ mkdirSync(path, { recursive: true });
 const url = (name) => pathToFileURL(name).href;
 const brief = url("output/汇报版.html"),
   prev = url(
-    "../竞品知识库/鸿蒙智行/versions/3.0.4.260/atlas/v8/site/report.html",
+    "../竞品知识库/鸿蒙智行/versions/3.0.4.260/atlas/v9/site/report.html",
   );
 const map = "#platform=Android&batch=r06&map=all";
 const browser = await chromium.launch();
@@ -41,8 +41,8 @@ try {
       );
       await page.screenshot({ path: path + "/" + name + "-" + dims + ".png" });
     };
-    await p.goto(prev + "#view=home&batch=r03&slot=2");
-    await p.locator(".boardGrid").waitFor();
+    await p.goto(prev + "#view=home&batch=r03&slot=0");
+    await p.locator(".svgTree").waitFor();
     assert.equal(await p.locator("img").count(), 0);
     await snap(p, "改前");
     await p.goto(url("output/工作台.html") + map);
@@ -87,6 +87,101 @@ try {
       ).count(),
       0,
     );
+    const books = JSON.parse(await el("#brief").textContent()).books;
+    for (const [k, i, count] of [
+      ["r03", 1, 106],
+      ["r06", 0, 123],
+      ["r04", 2, 35],
+    ]) {
+      await el(".switch button").nth(i).click();
+      await el(".pageCounts b")
+        .getByText(count + " 个页面")
+        .or(el(".pageCounts b").filter({ hasText: count + " 个页面" }))
+        .first()
+        .waitFor();
+      assert.equal(await el(".levelTabs button").count(), 5);
+      await shot(
+        k === "r03" ? "汇报首屏" : k === "r06" ? "已绑车" : "独立补采",
+      );
+      const ids = new Set();
+      for (let slot = 0; slot < 5; slot++) {
+        await el(".levelTabs button").nth(slot).click();
+        await q.waitForURL((u) => u.hash.includes("slot=" + slot));
+        await el(".levelTabs [aria-pressed=true]")
+          .filter({ hasText: books[k].tabNames[slot] })
+          .waitFor();
+        const actual = await el(".levelSvg svg").evaluate((svg) => {
+          const rect = svg.getBoundingClientRect(),
+            errors = [],
+            boxes = [];
+          for (const g of svg.querySelectorAll("g")) {
+            const r = g.querySelector("rect").getBoundingClientRect();
+            if (
+              r.left < rect.left - 1 ||
+              r.right > rect.right + 1 ||
+              r.bottom > rect.bottom + 1
+            )
+              errors.push(g.dataset.pid);
+            for (const b of boxes)
+              if (
+                Math.min(r.right, b.right) > Math.max(r.left, b.left) + 0.2 &&
+                Math.min(r.bottom, b.bottom) > Math.max(r.top, b.top) + 0.2
+              )
+                errors.push(g.dataset.pid + " overlap");
+            boxes.push(r);
+          }
+          for (const t of svg.querySelectorAll("text")) {
+            const a = t.getBoundingClientRect();
+            if (a.left < rect.left - 1 || a.right > rect.right + 1)
+              errors.push(t.textContent);
+          }
+          return {
+            ids: [...svg.querySelectorAll("[data-pid]")].map(
+              (g) => g.dataset.pid,
+            ),
+            errors,
+          };
+        });
+        assert.deepEqual(actual.errors, []);
+        actual.ids.forEach((id) => ids.add(id));
+        if (slot === 2 || slot === 4) await shot(k + "-位置" + (slot + 1));
+      }
+      assert.deepEqual([...ids].sort(), books[k].pages.map((p) => p.id).sort());
+      const [dl] = await Promise.all([
+        q.waitForEvent("download"),
+        act(".levelSave"),
+      ]);
+      assert.deepEqual(
+        readFileSync(await dl.path()),
+        readFileSync("output/页面层级-" + k + ".svg"),
+      );
+      if (k === "r04") continue;
+      const input = el(".findPage input");
+      await input.fill(k === "r03" ? "预约试驾" : "试驾报告正文");
+      await input.press("Enter");
+      await el(".pageRecord").waitFor();
+      await q.reload();
+      await el(".pageRecord").waitFor();
+      assert.match(
+        await el(".pageRecord").innerText(),
+        k === "r03"
+          ? /T24[\s\S]*T25[\s\S]*T62[\s\S]*T63/
+          : /分享海报[\s\S]*关闭返回未录/,
+      );
+      await shot("页面证据-" + k);
+      await close();
+      if (k === "r06") {
+        await act(".pageCounts button");
+        await shot("归属待核");
+      }
+    }
+    await el(".switch button").nth(1).click();
+    await el(".pageCounts b").filter({ hasText: "106" }).waitFor();
+    await act(".levelActions button[title=全屏]");
+    await act(".levelActions button[title=放大]");
+    await el(".levelActions button").filter({ hasText: "125%" }).waitFor();
+    await act(".levelActions button[title=退出全屏]");
+    await act(".ledgerLink");
     async function geometry() {
       const failures = await q.evaluate(() => {
         const nodes = [...document.querySelectorAll("[data-key]")].filter(
@@ -168,9 +263,7 @@ try {
       };
       if (width < 500) await el(".tabstrip button").nth(2).tap();
       await verify(width < 500 ? 2 : null);
-      await shot(
-        key === "r03" ? "汇报首屏" : key === "r06" ? "已绑车" : "独立补采",
-      );
+      await shot("入口图-" + key);
       if (width < 500)
         for (const i of [0, 1, 3, 4, 2]) {
           await el(".tabstrip button").nth(i).tap();
@@ -337,7 +430,7 @@ try {
     "data:image/png;base64," +
     readFileSync(path + "/" + file + "-1440x900.png").toString("base64");
   await p.setContent(
-    `<style>*{box-sizing:border-box}body{margin:0;background:#e8eef7;display:flex;gap:32px;padding:36px;color:#1d3353;font:22px -apple-system,BlinkMacSystemFont,sans-serif}section{width:908px}b{font-size:28px;margin-right:24px}img{margin-top:22px;display:block;width:100%;border-radius:12px;box-shadow:0 6px 24px #122c5510}small{display:block;font-size:17px;color:#41577a;margin-top:14px}</style><section><b>改前</b>代表路径 · 20 项<img src="${preview("改前")}"><small>v8 汇报版 · 仅选取部分分支</small></section><section><b>改后</b>全部 168 项 · 按入口逐条核对<img src="${preview("汇报首屏")}"><small>同一未绑车样本 · 向下滚动查看全部分支，来源缺失项单列</small></section>`,
+    `<style>*{box-sizing:border-box}body{margin:0;background:#e8eef7;display:flex;gap:32px;padding:36px;color:#1d3353;font:22px -apple-system,BlinkMacSystemFont,sans-serif}section{width:908px}b{font-size:28px;margin-right:24px}img{margin-top:22px;display:block;width:100%;border-radius:12px;box-shadow:0 6px 24px #122c5510}small{display:block;font-size:17px;color:#41577a;margin-top:14px}</style><section><b>改前</b>入口目录 · 168 项<img src="${preview("改前")}"><small>v9 汇报版 · 按入口展开</small></section><section><b>改后</b>页面主表 · 106 页<img src="${preview("汇报首屏")}"><small>同一未绑车样本 · 按页级展开，共用页保留其他来源引用</small></section>`,
   );
   await p.screenshot({ path: path + "/首屏对照.png" });
 } finally {

@@ -15,7 +15,8 @@ import { protocol } from "./content";
 import "./view.css";
 import { TreeView } from "./tree";
 
-const { batches, jobs, files } = JSON.parse(
+import { Pages } from "./pages";
+const { batches, jobs, files, books } = JSON.parse(
   document.getElementById("brief").textContent,
 );
 const byId = new Map(
@@ -45,7 +46,9 @@ function route() {
   return {
     view,
     batch,
-    slot: [0, 1, 2, 3, 4].includes(Number(p.slot)) ? Number(p.slot) : 2,
+    slot: [0, 1, 2, 3, 4].includes(Number(p.slot)) ? Number(p.slot) : 0,
+    page: p.page,
+    ledger: p.ledger === "1",
     list: p.list,
     focus: p.focus,
     open: batch !== "r04" && p.open === "1",
@@ -61,7 +64,14 @@ function go(view, params = {}) {
     cur.batch === "r04" && !["home", "evidence"].includes(view)
       ? "r06"
       : cur.batch;
-  location.hash = new URLSearchParams({ view, batch, ...params }).toString();
+  location.hash = new URLSearchParams({
+    view,
+    batch,
+    ...(view === "home" && cur.view === "home" && (cur.open || cur.ledger)
+      ? { ledger: 1 }
+      : {}),
+    ...params,
+  }).toString();
 }
 function proof(n) {
   const p = new URLSearchParams(location.hash.slice(1));
@@ -147,6 +157,16 @@ function Switch({ appendix = false }) {
   );
 }
 function Home({ b }) {
+  if (!cur.ledger && !cur.open && !cur.proof)
+    return (
+      <Pages
+        m={books[cur.batch]}
+        cur={cur}
+        go={go}
+        switcher={<Switch />}
+        table={files["页面主表.csv"]}
+      />
+    );
   return (
     <TreeView b={b} cur={cur} go={go} show={proof} switcher={<Switch />} />
   );
@@ -353,16 +373,17 @@ function Appendix({ b }) {
       <div className="intro">
         <div>
           <div className="kicker">Android 3.0.4.260　/　{b.name}</div>
-          <h1>哪些页面能从首页追溯？</h1>
+          <h1>原入口目录 · 证据附录</h1>
         </div>
         <Switch appendix />
       </div>
       <div className="explain">
         <b>
-          本批 {b.stats.pageCount} / {b.stats.observed} 个已见页面可追溯
+          原目录 {b.stats.pageCount} / {b.stats.observed} 个已见页面可追溯
         </b>
         <p>
-          含首页，按 pageId
+          新页面主表按图库复核后列出 {books[cur.batch].pages.length}{" "}
+          个页面。以下沿用原入口目录，含首页，按 pageId
           去重。逐边有实录即可追溯，不要求一次录完。只代表该批目录，不代表全 App
           覆盖率。
         </p>
@@ -614,7 +635,10 @@ function App() {
   return (
     <>
       <Header />
-      <main className="wrap" key={cur.view + cur.batch + cur.slot}>
+      <main
+        className="wrap"
+        key={cur.view + cur.batch + (cur.open || cur.ledger ? cur.slot : "")}
+      >
         {cur.view === "home" ? (
           <Home b={b} />
         ) : cur.view === "evidence" ? (

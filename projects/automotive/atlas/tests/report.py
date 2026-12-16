@@ -88,3 +88,46 @@ for k, expected in {"r06": (7,119,133,131,2), "r03": (103,103,1,1,0), "r04": (1,
 assert len(read(out / "优先补证清单.csv"))==len(brief["jobs"])==15
 assert not re.search(r"竞品知识库|/Users/|微信图片|github.com|/r07/|\.(webp|png|jpg)|data:image|(?<!\w)1[3-9]\d{9}(?!\w)|[a-f0-9]{64}", (out / "汇报版.html").read_text())
 print("354 entries, 634 source events, frozen v6, CSV lists and no-media scan OK")
+
+# Page-level review is separate from the frozen entry ledger.
+books = json.loads((out / "页面框架.json").read_text())
+assert books == brief["books"]
+gallery = {r["id"]:r["revisions"].split() for r in read(package / "r07/manifest.csv")}
+assert len(gallery) == 1036
+table = read(out / "页面主表.csv")
+for k, total, levels in [("r03",106,[5,35,49,17]),("r06",123,[5,1,1,0]),("r04",35,[1,0,0,0])]:
+    m = books[k]
+    pages = {p["id"]:p for p in m["pages"]}
+    assert len(pages)==len(m["pages"])==total
+    assert [sum(p["level"]==j for p in pages.values()) for j in range(1,5)] == levels
+    assert sorted(pages)==sorted(x["pageId"] for x in table if x["样本"]==k)
+    attrs = [e.attrib for e in ET.parse(out / f"页面层级-{k}.svg").iter()]
+    assert sorted(pages)==sorted(a['data-pid'] for a in attrs if 'data-pid' in a)
+    assert all(a['data-ref'] in pages for a in attrs if 'data-ref' in a)
+    edges = {(a["data-from"],a["data-to"]) for a in attrs if 'data-from' in a}
+    assert edges == {(v["from"],p["id"]) for p in pages.values() for v in p["visits"] if v.get("from")}
+    states = m["unassigned"]+[s for p in pages.values() for s in p["states"]]
+    indexed = {f for n in m["pages"]+m["excluded"]+states for f in n['frames']}
+    assert indexed=={key for key,rev in gallery.items() if k in rev and not (k=="r04" and "r03" in rev)}
+    assert len(indexed)==m["frameCount"]
+    visits = [v for p in pages.values() for v in p["visits"]]
+    assert {v['entryId'] for v in brief["batches"][k]["rows"]} <= {v['entryId'] for v in visits+states+m['missing']}
+    for v in visits+states:
+        assert v["frame"] in indexed and v["stateId"]==frame[v["frame"]]
+        if v.get('from'): assert v['events']
+        for event in v['events']:
+            assert events[event['id']]==(k,event['frames']) and set(event['frames'])<=indexed
+    def page(title):
+        return next(p for p in m["pages"] if p["title"]==title)
+    if k=="r03":
+        assert {v["entryId"] for v in page("预约试驾")["visits"]}=={"r03-66","r03-145"}
+        assert len(page("反馈表单")["visits"])==11
+        assert page("购车攻略")['level']==2
+        assert page("我的车辆")['anchor']=="E100"
+        for f in ("E167","E283","E573"):
+            assert next(p for p in m["pages"] if p["anchor"]==f)['level']==3
+    if k=="r06":
+        assert not page("预约试驾")['level'] and not page("智选购车")['level']
+        assert page("试驾报告正文")["level"]==3 and page("试驾报告正文")["states"][0]["frame"]=="E1559"
+        assert page("维保日期选择")["parent"]==page("预约服务")["id"] and not page("维保日期选择")["level"]
+    print(k, total, "unique pages,", len(edges), "page pairs,", len(indexed), "gallery frames")

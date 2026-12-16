@@ -37,8 +37,17 @@ try {
   ]);
   report.setDefaultTimeout(12000);
   report.on("pageerror", (err) => errors.push(err.message));
+  await report.locator(".levelTabs").waitFor();
+  assert.equal(await report.locator("[data-pid]").count(), 106);
+  await report.locator(".findPage input").fill("预约试驾");
+  await report.locator(".findPage input").press("Enter");
+  await report.locator(".pageRecord").waitFor();
+  assert.match(await report.locator("dialog").innerText(), /T24[\s\S]*T62/);
+  await report.keyboard.press("Escape");
+  await report.locator(".pageRecord").waitFor({ state: "detached" });
+  await report.locator(".ledgerLink").click();
   await report.locator(".caseLinks").waitFor();
-  assert.equal(report.url(), reportURL);
+  assert.equal(report.url().split("#")[0], reportURL);
   assert.equal(
     await report.locator("img, #data, form, input:not([type=search])").count(),
     0,
@@ -69,6 +78,7 @@ try {
   assert.match(await report.locator("dialog").innerText(), /未录到关闭返回/);
   await report.keyboard.press("Escape");
   await report.locator(".brand").click();
+  await report.locator(".ledgerLink").click();
   await report.locator(".svgTree").waitFor();
   assert.equal(await report.locator(".treeTab:visible").count(), 1);
   assert.equal(await report.locator(".tabstrip button:visible").count(), 5);

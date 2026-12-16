@@ -1,0 +1,324 @@
+main:has(.pageView) {
+  width: min(1500px, 94%);
+  padding-top: 20px;
+}
+.pageView .treeTitle {
+  margin: 0 0 14px;
+}
+.pageView.wide {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  background: #f6f8fd;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+}
+body:has(.pageView.wide) {
+  overflow: hidden;
+}
+.wide .treeTitle,
+.wide .pageRules {
+  display: none;
+}
+.wide .pagePaper {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+}
+.wide .levelWindow {
+  flex: 1;
+  min-height: 0;
+}
+.levelTabs {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin: 0 0 14px;
+}
+.levelTabs button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+  border-radius: 10px;
+  border: 1px solid #d7e0ed;
+  padding: 13px 16px;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.levelTabs button:is(:hover, [aria-pressed="true"]) {
+  background: var(--tint);
+  border-color: var(--ink);
+  box-shadow: inset 0 -2px var(--ink);
+}
+.levelTabs span {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+}
+.levelTabs b {
+  font-size: 21px;
+}
+.levelTabs small {
+  margin-left: auto;
+  font-size: 14px;
+  color: #455973;
+}
+.pagePaper {
+  background: white;
+  border: 1px solid #d6dfeb;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px #2c4e7910;
+}
+.pageTools,
+.pageCounts,
+.levelActions,
+.pageTools button,
+.findPage,
+.pageFoot,
+.pagePills {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.pageTools,
+.pageFoot {
+  padding: 10px 16px;
+  justify-content: space-between;
+  background: #fbfcff;
+  color: #405471;
+  font-size: 14px;
+  flex-wrap: wrap;
+}
+.pageTools {
+  border-bottom: 1px solid #dfe6f2;
+}
+.pageTools button {
+  padding: 6px 7px;
+  border-radius: 6px;
+  justify-content: center;
+  white-space: nowrap;
+}
+.pageTools button:hover,
+.pagePills button:hover {
+  background: #e9effb;
+}
+.pageCounts b {
+  color: #192f4c;
+  font-size: 16px;
+}
+.pageCounts span {
+  border-left: 1px solid #d5ddea;
+  padding-left: 10px;
+}
+.pageCounts button {
+  background: #fff1d9;
+  color: #83561d;
+}
+.levelActions {
+  gap: 2px;
+}
+.levelActions button.levelSave {
+  background: #2152bd;
+  color: white;
+  padding-inline: 12px;
+  margin-left: 7px;
+}
+.findPage {
+  border: 1px solid #cfdbeb;
+  background: white;
+  border-radius: 8px;
+  gap: 2px;
+  padding: 3px 8px;
+  color: #647996;
+  flex: 1;
+  max-width: 320px;
+}
+.findPage input {
+  width: 100%;
+  min-width: 30px;
+  flex: 1;
+  font: inherit;
+  border: 0;
+  outline: none;
+  padding: 3px;
+}
+.findPage:focus-within {
+  border-color: #2b65d0;
+}
+.levelWindow {
+  overflow: auto;
+  position: relative;
+  height: max(430px, calc(100dvh - 320px));
+  scrollbar-width: thin;
+  overflow-anchor: none;
+}
+.levelSvg {
+  margin: auto;
+}
+.levelSvg svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.levelSvg g {
+  cursor: pointer;
+  outline: 0;
+}
+.levelSvg g:is(:hover, :focus, .found) rect:first-child,
+.levelSvg g:is(:hover, :focus, .found) rect:first-of-type {
+  stroke: #184dcb;
+  stroke-width: 3px;
+}
+.levelSvg g.found rect:first-of-type {
+  stroke: #ec8500;
+  stroke-width: 4px;
+}
+.pageFoot {
+  border-top: 1px solid #e2e8f1;
+}
+.ledgerLink {
+  font-size: 14px;
+  color: #2356b1;
+  font-weight: 600;
+}
+.pageRules {
+  padding: 14px 2px;
+  color: #536986;
+  font-size: 14px;
+}
+.pageRules summary {
+  display: block;
+  color: #254c82;
+  font-weight: 600;
+}
+.pageRules summary:before {
+  content: "＋  ";
+}
+.pageRules[open] summary:before {
+  content: "−  ";
+}
+.pageRules p {
+  margin: 6px 0;
+}
+.pageRecord {
+  width: min(640px, 94vw);
+  overflow: auto;
+  overflow-wrap: anywhere;
+  border-radius: 16px;
+}
+.pageRecord article {
+  position: relative;
+  padding: 26px;
+}
+.pageRecord h2 {
+  font-size: 25px;
+  margin: 4px 0;
+}
+.pageRecord h3 {
+  font-size: 17px;
+  margin: 19px 0 7px;
+  color: #142f55;
+}
+.pageRecord p,
+.pageRecord .idLine,
+.pagePills {
+  margin: 4px 0;
+  font-size: 15px;
+  color: #465c75;
+  line-height: 1.65;
+}
+.pageRecord .visit {
+  background: #f3f7fd;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 6px 0;
+}
+.pagePills {
+  flex-wrap: wrap;
+}
+.pagePills button {
+  font-size: 14px;
+  color: #1d51b4;
+  padding: 4px 8px;
+  background: #eef4ff;
+  border-radius: 5px;
+}
+@media (max-width: 1120px) {
+  .levelTabs span {
+    display: none;
+  }
+  .levelTabs button {
+    padding-inline: 10px;
+  }
+  .levelTabs small {
+    font-size: 13px;
+  }
+}
+@media (max-width: 979px) {
+  .levelTabs small {
+    display: none;
+  }
+  .levelTabs button {
+    justify-content: center;
+    padding: 11px 2px;
+  }
+  .levelTabs b {
+    font-size: 16px;
+  }
+  .levelTabs {
+    gap: 5px;
+    margin-bottom: 10px;
+  }
+  .pageTools {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+  .findPage {
+    order: 2;
+    min-width: 100%;
+  }
+  .levelActions {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .levelActions button.levelSave {
+    padding: 6px 9px;
+    margin: 0;
+  }
+  .pageCounts {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .pageView .treeTitle {
+    margin-bottom: 10px;
+  }
+  .pageView .treeTitle h1 {
+    font-size: 22px;
+  }
+  .pageView .treeTitle p {
+    font-size: 14px;
+  }
+  .pageRecord article {
+    padding: 18px;
+  }
+  .pageFoot {
+    font-size: 13px;
+  }
+  .levelWindow {
+    height: max(460px, 62dvh);
+  }
+  .pageTools button {
+    padding-inline: 4px;
+  }
+  .pageRecord .visit {
+    font-size: 15px;
+  }
+  .pageTools {
+    font-size: 13px;
+  }
+}
