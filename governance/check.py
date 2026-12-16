@@ -1,5 +1,5 @@
 """Validate staged paths and generate the GitHub app dashboard without reading images."""
-import datetime, hashlib, json, re, subprocess, sys, unicodedata
+import csv, datetime, hashlib, io, json, re, subprocess, sys, unicodedata
 from pathlib import Path
 
 def git(*args):
@@ -103,8 +103,8 @@ def main():
             bundles.add(folder)
             if '/packages/' in folder:
                 need(folder.rsplit('/',1)[0]+'/README.md')
-                if m[4].startswith('screens/'):
-                    require(re.fullmatch(r'screens/E[1-9][0-9]*\.png',m[4]),p)
+                if m[4].startswith('screenshots/'):
+                    require(m[4].endswith('.png'),p)
                 else:
                     require(re.fullmatch(r'(?:README\.md|SHA256SUMS|[a-z0-9\u4e00-\u9fff]+(?:[-_][a-z0-9\u4e00-\u9fff]+)*\.(?:csv|md|json|html|pdf|pptx|sqlite))',m[4]),p)
         elif rel.startswith('comparisons/'):
@@ -118,7 +118,21 @@ def main():
         need(kb+name+'/README.md')
     for f in bundles:
         bundle(f)
-        if '/packages/' in f and any(p.startswith(f+'/screens/') for p in files):
+        if '/packages/' in f and (any(p.startswith(f+'/screenshots/') for p in files)
+                                  or f+'/screen-map.csv' in files):
+            sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+            from scripts.screens import outputs
+            need(f+'/screen-map.csv')
+            need(f+'/screen-map.html')
+            rows = list(csv.DictReader(io.StringIO(read(f+'/screen-map.csv').lstrip('\ufeff'))))
+            require(rows, f+' 截图关系表为空')
+            for name, content in outputs(rows).items():
+                require(git('show',':'+f+'/'+name)==content, f+' 截图关系索引已过期')
+            require({f+'/'+r['file'] for r in rows}==
+                    {p for p in files if p.startswith(f+'/screenshots/')},f+' 图证集合不符')
+            for row in rows:
+                require(hashlib.sha256(git('show',':'+f+'/'+row['file'])).hexdigest()==row['sha256'],
+                        row['id']+' 路径表摘要不符')
             require(any(f+'/'+x in files for x in ('manifest.csv','evidence.csv')),f+' 图证需 CSV 索引')
         if '/packages/' in f: require(any(f+'/'+x in files for x in ('manifest.csv','manifest.json','evidence.csv')),f+' 缺少证据清单')
         if '/evidence/' in f: need(f+'/manifest.csv')

@@ -57,9 +57,7 @@ This template intentionally references the current Skill workflow instead of a f
 严格使用 Skill 当前归档规范：
 - 每个 App 一个根目录；同一 App 不按版本新建平行 App 目录。
 - 每次测试一个 evidence/<session-id>/ 批次。
-- 截图/UI dump/录屏使用 `<功能编号>_<两位序号>_<页面或流程>_<状态>.<扩展名>`，例如 `SEA-03_02_搜索结果_空状态.png`。
-- 截图和 UI dump 使用相同功能编号、序号、页面及状态；同时维护 manifest.csv、coverage-ledger.csv、可视化 README 和断点文件。
-- 手机端截图按 Skill 规范归档到 Pictures/AppCompetitiveAnalysis/<app-slug>/<session-id>/ 并尝试媒体扫描。
+- 本人账号保留完整原图，仅遮挡弹出的消息通知。按 evidence-archive.md 使用 scripts/screens.py，按栏目、功能与任务、分支、步号、页面、状态和 E 编号保存。逐图记录上级、实际前图、动作及通知复核结果，生成并校验 screen-map.csv、screen-map.html。配套 XML 沿用同名，维护主清单、台账与断点。按需镜像至手机相册。
 
 【版本策略】
 - 首次全量测试：生成当前版本功能清单，并初始化功能清单_演进总表.md。

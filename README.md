@@ -127,6 +127,7 @@ android-app-competitive-analysis/
   scripts/
     discovery.py
     explorer.py
+    screens.py
   agents/
     openai.yaml
   references/
@@ -273,8 +274,9 @@ Skill 会先建立研究简报，明确本次分析要支持的决策、目标�
 - 每个 App 使用独立目录：`竞品知识库/<App名称>/`。
 - 每次分析使用独立证据批次：`evidence/<日期_版本_账号状态>/`。
 - 功能清单先分配稳定功能编号，例如 `SEA-03`；相关截图、XML、录屏、测试记录和报告结论都沿用该编号。
-- 文件名采用 `<功能编号>_<序号>_<页面或流程>_<状态>.<扩展名>`，例如 `SEA-03_02_搜索结果_空状态.png`。
-- 手机端截图保存在 `/sdcard/Pictures/AppCompetitiveAnalysis/<app-slug>/<session-id>/`，并触发 Android 媒体扫描，便于相册按 App 和批次归档。
+- [截图保存规则](references/evidence-archive.md) · [保存与校验工具](scripts/screens.py)。本人账号保留完整画面，仅遮挡弹出消息通知。公开发布另核实授权。
+- 新图按栏目、功能与任务、分支、步骤、页面与状态归档。例 `screenshots/03-爱车/CAR-01_查车况/02-胎压/0001_胎压详情_离线_E3.png`。
+- 打开 `screen-map.html` 查看上级、前图、动作和后续分支。复用或重建页面树可读 `screen-map.csv`。历史截图沿用原链接。
 - 每个证据批次生成 `README.md` 可视化画廊和 `manifest.csv` 清单；App 根目录 `README.md` 作为所有文档、批次和代表性截图的可视化入口。
 - 相册对嵌套目录的展示方式可能因手机厂商而异，设备目录是最终归档依据，必须验证并记录实际表现。
 

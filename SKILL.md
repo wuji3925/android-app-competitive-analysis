@@ -33,6 +33,10 @@ Use the narrowest matching route. A full competitive study can combine these out
 
 For automotive B, pin the supplied package revisions and work offline. Return missing conditions, feature, target and evidence requirements to A as a gap list. Do not touch the phone or change the inputs. If only raw material exists, label the missing package and do only the authorized preparation. Preserve the project's editable deck, comparison matrix and retest requirements. For an import, skip device setup. Device capability levels A/B/C only describe how evidence was acquired.
 
+## Screenshot contract
+
+For every new live screenshot, follow [the archive contract](references/evidence-archive.md) and use [screens.py](scripts/screens.py). On the owner's authorized account preserve the full App screen byte-for-byte. Only a confirmed floating message notification may be covered. Prefer recapture once it disappears. Do not hide App content, crop, resize or apply blanket privacy masks. Pause during secret input. Publication scope is separate. Never silently substitute a masked image for the research master. Record section, task, feature, branch, step, page, state, structural parent, actual previous capture and action at capture time. Check the linked map before delivery. Keep legacy IDs and frozen artifacts intact.
+
 ## Fieldwork and existing projects
 
 - Use the active project's index and archive conventions. For live Android work, read [device prerequisites and ADB examples](references/walkthrough.md) and [evidence archive](references/evidence-archive.md). Verify the selected device, app, role and actual UI extraction. Distinguish agent-operated, human-assisted, and static evidence. Do not extrapolate to a different platform or version.

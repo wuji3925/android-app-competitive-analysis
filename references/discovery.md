@@ -43,6 +43,7 @@ guard 接受 L0 的 view、scroll、back 和 L1 的 local_filter、local_preview
 - 批次记录 app、version、role，并补 package、platform、city、device、run_id、时间和范围。未知用 unknown。scope 固定所选标准 ID，汽车空数组表示全库。汽车功能按域继承 entries，单项覆盖同名值。以 alias 搜索，goal 界定要证明的事实，condition 和 role 是候选条件，object 指向状态库，只选相关状态。risk 对应 policy，screens 和 accept 是默认取证规则，专属项优先。origin 标记可见或补充候选，均需实测。
 - modules 一级模块、entries 可操作元素、checks 行业项、flows 计划核心流程、states 目标状态、functions 功能案例、tasks 补测任务均用 id、name、status、evidence（证据 ID 数组）。状态取[八种枚举](discovery-rules.json)。未完成填 reason 和 next，待探索可暂缺。明确不适用须有排除依据和证据。尚未发现须在 reason 记搜索位置和条件。探索失败需重查。任务另记优先级、来源和可达条件。
 - pages 记录 id、name、module 和 review。检查项逐个填观察和证据编号，或不适用原因。states.page 指页面，已核验且无后续入口的终点用 terminal_reason 说明。entries.state 指源状态。页面按标题、稳定控件、布局和业务语义识别。状态改变保留同页，内容实例另标。导航按实际入口组织，功能按用户目标、对象和结果去重。
+- 新现场批次按 [截图保存规则](evidence-archive.md) 调用 screens.py。本人账号只遮弹出消息通知。保留 screen_map 标志并同步截图路径表。历史导入缺少原始关系时在 run.json 填 screen_map 为 false 并记录原因。
 - evidence 每项含 id、kind（screen/tree/log）、file（工作区内相对路径）、sha256、source、time。截图另填 state、分辨率、角色、到达路径，保留逐屏 PNG 或历史 JPEG，拼接另编号。摘要可用 shasum -a 256 核对。工具仅验摘要、路径与截图格式标记，仍需看图复核内容、可读性和隐私。
 - transitions 用 id、entry、action、to（目标状态）、result、evidence（起止截图）。同页变更也建边。flows 用 start、end、path（按顺序的跳转 ID）。functions 每个条件案例单独 id，用 feature_id 跨案例关联，standard 指行业项，品牌独有可空，name 保留原名，另存职责、条件、角色、state、route、时间、来源及版本。实际 depth 和 target 用 D0 线索、D1 入口、D2 内容、D3 流程终点，目标最低 D1。goal_met 单独记录。入口可见仅满足入口目标。D3 案例用 flow 指向实测终点与案例状态一致的完整流程。行业项要在所有适用案例核验后才标已完整验证，requires_flow 为真时还须至少有一个 D3 案例。
 - checkpoint 含 phase（idle、intent、sent、verified、committed）、anchor、path、next 及未决步骤和预期后态。审计不代替现场事务或设备恢复。
@@ -51,7 +52,7 @@ guard 接受 L0 的 view、scroll、back 和 L1 的 local_filter、local_preview
 仅有口述时，允许 D0 使用空 state，不创建虚构页面。示例为 functions 中的一个案例，checks 中相应项也记录同一状态、原因和补测条件。
 
 ```json
-{"id":"C1","feature_id":"F1","standard":"TEST_DRIVE_REPORT","name":"查看报告正文","state":null,"depth":"D0","target":"D3","goal_met":false,"status":"前置条件不足","evidence":[],"reason":"已查购车与我的试驾，无已完成记录，仅有口述","next":"补同版本已生成报告的授权账号及入口到正文的连续脱敏截图"}
+{"id":"C1","feature_id":"F1","standard":"TEST_DRIVE_REPORT","name":"查看报告正文","state":null,"depth":"D0","target":"D3","goal_met":false,"status":"前置条件不足","evidence":[],"reason":"已查购车与我的试驾，无已完成记录，仅有口述","next":"补同版本已生成报告的授权账号及入口到正文的连续截图"}
 ```
 
 ### 判定和交付

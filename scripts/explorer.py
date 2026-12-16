@@ -135,7 +135,10 @@ def export(data, report, root, folder, xlsx=False):
     for name, obj in [('snapshot', data), ('coverage', report)]:
         (dest / (name+'.json')).write_text(json.dumps(obj, ensure_ascii=False, indent=2),
                                           encoding='utf-8')
-    (dest / 'index.html').write_text(viewer(data, report), encoding='utf-8')
+    page = viewer(data, report)
+    if (root / 'screen-map.html').is_file():
+        page = page.replace('<nav>', '<nav><a href="../screen-map.html">逐图路径与分支</a>', 1)
+    (dest / 'index.html').write_text(page, encoding='utf-8')
     tables = {k: v for k, v in data.items() if isinstance(v, list) and k != 'scope'}
     tables['metrics'] = [dict(name=k, **v) for k, v in report['metrics'].items()]
     tables['verification'] = [report['verification']]

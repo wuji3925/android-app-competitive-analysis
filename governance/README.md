@@ -6,7 +6,7 @@
 
 | 要做的事 | 唯一维护位置 | 验收 |
 |---|---|---|
-| 改通用能力 | 根目录 SKILL.md、agents、scripts、references、tests | 18 个文件的路径、内容与模式以 20190c0 为初始基线。独立评审并运行单元测试 |
+| 改通用能力 | 根目录 SKILL.md、agents、scripts、references、tests | 初始 18 个文件以 20190c0 为基线，后增截图工具和测试，锁定范围由脚本按目录计算。独立评审并运行单元测试 |
 | 加 App | [apps.json](apps.json) 与汽车专题的 竞品知识库/官方中文名/README.md | 永久大写代码，显示名唯一。复制 LI 的空版本记录起步，注明来源、角色和未知项 |
 | 存走查、截图 | 竞品知识库/官方中文名/versions/应用版本/packages/代码-YYYYMMDD/rNN/ | 批次按采集首日命名，修订从 r01 递增。报告、图库可以指向不同修订 |
 | 存历史导入 | 竞品知识库/官方中文名/evidence/YYYYMMDD_unknown-version_unknown-role_import/ | README.md、manifest.csv、SHA256SUMS。旧版采集索引沿用原路径 |
@@ -14,7 +14,7 @@
 | 存横向比较 | 专题 comparisons/20261208_hima-li_purchase-test-drive/ | 主 App 在前，代码小写。README 记录各方批次、修订、输入提交、差异限制，引用原图编号 |
 | 更新进度 | App README、专题 STATUS 和 ROADMAP、apps.json | 写清入口、设备、输入、结果、未覆盖条件及下一项可验收任务。总览自动生成 |
 
-新走查修订包含 README.md、evidence.csv 或 manifest.csv、SHA256SUMS。无图结构包可用 manifest.json。截图名为 screens/E123.png，证据引用带 App、版本、批次和修订。报告名用中文或小写英文、数字、连字符或下划线，例如 绑车复查.pdf。禁止散图、临时导出、账户名和“最终版2”。同一证据优先相对链接，仅独立离线交付需要时复制。已有冻结包和历史链接按原样保留，补证新建同级修订。批次首页和校验表在修订之外更新。
+新走查修订包含 README.md、evidence.csv 或 manifest.csv、SHA256SUMS。无图结构包可用 manifest.json。新截图采用 [分层目录及前后图关系](../references/evidence-archive.md)，随包提交 screen-map.csv 和 screen-map.html。历史 screens/E123.png 保留引用。证据引用带 App、版本、批次和修订。报告名用中文或小写英文、数字、连字符或下划线，例如 绑车复查.pdf。禁止散图、临时导出、账户名和“最终版2”。同一证据优先相对链接，仅独立离线交付需要时复制。已有冻结包和历史链接按原样保留，补证新建同级修订。批次首页和校验表在修订之外更新。
 
 ## 同步顺序
 

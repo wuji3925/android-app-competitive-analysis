@@ -98,6 +98,17 @@ def audit(data, root):
             require(ev['state'] in states, '截图缺少状态 ' + uid)
             shots.add(uid)
 
+    if (root / 'screen-map.csv').exists() or (shots and data.get('screen_map')):
+        if __package__:
+            from .screens import load
+        else:
+            from screens import load
+        rows = load(root, full=False)
+        require({r['id'] for r in rows} == shots, '截图路径表与证据编号不一致')
+        for r in rows:
+            ev = db['evidence'][r['id']]
+            require(all(ev[k] == r[k] for k in ('file', 'sha256')), '截图映射不符 '+r['id'])
+
     gaps = []
     def gap(group, uid, reason, next_step, executable=True):
         gaps.append(dict(group=group, id=uid, reason=reason, next=next_step,
@@ -264,6 +275,7 @@ def main():
     if args.command == 'init':
         data = plan(args.app, args.version, args.role, args.profile, args.only or [])
         root.mkdir(parents=True, exist_ok=False, mode=0o700)
+        data['screen_map'] = True
         save(file, data)
         print(file, len(data['checks']))
         return 0

@@ -111,24 +111,14 @@ adb shell input tap <x> <y>
 adb shell input swipe <x1> <y1> <x2> <y2> <duration_ms>
 adb shell input text "<text>"
 adb shell input keyevent BACK
-adb shell mkdir -p "/sdcard/Pictures/AppCompetitiveAnalysis/<app-slug>/<session-id>"
-adb shell screencap -p "/sdcard/Pictures/AppCompetitiveAnalysis/<app-slug>/<session-id>/<feature-id>_<seq>_<page>_<state>.png"
-adb pull "/sdcard/Pictures/AppCompetitiveAnalysis/<app-slug>/<session-id>/<feature-id>_<seq>_<page>_<state>.png" "<app_dir>/evidence/<session-id>/screenshots/"
-adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d "file:///sdcard/Pictures/AppCompetitiveAnalysis/<app-slug>/<session-id>/<feature-id>_<seq>_<page>_<state>.png"
+# Capture and index via the screenshot contract in evidence-archive.md
 adb shell uiautomator dump /sdcard/window.xml
 adb pull /sdcard/window.xml "<app_dir>/evidence/<session-id>/ui-dumps/<feature-id>_<seq>_<page>_<state>.xml"
 adb shell screenrecord /sdcard/<name>.mp4
 adb pull /sdcard/<name>.mp4 "<app_dir>/evidence/<session-id>/recordings/<feature-id>_<seq>_<flow>.mp4"
 ```
 
-Evidence naming:
-
-- Assign feature IDs before or during the breadth scan. Use the same ID in the version inventory, evolution inventory, and every related artifact, such as `SEA-03_02_搜索结果_空状态.png` and `SEA-03_02_搜索结果_空状态.xml`.
-- Pair screenshots and UI dumps with the same feature ID, sequence, page, and state.
-- Keep capture depth in inventory metadata or the evidence index; do not split evidence into ambiguous `deep-*` directories.
-- Name files by page/state, not by private data.
-- Save device screenshots under `/sdcard/Pictures/AppCompetitiveAnalysis/<app-slug>/<session-id>/` and trigger media scanning so the session appears as an organized album/folder in gallery apps that honor Android media folders.
-- Keep private originals under access control. Create separately identified redacted derivatives for sharing.
+Follow [the screenshot contract](evidence-archive.md) for capture, pairing UI dumps, phone albums and reuse. Retain the entire owner-authorized App frame. Only a confirmed floating message notification is covered. Verify screen-map.csv and link screen-map.html.
 
 Evidence labels:
 
@@ -355,9 +345,9 @@ For repeat analysis of the same app:
 - [ ] Screenshots and UI dumps are paired and reproducible by path.
 - [ ] Every artifact uses a feature ID that exists in the feature inventory.
 - [ ] Each app and analysis session has its own logical directory; no cross-app evidence is mixed.
-- [ ] Phone screenshots are stored in the app/session gallery folder and media scanning was attempted or the limitation is recorded.
+- [ ] When requested, phone screenshots are stored in the app/session gallery folder and media scanning was attempted or the limitation is recorded.
 - [ ] The app README and session evidence index provide working relative links and a visual screenshot gallery.
-- [ ] Private data is removed, cropped, or redacted.
+- [ ] Owner screenshots preserve the full App frame except floating message notifications. Verify publication permissions separately.
 - [ ] Feature inventory fields stay consistent with existing competitors.
 - [ ] Key judgments have evidence labels.
 - [ ] Recommendations have path, issue, evidence, change, impact, priority, and dependencies.
