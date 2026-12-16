@@ -38,7 +38,24 @@ try {
   report.setDefaultTimeout(12000);
   report.on("pageerror", (err) => errors.push(err.message));
   await report.locator(".levelTabs").waitFor();
-  assert.equal(await report.locator("[data-pid]").count(), 106);
+  assert.deepEqual(
+    await report.locator(".channelTabs button").allTextContents(),
+    ["推荐", "动态", "广场", "V9"],
+  );
+  await report.locator("[data-channel=square]").click();
+  await report.locator(".levelSvg [data-section=square]").first().waitFor();
+  assert.match(
+    await report.locator(".levelSvg").textContent(),
+    /购车攻略.*智界 V9 专题/,
+  );
+  await report.locator(".allScreens").click();
+  await report.locator(".allScreens[aria-pressed=true]").waitFor();
+  assert.equal(
+    await report
+      .locator("[data-pid]")
+      .evaluateAll((els) => new Set(els.map((e) => e.dataset.pid)).size),
+    106,
+  );
   await report.locator(".findPage input").fill("预约试驾");
   await report.locator(".findPage input").press("Enter");
   await report.locator(".pageRecord").waitFor();

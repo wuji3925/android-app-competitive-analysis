@@ -152,7 +152,7 @@ body:has(.pageView.wide) {
 .levelWindow {
   overflow: auto;
   position: relative;
-  height: max(430px, calc(100dvh - 320px));
+  height: max(380px, calc(100dvh - 376px));
   scrollbar-width: thin;
   overflow-anchor: none;
 }
@@ -164,16 +164,16 @@ body:has(.pageView.wide) {
   width: 100%;
   height: auto;
 }
-.levelSvg g {
+.levelSvg g[data-pid] {
   cursor: pointer;
   outline: 0;
 }
-.levelSvg g:is(:hover, :focus, .found) rect:first-child,
-.levelSvg g:is(:hover, :focus, .found) rect:first-of-type {
+.levelSvg g[data-pid]:is(:hover, :focus, .found) rect:first-child,
+.levelSvg g[data-pid]:is(:hover, :focus, .found) rect:first-of-type {
   stroke: #184dcb;
   stroke-width: 3px;
 }
-.levelSvg g.found rect:first-of-type {
+.levelSvg g[data-pid].found rect:first-of-type {
   stroke: #ec8500;
   stroke-width: 4px;
 }
@@ -321,4 +321,102 @@ body:has(.pageView.wide) {
   .pageTools {
     font-size: 13px;
   }
+}
+
+.channelTabs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 12px;
+  color: #604590;
+  font-size: 15px;
+}
+.channelTabs strong {
+  padding: 0 10px;
+}
+.channelTabs span {
+  margin-left: auto;
+  color: #506583;
+  font-size: 14px;
+}
+.channelTabs button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 85px;
+  padding: 8px 14px;
+  color: #513886;
+  border-radius: 9px;
+  background: #eae5f8;
+  font-size: 16px;
+  font-weight: 600;
+}
+.channelTabs button:is(:hover, [aria-pressed="true"]) {
+  background: #694ca8;
+  color: white;
+}
+.pageCounts .allScreens {
+  background: #e8efff;
+  color: #214d9d;
+}
+.pageCounts button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+@media (max-width: 979px) {
+  .channelTabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+    margin-bottom: 9px;
+  }
+  .channelTabs strong,
+  .channelTabs span,
+  .pageCounts span {
+    display: none;
+  }
+  .channelTabs button {
+    min-width: 0;
+    padding: 8px;
+    font-size: 15px;
+  }
+  .pageCounts {
+    gap: 3px;
+  }
+  .pageCounts b {
+    font-size: 14px;
+  }
+}
+
+.crumbTrack {
+  position: sticky;
+  top: 0;
+  left: 0;
+  height: 0;
+  z-index: 1;
+  max-width: 100%;
+}
+.crumbLine {
+  display: flex;
+  align-items: center;
+  background: #f6f9fffa;
+  overflow: auto;
+  box-shadow: 0 2px 5px #15377e17;
+  padding: 0 10px;
+  scrollbar-width: thin;
+}
+.crumbLine button {
+  flex: none;
+  white-space: nowrap;
+  color: #25518b;
+  font-size: 14px;
+  padding: 10px 5px;
+  font-weight: 600;
+}
+.crumbLine button + button::before {
+  content: "/";
+  margin-right: 10px;
+  color: #8493b2;
+}
+.crumbLine button:hover {
+  text-decoration: underline;
 }

@@ -7,7 +7,7 @@ mkdirSync(path, { recursive: true });
 const url = (name) => pathToFileURL(name).href;
 const brief = url("output/汇报版.html"),
   prev = url(
-    "../竞品知识库/鸿蒙智行/versions/3.0.4.260/atlas/v9/site/report.html",
+    "../竞品知识库/鸿蒙智行/versions/3.0.4.260/atlas/v10/site/report.html",
   );
 const map = "#platform=Android&batch=r06&map=all";
 const browser = await chromium.launch();
@@ -42,7 +42,7 @@ try {
       await page.screenshot({ path: path + "/" + name + "-" + dims + ".png" });
     };
     await p.goto(prev + "#view=home&batch=r03&slot=0");
-    await p.locator(".svgTree").waitFor();
+    await p.locator(".levelSvg").waitFor();
     assert.equal(await p.locator("img").count(), 0);
     await snap(p, "改前");
     await p.goto(url("output/工作台.html") + map);
@@ -103,13 +103,98 @@ try {
       await shot(
         k === "r03" ? "汇报首屏" : k === "r06" ? "已绑车" : "独立补采",
       );
+      if (k !== "r04") {
+        await el(".levelTabs button").first().click();
+        await el(".channelTabs button").first().waitFor();
+        assert.deepEqual(await el(".channelTabs button").allTextContents(), [
+          "推荐",
+          "动态",
+          "广场",
+          "V9",
+        ]);
+        for (const [key, expected, absent] of [
+          [
+            "updates",
+            k === "r03" ? /最新.*视频卡片/ : /缺同一账号下的切换画面/,
+            /官方公告|品牌专区/,
+          ],
+          [
+            "square",
+            k === "r03"
+              ? /智界.*享界.*尊界.*尚界.*问界.*购车攻略.*文章列表/
+              : /热门话题.*视频图集/,
+            /官方公告|动态筛选/,
+          ],
+          [
+            "v9",
+            /用户确认.*缺选中 V9 后的画面/,
+            /智界|车型排序|官方公告|动态内容/,
+          ],
+          [
+            "recommend",
+            /发布.*消息.*搜索.*点击查看.*立即购车.*官方公告.*热门活动.*智能助手/,
+            /购车攻略|动态内容/,
+          ],
+        ]) {
+          const sel = ".channelTabs [data-channel=" + key + "]";
+          await act(sel);
+          await q.waitForURL((u) => u.hash.includes("channel=" + key));
+          await q.reload();
+          await el(sel + "[aria-pressed=true]").waitFor();
+          const content = await el(".levelSvg").textContent();
+          assert.match(content, expected);
+          assert.doesNotMatch(content, absent);
+          await shot(k + "-" + key);
+          if (k === "r03" && key === "square") {
+            await el(".levelWindow").evaluate(
+              (n) => (n.scrollTop = n.scrollHeight),
+            );
+            await el(".crumbLine button").first().waitFor();
+            await el(".crumbLine button").first().click();
+            await el(".crumbLine").waitFor({ state: "detached" });
+            assert.equal(
+              await el(".levelWindow").evaluate((n) => n.scrollTop),
+              0,
+            );
+          }
+          await el(".levelSvg [data-pid]").first().click();
+          await el(".pageRecord").waitFor();
+          assert.doesNotMatch(await el(".pageRecord").innerText(), absent);
+          await close();
+        }
+      }
+      if (k === "r03") {
+        const search = el(".findPage input");
+        await search.fill("V9");
+        await search.press("Enter");
+        await el(".channelTabs [data-channel=v9][aria-pressed=true]").waitFor();
+        assert.doesNotMatch(
+          await el(".levelSvg").textContent(),
+          /智界 V9 专题/,
+        );
+        await act(".channelTabs [data-channel=recommend]");
+      }
       const ids = new Set();
-      for (let slot = 0; slot < 5; slot++) {
-        await el(".levelTabs button").nth(slot).click();
-        await q.waitForURL((u) => u.hash.includes("slot=" + slot));
-        await el(".levelTabs [aria-pressed=true]")
-          .filter({ hasText: books[k].tabNames[slot] })
-          .waitFor();
+      for (let slot = 0; slot <= 5; slot++) {
+        if (slot === 5) {
+          await act(".allScreens");
+          await el(".allScreens[aria-pressed=true]").waitFor();
+          assert.equal(await el("[data-ref]").count(), 0);
+          ids.clear();
+        } else {
+          await el(".levelTabs button").nth(slot).click();
+          await q.waitForURL((u) => u.hash.includes("slot=" + slot));
+          await el(".levelTabs [aria-pressed=true]")
+            .filter({ hasText: books[k].tabNames[slot] })
+            .waitFor();
+        }
+        if (k === "r03" && (slot === 2 || slot === 3))
+          assert.match(await el(".levelSvg").textContent(), /预约试驾/);
+        if (k === "r03" && slot === 2)
+          assert.match(
+            await el(".levelSvg").textContent(),
+            /购车攻略.*智界 V9 专题.*文章列表/,
+          );
         const actual = await el(".levelSvg svg").evaluate((svg) => {
           const rect = svg.getBoundingClientRect(),
             errors = [],
@@ -171,7 +256,7 @@ try {
       await shot("页面证据-" + k);
       await close();
       if (k === "r06") {
-        await act(".pageCounts button");
+        await act(".gapsOnly");
         await shot("归属待核");
       }
     }
@@ -430,7 +515,7 @@ try {
     "data:image/png;base64," +
     readFileSync(path + "/" + file + "-1440x900.png").toString("base64");
   await p.setContent(
-    `<style>*{box-sizing:border-box}body{margin:0;background:#e8eef7;display:flex;gap:32px;padding:36px;color:#1d3353;font:22px -apple-system,BlinkMacSystemFont,sans-serif}section{width:908px}b{font-size:28px;margin-right:24px}img{margin-top:22px;display:block;width:100%;border-radius:12px;box-shadow:0 6px 24px #122c5510}small{display:block;font-size:17px;color:#41577a;margin-top:14px}</style><section><b>改前</b>入口目录 · 168 项<img src="${preview("改前")}"><small>v9 汇报版 · 按入口展开</small></section><section><b>改后</b>页面主表 · 106 页<img src="${preview("汇报首屏")}"><small>同一未绑车样本 · 按页级展开，共用页保留其他来源引用</small></section>`,
+    `<style>*{box-sizing:border-box}body{margin:0;background:#e8eef7;display:flex;gap:32px;padding:36px;color:#1d3353;font:22px -apple-system,BlinkMacSystemFont,sans-serif}section{width:908px}b{font-size:28px;margin-right:24px}img{margin-top:22px;display:block;width:100%;border-radius:12px;box-shadow:0 6px 24px #122c5510}small{display:block;font-size:17px;color:#41577a;margin-top:14px}</style><section><b>改前</b>页面目录 · 106 页<img src="${preview("改前")}"><small>v10 汇报版 · 频道内容合并显示</small></section><section><b>改后</b>发现 · 四个二级频道<img src="${preview("汇报首屏")}"><small>v11 汇报版 · 分频道展开，按页面位置排列入口</small></section>`,
   );
   await p.screenshot({ path: path + "/首屏对照.png" });
 } finally {

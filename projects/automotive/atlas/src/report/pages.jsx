@@ -37,7 +37,7 @@ const events = (v) =>
         (e.back ? " · 返回" + e.back : ""),
     )
     .join("　");
-function Sheet({ m, p, select, close }) {
+function Sheet({ m, p, select, close, channel }) {
   const ref = useRef();
   useLayoutEffect(() => {
     const node = ref.current;
@@ -50,7 +50,23 @@ function Sheet({ m, p, select, close }) {
       {related(id).title}
     </button>
   );
-  const sources = [...new Set(p.visits.map((v) => v.from).filter(Boolean))];
+  const c = p.root && p.slot === 0 ? channel : null;
+  const fields = c?.rows.flatMap((r) => r.items);
+  const targets = fields
+    ? [...new Set(fields.map((x) => x.target).filter(Boolean))]
+    : p.children;
+  const areas = c
+    ? c.rows.map((r) => ({
+        name: r.area,
+        frame: r.pic,
+        labels: r.items.map((it) => it.label),
+      }))
+    : p.areas;
+  const states = c
+    ? p.states.filter(
+        (s) => s.label === c.label || fields.some((x) => x.entry === s.entryId),
+      )
+    : p.states;
   return (
     <dialog
       className="pageRecord"
@@ -68,11 +84,15 @@ function Sheet({ m, p, select, close }) {
           <X size={19} />
         </button>
         <small>
-          {m.name}　/　{p.level ? "主图 " + p.level + " 级" : "层级待核"}
+          {m.name}　/　{p.level ? "页面详情" : "层级待核"}
         </small>
-        <h2>{p.title}</h2>
+        <h2>
+          {p.title}
+          {c && " · " + c.label}
+        </h2>
+        {c?.gap && <p>{c.gap}</p>}
         <div className="idLine">
-          {p.id}　·　复核图 {p.anchor}
+          {p.id}　·　{c ? "首页图" : "复核图"} {p.anchor}
         </div>
         <h3>怎么进入</h3>
         {p.visits.map((v) => (
@@ -93,23 +113,17 @@ function Sheet({ m, p, select, close }) {
             {v.review && <p>{v.review}</p>}
           </div>
         ))}
-        {sources.length > 0 && (
-          <div className="pagePills">来源页 {sources.map(jump)}</div>
-        )}
         <h3>还能去哪</h3>
-        {p.children.length ? (
-          <div className="pagePills">{p.children.map(jump)}</div>
+        {targets.length ? (
+          <div className="pagePills">{targets.map(jump)}</div>
         ) : (
           <p>未录到前往其他页面的操作。</p>
         )}
-        {p.visits.length > 1 && p.children.length > 0 && (
-          <small>下级按页面汇总，实际来源以各下级的入口路径为准。</small>
-        )}
-        {p.areas.length > 0 && (
+        {areas.length > 0 && (
           <>
             <h3>截图内可见的入口与区块</h3>
-            {p.areas.map((a) => (
-              <p key={a.name}>
+            {areas.map((a, i) => (
+              <p key={i}>
                 <strong>{a.name}</strong>　{a.labels.join("、")}{" "}
                 <small>{a.frame}</small>
               </p>
@@ -117,10 +131,10 @@ function Sheet({ m, p, select, close }) {
             <small>可见文案只说明入口或区块存在。</small>
           </>
         )}
-        {p.states.length > 0 && (
+        {states.length > 0 && (
           <>
             <h3>页内切换与浮层</h3>
-            {p.states.map((s) => (
+            {states.map((s) => (
               <p key={s.entryId}>
                 {s.kind} · {s.label}　
                 <small>
@@ -149,7 +163,11 @@ function Sheet({ m, p, select, close }) {
               <small>{v.entryId}</small>　{events(v)}
             </p>
           ))}
-        <p>同页截图索引　{p.frames.join("、")}</p>
+        <p>
+          {c
+            ? "频道画面　" + (c.frames.join("、") || "待补")
+            : "同页截图索引　" + p.frames.join("、")}
+        </p>
         <small>
           Android 3.0.4.260 · {m.batch} · 图库
           r07。截图可见不代表提交或车辆操作成功。
@@ -166,12 +184,24 @@ export function Pages({ m, cur, go, switcher, table }) {
   const [mobile, setMobile] = useState(() => innerWidth < 980),
     [scale, zoom] = useState(1),
     [width, resize] = useState(1200);
-  const [active, mark] = useState(cur.slot);
+  const channel = m.channels.find((c) => c.id === cur.channel) || m.channels[0];
+  const hasChannels = m.pages.some((p) => p.root && p.slot === 0);
+  const matchChannel =
+    hasChannels &&
+    m.channels.find(
+      (c) => c.label.toLowerCase() === query.trim().toLowerCase(),
+    );
+  const params = {
+    slot: cur.slot,
+    ...(cur.slot === 0 ? { channel: channel.id } : {}),
+    ...(cur.overview ? { overview: 1 } : cur.gaps ? { gaps: 1 } : {}),
+  };
   const saved = useRef();
   const selected = m.pages.find((p) => p.id === cur.page);
   const hits = useMemo(() => {
     const t = query.trim().toLowerCase();
     if (!t) return [];
+    if (matchChannel) return [m.pages.find((p) => p.root && p.slot === 0)];
     const matches = (p) =>
       [
         p.id,
@@ -183,30 +213,45 @@ export function Pages({ m, cur, go, switcher, table }) {
           v.trigger,
           ...v.events.map((e) => e.id),
         ]),
-        ...p.areas.flatMap((a) => a.labels),
+        ...p.areas.flatMap((a) => [a.name, ...a.labels]),
       ].some((a) => a?.toLowerCase().includes(t));
     return m.pages
       .filter(matches)
       .sort((a, b) => Number(b.title === t) - Number(a.title === t));
-  }, [m, query]);
+  }, [m, query, matchChannel]);
   const hit = hits[index],
-    slot = hit?.slot ?? cur.slot;
-  const map = useMemo(() => pageDiagram(m, mobile, slot), [m, mobile, slot]);
+    slot =
+      hit || cur.overview
+        ? null
+        : cur.gaps && m.pages.some((p) => !p.level)
+          ? -1
+          : cur.slot;
+  const map = useMemo(
+    () => pageDiagram(m, mobile, slot, slot === 0 ? channel.id : null),
+    [m, mobile, slot, channel],
+  );
+  const [crumb, setCrumb] = useState(null);
+  function track() {
+    const el = ref.current;
+    const y = ((el.scrollTop + 45) * map.width) / W;
+    const step =
+      el.scrollTop > 60 ? map.outline.findLast((n) => n.y <= y) : null;
+    setCrumb(step?.path?.length ? step : null);
+  }
+  useLayoutEffect(() => {
+    setCrumb(null);
+  }, [map]);
   const body = useMemo(() => ({ __html: map.svg }), [map]);
   const W = width * scale;
-  const open = (id) => go("home", { slot: cur.slot, page: id });
-  function close() {
-    go("home", { slot: cur.slot });
-  }
-  function scroll(anchor) {
-    ref.current.scrollTo(0, (anchor * W) / map.width);
-  }
-  function tab(i) {
+  const open = (id) => go("home", { ...params, page: id });
+  const close = () => go("home", params);
+  function tab(i, options = {}) {
     search("");
     pick(0);
-    mark(i);
-    if (mobile || i !== cur.slot) go("home", { slot: i });
-    scroll(map.anchors[i] || 0);
+    zoom(1);
+    saved.current = null;
+    ref.current.scrollTo(0, 0);
+    go("home", { slot: i, ...options });
   }
   useLayoutEffect(() => {
     const panel = ref.current;
@@ -233,22 +278,21 @@ export function Pages({ m, cur, go, switcher, table }) {
       return;
     }
     saved.current = null;
-    for (const n of el.querySelectorAll("[data-pid],[data-ref]"))
-      n.classList.toggle(
-        "found",
-        !!hit && [n.dataset.pid, n.dataset.ref].includes(hit.id),
-      );
-    const target = hit && el.querySelector('[data-pid="' + hit.id + '"]');
+    for (const n of el.querySelectorAll("[data-pid]"))
+      n.classList.toggle("found", !!hit && n.dataset.pid === hit.id);
+    const target = matchChannel
+      ? el.querySelector('[data-panel][data-section="' + matchChannel.id + '"]')
+      : hit && el.querySelector('[data-pid="' + hit.id + '"]');
     if (target) {
       el.scrollTop =
         (Number(target.dataset.y) * W) / map.width - el.clientHeight * 0.4;
       el.scrollLeft =
-        (Number(target.dataset.x) * W) / map.width - el.clientWidth * 0.3;
-    } else scroll(cur.slot === 0 && !mobile ? 0 : map.anchors[slot] || 0);
-  }, [map, hit, W, cur.slot]);
+        (Number(target.dataset.x || 0) * W) / map.width - el.clientWidth * 0.3;
+    } else el.scrollTo(0, 0);
+  }, [map, hit, W, cur.slot, matchChannel]);
   const handle = (e) => {
-    const n = e.target.closest("[data-pid],[data-ref]");
-    if (n) open(n.dataset.pid || n.dataset.ref);
+    const n = e.target.closest("[data-pid]");
+    if (n) open(n.dataset.pid);
   };
   function rescale(z) {
     const el = ref.current;
@@ -281,45 +325,61 @@ export function Pages({ m, cur, go, switcher, table }) {
             <button
               className={"ink" + i}
               key={label}
-              aria-pressed={(mobile ? slot : active) === i}
-              onClick={() => tab(i)}
+              aria-pressed={slot === i}
+              onClick={() => tab(i, i === 0 ? { channel: channel.id } : {})}
             >
               <span>0{i + 1}</span>
               <b>{label}</b>
               <small>
                 {!root
                   ? "首页待补"
-                  : root.children.length
-                    ? root.children.length + " 个下级页"
-                    : "首页可见"}
+                  : i === 0
+                    ? "4 个频道"
+                    : root.children.length
+                      ? root.children.length + " 个下级页"
+                      : "首页可见"}
               </small>
             </button>
           );
         })}
       </div>
+      {slot === 0 && hasChannels && (
+        <nav className="channelTabs" aria-label="发现二级频道">
+          <strong>发现 · 二级频道</strong>
+          {m.channels.map((c) => (
+            <button
+              key={c.id}
+              data-channel={c.id}
+              aria-pressed={c === channel}
+              onClick={() => tab(0, { channel: c.id })}
+            >
+              {c.label}
+            </button>
+          ))}
+          <span>{channel.gap || "按画面从上到下，同一行从左到右"}</span>
+        </nav>
+      )}
       <div className="pagePaper">
         <div className="pageTools">
           <div className="pageCounts">
             <b>{m.pages.length} 个页面</b>
             <span>{m.pages.length - pending} 个已定级</span>
-            {pending > 0 ? (
+            {pending > 0 && (
               <button
-                onClick={() => {
-                  search("");
-                  pick(0);
-                  requestAnimationFrame(() => {
-                    if (ref.current)
-                      ref.current.scrollTop =
-                        (pageDiagram(m, mobile, cur.slot).anchors.gaps * W) /
-                        map.width;
-                  });
-                }}
+                className="gapsOnly"
+                aria-pressed={slot === -1}
+                onClick={() => tab(cur.slot, { gaps: 1 })}
               >
-                {pending} 个待核 ↓
+                {pending} 个待核
               </button>
-            ) : (
-              <span>↗ 共用页引用</span>
             )}
+            <button
+              className="allScreens"
+              aria-pressed={slot === null}
+              onClick={() => tab(cur.slot, { overview: 1 })}
+            >
+              全部平铺
+            </button>
           </div>
           <div className="findPage">
             <Search size={16} />
@@ -333,7 +393,10 @@ export function Pages({ m, cur, go, switcher, table }) {
                 pick(0);
               }}
               onKeyDown={(e) => {
-                if (e.key === "Enter" && hit) open(hit.id);
+                if (e.key === "Enter" && hit) {
+                  if (matchChannel) tab(0, { channel: matchChannel.id });
+                  else open(hit.id);
+                }
               }}
             />
             {query && (
@@ -391,18 +454,26 @@ export function Pages({ m, cur, go, switcher, table }) {
             </button>
           </div>
         </div>
-        <div
-          className="levelWindow"
-          ref={ref}
-          onScroll={(e) => {
-            if (!mobile) {
-              const pos = (e.currentTarget.scrollTop * map.width) / W + 54;
-              mark(
-                [0, 1, 2, 3, 4].filter((i) => pos >= map.anchors[i]).pop() ?? 0,
-              );
-            }
-          }}
-        >
+        <div className="levelWindow" ref={ref} onScroll={track}>
+          <div className="crumbTrack">
+            {crumb && (
+              <div className="crumbLine" aria-label="当前页面位置">
+                {crumb.path.map((item, i) => (
+                  <button
+                    key={i}
+                    onClick={() =>
+                      ref.current.scrollTo(
+                        Math.max(0, (item.x * W) / map.width - 30),
+                        i ? Math.max(0, (item.y * W) / map.width - 48) : 0,
+                      )
+                    }
+                  >
+                    {item.title}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
           <div
             className="levelSvg"
             style={{ width: W }}
@@ -418,11 +489,11 @@ export function Pages({ m, cur, go, switcher, table }) {
         </div>
         <div className="pageFoot">
           <span>
-            点页面查看来源、下级、实际返回和证据。页内切换与浮层不增加页级。
+            点页面查证据。折线表示结构，浅灰为可见内容，浅黄为页内切换或浮层。
           </span>
           <button
             className="ledgerLink"
-            onClick={() => go("home", { slot, ledger: 1 })}
+            onClick={() => go("home", { slot: cur.slot, ledger: 1 })}
           >
             查看原入口图
           </button>
@@ -432,7 +503,8 @@ export function Pages({ m, cur, go, switcher, table }) {
         <summary>页面判定与未归属记录　·　{m.frameCount} 张截图</summary>
         <p>
           同批按页面 ID
-          去重。共用页在主位置展开，其他入口显示引用。逐边有实录才纳入首页层级。附录保留旧入口口径。
+          去重。共用页在每个入口下展开。折线表示结构，频道、区块和浮层不计为独立页面。V9
+          频道由用户确认，尚缺选中后的截图。附录保留旧入口口径。
         </p>
         {m.batch === "r03" && (
           <p>
@@ -462,6 +534,7 @@ export function Pages({ m, cur, go, switcher, table }) {
           key={selected.id}
           p={selected}
           m={m}
+          channel={slot === 0 ? channel : null}
           select={open}
           close={close}
         />

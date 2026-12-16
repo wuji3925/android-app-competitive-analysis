@@ -1,105 +1,11 @@
 // The frozen entry ledger is input, not the page hierarchy. Each sample is projected independently.
+import { applyScreenOrder } from "./screen-order.js";
 import assert from "node:assert/strict";
 
-// Manually transcribed areas. A label seen on screen has no destination or parent edge.
+// Visible areas of screens that do not yet have traced roots.
 const areas = {
-  r03: {
-    0: [
-      [1, "频道", "推荐 动态 广场"],
-      [1, "快捷入口", "立即购车 官方公告 热门活动 智能助手"],
-      [75, "更多快捷入口", "积分购物 升级尝鲜 置换补贴 车友社群"],
-      [1, "工具", "搜索 发布 消息"],
-    ],
-    55: [
-      [2, "频道", "推荐 双12 今日上新 V8专属"],
-      [2, "工具", "分类 搜索"],
-    ],
-    64: [
-      [3, "选车", "品牌 车系 产品详情"],
-      [3, "行动", "预约试驾 立即定购"],
-      [331, "购车工具", "车辆配置表 金融试算器 购车攻略 置换服务"],
-      [331, "门店", "更多 预约试驾"],
-    ],
-    110: [
-      [17, "充电服务", "扫码充电 最优站点 我的充电"],
-      [17, "服务门店", "更多"],
-      [
-        189,
-        "更多服务",
-        "道路救援 车险 预约试驾 体验中心 智选购车 金融试算器 我的家充桩 置换服务 尊出行 车主指南",
-      ],
-    ],
-    170: [
-      [5, "个人资料", "发布 收藏 关注 粉丝"],
-      [
-        5,
-        "账户与记录",
-        "我的车辆 我的订单 浏览记录 邀请好友 我的积分 我的家充桩 我的活动 预约试驾",
-      ],
-      [142, "用车", "新手考试 车屏互联 车主权益 车主指南"],
-      [142, "支持", "设置 服务热线 意见反馈 帮助中心 关于我们"],
-    ],
-    202: [[14, "页内分栏", "我的预约 试驾报告"]],
-    214: [
-      [
-        165,
-        "设置项",
-        "手机认证 安全管理 隐私管理 通知设置 收货地址 语言设置 视频设置 车辆管理 检查更新 服务管理 资质与规则",
-      ],
-    ],
-    180: [
-      [
-        94,
-        "订单分类",
-        "精选订单 软件订单 购车订单 服务订单 维保订单 充电订单 占位订单",
-      ],
-    ],
-    163: [[571, "新手入门", "首次用车，快速上手 中控屏基础操作"]],
-  },
+  r03: {},
   r06: {
-    0: [
-      [1711, "频道", "推荐 动态 广场"],
-      [1711, "快捷入口", "立即购车 官方公告 热门活动 智能助手"],
-      [1711, "工具", "搜索 发布 消息"],
-    ],
-    55: [
-      [1765, "频道", "推荐 双12 今日上新 V8专属"],
-      [1765, "工具", "分类 搜索"],
-    ],
-    80: [
-      [
-        1365,
-        "车况与控制",
-        "车辆切换 充电服务 车锁 后备箱 车窗 闪灯鸣笛 远程启动",
-      ],
-      [1483, "车辆卡片", "空调 位置 电量"],
-      [
-        1483,
-        "车辆功能",
-        "数字车钥匙 遥控泊车辅助 泊车代驾辅助 哨兵模式 一键备车 冷暖箱",
-      ],
-      [1897, "车况与记录", "车辆状态 行车报告 充电统计 车辆软件版本"],
-      [1897, "其他入口", "了解新车 立即充电 邀请好友"],
-    ],
-    110: [
-      [1404, "充电服务", "扫码充电 最优站点 我的充电"],
-      [1404, "维保服务", "更多 去预约"],
-      [
-        1794,
-        "更多服务",
-        "ETC服务 预约服务 道路救援 车险 预约试驾 体验中心 智选购车 金融试算器 我的家充桩 置换服务 尊出行 软件 车主指南",
-      ],
-    ],
-    170: [
-      [1544, "个人资料", "发布 收藏 关注 粉丝"],
-      [
-        1544,
-        "账户与记录",
-        "我的车辆 我的订单 浏览记录 邀请好友 我的积分 我的家充桩 我的活动",
-      ],
-      [1545, "用车与试驾", "预约试驾 新手考试 车屏互联 车主权益 车主指南"],
-      [1545, "支持", "设置 服务热线 意见反馈 帮助中心 关于我们"],
-    ],
     98: [[1371, "页内分栏", "状况 胎压 提醒"]],
     99: [[1374, "统计周期", "周报 月报"]],
     95: [[2281, "计划", "立即备车 新建预约备车"]],
@@ -121,7 +27,7 @@ const areas = {
       ],
     ],
     200: [[1660, "页内分栏", "报名活动 邀请活动 城市活动"]],
-    202: [[1548, "页内分栏", "我的预约 试驾报告"]],
+
     214: [
       [
         1627,
@@ -142,7 +48,6 @@ const areas = {
     ],
   },
   r04: {
-    64: [[941, "选车", "品牌 车系 产品详情 预约试驾 立即定购"]],
     69: [[954, "选配步骤", "车型 电池 外观 内饰 轮毂"]],
   },
 };
@@ -426,7 +331,7 @@ export function buildPages(db, batch, b) {
         if (!source.children.includes(p.id)) source.children.push(p.id);
       }
     }
-    // The full subtree stays with the observed visit that has the most downstream coverage.
+    // Keep the v10 primary observation for depth statistics only. It does not control layout.
     const weight = (v) =>
       rows.filter((n) => n.page && n.parentId === v.entryId).length;
     const primary = [...p.visits].sort(
@@ -447,16 +352,19 @@ export function buildPages(db, batch, b) {
   for (const p of all)
     if (p.parent && p.level)
       assert(lookup.get(p.parent).level + 1 === p.level, p.title);
-  return {
-    batch,
-    name: b.name,
-    tabNames,
-    pages: all,
-    missing,
-    unassigned,
-    excluded,
-    frameCount: frames.size,
-  };
+  return applyScreenOrder(
+    {
+      batch,
+      name: b.name,
+      tabNames,
+      pages: all,
+      missing,
+      unassigned,
+      excluded,
+      frameCount: frames.size,
+    },
+    frame,
+  );
 }
 
 export function pageIndex(books) {
@@ -467,6 +375,12 @@ export function pageIndex(books) {
       page: p.title,
       kind: p.kind,
       level: p.level || "未定",
+      channels:
+        p.root && p.slot === 0
+          ? m.channels
+              .map((c) => c.label + (c.gap ? "（" + c.gap + "）" : ""))
+              .join("、")
+          : "",
       anchor: p.anchor,
       frames: p.frames.join(" "),
       parent:
@@ -500,8 +414,9 @@ export const pageFields = {
   id: "pageId",
   page: "页面",
   kind: "类型",
-  level: "主展示层级",
-  parent: "主展示上级",
+  level: "页面深度（不计频道）",
+  parent: "主上级页面",
+  channels: "二级频道（按界面顺序）",
   children: "已录目标页面",
   visits: "入口或观察编号",
   paths: "全部观察路径（含页内动作）",

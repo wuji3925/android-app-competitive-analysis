@@ -102,14 +102,24 @@ for k, total, levels in [("r03",106,[5,35,49,17]),("r06",123,[5,1,1,0]),("r04",3
     assert [sum(p["level"]==j for p in pages.values()) for j in range(1,5)] == levels
     assert sorted(pages)==sorted(x["pageId"] for x in table if x["样本"]==k)
     attrs = [e.attrib for e in ET.parse(out / f"页面层级-{k}.svg").iter()]
-    assert sorted(pages)==sorted(a['data-pid'] for a in attrs if 'data-pid' in a)
-    assert all(a['data-ref'] in pages for a in attrs if 'data-ref' in a)
+    assert set(pages)=={a['data-pid'] for a in attrs if 'data-pid' in a}
+    assert not any('data-ref' in a for a in attrs)
+    assert '另见' not in (out / f"页面层级-{k}.svg").read_text()
+    assert [c['label'] for c in m['channels']]==['推荐','动态','广场','V9']
+    assert m['channels'][-1]['source']=='用户确认' and not m['channels'][-1]['rows']
     edges = {(a["data-from"],a["data-to"]) for a in attrs if 'data-from' in a}
     assert edges == {(v["from"],p["id"]) for p in pages.values() for v in p["visits"] if v.get("from")}
     states = m["unassigned"]+[s for p in pages.values() for s in p["states"]]
     indexed = {f for n in m["pages"]+m["excluded"]+states for f in n['frames']}
     assert indexed=={key for key,rev in gallery.items() if k in rev and not (k=="r04" and "r03" in rev)}
     assert len(indexed)==m["frameCount"]
+    assert {r['pic'] for p in m["pages"] for r in p["order"]} <= indexed
+    assert {r['pic'] for c in m["channels"] for r in c["rows"]} <= indexed
+    for p in m["pages"]:
+        if p['order']:
+            assert p['children']==list(dict.fromkeys(it['target'] for r in p['order'] for it in r['items'] if 'target' in it))
+    def labels(rows):
+        return [it['label'] for row in rows for it in row['items']]
     visits = [v for p in pages.values() for v in p["visits"]]
     assert {v['entryId'] for v in brief["batches"][k]["rows"]} <= {v['entryId'] for v in visits+states+m['missing']}
     for v in visits+states:
@@ -122,11 +132,21 @@ for k, total, levels in [("r03",106,[5,35,49,17]),("r06",123,[5,1,1,0]),("r04",3
     if k=="r03":
         assert {v["entryId"] for v in page("预约试驾")["visits"]}=={"r03-66","r03-145"}
         assert len(page("反馈表单")["visits"])==11
+        rec,updates,square,_=m['channels']
+        assert labels(rec['rows'])[:12]==['发布','消息','搜索框','点击查看','立即购车','官方公告','热门活动','智能助手','积分购物','升级尝鲜','置换补贴','车友社群']
+        assert labels(updates['rows'])[:4]==['发布','消息','搜索框','最新']
+        assert labels(square['rows'])[3:9]==['智界','享界','尊界','尚界','问界','购车攻略']
+        assert labels(page("我的订单")["order"])==["精选订单","软件订单","购车订单","服务订单","维保订单","充电订单","占位订单"]
+        assert labels(page("服务首页")["order"])[9:15]==["道路救援","车险","预约试驾","体验中心","智选购车","金融试算器"]
+        for title in ['预约试驾','购车攻略','智界 V9 专题','文章列表','认证二手车查询']:
+            assert sum(a.get("data-pid")==page(title)["id"] for a in attrs)>=2
         assert page("购车攻略")['level']==2
         assert page("我的车辆")['anchor']=="E100"
         for f in ("E167","E283","E573"):
             assert next(p for p in m["pages"] if p["anchor"]==f)['level']==3
     if k=="r06":
+        assert not m['channels'][1]['rows'] and m['channels'][1]['gap']
+        assert m['channels'][2]['frames']==['E1733','E2018']
         assert not page("预约试驾")['level'] and not page("智选购车")['level']
         assert page("试驾报告正文")["level"]==3 and page("试驾报告正文")["states"][0]["frame"]=="E1559"
         assert page("维保日期选择")["parent"]==page("预约服务")["id"] and not page("维保日期选择")["level"]

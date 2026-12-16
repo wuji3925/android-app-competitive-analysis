@@ -48,6 +48,9 @@ function route() {
     batch,
     slot: [0, 1, 2, 3, 4].includes(Number(p.slot)) ? Number(p.slot) : 0,
     page: p.page,
+    channel: p.channel || "recommend",
+    overview: p.overview === "1",
+    gaps: p.gaps === "1",
     ledger: p.ledger === "1",
     list: p.list,
     focus: p.focus,
@@ -144,7 +147,17 @@ function Switch({ appendix = false }) {
             aria-pressed={cur.batch === k}
             key={k}
             onClick={() =>
-              go(cur.view, { batch: k, slot: cur.slot, open: cur.open ? 1 : 0 })
+              go(cur.view, {
+                batch: k,
+                slot: cur.slot,
+                ...(cur.view === "home" && !cur.ledger
+                  ? {
+                      channel: cur.channel,
+                      ...(cur.overview ? { overview: 1 } : {}),
+                    }
+                  : {}),
+                open: cur.open ? 1 : 0,
+              })
             }
           >
             {cur.batch === k && <Check size={16} strokeWidth={2.5} />}

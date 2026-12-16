@@ -1,5 +1,9 @@
 # 汽车 App 研究
 
+## 2026-12-16 · 鸿蒙智行 v11 发现频道与页面阅读顺序
+
+[只读汇报](https://wuji3925.github.io/android-app-competitive-analysis/report.html) · [页面框架](atlas/页面框架.md) · [归档](竞品知识库/鸿蒙智行/versions/3.0.4.260/atlas/v11/README.md)。Android 3.0.4.260。根据 r07 截图按行核对五个首页和下级入口。未绑车 106 页、已绑车 123 页、独立补采 35 页。保留 354 项原始目录及 634 项来源操作。三种视口检查频道切换、搜索定位、页面详情、原位展开和导出。V9 仅用户确认位置。未复测设备，未外推其他平台。
+
 ## 2026-12-16 · 鸿蒙智行 v10 页面框架
 
 [只读汇报](https://wuji3925.github.io/android-app-competitive-analysis/report.html) · [页面判定与分级](atlas/页面框架.md) · [归档](竞品知识库/鸿蒙智行/versions/3.0.4.260/atlas/v10/README.md)。Android 3.0.4.260 的图库共 1,036 张，按原画面分组查看代表图和关键前后帧。未绑车 106 页、已绑车 123 页、独立补采 35 页。校验三种视口、三批目录与 SVG，保留原入口图、截图和研究站。未增加设备或其他平台实录。

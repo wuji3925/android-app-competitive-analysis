@@ -1,5 +1,5 @@
 // The layout consumes page identities and their actual incoming edges.
-// Duplicate destinations are links to a primary node, never copies of its subtree.
+// Shared destinations expand in place, without adding new page identities.
 const palette = [
   ["#694ca8", "#f1ecfc"],
   ["#995717", "#fff2dd"],
@@ -17,7 +17,7 @@ const box = (x, y, w, h, fill, stroke = "none", r = 8) =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}"/>`;
 const txt = (x, y, t, s = 16, c = "#142f50", weight = 500, anchor = "start") =>
   `<text x="${x}" y="${y}" font-size="${s}" font-weight="${weight}" fill="${c}" text-anchor="${anchor}">${esc(t)}</text>`;
-const digits = ["一", "二", "三", "四", "五"];
+
 const size = (s, w, px = 17) =>
   Math.min(
     px,
@@ -38,28 +38,36 @@ function lines(labels, max) {
   }
   return result;
 }
-export function pageDiagram(m, mobile = false, slot = 0) {
-  const W = mobile ? 360 : 1400,
-    pad = mobile ? 10 : 24,
-    col = 270,
-    w = 226;
+// pageId describes identity. Each occurrence still renders its own ordered descendants.
+export function pageDiagram(m, mobile = false, slot = null, channel = null) {
+  const full = slot === null,
+    W = mobile ? 360 : 1400,
+    pad = mobile ? 10 : 24;
   const items = m.pages,
     byId = new Map(items.map((p) => [p.id, p])),
     parts = [],
-    links = [];
-  let top = mobile ? 12 : 22;
-  const visible = new Set(),
+    outline = [],
+    links = [],
+    visible = new Set(),
     anchors = {};
-  const tag = (p, x, y, width, h, body, ref = false, entries = []) => {
-    if (!ref) {
-      if (visible.has(p.id)) throw Error("Duplicate page " + p.title);
-      visible.add(p.id);
-    }
+  let top = mobile ? 12 : 18;
+  function tag(
+    p,
+    x,
+    y,
+    width,
+    h,
+    body,
+    entries = [],
+    title = p.title,
+    section = "",
+  ) {
+    visible.add(p.id);
     parts.push(
-      `<g role="button" tabindex="0" aria-label="${esc(p.title)}" ${ref ? "data-ref" : "data-pid"}="${p.id}" data-x="${x}" data-y="${y}" data-entries="${esc(entries.join(" "))}"><title>${esc(p.title + " · " + p.visits.map((v) => v.trail.join(" / ")).join(" ｜ "))}</title>${body}</g>`,
+      `<g role="button" tabindex="0" aria-label="${esc(title)}" data-pid="${p.id}" data-x="${x}" data-y="${y}" data-entries="${esc(entries.join(" "))}" data-section="${section}"><title>${esc(title)}</title>${body}</g>`,
     );
-  };
-  if (!mobile) {
+  }
+  if (full && !mobile) {
     parts.push(
       txt(pad, top + 22, "鸿蒙智行   /   页面信息架构", 23, "#17385e", 690),
       txt(
@@ -85,7 +93,7 @@ export function pageDiagram(m, mobile = false, slot = 0) {
       txt(
         W - pad,
         top + 13,
-        "折线表示页面层级      ↗  共用页引用      页内切换与浮层不增加页级",
+        "从上到下、同行从左到右。折线表示结构，浅灰为可见内容，浅黄为页内状态。",
         15,
         "#526986",
         500,
@@ -94,172 +102,275 @@ export function pageDiagram(m, mobile = false, slot = 0) {
     );
     top += 32;
   }
-  function edge(parent, x, y, source, target) {
-    const d = mobile
-      ? `M${parent.x + 8} ${parent.y + 18}V${y + 19}H${x}`
-      : `M${parent.x + w} ${parent.y + 21}H${x - 24}V${y + 21}H${x}`;
+  const dims = (level) => {
+    const x =
+      pad +
+      4 +
+      (mobile
+        ? (level - 1) * 15
+        : Math.min(4, level - 1) * 262 + Math.max(0, level - 5) * 21);
+    return {
+      x,
+      w: mobile ? W - x - pad - 4 : level >= 5 ? W - x - pad - 4 : 224,
+    };
+  };
+  function connect(from, to, source, target) {
+    if (!from) return;
+    const d =
+      to.x >= from.x + from.w + 24
+        ? `M${from.x + from.w} ${from.y + 20}H${to.x - 20}V${to.y + 20}H${to.x}`
+        : `M${from.x + 7} ${from.y + 20}V${to.y + 20}H${to.x}`;
     links.push(
-      `<path data-from="${source}" data-to="${target}" d="${d}" fill="none" stroke="${parent.color}" stroke-linejoin="round" stroke-width="1.65"/>`,
+      `<path ${source && target ? `data-from="${source}" data-to="${target}"` : ""} d="${d}" fill="none" stroke="${from.ink}" stroke-opacity=".72" stroke-linejoin="round" stroke-width="1.6"/>`,
     );
   }
-  function branch(p, level, i, prev, ref = false, visits = [], local = false) {
-    const [ink, tint] = palette[i] || ["#906019", "#fff4dc"];
-    const x = pad + 4 + (level - 1) * (mobile ? 17 : col),
+  function node(
+    level,
+    i,
+    parent,
+    title,
+    sub = [],
+    type = "area",
+    page = null,
+    entries = [],
+    section = "",
+    from = null,
+  ) {
+    const [ink, tint] = palette[i] || ["#97611d", "#fff4dc"];
+    const { x, w } = dims(level),
       y = top,
-      ww = mobile ? W - x - pad : w;
-    const stateLines = ["页内", "浮层"].flatMap((kind) =>
-      lines(
-        [
+      pos = { x, w, y, ink };
+    const home = type === "home",
+      focus = type === "channel",
+      normal = type === "page";
+    pos.path = parent?.path || [];
+    if (home || normal || focus) pos.path = [...pos.path, { title, x, y }];
+    outline.push({ y, path: pos.path });
+    const h = 42 + sub.length * 21;
+    const fill = home
+      ? ink
+      : focus
+        ? tint
+        : normal
+          ? level === 2
+            ? tint
+            : "#fff"
+          : type === "state"
+            ? "#fff9ec"
+            : "#f6f8fb";
+    const edge =
+      home || focus || (normal && level === 2)
+        ? ink
+        : normal
+          ? "#bdcee1"
+          : type === "state"
+            ? "#e8ce9f"
+            : "#dee6f0";
+    const label =
+      (mobile && (home || normal || focus) && i >= 0 ? level + "级 · " : "") +
+      title;
+    let body =
+      box(x, y, w, h, fill, edge, 8) +
+      txt(
+        x + 13,
+        y + 26,
+        label,
+        size(label, w - 25, home ? 20 : focus ? 19 : 17),
+        home
+          ? "white"
+          : focus
+            ? ink
+            : normal
+              ? "#16304e"
+              : type === "state"
+                ? "#835521"
+                : "#455e79",
+        home || focus ? 670 : 590,
+      );
+    sub.forEach(
+      (s, j) =>
+        (body += txt(
+          x + 13,
+          y + 47 + 21 * j,
+          s,
+          size(s, w - 25, 15),
+          home ? "#fff" : "#4b607b",
+          480,
+        )),
+    );
+    if (page) tag(page, x, y, w, h, body, entries, label, section);
+    else
+      parts.push(
+        `<g data-panel="${esc(title)}" data-section="${section}" data-y="${y}">${body}</g>`,
+      );
+    connect(parent, pos, from, page?.id);
+    if (mobile || level >= 5) top += h + 10;
+    return { ...pos, bottom: y + h + 10 };
+  }
+  function close(n) {
+    top = Math.max(top, n.bottom);
+  }
+  function area(level, i, parent, title, labels, type, section) {
+    const { w } = dims(level);
+    const caption =
+      type === "state" ? labels : lines(labels, Math.floor((w - 26) / 15));
+    const n = node(level, i, parent, title, caption, type, null, [], section);
+    close(n);
+  }
+  function contents(p, pos, level, i, rows, trail, section) {
+    // Consecutive unrecorded labels occupy one block. Never move them across a recorded entry.
+    for (const r of rows) {
+      const buffer = [];
+      const flush = () => {
+        if (buffer.length) {
+          area(level, i, pos, r.area, buffer.splice(0), "area", section);
+        }
+      };
+      for (const it of r.items) {
+        if (!it.target && !it.state) {
+          buffer.push(it.label);
+          continue;
+        }
+        flush();
+        if (it.state) {
+          const popup = p.states.find((s) => s.entryId === it.entry);
+          const label =
+            it.label === it.state ? it.label : it.label + " · " + it.state;
+          area(
+            level,
+            i,
+            pos,
+            label,
+            [popup.kind, ...(popup.contents || [])],
+            "state",
+            section,
+          );
+        } else {
+          branch(byId.get(it.target), level, i, pos, trail, section, it.label);
+        }
+      }
+      flush();
+    }
+  }
+  function branch(p, level, i, parent, trail = [], section = "", trigger = "") {
+    if (trail.includes(p.id)) throw Error("Page cycle " + p.title);
+    const path = [...trail, p.id],
+      from = trail.at(-1),
+      visits = p.visits.filter((v) => (from ? v.from === from : !v.from));
+    const remarks = [];
+    if (trigger && trigger !== p.title) remarks.push("入口 · " + trigger);
+    if (!p.order.length)
+      for (const kind of ["页内", "浮层"]) {
+        const names = [
           ...new Set(
             p.states.filter((s) => s.kind === kind).map((s) => s.label),
           ),
-        ],
-        12,
-      ).map((a, j) => (j ? "" : kind + " · ") + a),
-    );
-    const isHome = p.root && !ref;
-    const note = ref
-      ? "↗ 共用"
-      : isHome
-        ? ""
-        : visits.length > 1
-          ? visits.length + " 入口"
-          : p.visits.length > 1 && p.visits.every((v) => v.from)
-            ? "共用"
-            : "";
-    const annotation = visits.find((a) => a.via.length)?.via.at(-1);
-    const origins = [
-      ...new Set(
-        p.visits
-          .filter((v) => v.traced && v.slot !== i && (!p.root || v.root))
-          .map((v) => m.tabNames[v.slot]),
-      ),
-    ];
-    const remarks = [
-      ...(annotation ? ["经页内「" + annotation + "」"] : []),
-      ...(!isHome && origins.length ? ["另见 · " + origins.join("、")] : []),
-      ...(ref ? [] : stateLines),
-    ];
-    const h = 42 + remarks.length * 20;
-    const base = isHome ? ink : ref ? "#f6f9ff" : level === 2 ? tint : "#fff";
-    const nameColor = isHome ? "white" : ref ? "#305eb2" : "#193752";
-    const title =
-      (mobile && !local ? digits[level - 1] + "级 · " : "") + p.title;
-    let content =
-      box(
-        x,
-        y,
-        ww,
-        h,
-        base,
-        isHome ? ink : ref ? "#98b6ef" : level === 2 ? ink : "#c7d5e5",
-        8,
-      ) +
-      txt(
-        x + 12,
-        y + 27,
-        title,
-        size(title, ww - (note ? 80 : 24), isHome ? 20 : 17),
-        nameColor,
-        level <= 2 ? 650 : 540,
-      );
-    if (note)
-      content += txt(
-        x + ww - 10,
-        y + 26,
-        note,
-        14,
-        isHome ? "white" : ref ? "#2557ac" : ink,
-        580,
-        "end",
-      );
-    remarks.forEach(
-      (s, j) =>
-        (content += txt(
-          x + 12,
-          y + 46 + 20 * j,
-          s,
-          size(s, ww - 24, 14),
-          isHome ? "#fff" : "#546683",
-        )),
-    );
-    tag(
+        ];
+        if (names.length)
+          remarks.push(
+            ...lines(names, 12).map((t, j) => (j ? t : kind + " · " + t)),
+          );
+      }
+
+    const pos = node(
+      level,
+      i,
+      parent,
+      p.title,
+      remarks,
+      from ? "page" : "home",
       p,
-      x,
-      y,
-      ww,
-      h,
-      content,
-      ref,
       visits.map((v) => v.entryId),
+      section,
+      from,
     );
-    if (prev) edge(prev, x, y, prev.id, p.id);
-    if (ref) {
-      top += h + 10;
-      return;
-    }
-    const start = top;
-    top += mobile ? h + 10 : 0;
-    const children = p.children
-      .map((id) => byId.get(id))
-      .map((c) => ({ c, entries: c.visits.filter((v) => v.from === p.id) }));
-    if (isHome)
-      children.sort((a, b) => b.c.children.length - a.c.children.length);
-    for (const { c, entries } of children) {
-      const isRef = !entries.some((a) => a.entryId === c.primary);
-      branch(
-        c,
-        level + 1,
-        i,
-        { x, y, id: p.id, color: ink },
-        isRef,
-        entries,
-        local,
-      );
-    }
-    top = Math.max(top, start + h + 10);
+    if (p.root && p.slot === 0) {
+      for (const c of m.channels.filter((c) => !channel || c.id === channel)) {
+        const sub = node(
+          level + 1,
+          i,
+          pos,
+          c.label,
+          c.gap
+            ? [c.id === "v9" ? "用户确认 · 内容待补" : "未采到选中画面"]
+            : [],
+          "channel",
+          null,
+          [],
+          c.id,
+        );
+        if (c.gap)
+          area(
+            level + 2,
+            i,
+            sub,
+            "频道内容待补",
+            c.id === "v9" ? ["缺选中 V9 后的画面"] : ["缺同一账号下的切换画面"],
+            "area",
+            c.id,
+          );
+        else contents(p, sub, level + 2, i, c.rows, path, c.id);
+        close(sub);
+      }
+    } else if (p.order.length)
+      contents(p, pos, level + 1, i, p.order, path, section);
+    else
+      for (const id of p.children)
+        branch(byId.get(id), level + 1, i, pos, path, section);
+    close(pos);
   }
   for (let i = 0; i < 5; i++) {
-    if (mobile && i !== slot) continue;
+    if (!full && slot !== i) continue;
     const home = items.find((p) => p.root && p.slot === i),
       [ink, tint] = palette[i];
     anchors[i] = top;
     if (!mobile) {
-      parts.push(box(12, top, W - 24, 38, tint, "none", 7));
-      const maxLevel = Math.max(
-        1,
-        ...items.flatMap((p) =>
-          p.visits.filter((v) => v.traced && v.slot === i).map((v) => v.level),
-        ),
-      );
-      digits
-        .slice(0, maxLevel)
-        .forEach((v, j) =>
+      const headings =
+        i === 0
+          ? [
+              "一级 · 底部导航",
+              "二级 · 频道",
+              "三级 · 频道内入口",
+              "四级",
+              "五级及以下",
+            ]
+          : [
+              "一级 · 底部导航",
+              "二级 · 本页入口",
+              "三级",
+              "四级",
+              "五级及以下",
+            ];
+      const count = home
+        ? i === 0 &&
+          channel &&
+          channel !== "recommend" &&
+          !(channel === "square" && m.batch === "r03")
+          ? 3
+          : home.children.length
+            ? 5
+            : i === 0
+              ? 3
+              : 2
+        : i === 0
+          ? 3
+          : 1;
+      parts.push(box(12, top, W - 24, 37, tint, "none", 8));
+      headings
+        .slice(0, count)
+        .forEach((label, j) =>
           parts.push(
             txt(
-              pad + 15 + j * col,
-              top + 25,
-              j === 0
-                ? "0" + (i + 1) + "    " + m.tabNames[i] + "   /   一级首页"
-                : v + "级页面",
+              dims(j + 1).x + 12,
+              top + 24,
+              label,
               16,
-              j === 0 ? ink : "#47627e",
-              j === 0 ? 670 : 510,
+              j === 0 ? ink : "#49607b",
+              590,
             ),
           ),
         );
-      if (maxLevel === 1)
-        parts.push(
-          txt(
-            pad + 15 + col,
-            top + 25,
-            home ? "本页内容 · 未录到跨页操作" : "缺首页截图",
-            15,
-            ink,
-            550,
-          ),
-        );
-      top += 52;
+      top += 51;
     }
     if (!home) {
       parts.push(
@@ -268,86 +379,23 @@ export function pageDiagram(m, mobile = false, slot = 0) {
           top + 24,
           m.tabNames[i] + "首页 · 本批未采到",
           17,
-          "#8d5a24",
-          600,
+          "#815d2b",
+          590,
         ),
       );
       top += 48;
-    } else {
-      const y = top;
-      branch(
-        home,
-        1,
-        i,
-        null,
-        false,
-        home.visits.filter((v) => v.root),
-      );
-      if (m.batch === "r03" && !mobile) {
-        const labels = home.areas.flatMap((area) => [
-          area.name,
-          ...lines(area.labels, 13),
-        ]);
-        const left = pad + 4,
-          sy = y + 42 + new Set(home.states.map((s) => s.kind)).size * 20 + 22,
-          ht = labels.length * 21 + 22;
-        parts.push(box(left, sy, w, ht, "#f7f9fd", "#e2e8f1"));
-        labels.forEach((t, j) => {
-          const head = home.areas.some((a) => a.name === t);
-          parts.push(
-            txt(
-              left + 12,
-              sy + 25 + 21 * j,
-              t,
-              14,
-              head ? ink : "#49627d",
-              head ? 630 : 470,
-            ),
-          );
-        });
-        top = Math.max(top, sy + ht + 10);
+      if (i === 0 && m.batch === "r04") {
+        const sub = node(2, 0, null, "广场", ["仅见频道画面"], "channel");
+        contents(null, sub, 3, i, m.channels[2].rows, [], "square");
+        close(sub);
       }
-      if (m.batch !== "r03") {
-        const full = mobile ? W - 2 * pad : W - col - pad * 2;
-        const x = mobile ? pad : pad + col + 4;
-        let py = home.children.length || mobile ? top + 4 : y;
-        const rows = home.areas.flatMap((a) =>
-          lines(a.labels, mobile ? 14 : 49).map((text, j) => [
-            j ? "" : a.name,
-            text,
-          ]),
-        );
-        const ht = 46 + rows.length * 25;
-        parts.push(
-          box(x, py, full, ht, "#f7f9fc", "#e2e9f1"),
-          txt(
-            x + 12,
-            py + 24,
-            "首页可见入口  ·  不据此推断落点",
-            15,
-            "#47627e",
-            620,
-          ),
-        );
-        rows.forEach(([area, text], j) =>
-          parts.push(
-            txt(x + 12, py + 51 + 25 * j, area, 14, ink, 600),
-            txt(
-              x + (mobile ? 97 : 126),
-              py + 51 + 25 * j,
-              text,
-              mobile ? 14 : 16,
-            ),
-          ),
-        );
-        top = Math.max(top, py + ht + 10);
-      }
-    }
-    top += 10;
+    } else branch(home, 1, i, null);
+    top += 14;
   }
   const orphan = items.filter((p) => !p.level);
-  if (orphan.length) {
+  if ((full || slot === -1) && orphan.length) {
     anchors.gaps = top;
+    outline.push({ y: top, path: [] });
     parts.push(
       txt(
         pad,
@@ -384,8 +432,9 @@ export function pageDiagram(m, mobile = false, slot = 0) {
         ),
       );
       top += 32;
-      partial.forEach((p) => branch(p, 1, -1, null, false, [], true));
+      partial.forEach((p) => branch(p, 1, -1, null));
     }
+    outline.push({ y: top, path: [] });
     const groups = new Map();
     for (const p of orphan.filter((p) => !visible.has(p.id))) {
       if (!groups.has(p.group)) groups.set(p.group, []);
@@ -432,13 +481,14 @@ export function pageDiagram(m, mobile = false, slot = 0) {
       top += Math.ceil(list.length / cols) * 48 + 6;
     }
   }
-  if (!mobile && visible.size !== items.length)
+  if (full && visible.size !== items.length)
     throw Error("Page coverage mismatch");
   const H = top + 16;
   return {
     width: W,
     height: H,
     anchors,
+    outline,
     svg: `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="PingFang SC,Microsoft YaHei,sans-serif" aria-label="鸿蒙智行页面层级"><title>鸿蒙智行 · ${esc(m.name)} · 页面框架</title>${box(0, 0, W, H, "#fff")}${links.join("")}${parts.join("")}</svg>`,
   };
 }
