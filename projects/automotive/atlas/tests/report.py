@@ -129,6 +129,15 @@ for k, total, levels in [("r03",106,[5,35,49,17]),("r06",123,[5,1,1,0]),("r04",3
             assert events[event['id']]==(k,event['frames']) and set(event['frames'])<=indexed
     def page(title):
         return next(p for p in m["pages"] if p["title"]==title)
+    if k in ("r03","r06"):
+        square=m["channels"][2]
+        assert square["lead"]["source"]=="用户补充"
+        assert "线下活动" not in labels(square["rows"])
+        cards=next(r for r in square["rows"] if r["area"]=="热门活动")
+        assert cards["pic"]==("E72" if k=="r03" else "E1733")
+        assert labels([cards])==["更多","活动卡片","活动日期","报名人数","立即报名"]
+        assert not any(t.get("target") for t in cards["items"])
+        assert labels(page("我的活动")["order"])[:3]==["报名活动","邀请活动","城市活动"]
     if k=="r03":
         assert {v["entryId"] for v in page("预约试驾")["visits"]}=={"r03-66","r03-145"}
         assert len(page("反馈表单")["visits"])==11

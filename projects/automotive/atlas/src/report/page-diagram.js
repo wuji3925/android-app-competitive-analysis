@@ -114,14 +114,14 @@ export function pageDiagram(m, mobile = false, slot = null, channel = null) {
       w: mobile ? W - x - pad - 4 : level >= 5 ? W - x - pad - 4 : 224,
     };
   };
-  function connect(from, to, source, target) {
+  function connect(from, to, source, target, tentative) {
     if (!from) return;
     const d =
       to.x >= from.x + from.w + 24
         ? `M${from.x + from.w} ${from.y + 20}H${to.x - 20}V${to.y + 20}H${to.x}`
         : `M${from.x + 7} ${from.y + 20}V${to.y + 20}H${to.x}`;
     links.push(
-      `<path ${source && target ? `data-from="${source}" data-to="${target}"` : ""} d="${d}" fill="none" stroke="${from.ink}" stroke-opacity=".72" stroke-linejoin="round" stroke-width="1.6"/>`,
+      `<path ${source && target ? `data-from="${source}" data-to="${target}"` : ""} d="${d}" fill="none" ${tentative ? 'stroke-dasharray="5 4"' : ""} stroke="${tentative ? "#aa7119" : from.ink}" stroke-opacity=".72" stroke-linejoin="round" stroke-width="1.6"/>`,
     );
   }
   function node(
@@ -203,7 +203,7 @@ export function pageDiagram(m, mobile = false, slot = null, channel = null) {
       parts.push(
         `<g data-panel="${esc(title)}" data-section="${section}" data-y="${y}">${body}</g>`,
       );
-    connect(parent, pos, from, page?.id);
+    connect(parent, pos, from, page?.id, type === "lead");
     if (mobile || level >= 5) top += h + 10;
     return { ...pos, bottom: y + h + 10 };
   }
@@ -308,6 +308,16 @@ export function pageDiagram(m, mobile = false, slot = null, channel = null) {
             c.id,
           );
         else contents(p, sub, level + 2, i, c.rows, path, c.id);
+        if (c.lead)
+          area(
+            level + 2,
+            i,
+            sub,
+            c.lead.label + " · 待核",
+            ["用户补充", "缺区块位置与点击画面"],
+            "lead",
+            c.id,
+          );
         close(sub);
       }
     } else if (p.order.length)

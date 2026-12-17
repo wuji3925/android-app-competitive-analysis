@@ -129,6 +129,16 @@ export function Sheet({ m, p, select, close, channel, linked }) {
                 <small>{a.frame}</small>
               </p>
             ))}
+            {p.root &&
+              p.slot === 0 &&
+              (!c || c.lead) &&
+              m.channels
+                .filter((ch) => ch.lead)
+                .map((ch) => (
+                  <p key={ch.id}>
+                    广场 · {ch.lead.label}（{ch.lead.source}）　{ch.lead.gap}
+                  </p>
+                ))}
             <small>可见文案只说明入口或区块存在。</small>
           </>
         )}
@@ -208,6 +218,7 @@ export function Pages({ m, cur, go, switcher, table }) {
         p.id,
         p.title,
         ...p.frames,
+        ...(p.root && p.slot === 0 ? m.channels.map((c) => c.lead?.label) : []),
         ...p.states.flatMap((s) => [s.label, s.entryId, s.frame]),
         ...p.visits.flatMap((v) => [
           v.entryId,

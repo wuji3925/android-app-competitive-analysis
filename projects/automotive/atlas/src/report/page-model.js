@@ -381,6 +381,23 @@ export function pageIndex(books) {
               .map((c) => c.label + (c.gap ? "（" + c.gap + "）" : ""))
               .join("、")
           : "",
+      lead:
+        p.root && p.slot === 0
+          ? m.channels
+              .filter((c) => c.lead)
+              .map(
+                (c) =>
+                  c.label +
+                  " · " +
+                  c.lead.label +
+                  "（" +
+                  c.lead.source +
+                  "，" +
+                  c.lead.gap +
+                  "）",
+              )
+              .join("、")
+          : "",
       anchor: p.anchor,
       frames: p.frames.join(" "),
       parent:
@@ -421,6 +438,7 @@ export const pageFields = {
   visits: "入口或观察编号",
   paths: "全部观察路径（含页内动作）",
   areas: "页内可见区块（不证明跳转）",
+  lead: "用户补充（不计实录）",
   states: "页内切换与浮层",
   anchor: "复核图",
   frames: "同屏索引",

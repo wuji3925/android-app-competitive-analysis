@@ -20,6 +20,24 @@ try {
     p.on("pageerror", (e) => console.log(e.message.slice(0, 120)));
     await p.goto(url + "#view=home&batch=r03&board=1", { timeout: 45000 });
     await p.locator(".boardView").waitFor();
+    await p.locator("[data-mode=business][aria-pressed=true]").waitFor();
+    await p.locator('.point[aria-label="热门活动"]').click();
+    await p.locator("dialog.bizDetail").waitFor();
+    assert.match(
+      await p.locator("dialog").textContent(),
+      /E72.*线下活动.*E425/,
+    );
+    await p.keyboard.press("Escape");
+    await p.locator("dialog").waitFor({ state: "detached" });
+    if (width === 1440 && !process.argv[2]) {
+      const [dl] = await Promise.all([
+        p.waitForEvent("download"),
+        p.locator('[title="下载当前架构 SVG"]').click(),
+      ]);
+      await dl.saveAs("output/业务主线一页图.svg");
+    }
+    await p.locator("[data-mode=all]").click();
+    await p.locator("[data-mode=all][aria-pressed=true]").waitFor();
     for (const [name, attr, count] of [
       ["页面", "data-page", 178],
       ["功能", "data-feature", 174],

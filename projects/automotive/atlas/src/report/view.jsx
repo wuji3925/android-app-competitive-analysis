@@ -53,6 +53,9 @@ function route() {
       p.board === "1" ||
       (!p.slot && !p.channel && !p.gaps && !p.overview && !p.page),
     feature: p.feature,
+    scope: p.scope === "all" ? "all" : "business",
+    topic: p.topic,
+    find: p.find,
     page: p.page,
     channel: p.channel || "recommend",
     overview: p.overview === "1",
@@ -184,7 +187,13 @@ function Switch({ appendix = false }) {
 function Home({ b }) {
   if (!cur.ledger && !cur.open && !cur.proof && cur.board)
     return (
-      <Overview m={books[cur.batch]} cur={cur} go={go} features={features} />
+      <Overview
+        key={cur.batch + cur.scope}
+        m={books[cur.batch]}
+        cur={cur}
+        go={go}
+        features={features}
+      />
     );
   if (!cur.ledger && !cur.open && !cur.proof)
     return (

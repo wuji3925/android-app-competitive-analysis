@@ -339,3 +339,95 @@ main.wrap:has(.atlasBoard) {
     font-size: 12px;
   }
 }
+
+.viewChoice {
+  background: #e8effc;
+}
+.viewChoice [aria-pressed="true"] {
+  background: #244d96;
+  color: white;
+}
+.bizDetail .notePending {
+  padding: 10px 14px;
+  background: #fff5e3;
+  border-radius: 10px;
+  color: #835612;
+}
+.activityList {
+  padding: 0 6px;
+  margin: 15px 0;
+}
+.activityList section {
+  border-left: 3px solid #7a63b8;
+  padding: 2px 0 2px 12px;
+  margin-bottom: 14px;
+}
+.activityList section:nth-last-child(-n + 2) {
+  border-color: #3a6190;
+}
+.activityList section small {
+  display: block;
+  font-size: 13px;
+}
+@media (max-width: 1310px) {
+  .boardTitle span {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .boardHead .viewChoice {
+    order: 1;
+  }
+  .boardHead .boardSearch {
+    order: 2;
+  }
+  .boardHead .detailBtn {
+    order: 3;
+  }
+  .boardHead .samples:not(.viewChoice) {
+    order: 0;
+  }
+  .boardHead .viewChoice button {
+    padding-inline: 8px;
+  }
+  .boardHead .boardTitle {
+    min-width: 72px;
+  }
+  .boardHead:has(.viewChoice) .boardSearch {
+    min-width: 54%;
+  }
+}
+.bizDetail .businessNote {
+  color: #254574;
+  background: #eff5ff;
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+.proofLine {
+  display: grid;
+  grid-template-columns: minmax(75px, 1fr) 3fr auto;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #435674;
+  border-bottom: 1px solid #e4eaf2;
+  padding: 6px 0;
+}
+.proofLine small {
+  align-self: start;
+  color: #576c90;
+}
+@media (max-width: 560px) {
+  .proofLine {
+    grid-template-columns: 1fr auto;
+    gap: 3px;
+  }
+  .proofLine span {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+  .proofLine small {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}

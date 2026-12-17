@@ -20,6 +20,7 @@ import {
   ChevronsUpDown,
   GitFork,
 } from "lucide-react";
+import { BusinessDetail } from "./business-detail";
 import { Sheet } from "./pages";
 import { makeForest, layoutForest, statusColor } from "./overview-map";
 import "./overview.css";
@@ -203,7 +204,9 @@ function saveSvg(ref, label) {
   caption.setAttribute("fill", "#425676");
   caption.textContent = isFeature
     ? "已绑车 · 车辆离线　绿 已验证　蓝 部分验证或入口可见　橙 条件受限等　灰 未覆盖"
-    : "Android 3.0.4.260　折线表示层级，灰字为画面可见内容。";
+    : label.startsWith("业务")
+      ? "Android 3.0.4.260　业务归纳，虚线为用户补充、位置待核。"
+      : "Android 3.0.4.260　折线表示层级，灰字为画面可见内容。虚线为用户补充。";
   copy.appendChild(caption);
   copy.setAttribute("xmlns", "http://www.w3.org/2000/svg");
   const a = document.createElement("a");
@@ -244,7 +247,11 @@ function Node({ r, closed, marked, selected, toggle, open, hover }) {
     (s, a) => s + (/^[\x00-\x7F]$/.test(a) ? 0.59 : 1),
     0,
   );
-  const fs = Math.min(root ? 21 : n.area ? 14.5 : 16.6, max / units, h * 0.92);
+  const fs = Math.min(
+    root ? 21 : n.task ? (branch ? 20 : 18) : n.area ? 14.5 : 16.6,
+    max / units,
+    h * 0.92,
+  );
   const activate = (fn) => ({
     tabIndex: 0,
     role: "button",
@@ -278,7 +285,8 @@ function Node({ r, closed, marked, selected, toggle, open, hover }) {
           height={h}
           rx={root ? 9 : 4}
           fill={fill}
-          stroke={selected ? "#cc8116" : "none"}
+          stroke={selected || n.lead ? "#b5842c" : "none"}
+          strokeDasharray={n.lead ? "5 3" : undefined}
         />
         {n.status && (
           <circle cx={8} cy={h / 2} r="4.2" fill={statusColor(n.status)} />
@@ -292,6 +300,17 @@ function Node({ r, closed, marked, selected, toggle, open, hover }) {
           textAnchor={root ? "middle" : "start"}
         >
           {n.title}
+          {root && n.task && (
+            <tspan
+              dx="10"
+              fontWeight="460"
+              fontSize="15"
+              fill="#fff"
+              opacity=".92"
+            >
+              {n.task}
+            </tspan>
+          )}
         </text>
       </g>
       {branch && (
@@ -322,13 +341,14 @@ export function Overview({ m, cur, go, features }) {
     ref = useRef();
   const { size, cam, set, change, gesture } = useCamera(ref);
   const [fold, foldTo] = useState(new Set()),
-    [query, search] = useState(""),
+    [query, search] = useState(cur.find || ""),
     [index, choose] = useState(0),
     [wide, expand] = useState(false),
     [over, hover] = useState(null);
+  const business = !func && cur.scope !== "all" && m.batch !== "r04";
   const forest = useMemo(
-    () => makeForest(m, func ? features : null),
-    [m, features, func],
+    () => makeForest(m, func ? features : null, business),
+    [m, features, func, business],
   );
   const { nodes, roots } = forest;
   const layout = useMemo(
@@ -349,6 +369,13 @@ export function Overview({ m, cur, go, features }) {
       .sort((a, b) => Number(b.title === q) - Number(a.title === q));
   }, [query, nodes]);
   const hit = hits[index];
+  const deepMatches =
+    business &&
+    query.trim() &&
+    !hits.length &&
+    m.pages.some((p) =>
+      p.title.toLowerCase().includes(query.trim().toLowerCase()),
+    );
   function ancestors(n) {
     const path = [];
     for (let a = n; a; a = nodes[a.parent]) path.unshift(a);
@@ -416,10 +443,19 @@ export function Overview({ m, cur, go, features }) {
   function cycle(d) {
     if (hits.length) choose((index + d + hits.length) % hits.length);
   }
+  const topicId = (n) =>
+    business && n.title === "热门活动"
+      ? "square-events"
+      : business && n.channel === "square"
+        ? "square"
+        : String(n.key);
+  const topic = nodes.find((n) => n.topic && topicId(n) === cur.topic);
   const page = m.pages.find((p) => p.id === cur.page),
     feature = features.items.find((f) => f.id === cur.feature);
-  const route = (params = {}) => go(cur.view, { board: 1, ...params });
+  const route = (params = {}) =>
+    go(cur.view, { board: 1, scope: cur.scope, ...params });
   function open(n) {
+    if (n.topic) return route({ topic: topicId(n) });
     if (n.feature) return route({ feature: n.feature });
     if (n.pid || n.host) return route({ page: n.pid || n.host });
     if (n.channel || n.channelLink)
@@ -428,11 +464,11 @@ export function Overview({ m, cur, go, features }) {
   }
   useEffect(() => {
     function esc(e) {
-      if (e.key === "Escape" && !page && !feature) expand(false);
+      if (e.key === "Escape" && !page && !feature && !topic) expand(false);
     }
     window.addEventListener("keydown", esc);
     return () => window.removeEventListener("keydown", esc);
-  }, [page, feature]);
+  }, [page, feature, topic]);
   const linked = (p, f) =>
     [...p.frames, ...p.states.flatMap((s) => s.frames)].some((id) =>
       f.evidence.includes(id),
@@ -441,7 +477,7 @@ export function Overview({ m, cur, go, features }) {
     page && m.batch === "r06"
       ? features.items.filter((f) => linked(page, f))
       : [];
-  const label = func ? "功能架构" : "页面架构";
+  const label = func ? "功能架构" : business ? "业务主线" : "页面架构";
   const active = over || hit;
   const trail = ancestors(active);
   return (
@@ -457,12 +493,31 @@ export function Overview({ m, cur, go, features }) {
                 " 个模块 · " +
                 features.items.length +
                 " 个检查项"
-              : m.pages.length +
-                " 个页面 · " +
-                nodes.filter((n) => n.pid).length +
-                " 个展示位置"}
+              : business
+                ? "按用户任务归纳"
+                : m.pages.length +
+                  " 个页面 · " +
+                  nodes.filter((n) => n.pid).length +
+                  " 个展示位置"}
           </span>
         </div>
+        {!func && m.batch !== "r04" && (
+          <div className="samples viewChoice">
+            {[
+              ["business", "业务主线"],
+              ["all", "全部层级"],
+            ].map(([id, t]) => (
+              <button
+                key={id}
+                data-mode={id}
+                aria-pressed={cur.scope === id}
+                onClick={() => go("home", { board: 1, scope: id })}
+              >
+                {t}
+              </button>
+            ))}
+          </div>
+        )}
         {func ? (
           <b className="featureScope">已绑车 · 车辆离线</b>
         ) : (
@@ -472,7 +527,9 @@ export function Overview({ m, cur, go, features }) {
                 data-sample={k}
                 key={k}
                 aria-pressed={m.batch === k}
-                onClick={() => go("home", { batch: k, board: 1 })}
+                onClick={() =>
+                  go("home", { batch: k, board: 1, scope: cur.scope })
+                }
               >
                 {["未绑车", "已绑车", "独立补采"][i]}
               </button>
@@ -489,20 +546,28 @@ export function Overview({ m, cur, go, features }) {
             onChange={(e) => find(e.target.value)}
             onKeyDown={(e) => {
               if (e.key === "Enter" && hit) open(hit);
+              else if (e.key === "Enter" && deepMatches)
+                route({ scope: "all", find: query });
             }}
           />
-          {query && (
-            <>
-              <span>
-                {hit ? index + 1 : 0}/{hits.length}
-              </span>
-              <button onClick={() => cycle(-1)} title="上一处">
-                <ArrowUp size={15} />
-              </button>
-              <button onClick={() => cycle(1)} title="下一处">
-                <ArrowDown size={15} />
-              </button>
-            </>
+          {deepMatches ? (
+            <button onClick={() => route({ scope: "all", find: query })}>
+              查全部层级
+            </button>
+          ) : (
+            query && (
+              <>
+                <span>
+                  {hit ? index + 1 : 0}/{hits.length}
+                </span>
+                <button onClick={() => cycle(-1)} title="上一处">
+                  <ArrowUp size={15} />
+                </button>
+                <button onClick={() => cycle(1)} title="下一处">
+                  <ArrowDown size={15} />
+                </button>
+              </>
+            )
           )}
         </div>
         {!func && (
@@ -574,6 +639,7 @@ export function Overview({ m, cur, go, features }) {
                 stroke={e.color}
                 fill="none"
                 strokeWidth={e.weight}
+                strokeDasharray={e.dashed ? "4 3" : undefined}
                 strokeLinejoin="round"
               />
             ))}
@@ -655,7 +721,9 @@ export function Overview({ m, cur, go, features }) {
                       </span>
                     ),
                   )
-                : "灰字为页内内容 · 点页面查证据 · 滚轮或双指缩放"}
+                : business
+                  ? "分组表示业务归纳 · 虚线待核 · 点节点查看内容和依据"
+                  : "灰字为页内内容 · 虚线待核 · 点页面查证据"}
           </div>
           <div className="boardTools">
             <button onClick={() => reset(true)} title="全部折叠">
@@ -698,6 +766,15 @@ export function Overview({ m, cur, go, features }) {
           </div>
         </div>
       </div>
+      {topic && !page && (
+        <BusinessDetail
+          m={m}
+          topic={topic}
+          path={ancestors(topic)}
+          close={() => route()}
+          page={(id) => route({ page: id })}
+        />
+      )}
       {page && (
         <Sheet
           key={page.id}

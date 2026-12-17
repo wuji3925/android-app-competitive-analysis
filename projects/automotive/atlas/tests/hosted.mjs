@@ -38,6 +38,17 @@ try {
   report.setDefaultTimeout(12000);
   report.on("pageerror", (err) => errors.push(err.message));
   await report.locator(".atlasBoard").waitFor();
+  await report.locator("[data-mode=business][aria-pressed=true]").waitFor();
+  await report.locator('.point[aria-label="热门活动"]').click();
+  await report.locator("dialog.bizDetail").waitFor();
+  assert.match(
+    await report.locator("dialog").textContent(),
+    /E72.*线下活动.*E425/,
+  );
+  await report.keyboard.press("Escape");
+  await report.locator("dialog").waitFor({ state: "detached" });
+  await report.locator("[data-mode=all]").click();
+  await report.locator("[data-mode=all][aria-pressed=true]").waitFor();
   assert.equal(await report.locator("[data-page]").count(), 178);
   await report
     .locator("header nav button")

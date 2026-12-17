@@ -1,3 +1,4 @@
+import { businessForest } from "./business.js";
 // One occurrence per path. Preserve the reading order when a wide branch spans columns.
 const colors = [
   "#6248ad",
@@ -19,7 +20,7 @@ export const statusColor = (s) =>
       : s === "入口可见" || s === "部分验证"
         ? "#3675d2"
         : "#c6791e";
-export function makeForest(m, features) {
+export function makeForest(m, features, business = false) {
   const nodes = [],
     roots = [],
     detached = [];
@@ -35,6 +36,10 @@ export function makeForest(m, features) {
     nodes.push(node);
     parent?.children.push(node);
     return node;
+  }
+  if (business) {
+    businessForest(m, add, roots);
+    return { nodes, roots, detached, kind: "business" };
   }
   if (features) {
     features.domains.forEach((d, i) => {
@@ -54,18 +59,87 @@ export function makeForest(m, features) {
         slot,
       });
       function rows(owner, items, showAreas) {
+        const sections = new Set();
         for (const r of items) {
-          let plain = [];
-          function flush() {
-            if (showAreas && plain.length)
-              add(owner, plain.join(" · "), { area: true, host: p.id });
-            plain = [];
+          if (
+            showAreas &&
+            r.area !== "顶部工具" &&
+            !sections.has(r.area) &&
+            r.items.some((t) => !t.target)
+          ) {
+            sections.add(r.area);
+            const same = items.filter((v) => v.area === r.area);
+            // Keep meaningful on-screen groups and the controls attached to them.
+            const compact = [
+              "品牌专区",
+              "热门活动",
+              "热门话题",
+              "视频图集",
+              "页内分栏",
+              "车型筛选",
+              "动态筛选",
+              "动态内容",
+              "推荐内容",
+              "双12",
+              "今日上新",
+              "V8专属",
+              "品牌",
+              "享界车系",
+              "问界车系",
+              "车辆功能",
+              "快捷控制",
+              "车况与记录",
+              "设置与支持",
+              "账户与记录",
+              "试驾与用车",
+              "个人资料",
+            ];
+            if (compact.includes(r.area)) {
+              const group = add(owner, r.area, {
+                topic: true,
+                slot,
+                rows: same,
+                area: true,
+              });
+              if (r.area === "页内分栏")
+                for (const item of r.items)
+                  add(group, item.label, {
+                    topic: true,
+                    slot,
+                    rows: same,
+                    area: true,
+                  });
+              if (r.area === "热门活动")
+                add(group, "活动卡片 · 立即报名", {
+                  topic: true,
+                  slot,
+                  rows: same,
+                  area: true,
+                });
+            }
           }
+          let plain = [];
+          const flush = () => {
+            if (plain.length)
+              add(owner, plain.join(" · "), {
+                topic: true,
+                slot,
+                area: true,
+                rows: [r],
+              });
+            plain = [];
+          };
           for (const item of r.items) {
             if (item.target) {
               flush();
               page(owner, byId.get(item.target), slot);
-            } else if (showAreas) {
+            } else if (
+              showAreas &&
+              r.area !== "顶部工具" &&
+              !owner.children.some(
+                (c) => c.rows?.includes(r) && c.title === r.area,
+              )
+            ) {
               if (plain.join(" · ").length + item.label.length > 10) flush();
               plain.push(item.label);
             }
@@ -77,19 +151,19 @@ export function makeForest(m, features) {
         for (const c of m.channels) {
           const channel = add(n, c.label, { channel: c.id });
           if (c.gap) add(channel, "未采到内容", { gap: true });
-          else if (m.batch === "r03" && c.id === "updates") {
-            add(channel, "最新 · 车型筛选", { channelLink: c.id, area: true });
-            add(channel, "动态 · 视频", { channelLink: c.id, area: true });
-          } else rows(channel, c.rows, m.batch !== "r03");
+          else rows(channel, c.rows, true);
+          if (c.lead)
+            add(channel, "线下活动 · 位置待核", {
+              lead: true,
+              gap: true,
+              topic: true,
+              slot: 0,
+              rows: [],
+              reason: c.lead.gap,
+            });
         }
       } else if (p.order.length) {
-        rows(
-          n,
-          p.order,
-          !parent &&
-            p.root &&
-            (m.batch !== "r03" || p.slot === 1 || p.slot === 2),
-        );
+        rows(n, p.order, (!parent && p.root) || p.title === "我的活动");
       } else for (const id of p.children) page(n, byId.get(id), slot);
       return n;
     }
@@ -127,7 +201,16 @@ export function layoutForest(forest, fold, ratio) {
   const { roots, kind, detached } = forest;
   const isFeature = kind === "features";
   const portrait = ratio > 1;
-  const width = portrait ? (isFeature ? 760 : 678) : 1710,
+  const width =
+      kind === "business"
+        ? portrait
+          ? 716
+          : 1470
+        : portrait
+          ? isFeature
+            ? 760
+            : 678
+          : 1710,
     rects = [],
     edges = [],
     bands = [],
@@ -180,29 +263,34 @@ export function layoutForest(forest, fold, ratio) {
   const row = portrait
     ? Math.max(
         15,
-        Math.min(26, (width * ratio - 220) / (compactRows + extra || 1)),
+        Math.min(
+          kind === "business" ? 39 : 26,
+          (width * ratio - 220) / (compactRows + extra || 1),
+        ),
       )
     : Math.max(
         19,
         Math.min(
-          34,
+          kind === "business" ? 47 : 34,
           (width * ratio - (detached.length ? 184 : 126)) / Math.max(1, rows),
         ),
       );
   const mid = width / 2;
-  function line(d, color, weight = 1.5) {
-    edges.push({ d, color, weight });
+  function line(d, color, weight = 1.5, dashed = false) {
+    edges.push({ d, color, weight, dashed });
   }
   function card(n, x, y, w, h, color, role) {
     rects.push({ n, x, y, w, h, color, role });
   }
   function tree(parent, n, x, y, end, color, level = 0) {
-    const h = row - 2,
+    const h = row - (kind === "business" ? 4 : 2),
       w = end - x;
     if (parent)
       line(
         `M${parent.x} ${parent.y} V${y + h / 2 - 4} q0 4 4 4 h${x - parent.x - 4}`,
-        color + "88",
+        n.lead ? "#ae791c" : color + "88",
+        1.5,
+        !!n.lead || !!n.unlinked,
       );
     card(n, x, y, w, h, color, "node");
     y += row;

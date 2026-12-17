@@ -7,7 +7,7 @@ mkdirSync(path, { recursive: true });
 const url = (name) => pathToFileURL(name).href;
 const brief = url("output/汇报版.html"),
   prev = url(
-    "../竞品知识库/鸿蒙智行/versions/3.0.4.260/atlas/v11/site/report.html",
+    "../竞品知识库/鸿蒙智行/versions/3.0.4.260/atlas/v12/site/report.html",
   );
 const map = "#platform=Android&batch=r06&map=all";
 const browser = await chromium.launch();
@@ -41,8 +41,8 @@ try {
       );
       await page.screenshot({ path: path + "/" + name + "-" + dims + ".png" });
     };
-    await p.goto(prev + "#view=home&batch=r03&slot=0");
-    await p.locator(".levelSvg").waitFor();
+    await p.goto(prev + "#view=home&batch=r03&board=1");
+    await p.locator(".boardView").waitFor();
     assert.equal(await p.locator("img").count(), 0);
     await snap(p, "改前");
     await p.goto(url("output/工作台.html") + map);
@@ -132,6 +132,42 @@ try {
       });
       assert.deepEqual(err, []);
     }
+    await el("[data-mode=business][aria-pressed=true]").waitFor();
+    for (const k of ["r03", "r06"]) {
+      await act("[data-sample=" + k + "]");
+      await el("[data-sample=" + k + "][aria-pressed=true]").waitFor();
+      await boardFit();
+      await shot(k === "r03" ? "汇报首屏" : "车主主线");
+      const diagram = await el(".boardView").textContent();
+      assert.match(diagram, /广场.*热门活动.*立即报名.*线下活动 · 位置待核/);
+      assert.equal(diagram.includes("视频图集"), k === "r06");
+      await act('.point[aria-label="热门活动"]');
+      await el("dialog.bizDetail").waitFor();
+      await q.reload();
+      await el("dialog.bizDetail").waitFor();
+      const msg = await el("dialog").textContent();
+      assert.match(msg, /用户补充.*城市活动/);
+      assert.match(msg, k === "r03" ? /E72.*E425.*E98/ : /E1733.*E1677.*E1666/);
+      assert.doesNotMatch(msg, k === "r03" ? /E1733/ : /E72(?![0-9])/);
+      await shot(k + "活动");
+      await close();
+      if (k === "r06") {
+        for (const [area, frame] of [
+          ["热门话题", "E1757"],
+          ["视频图集", "E2021"],
+        ]) {
+          await act('.point[aria-label="' + area + '"]');
+          await el("dialog.bizDetail").waitFor();
+          const body = await el("dialog").textContent();
+          assert(body.includes(frame) && !body.includes("活动如何分布"));
+          await close();
+        }
+      }
+    }
+    await act("[data-sample=r03]");
+    await el("[data-sample=r03][aria-pressed=true]").waitFor();
+    await act("[data-mode=all]");
+    await el("[data-mode=all][aria-pressed=true]").waitFor();
     for (const k of ["r03", "r06", "r04"]) {
       await act("[data-sample=" + k + "]");
       await el("[data-sample=" + k + "][aria-pressed=true]").waitFor();
@@ -177,7 +213,7 @@ try {
       );
       assert.equal(await el("[data-depth='1']").count(), 5);
       await shot(
-        k === "r03" ? "汇报首屏" : k === "r06" ? "已绑车" : "独立补采",
+        k === "r03" ? "全量页面" : k === "r06" ? "已绑车" : "独立补采",
       );
       if (k === "r03") {
         const first = el("[data-fold]").first();
@@ -653,7 +689,7 @@ try {
     "data:image/png;base64," +
     readFileSync(path + "/" + file + "-1440x900.png").toString("base64");
   await p.setContent(
-    `<style>*{box-sizing:border-box}body{margin:0;background:#e8eef7;display:flex;gap:32px;padding:36px;color:#1d3353;font:22px -apple-system,BlinkMacSystemFont,sans-serif}section{width:908px}b{font-size:28px;margin-right:24px}img{margin-top:22px;display:block;width:100%;border-radius:12px;box-shadow:0 6px 24px #122c5510}small{display:block;font-size:17px;color:#41577a;margin-top:14px}</style><section><b>改前</b>页面目录 · 106 页<img src="${preview("改前")}"><small>v11 汇报版 · 按频道逐项展开</small></section><section><b>改后</b>页面架构 · 一页总图<img src="${preview("汇报首屏")}"><small>v12 汇报版 · 五栏同时展开，保留每处共用页面</small></section>`,
+    `<style>*{box-sizing:border-box}body{margin:0;background:#e8eef7;display:flex;gap:32px;padding:36px;color:#1d3353;font:22px -apple-system,BlinkMacSystemFont,sans-serif}section{width:908px}b{font-size:28px;margin-right:24px}img{margin-top:22px;display:block;width:100%;border-radius:12px;box-shadow:0 6px 24px #122c5510}small{display:block;font-size:17px;color:#41577a;margin-top:14px}</style><section><b>改前</b>页面架构 · 全量展开<img src="${preview("改前")}"><small>v12 汇报版 · 以页面跳转为主</small></section><section><b>改后</b>页面架构 · 一页总图<img src="${preview("汇报首屏")}"><small>v13 汇报版 · 业务主线与全部层级切换，区分页内内容与跳转</small></section>`,
   );
   await p.screenshot({ path: path + "/首屏对照.png" });
 } finally {
