@@ -398,6 +398,13 @@ export function pageIndex(books) {
               )
               .join("、")
           : "",
+      business: m.tabNames[p.review.slot] || "独立记录",
+      priority: ["", "核心任务", "配套服务", "参考信息"][p.review.rank],
+      task: p.review.task,
+      auditTrace: p.review.trace,
+      coverage: p.review.coverage,
+      variants: p.review.states.join(" "),
+      indexed: p.review.observed.join(" "),
       anchor: p.anchor,
       frames: p.frames.join(" "),
       parent:
@@ -440,6 +447,13 @@ export const pageFields = {
   areas: "页内可见区块（不证明跳转）",
   lead: "用户补充（不计实录）",
   states: "页内切换与浮层",
+  business: "业务索引（非归属）",
+  priority: "业务优先级",
+  task: "用户任务",
+  auditTrace: "来源复核",
+  coverage: "下滑复核",
+  variants: "切换与浮层补充帧",
+  indexed: "逐页复核帧（含状态）",
   anchor: "复核图",
   frames: "同屏索引",
   events: "操作记录（含返回）",

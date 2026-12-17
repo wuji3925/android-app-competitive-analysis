@@ -1,0 +1,285 @@
+.reviewPaper {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 15px;
+  border: 1px solid #d7e1f2;
+  overflow: hidden;
+}
+.reviewFilter,
+.reviewKey,
+.reviewLane h2,
+.reviewLane summary,
+.reviewLane button,
+.reviewMarkers,
+.laneTabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.reviewFilter {
+  padding: 13px 14px 3px;
+  overflow: auto;
+  flex-shrink: 0;
+}
+.reviewFilter button,
+.laneTabs button {
+  flex-shrink: 0;
+  padding: 7px 11px;
+  border-radius: 7px;
+  font-size: 14px;
+  color: #415674;
+  background: #f1f5fa;
+}
+.reviewFilter b {
+  font-weight: 600;
+  margin-left: 4px;
+}
+.reviewFilter button[aria-pressed="true"],
+.laneTabs button[aria-pressed="true"] {
+  background: #223f75;
+  color: white;
+}
+.reviewKey,
+.reviewFoot,
+.reviewLane p,
+.laneScroll > p {
+  padding: 10px 16px;
+  color: #556987;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.reviewFoot span {
+  display: inline-block;
+  margin-left: 12px;
+}
+.reviewKey svg,
+.reviewMarkers svg {
+  color: #087e83;
+  flex-shrink: 0;
+}
+.laneScroll {
+  overflow: auto;
+  flex: 1;
+  min-height: 0;
+  scrollbar-gutter: stable;
+  padding: 0 8px 15px 12px;
+}
+.laneGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  align-items: stretch;
+}
+.reviewLane {
+  border-radius: 11px;
+  background: #f7f9fd;
+  padding-bottom: 10px;
+  min-width: 0;
+}
+.reviewLane h2 {
+  position: sticky;
+  top: 0;
+  background: var(--ink);
+  color: white;
+  border-radius: 9px;
+  z-index: 1;
+  font-size: 18px;
+  justify-content: space-between;
+  padding: 10px 13px;
+}
+.reviewLane h2 small {
+  color: white;
+  opacity: 0.9;
+  font-size: 13px;
+}
+.reviewLane summary {
+  list-style: none;
+  cursor: pointer;
+  color: var(--ink);
+  font-weight: 650;
+  font-size: 14px;
+  padding: 12px 7px 5px;
+  line-height: 1.4;
+}
+.reviewLane summary span {
+  margin-left: auto;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 500;
+  color: #50637d;
+}
+.reviewLane .priority1 summary span {
+  font-weight: 620;
+  color: var(--ink);
+}
+.reviewLane details[open] summary svg {
+  transform: rotate(90deg);
+}
+.reviewLane summary svg {
+  margin-left: 0;
+}
+.reviewLane button {
+  position: relative;
+  justify-content: space-between;
+  width: calc(100% - 22px);
+  margin-left: 15px;
+  text-align: left;
+  padding: 6px 6px 6px 12px;
+  font-size: 14px;
+  color: #1b3453;
+  border-left: 1px solid #cbd8ea;
+  line-height: 1.45;
+}
+.reviewLane button:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 7px;
+  border-top: 1px solid #cbd8ea;
+}
+.reviewLane button b {
+  font-weight: 510;
+  overflow-wrap: anywhere;
+}
+.reviewLane button:hover,
+.reviewLane summary:hover {
+  background: #e6edfa;
+}
+.reviewLane button small {
+  border: 1px solid #bed4ef;
+  border-radius: 5px;
+  white-space: nowrap;
+  padding: 1px 4px;
+  color: #30577d;
+  font-size: 11px;
+}
+.reviewLane button .missingLevel {
+  color: #92501d;
+  border: 1px dashed #d8b28c;
+  background: #fffaf2;
+}
+.reviewLane[data-lane="5"] {
+  margin-top: 12px;
+}
+.reviewLane[data-lane="5"] button {
+  width: auto;
+  display: inline-flex;
+  margin-inline: 13px;
+}
+.laneTabs {
+  display: none;
+}
+@media (max-width: 1180px) {
+  .reviewLane summary span {
+    display: none;
+  }
+  .reviewLane button {
+    font-size: 13px;
+  }
+  .reviewLane button small {
+    font-size: 10px;
+  }
+  .laneGrid {
+    gap: 5px;
+  }
+  .boardHead {
+    gap: 8px;
+  }
+  .boardHead .boardSearch {
+    width: 170px;
+  }
+  .reviewLane button {
+    margin-left: 10px;
+    width: calc(100% - 13px);
+  }
+}
+@media (max-width: 950px) {
+  .laneTabs {
+    display: flex;
+    justify-content: space-evenly;
+    margin: 0 3px 8px;
+    gap: 1px;
+  }
+  .laneTabs button {
+    padding: 7px;
+  }
+  .reviewLane {
+    display: none;
+  }
+  .reviewLane.currentLane {
+    display: block;
+  }
+  .reviewLane summary span {
+    display: inline;
+  }
+  .reviewLane button {
+    font-size: 15px;
+    min-height: 39px;
+  }
+  .laneGrid {
+    display: block;
+  }
+  .reviewKey {
+    display: block;
+    font-size: 12px;
+    padding: 5px 10px;
+  }
+  .reviewFilter {
+    padding: 8px 8px 4px;
+  }
+  .reviewFilter button {
+    font-size: 13px;
+    padding: 6px 9px;
+  }
+  .reviewIndex .download {
+    order: 3;
+    font-size: 12px;
+  }
+  .reviewLane h2 {
+    font-size: 16px;
+  }
+  .reviewLane[data-lane="5"] button {
+    display: flex;
+    width: calc(100% - 20px);
+  }
+}
+@media (max-width: 760px) {
+  .boardHead .viewChoice button {
+    padding-inline: 7px;
+    font-size: 13px;
+  }
+  .boardHead:has(.viewChoice) .boardSearch {
+    min-width: 48%;
+    order: 2;
+  }
+  .viewChoice {
+    width: 100%;
+    justify-content: space-around;
+  }
+  .boardHead .viewChoice button {
+    flex: 1;
+    justify-content: center;
+  }
+}
+.auditMeta {
+  background: #eef4fb;
+  padding: 11px 14px;
+  color: #39557c;
+  border-radius: 9px;
+  font-size: 14px;
+  margin-top: 8px;
+  line-height: 1.7;
+}
+.proofLine em {
+  font-size: 11px;
+  display: inline-block;
+  color: #006f6c;
+  background: #e5f5f4;
+  border-radius: 4px;
+  padding: 1px 4px;
+  margin-right: 4px;
+  font-style: normal;
+}

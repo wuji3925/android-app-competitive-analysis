@@ -21,6 +21,7 @@ import {
   GitFork,
 } from "lucide-react";
 import { BusinessDetail } from "./business-detail";
+import { Modes, inspect } from "./review-index";
 import { Sheet } from "./pages";
 import { makeForest, layoutForest, statusColor } from "./overview-map";
 import "./overview.css";
@@ -205,7 +206,7 @@ function saveSvg(ref, label) {
   caption.textContent = isFeature
     ? "已绑车 · 车辆离线　绿 已验证　蓝 部分验证或入口可见　橙 条件受限等　灰 未覆盖"
     : label.startsWith("业务")
-      ? "Android 3.0.4.260　业务归纳，虚线为用户补充、位置待核。"
+      ? "Android 3.0.4.260　业务归纳，虚线为来源或位置待核。"
       : "Android 3.0.4.260　折线表示层级，灰字为画面可见内容。虚线为用户补充。";
   copy.appendChild(caption);
   copy.setAttribute("xmlns", "http://www.w3.org/2000/svg");
@@ -443,6 +444,11 @@ export function Overview({ m, cur, go, features }) {
   function cycle(d) {
     if (hits.length) choose((index + d + hits.length) % hits.length);
   }
+  const reviewHit =
+    !func &&
+    !hits.length &&
+    query.trim() &&
+    m.pages.some((p) => inspect(p, query));
   const topicId = (n) =>
     business && n.title === "热门活动"
       ? "square-events"
@@ -501,23 +507,7 @@ export function Overview({ m, cur, go, features }) {
                   " 个展示位置"}
           </span>
         </div>
-        {!func && m.batch !== "r04" && (
-          <div className="samples viewChoice">
-            {[
-              ["business", "业务主线"],
-              ["all", "全部层级"],
-            ].map(([id, t]) => (
-              <button
-                key={id}
-                data-mode={id}
-                aria-pressed={cur.scope === id}
-                onClick={() => go("home", { board: 1, scope: id })}
-              >
-                {t}
-              </button>
-            ))}
-          </div>
-        )}
+        {!func && <Modes {...{ m, cur, go }} />}
         {func ? (
           <b className="featureScope">已绑车 · 车辆离线</b>
         ) : (
@@ -545,12 +535,18 @@ export function Overview({ m, cur, go, features }) {
             value={query}
             onChange={(e) => find(e.target.value)}
             onKeyDown={(e) => {
-              if (e.key === "Enter" && hit) open(hit);
+              if (e.key === "Enter" && reviewHit && !deepMatches)
+                route({ scope: "review", find: query });
+              else if (e.key === "Enter" && hit) open(hit);
               else if (e.key === "Enter" && deepMatches)
                 route({ scope: "all", find: query });
             }}
           />
-          {deepMatches ? (
+          {reviewHit && !deepMatches ? (
+            <button onClick={() => route({ scope: "review", find: query })}>
+              查逐页记录
+            </button>
+          ) : deepMatches ? (
             <button onClick={() => route({ scope: "all", find: query })}>
               查全部层级
             </button>

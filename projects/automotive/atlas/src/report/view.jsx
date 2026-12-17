@@ -15,6 +15,7 @@ import { protocol } from "./content";
 import "./view.css";
 import { TreeView } from "./tree";
 
+import { ReviewIndex } from "./review-index";
 import { Pages } from "./pages";
 import { Overview } from "./overview.jsx";
 const { batches, jobs, files, books, features } = JSON.parse(
@@ -48,12 +49,25 @@ function route() {
   return {
     view,
     batch,
-    slot: [0, 1, 2, 3, 4].includes(Number(p.slot)) ? Number(p.slot) : 0,
+    slot:
+      p.scope === "review" &&
+      p.board === "1" &&
+      p.slot === "5" &&
+      batch !== "r03"
+        ? 5
+        : [0, 1, 2, 3, 4].includes(Number(p.slot))
+          ? Number(p.slot)
+          : 0,
     board:
       p.board === "1" ||
       (!p.slot && !p.channel && !p.gaps && !p.overview && !p.page),
     feature: p.feature,
-    scope: p.scope === "all" ? "all" : "business",
+    scope:
+      p.scope === "review"
+        ? "review"
+        : p.scope === "all" || batch === "r04"
+          ? "all"
+          : "business",
     topic: p.topic,
     find: p.find,
     page: p.page,
@@ -185,6 +199,16 @@ function Switch({ appendix = false }) {
   );
 }
 function Home({ b }) {
+  if (cur.board && cur.scope === "review")
+    return (
+      <ReviewIndex
+        key={cur.batch}
+        m={books[cur.batch]}
+        cur={cur}
+        go={go}
+        download={<DownloadCSV name="页面主表.csv" />}
+      />
+    );
   if (!cur.ledger && !cur.open && !cur.proof && cur.board)
     return (
       <Overview

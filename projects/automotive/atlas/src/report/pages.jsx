@@ -42,6 +42,7 @@ export function Sheet({ m, p, select, close, channel, linked }) {
   useLayoutEffect(() => {
     const node = ref.current;
     node.showModal();
+    node.scrollTop = 0;
     return () => node.close();
   }, []);
   const related = (id) => m.pages.find((q) => q.id === id);
@@ -94,6 +95,14 @@ export function Sheet({ m, p, select, close, channel, linked }) {
         <div className="idLine">
           {p.id}　·　{c ? "首页图" : "复核图"} {p.anchor}
         </div>
+        {!c && (
+          <div className="auditMeta">
+            <strong>{p.review.task}</strong> ·{" "}
+            {["", "核心任务", "配套服务", "参考信息"][p.review.rank]} ·{" "}
+            {p.review.observed.length} 帧<br />
+            {p.review.coverage}
+          </div>
+        )}
         {linked}
         <h3>怎么进入</h3>
         {p.visits.map((v) => (
@@ -124,10 +133,14 @@ export function Sheet({ m, p, select, close, channel, linked }) {
           <>
             <h3>截图内可见的入口与区块</h3>
             {areas.map((a, i) => (
-              <p key={i}>
-                <strong>{a.name}</strong>　{a.labels.join("、")}{" "}
+              <div key={i} className="proofLine">
+                <strong>
+                  {a.mode && a.mode !== "页面" && <em>{a.mode}</em>}
+                  {a.name}
+                </strong>
+                <span>{a.labels.join("、")}</span>
                 <small>{a.frame}</small>
-              </p>
+              </div>
             ))}
             {p.root &&
               p.slot === 0 &&
@@ -156,6 +169,9 @@ export function Sheet({ m, p, select, close, channel, linked }) {
             ))}
           </>
         )}
+        {!c && p.review.states.length > 0 && (
+          <p>切换或浮层画面　{p.review.states.join("、")}</p>
+        )}
         <h3>实际返回到哪</h3>
         {p.visits.map((v) => (
           <p key={v.entryId}>
@@ -177,7 +193,7 @@ export function Sheet({ m, p, select, close, channel, linked }) {
         <p>
           {c
             ? "频道画面　" + (c.frames.join("、") || "待补")
-            : "同页截图索引　" + p.frames.join("、")}
+            : "同页及状态截图索引　" + p.review.observed.join("、")}
         </p>
         <small>
           Android 3.0.4.260 · {m.batch} · 图库

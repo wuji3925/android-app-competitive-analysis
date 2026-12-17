@@ -1,5 +1,7 @@
 # 增量与维护
 
+逐页索引使用 src/report/r03-review.txt、r06-review.txt、r04-review.txt。@ 后依次为业务栏序号、优先级和任务，5 表示五栏之外。页面用数字锚帧定位。+ 为下段，~ 为切换或浮层，= 为列表末尾，- 为空态，! 为受限，> 指向同批入口编号。review.js 在构建时校验画面与跳转。更新后运行 node tests/page-review.mjs，末尾可传线上汇报网址。
+
 运行 npm run report、npm run test:report 和 node tests/overview.mjs。最后一项在 1440、1280 和 390 三种宽度验证总图平移、缩放和折叠，并导出业务、页面、功能三张桌面总图。src/report/overview-map.js 按来源逐次展开，overview.jsx 负责视口和交互。功能汇报只传递名称、目录关系、原状态、检查类型和同批证据编号。
 
 src/report/business.js 只用当前批次的屏幕行和入口编号组织业务主线，business-detail.jsx 按任务展示同批证据。用户补充的线索另记 lead，不能写成录到的入口。
@@ -8,7 +10,7 @@ src/report/business.js 只用当前批次的屏幕行和入口编号组织业务
 
 ## GitHub Pages 与版本目录
 
-[Pages](https://wuji3925.github.io/android-app-competitive-analysis/) 从同仓库 gh-pages 分支根目录发布。v13 使用主分支的 [鸿蒙智行版本归档](../竞品知识库/鸿蒙智行/versions/3.0.4.260/atlas/v13/) 下的 site 子树。升级时另建修订目录，将 `node site.mjs` 生成的静态目录存为 site，确认含 .nojekyll 与独立 report.html 与原入口图 map-*.svg、页面图 pages-*.svg 和页面主表 pages.csv，生成 SHA256SUMS。对照发布分支和存档的 Git 树 ID。原始采集、r07、旧工作台目录独立保留。
+[Pages](https://wuji3925.github.io/android-app-competitive-analysis/) 从同仓库 gh-pages 分支根目录发布。v14 使用主分支的 [鸿蒙智行版本归档](../竞品知识库/鸿蒙智行/versions/3.0.4.260/atlas/v14/) 下的 site 子树。升级时另建修订目录，将 `node site.mjs` 生成的静态目录存为 site，确认含 .nojekyll 与独立 report.html 与原入口图 map-*.svg、页面图 pages-*.svg 和页面主表 pages.csv，生成 SHA256SUMS。对照发布分支和存档的 Git 树 ID。原始采集、r07、旧工作台目录独立保留。
 
 使用项目路径作为基址。回归需从含项目名的子目录打开，运行 `node tests/readability.mjs` 和 `node tests/hosted.mjs https://wuji3925.github.io/android-app-competitive-analysis/`。工作副本仅保存在浏览器，切换域名需用 JSON 转移。
 

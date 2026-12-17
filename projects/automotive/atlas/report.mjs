@@ -1,3 +1,4 @@
+import {reviewPages} from "./src/report/review.js";
 import { buildPages, pageFields, pageIndex } from "./src/report/page-model.js";
 import { pageDiagram } from "./src/report/page-diagram.js";
 import { fullMap } from "./src/report/full-map.js";
@@ -187,7 +188,7 @@ const checklist = jobs.map((j) => ({
   batch: j.title === "第三栏角色差异" ? "r06、r03 分开" : j.batch,
 }));
 const books = Object.fromEntries(
-  Object.entries(batches).map(([k, b]) => [k, buildPages(db, k, b)]),
+  Object.entries(batches).map(([k, b]) => [k, reviewPages(buildPages(db, k, b))]),
 );
 const files = {
   "页面主表.csv": csv(pageIndex(books), pageFields),

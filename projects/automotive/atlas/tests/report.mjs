@@ -7,7 +7,7 @@ mkdirSync(path, { recursive: true });
 const url = (name) => pathToFileURL(name).href;
 const brief = url("output/汇报版.html"),
   prev = url(
-    "../竞品知识库/鸿蒙智行/versions/3.0.4.260/atlas/v12/site/report.html",
+    "../竞品知识库/鸿蒙智行/versions/3.0.4.260/atlas/v13/site/report.html",
   );
 const map = "#platform=Android&batch=r06&map=all";
 const browser = await chromium.launch();
@@ -689,7 +689,7 @@ try {
     "data:image/png;base64," +
     readFileSync(path + "/" + file + "-1440x900.png").toString("base64");
   await p.setContent(
-    `<style>*{box-sizing:border-box}body{margin:0;background:#e8eef7;display:flex;gap:32px;padding:36px;color:#1d3353;font:22px -apple-system,BlinkMacSystemFont,sans-serif}section{width:908px}b{font-size:28px;margin-right:24px}img{margin-top:22px;display:block;width:100%;border-radius:12px;box-shadow:0 6px 24px #122c5510}small{display:block;font-size:17px;color:#41577a;margin-top:14px}</style><section><b>改前</b>页面架构 · 全量展开<img src="${preview("改前")}"><small>v12 汇报版 · 以页面跳转为主</small></section><section><b>改后</b>页面架构 · 一页总图<img src="${preview("汇报首屏")}"><small>v13 汇报版 · 业务主线与全部层级切换，区分页内内容与跳转</small></section>`,
+    `<style>*{box-sizing:border-box}body{margin:0;background:#e8eef7;display:flex;gap:32px;padding:36px;color:#1d3353;font:22px -apple-system,BlinkMacSystemFont,sans-serif}section{width:908px}b{font-size:28px;margin-right:24px}img{margin-top:22px;display:block;width:100%;border-radius:12px;box-shadow:0 6px 24px #122c5510}small{display:block;font-size:17px;color:#41577a;margin-top:14px}</style><section><b>改前</b>页面架构 · 业务摘要<img src="${preview("改前")}"><small>v13 汇报版 · 首页业务摘要</small></section><section><b>改后</b>页面架构 · 一页总图<img src="${preview("汇报首屏")}"><small>v14 汇报版 · 重点任务展开，逐页核对下段和入口</small></section>`,
   );
   await p.screenshot({ path: path + "/首屏对照.png" });
 } finally {

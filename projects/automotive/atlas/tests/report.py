@@ -95,6 +95,10 @@ assert books == brief["books"]
 gallery = {r["id"]:r["revisions"].split() for r in read(package / "r07/manifest.csv")}
 assert len(gallery) == 1036
 table = read(out / "页面主表.csv")
+previous = payload(base / "atlas/v13/site/report.html", "brief")
+assert previous["batches"] == brief["batches"]
+assert len(table) == 264
+covered = set()
 for k, total, levels in [("r03",106,[5,35,49,17]),("r06",123,[5,1,1,0]),("r04",35,[1,0,0,0])]:
     m = books[k]
     pages = {p["id"]:p for p in m["pages"]}
@@ -113,6 +117,22 @@ for k, total, levels in [("r03",106,[5,35,49,17]),("r06",123,[5,1,1,0]),("r04",3
     indexed = {f for n in m["pages"]+m["excluded"]+states for f in n['frames']}
     assert indexed=={key for key,rev in gallery.items() if k in rev and not (k=="r04" and "r03" in rev)}
     assert len(indexed)==m["frameCount"]
+    covered.update(indexed)
+    before = {p['id']: p for p in previous['books'][k]['pages']}
+    assert set(before) == set(pages)
+    exported = {row["pageId"]: row for row in table if row["样本"] == k}
+    assert sorted(p["review"]["sequence"] for p in pages.values()) == list(range(total))
+    for pid, p in pages.items():
+        r = p["review"]
+        assert p['order'] and p['areas'] and r["task"]
+        assert set(p["children"]) == set(before[pid]["children"])
+        assert p["visits"] == before[pid]["visits"]
+        seen = set(p["frames"]).union(*(s["frames"] for s in p["states"]))
+        assert set(r["observed"]) == seen
+        assert set(r["down"] + r["ends"] + r["states"]) <= seen
+        row = exported[pid]
+        assert row["用户任务"] == r["task"] and row["下滑复核"] == r["coverage"]
+        assert row["逐页复核帧（含状态）"].split() == r["observed"]
     assert {r['pic'] for p in m["pages"] for r in p["order"]} <= indexed
     assert {r['pic'] for c in m["channels"] for r in c["rows"]} <= indexed
     for p in m["pages"]:
@@ -161,6 +181,8 @@ for k, total, levels in [("r03",106,[5,35,49,17]),("r06",123,[5,1,1,0]),("r04",3
         assert page("维保日期选择")["parent"]==page("预约服务")["id"] and not page("维保日期选择")["level"]
     print(k, total, "unique pages,", len(edges), "page pairs,", len(indexed), "gallery frames")
 
+assert covered == set(gallery)
+print("264 page reviews, v13 visits, scroll markers, 1036 gallery frames and page CSV match")
 catalog=brief['features']
 source=json.loads(Path("data/atlas.json").read_text())
 assert [len(catalog[k]) for k in ("domains","modules","items")]==[10,31,174]

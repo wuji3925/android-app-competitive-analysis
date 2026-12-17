@@ -1,5 +1,11 @@
 # 汽车 App 研究
 
+## 2026-12-17 · 鸿蒙智行 v14 五栏逐页复核
+
+[业务主线](https://wuji3925.github.io/android-app-competitive-analysis/report.html#view=home&batch=r03&board=1) · [逐页复核](https://wuji3925.github.io/android-app-competitive-analysis/report.html#view=home&batch=r06&board=1&scope=review) · [全部层级](https://wuji3925.github.io/android-app-competitive-analysis/report.html#view=home&batch=r03&board=1&scope=all) · [功能架构总图](https://wuji3925.github.io/android-app-competitive-analysis/report.html#view=features&batch=r06) · [逐层查看入口](https://wuji3925.github.io/android-app-competitive-analysis/report.html#view=home&batch=r03&slot=0&channel=recommend)
+
+[归档](竞品知识库/鸿蒙智行/versions/3.0.4.260/atlas/v14/README.md)。Android 3.0.4.260，按 r07 的 1,036 帧复核三批 106、123、35 页。59 页见下段，11 页见列表末尾，重叠 1 页，176 页下段未见，19 页空态或受限。三批入口和原始证据不变。Chromium 1440×900 打开全部详情，另在 1280×720 和 390×844 验证切换、搜索、刷新、导出和研究工作台。无 Android 实机连接，未知滚动范围和操作结果保留，其他平台未核。
+
 ## 2026-12-17 · 鸿蒙智行 v13 业务主线与广场复核
 
 [业务主线](https://wuji3925.github.io/android-app-competitive-analysis/report.html#view=home&batch=r03&board=1) · [广场活动](https://wuji3925.github.io/android-app-competitive-analysis/report.html#view=home&batch=r06&board=1&topic=square-events) · [全部层级](https://wuji3925.github.io/android-app-competitive-analysis/report.html#view=home&batch=r03&board=1&scope=all) · [功能架构总图](https://wuji3925.github.io/android-app-competitive-analysis/report.html#view=features&batch=r06) · [逐层查看入口](https://wuji3925.github.io/android-app-competitive-analysis/report.html#view=home&batch=r03&slot=0&channel=recommend)
