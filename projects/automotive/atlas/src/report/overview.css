@@ -1,0 +1,341 @@
+body:has(.atlasBoard) {
+  overflow: hidden;
+  background: #f3f6fb;
+}
+body:has(.atlasBoard) #root {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+body:has(.atlasBoard) header .wrap {
+  width: 96%;
+  height: 58px;
+}
+body:has(.atlasBoard) footer {
+  display: none;
+}
+main.wrap:has(.atlasBoard) {
+  width: 100%;
+  padding: 0 16px 14px;
+  flex: 1;
+  min-height: 0;
+}
+.atlasBoard,
+.boardPaper {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+}
+.boardHead,
+.boardTitle,
+.boardBar,
+.boardTools,
+.samples,
+.boardSearch,
+.boardHead button,
+.boardTools button,
+.boardLegend,
+.boardLegend span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.boardHead {
+  gap: 16px;
+  padding: 12px 3px;
+  flex-wrap: wrap;
+}
+.boardTitle {
+  margin-right: auto;
+  gap: 15px;
+}
+.boardTitle h1 {
+  font-size: 23px;
+  letter-spacing: 0.2px;
+}
+.boardTitle span,
+.boardLegend,
+.featureScope {
+  color: #536680;
+  font-size: 14px;
+}
+.samples {
+  background: #e5ebf5;
+  border-radius: 10px;
+  gap: 2px;
+  padding: 3px;
+}
+.samples button,
+.detailBtn,
+.featureScope {
+  font-size: 14px;
+  font-weight: 600;
+  padding: 7px 13px;
+  color: #475c7b;
+  border-radius: 8px;
+}
+.samples [aria-pressed="true"] {
+  background: #fff;
+  color: #184cb8;
+  box-shadow: 0 1px 4px #3442611f;
+}
+.boardSearch {
+  background: white;
+  border: 1px solid #d6dfec;
+  border-radius: 9px;
+  height: 37px;
+  width: 238px;
+  padding: 0 10px;
+  color: #506588;
+  font-size: 13px;
+}
+.boardSearch input {
+  width: 0;
+  flex: 1;
+  border: none;
+  background: none;
+  font: inherit;
+  outline: none;
+}
+.boardSearch:focus-within {
+  border-color: #3a6cca;
+}
+.detailBtn {
+  background: #2459bf;
+  color: #fff;
+}
+.boardPaper {
+  border-radius: 15px;
+  border: 1px solid #d7e1ed;
+  background: #fff;
+  flex: 1;
+  overflow: hidden;
+  box-shadow: 0 4px 15px #1c416409;
+}
+.boardView {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  background: radial-gradient(
+      circle at 1px 1px,
+      #dfe8f48f 0.8px,
+      transparent 1px
+    )
+    0 0/19px 19px;
+}
+.boardView:active {
+  cursor: grabbing;
+}
+.boardView svg {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: none;
+}
+.boardView [role="button"] {
+  cursor: pointer;
+  outline: none;
+}
+.boardView .point:is(:hover, :focus-visible) rect {
+  stroke: #295cbf;
+  stroke-width: 1.6;
+}
+.foldPoint:is(:hover, :focus-visible) circle {
+  stroke-width: 2.5;
+}
+.boardBar {
+  border-top: 1px solid #e0e6f0;
+  justify-content: space-between;
+  padding: 6px 12px;
+  gap: 8px;
+  background: #fbfcff;
+}
+.boardTools {
+  gap: 4px;
+  flex: none;
+}
+.boardTools button {
+  font-size: 14px;
+  color: #254970;
+  padding: 7px 9px;
+  gap: 5px;
+  justify-content: center;
+  border-radius: 7px;
+  font-weight: 560;
+}
+.boardTools button:hover {
+  background: #e5eeff;
+  color: #1a50b6;
+}
+.boardTools button svg {
+  width: 17px;
+  height: 17px;
+}
+.boardTools .percent {
+  font-variant-numeric: tabular-nums;
+  min-width: 64px;
+  background: #edf2fa;
+  font-weight: 650;
+}
+.boardTools .divider {
+  height: 20px;
+  border-left: 1px solid #d6e2f2;
+  margin: 0 4px;
+}
+.boardLegend {
+  font-size: 13px;
+  gap: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.boardLegend i {
+  height: 9px;
+  width: 9px;
+  display: inline-block;
+  border-radius: 50%;
+}
+.wideBoard {
+  position: fixed;
+  z-index: 32;
+  inset: 0;
+  background: white;
+}
+.wideBoard .boardHead {
+  display: none;
+}
+@media (max-width: 1080px) {
+  .boardTitle span {
+    display: none;
+  }
+  .boardHead {
+    gap: 8px;
+  }
+  .boardLegend {
+    font-size: 12px;
+  }
+  .boardSearch {
+    width: 198px;
+  }
+}
+@media (max-width: 979px) {
+  body:has(.atlasBoard) header .wrap {
+    height: auto;
+    min-height: 55px;
+    padding: 8px 0 0;
+  }
+  body:has(.atlasBoard) header nav {
+    overflow-x: auto;
+    gap: 16px;
+    white-space: nowrap;
+    scrollbar-width: none;
+  }
+  body:has(.atlasBoard) header nav button {
+    flex: none;
+    min-height: 35px;
+  }
+  main.wrap:has(.atlasBoard) {
+    padding: 0 6px 6px;
+  }
+  .boardHead {
+    padding: 7px 2px;
+    gap: 6px;
+  }
+  .boardTitle h1 {
+    font-size: 17px;
+  }
+  .samples button,
+  .detailBtn,
+  .featureScope {
+    padding: 5px 8px;
+    font-size: 13px;
+  }
+  .boardBar {
+    flex-direction: column;
+    gap: 4px;
+    padding: 6px 3px;
+  }
+  .boardLegend {
+    width: 100%;
+    justify-content: center;
+    gap: 7px;
+    overflow-x: auto;
+    min-height: 21px;
+    white-space: normal;
+    flex-wrap: wrap;
+  }
+  .boardLegend span {
+    gap: 3px;
+  }
+  .boardTools {
+    width: 100%;
+    justify-content: space-around;
+    gap: 1px;
+  }
+  .boardTools .divider {
+    display: none;
+  }
+  .boardTools button {
+    padding: 8px 5px;
+    font-size: 13px;
+    gap: 2px;
+  }
+  .boardTools .percent {
+    min-width: 40px;
+  }
+  .boardSearch {
+    flex: 1;
+    min-width: 172px;
+    height: 32px;
+  }
+}
+@media (max-width: 560px) {
+  .boardTitle {
+    min-width: 90px;
+  }
+  .boardHead .boardSearch {
+    min-width: 60%;
+  }
+  .boardView {
+    background-size: 14px 14px;
+  }
+}
+
+.quickRoots {
+  display: none;
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  .quickRoots {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 7px;
+    overflow: auto;
+    scrollbar-width: none;
+  }
+  .quickRoots button {
+    flex: 1 0 auto;
+    padding: 6px 12px;
+    font-size: 13px;
+    text-align: center;
+    border: 1px solid #cfdaec;
+    background: white;
+    border-radius: 8px;
+    color: #284775;
+    font-weight: 600;
+  }
+  .wideBoard .quickRoots {
+    display: none;
+  }
+  body:has(.atlasBoard) header nav {
+    gap: 11px;
+    justify-content: space-between;
+  }
+  body:has(.atlasBoard) header nav button {
+    font-size: 12px;
+  }
+}

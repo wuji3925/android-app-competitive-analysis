@@ -105,8 +105,8 @@ for k, total, levels in [("r03",106,[5,35,49,17]),("r06",123,[5,1,1,0]),("r04",3
     assert set(pages)=={a['data-pid'] for a in attrs if 'data-pid' in a}
     assert not any('data-ref' in a for a in attrs)
     assert '另见' not in (out / f"页面层级-{k}.svg").read_text()
-    assert [c['label'] for c in m['channels']]==['推荐','动态','广场','V9']
-    assert m['channels'][-1]['source']=='用户确认' and not m['channels'][-1]['rows']
+    assert [c['label'] for c in m['channels']]==['推荐','动态','广场']
+    assert all(c['id']!='v9' for c in m['channels'])
     edges = {(a["data-from"],a["data-to"]) for a in attrs if 'data-from' in a}
     assert edges == {(v["from"],p["id"]) for p in pages.values() for v in p["visits"] if v.get("from")}
     states = m["unassigned"]+[s for p in pages.values() for s in p["states"]]
@@ -132,7 +132,7 @@ for k, total, levels in [("r03",106,[5,35,49,17]),("r06",123,[5,1,1,0]),("r04",3
     if k=="r03":
         assert {v["entryId"] for v in page("预约试驾")["visits"]}=={"r03-66","r03-145"}
         assert len(page("反馈表单")["visits"])==11
-        rec,updates,square,_=m['channels']
+        rec,updates,square=m['channels']
         assert labels(rec['rows'])[:12]==['发布','消息','搜索框','点击查看','立即购车','官方公告','热门活动','智能助手','积分购物','升级尝鲜','置换补贴','车友社群']
         assert labels(updates['rows'])[:4]==['发布','消息','搜索框','最新']
         assert labels(square['rows'])[3:9]==['智界','享界','尊界','尚界','问界','购车攻略']
@@ -151,3 +151,15 @@ for k, total, levels in [("r03",106,[5,35,49,17]),("r06",123,[5,1,1,0]),("r04",3
         assert page("试驾报告正文")["level"]==3 and page("试驾报告正文")["states"][0]["frame"]=="E1559"
         assert page("维保日期选择")["parent"]==page("预约服务")["id"] and not page("维保日期选择")["level"]
     print(k, total, "unique pages,", len(edges), "page pairs,", len(indexed), "gallery frames")
+
+catalog=brief['features']
+source=json.loads(Path("data/atlas.json").read_text())
+assert [len(catalog[k]) for k in ("domains","modules","items")]==[10,31,174]
+for k,key in (('domains','domains'),('modules','modules'),('items','functions')):
+    for n,raw in zip(catalog[k],source[key]):
+        assert n=={field:raw[field] for field in n}
+        if k=='items':
+            assert set(n)=={'id','parent','industry','evidence','name','status'}
+            assert raw['source']=='r06'
+assert len({f['id'] for f in catalog['items']})==174
+print("10 domains, 31 modules, 174 original function statuses and evidence IDs match")

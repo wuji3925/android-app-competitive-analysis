@@ -291,9 +291,7 @@ export function pageDiagram(m, mobile = false, slot = null, channel = null) {
           i,
           pos,
           c.label,
-          c.gap
-            ? [c.id === "v9" ? "用户确认 · 内容待补" : "未采到选中画面"]
-            : [],
+          c.gap ? ["未采到选中画面"] : [],
           "channel",
           null,
           [],
@@ -305,7 +303,7 @@ export function pageDiagram(m, mobile = false, slot = null, channel = null) {
             i,
             sub,
             "频道内容待补",
-            c.id === "v9" ? ["缺选中 V9 后的画面"] : ["缺同一账号下的切换画面"],
+            ["缺同一账号下的切换画面"],
             "area",
             c.id,
           );

@@ -37,7 +37,7 @@ const events = (v) =>
         (e.back ? " · 返回" + e.back : ""),
     )
     .join("　");
-function Sheet({ m, p, select, close, channel }) {
+export function Sheet({ m, p, select, close, channel, linked }) {
   const ref = useRef();
   useLayoutEffect(() => {
     const node = ref.current;
@@ -94,6 +94,7 @@ function Sheet({ m, p, select, close, channel }) {
         <div className="idLine">
           {p.id}　·　{c ? "首页图" : "复核图"} {p.anchor}
         </div>
+        {linked}
         <h3>怎么进入</h3>
         {p.visits.map((v) => (
           <div className="visit" key={v.entryId}>
@@ -334,7 +335,7 @@ export function Pages({ m, cur, go, switcher, table }) {
                 {!root
                   ? "首页待补"
                   : i === 0
-                    ? "4 个频道"
+                    ? m.channels.length + " 个频道"
                     : root.children.length
                       ? root.children.length + " 个下级页"
                       : "首页可见"}
@@ -362,6 +363,12 @@ export function Pages({ m, cur, go, switcher, table }) {
       <div className="pagePaper">
         <div className="pageTools">
           <div className="pageCounts">
+            <button
+              className="backMap"
+              onClick={() => go("home", { board: 1 })}
+            >
+              回到一页总图
+            </button>
             <b>{m.pages.length} 个页面</b>
             <span>{m.pages.length - pending} 个已定级</span>
             {pending > 0 && (
@@ -503,8 +510,7 @@ export function Pages({ m, cur, go, switcher, table }) {
         <summary>页面判定与未归属记录　·　{m.frameCount} 张截图</summary>
         <p>
           同批按页面 ID
-          去重。共用页在每个入口下展开。折线表示结构，频道、区块和浮层不计为独立页面。V9
-          频道由用户确认，尚缺选中后的截图。附录保留旧入口口径。
+          去重。共用页在每个入口下展开。折线表示结构，频道、区块和浮层不计为独立页面。附录保留旧入口口径。
         </p>
         {m.batch === "r03" && (
           <p>

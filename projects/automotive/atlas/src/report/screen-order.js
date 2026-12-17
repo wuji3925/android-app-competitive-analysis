@@ -351,8 +351,8 @@ const r04 = {
     [941, "购车操作", "预约试驾", "立即定购"],
   ],
 };
-const channelNames = ["推荐", "动态", "广场", "V9"];
-const ids = ["recommend", "updates", "square", "v9"];
+const channelNames = ["推荐", "动态", "广场"];
+const ids = ["recommend", "updates", "square"];
 function square(top, lower) {
   return [
     [top, "顶部工具", "发布", "消息"],
@@ -407,7 +407,6 @@ const channels = {
       [71, "动态内容", "双列动态", "视频卡片", "作者", "点赞"],
     ],
     square(72),
-    [],
   ],
   r06: [
     [
@@ -432,9 +431,8 @@ const channels = {
     ],
     [],
     square(1733, 2018),
-    [],
   ],
-  r04: [[], [], square(1291, 903), []],
+  r04: [[], [], square(1291, 903)],
 };
 export function applyScreenOrder(book, frame) {
   const { pages, batch } = book;
@@ -474,15 +472,10 @@ export function applyScreenOrder(book, frame) {
   book.channels = channels[batch].map((rows, i) => ({
     id: ids[i],
     label: channelNames[i],
-    source: i === 3 ? "用户确认" : rows.length ? "本批截图" : "只见入口",
+    source: rows.length ? "本批截图" : "只见入口",
     rows: resolve(discover, rows),
     frames: rows.length ? [...new Set(rows.map((a) => "E" + a[0]))] : [],
-    gap:
-      i === 3
-        ? "已确认频道位置，待补选中 V9 后的页面截图。"
-        : rows.length
-          ? ""
-          : "本批仅见频道入口，缺切换后的画面。",
+    gap: rows.length ? "" : "本批仅见频道入口，缺切换后的画面。",
   }));
   for (const p of pages) {
     for (const v of p.visits) {

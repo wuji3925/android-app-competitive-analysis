@@ -16,7 +16,8 @@ import "./view.css";
 import { TreeView } from "./tree";
 
 import { Pages } from "./pages";
-const { batches, jobs, files, books } = JSON.parse(
+import { Overview } from "./overview.jsx";
+const { batches, jobs, files, books, features } = JSON.parse(
   document.getElementById("brief").textContent,
 );
 const byId = new Map(
@@ -25,6 +26,7 @@ const byId = new Map(
 
 const nav = {
   home: "页面架构",
+  features: "功能架构",
   drive: "试驾双入口",
   report: "报告与分享",
   evidence: "证据附录",
@@ -36,7 +38,7 @@ function route() {
   const batch =
     view === "drive"
       ? "r03"
-      : view === "report"
+      : view === "report" || view === "features"
         ? "r06"
         : (!p.batch && view === "home") ||
             p.batch === "r03" ||
@@ -47,6 +49,10 @@ function route() {
     view,
     batch,
     slot: [0, 1, 2, 3, 4].includes(Number(p.slot)) ? Number(p.slot) : 0,
+    board:
+      p.board === "1" ||
+      (!p.slot && !p.channel && !p.gaps && !p.overview && !p.page),
+    feature: p.feature,
     page: p.page,
     channel: p.channel || "recommend",
     overview: p.overview === "1",
@@ -113,6 +119,8 @@ function DownloadCSV({ name }) {
   );
 }
 function Header() {
+  const previousSample = useRef("r03");
+  if (cur.view === "home") previousSample.current = cur.batch;
   return (
     <header>
       <div className="wrap">
@@ -127,7 +135,11 @@ function Header() {
             <button
               key={v}
               aria-current={cur.view === v ? "page" : undefined}
-              onClick={() => go(v)}
+              onClick={() =>
+                v === "home" && cur.view === "features"
+                  ? go(v, { batch: previousSample.current, board: 1 })
+                  : go(v)
+              }
             >
               {text}
             </button>
@@ -170,6 +182,10 @@ function Switch({ appendix = false }) {
   );
 }
 function Home({ b }) {
+  if (!cur.ledger && !cur.open && !cur.proof && cur.board)
+    return (
+      <Overview m={books[cur.batch]} cur={cur} go={go} features={features} />
+    );
   if (!cur.ledger && !cur.open && !cur.proof)
     return (
       <Pages
@@ -654,6 +670,8 @@ function App() {
       >
         {cur.view === "home" ? (
           <Home b={b} />
+        ) : cur.view === "features" ? (
+          <Overview m={books.r06} cur={cur} go={go} features={features} />
         ) : cur.view === "evidence" ? (
           <Appendix b={b} />
         ) : cur.view === "plan" ? (

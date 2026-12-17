@@ -37,10 +37,25 @@ try {
   ]);
   report.setDefaultTimeout(12000);
   report.on("pageerror", (err) => errors.push(err.message));
+  await report.locator(".atlasBoard").waitFor();
+  assert.equal(await report.locator("[data-page]").count(), 178);
+  await report
+    .locator("header nav button")
+    .filter({ hasText: "功能架构" })
+    .click();
+  await report.locator("[data-feature]").first().waitFor();
+  assert.equal(await report.locator("[data-feature]").count(), 174);
+  await report
+    .locator("header nav button")
+    .filter({ hasText: "页面架构" })
+    .click();
+  await report.locator("[data-sample=r03]").click();
+  await report.locator("[data-sample=r03][aria-pressed=true]").waitFor();
+  await report.locator(".detailBtn").click();
   await report.locator(".levelTabs").waitFor();
   assert.deepEqual(
     await report.locator(".channelTabs button").allTextContents(),
-    ["推荐", "动态", "广场", "V9"],
+    ["推荐", "动态", "广场"],
   );
   await report.locator("[data-channel=square]").click();
   await report.locator(".levelSvg [data-section=square]").first().waitFor();
@@ -95,6 +110,7 @@ try {
   assert.match(await report.locator("dialog").innerText(), /未录到关闭返回/);
   await report.keyboard.press("Escape");
   await report.locator(".brand").click();
+  await report.locator(".detailBtn").click();
   await report.locator(".ledgerLink").click();
   await report.locator(".svgTree").waitFor();
   assert.equal(await report.locator(".treeTab:visible").count(), 1);

@@ -1,5 +1,11 @@
 # 汽车 App 研究
 
+## 2026-12-17 · 鸿蒙智行 v12 页面与功能架构总图
+
+[页面架构总图](https://wuji3925.github.io/android-app-competitive-analysis/report.html#view=home&batch=r03&board=1) · [功能架构总图](https://wuji3925.github.io/android-app-competitive-analysis/report.html#view=features&batch=r06) · [逐层查看入口](https://wuji3925.github.io/android-app-competitive-analysis/report.html#view=home&batch=r03&slot=0&channel=recommend)
+
+[归档](竞品知识库/鸿蒙智行/versions/3.0.4.260/atlas/v12/README.md)。Android 3.0.4.260。发现移除独立 V9，保留车型筛选和攻略专题。页面按实际入口展开，三批 106、123、35 页，逐一核对原有关系。功能目录为已绑车 10 域、31 模块、174 项检查。Chromium 三种尺寸验证整图、缩放、折叠、深链与原工作台。未新增真机证据。
+
 ## 2026-12-16 · 鸿蒙智行 v11 发现频道与页面阅读顺序
 
 [只读汇报](https://wuji3925.github.io/android-app-competitive-analysis/report.html) · [页面框架](atlas/页面框架.md) · [归档](竞品知识库/鸿蒙智行/versions/3.0.4.260/atlas/v11/README.md)。Android 3.0.4.260。根据 r07 截图按行核对五个首页和下级入口。未绑车 106 页、已绑车 123 页、独立补采 35 页。保留 354 项原始目录及 634 项来源操作。三种视口检查频道切换、搜索定位、页面详情、原位展开和导出。V9 仅用户确认位置。未复测设备，未外推其他平台。

@@ -1,6 +1,6 @@
 # 汽车 App 竞品分析
 
-[推荐](https://wuji3925.github.io/android-app-competitive-analysis/report.html#view=home&batch=r03&slot=0&channel=recommend) · [动态](https://wuji3925.github.io/android-app-competitive-analysis/report.html#view=home&batch=r03&slot=0&channel=updates) · [广场](https://wuji3925.github.io/android-app-competitive-analysis/report.html#view=home&batch=r03&slot=0&channel=square) · [V9](https://wuji3925.github.io/android-app-competitive-analysis/report.html#view=home&batch=r03&slot=0&channel=v9) · [全部平铺](https://wuji3925.github.io/android-app-competitive-analysis/report.html#view=home&batch=r03&slot=0&overview=1)
+[页面架构总图](https://wuji3925.github.io/android-app-competitive-analysis/report.html#view=home&batch=r03&board=1) · [功能架构总图](https://wuji3925.github.io/android-app-competitive-analysis/report.html#view=features&batch=r06) · [逐层查看入口](https://wuji3925.github.io/android-app-competitive-analysis/report.html#view=home&batch=r03&slot=0&channel=recommend)
 
 [页面主表](https://wuji3925.github.io/android-app-competitive-analysis/pages.csv) · [未绑车页面图](https://wuji3925.github.io/android-app-competitive-analysis/pages-r03.svg) · [已绑车页面图](https://wuji3925.github.io/android-app-competitive-analysis/pages-r06.svg) · [补采页面图](https://wuji3925.github.io/android-app-competitive-analysis/pages-r04.svg)
 
@@ -8,9 +8,9 @@
 
 [只读汇报版](https://wuji3925.github.io/android-app-competitive-analysis/report.html) · [对照与口径](atlas/汇报版验收.md) · [优先补证](atlas/output/优先补证清单.csv)。可直接分享汇报链接，也可下载[无图汇报单文件](atlas/output/汇报版.html)离线打开。
 
-**[鸿蒙智行 · 在线工作台](https://wuji3925.github.io/android-app-competitive-analysis/)**　[五栏平铺](https://wuji3925.github.io/android-app-competitive-analysis/#platform=Android&batch=r06&map=all) · [App 版本归档](竞品知识库/鸿蒙智行/versions/3.0.4.260/atlas/v11/README.md) · [无图版](https://wuji3925.github.io/android-app-competitive-analysis/share.html)　仓库公开，实机截图含个人信息。
+**[鸿蒙智行 · 在线工作台](https://wuji3925.github.io/android-app-competitive-analysis/)**　[五栏平铺](https://wuji3925.github.io/android-app-competitive-analysis/#platform=Android&batch=r06&map=all) · [App 版本归档](竞品知识库/鸿蒙智行/versions/3.0.4.260/atlas/v12/README.md) · [无图版](https://wuji3925.github.io/android-app-competitive-analysis/share.html)　仓库公开，实机截图含个人信息。
 
-[信息架构工作台 · 2026-12-15](atlas/README.md)　按角色、采样批次展开五栏。查看[逐边验收](atlas/页面架构验收.md)与[去敏工作台](atlas/output/可转发·去敏工作台.html)。Android 3.0.4.260 绑车离线样本按 r06 核查，66/128 项达标。本地研究版可查 r07。[工作台 v11](https://wuji3925.github.io/android-app-competitive-analysis/) 已上线，公开展示节点对应的实机画面，另有[无图去敏版](https://wuji3925.github.io/android-app-competitive-analysis/share.html)。
+[信息架构工作台 · 2026-12-15](atlas/README.md)　按角色、采样批次展开五栏。查看[逐边验收](atlas/页面架构验收.md)与[去敏工作台](atlas/output/可转发·去敏工作台.html)。Android 3.0.4.260 绑车离线样本按 r06 核查，66/128 项达标。本地研究版可查 r07。[工作台 v12](https://wuji3925.github.io/android-app-competitive-analysis/) 已上线，公开展示节点对应的实机画面，另有[无图去敏版](https://wuji3925.github.io/android-app-competitive-analysis/share.html)。
 
 **鸿蒙智行 · [r07 原尺寸截图](竞品知识库/鸿蒙智行/versions/3.0.4.260/packages/HIMA-20261215/r07/README.md)**　2026-12-15 汇总六版 1,036 张原尺寸截图，1,003 张保留原文件，33 张仅遮挡弹出消息通知。含账号与车辆信息。走查报告仍为 r06，核验进度不变。
 

@@ -204,10 +204,24 @@ const files = {
     protocol: "采集方法",
   }),
 };
-const data = JSON.stringify({ batches, jobs, files, books }).replaceAll(
-  "<",
-  "\\u003c",
-);
+// Use only reviewed display fields. No private notes, media paths or other-role evidence.
+const features = {
+  domains: db.domains.map(({ id, name }) => ({ id, name })),
+  modules: db.modules.map(({ id, name, parent }) => ({ id, name, parent })),
+  items: db.functions.map(
+    ({ id, name, parent, status, industry, evidence, source }) => {
+      assert.equal(source, "r06");
+      return { id, name, parent, status, industry, evidence };
+    },
+  ),
+};
+const data = JSON.stringify({
+  batches,
+  jobs,
+  files,
+  books,
+  features,
+}).replaceAll("<", "\\u003c");
 assert(
   !/竞品知识库|\/Users\/|https?:|data:image|\.(png|webp|jpg)|[a-f0-9]{64}|(?<!\w)1[3-9]\d{9}(?!\w)/i.test(
     data,

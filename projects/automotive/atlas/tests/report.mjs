@@ -7,7 +7,7 @@ mkdirSync(path, { recursive: true });
 const url = (name) => pathToFileURL(name).href;
 const brief = url("output/汇报版.html"),
   prev = url(
-    "../竞品知识库/鸿蒙智行/versions/3.0.4.260/atlas/v10/site/report.html",
+    "../竞品知识库/鸿蒙智行/versions/3.0.4.260/atlas/v11/site/report.html",
   );
 const map = "#platform=Android&batch=r06&map=all";
 const browser = await chromium.launch();
@@ -87,7 +87,160 @@ try {
       ).count(),
       0,
     );
-    const books = JSON.parse(await el("#brief").textContent()).books;
+    const { books, features } = JSON.parse(await el("#brief").textContent());
+    async function boardFit() {
+      await q.evaluate(
+        () =>
+          new Promise((ok) =>
+            requestAnimationFrame(() => requestAnimationFrame(ok)),
+          ),
+      );
+      const err = await el(".boardView").evaluate((view) => {
+        const rect = view.getBoundingClientRect(),
+          svg = view.querySelector("svg").getBoundingClientRect();
+        let errors = [],
+          seen = [];
+        if (
+          svg.left < rect.left - 1 ||
+          svg.top < rect.top - 1 ||
+          svg.right > rect.right + 1 ||
+          svg.bottom > rect.bottom + 1
+        )
+          errors.push("图超出窗口");
+        for (const n of view.querySelectorAll(".point")) {
+          const a = n.querySelector("rect").getBoundingClientRect(),
+            t = n.querySelector("text").getBoundingClientRect();
+          if (
+            a.left < rect.left - 1 ||
+            a.right > rect.right + 1 ||
+            a.bottom > rect.bottom + 1 ||
+            t.left < a.left - 1 ||
+            t.right > a.right + 1
+          )
+            errors.push(n.textContent + " 超出边界");
+          if (
+            seen.some(
+              (b) =>
+                Math.min(a.right, b.right) > Math.max(a.left, b.left) + 0.5 &&
+                Math.min(a.bottom, b.bottom) > Math.max(a.top, b.top) + 0.5,
+            )
+          )
+            errors.push(n.textContent + " 重叠");
+          seen.push(a);
+        }
+        return errors;
+      });
+      assert.deepEqual(err, []);
+    }
+    for (const k of ["r03", "r06", "r04"]) {
+      await act("[data-sample=" + k + "]");
+      await el("[data-sample=" + k + "][aria-pressed=true]").waitFor();
+      await boardFit();
+      const shown = await el("[data-page]").evaluateAll((a) =>
+        a.map((e) => e.dataset.page),
+      );
+      assert.deepEqual(
+        [...new Set(shown)].sort(),
+        books[k].pages.map((p) => p.id).sort(),
+      );
+      assert.equal(shown.length, k === "r03" ? 178 : books[k].pages.length);
+      if (k !== "r04")
+        assert.deepEqual(
+          await el("[data-section-id]").evaluateAll((els) =>
+            els.map((n) => n.dataset.sectionId),
+          ),
+          ["recommend", "updates", "square"],
+        );
+      const branches = await el("[data-key-id]").evaluateAll((els) => {
+        const byId = new Map(els.map((el) => [el.dataset.keyId, el.dataset]));
+        return [
+          ...new Set(
+            els.flatMap((el) => {
+              let n = el.dataset;
+              if (!n.page) return [];
+              let parent = byId.get(n.parent);
+              while (parent && !parent.page) parent = byId.get(parent.parent);
+              return parent ? [parent.page + "/" + n.page] : [];
+            }),
+          ),
+        ].sort();
+      });
+      assert.deepEqual(
+        branches,
+        [
+          ...new Set(
+            books[k].pages.flatMap((p) =>
+              p.visits.filter((v) => v.from).map((v) => v.from + "/" + p.id),
+            ),
+          ),
+        ].sort(),
+      );
+      assert.equal(await el("[data-depth='1']").count(), 5);
+      await shot(
+        k === "r03" ? "汇报首屏" : k === "r06" ? "已绑车" : "独立补采",
+      );
+      if (k === "r03") {
+        const first = el("[data-fold]").first();
+        await first.click();
+        assert((await el("[data-page]").count()) < 178);
+        await first.click();
+        assert.equal(await el("[data-page]").count(), 178);
+        await act("[title=全部折叠]");
+        assert.equal(await el("[data-page]").count(), 5);
+        await act("[title=全部展开]");
+        await act("[title=放大]");
+        assert.equal(await el(".percent").innerText(), "125%");
+        await act("[title=适应窗口]");
+        await act("[title=全屏]");
+        await el(".wideBoard").waitFor();
+        await act("[title=退出全屏]");
+        if (width < 500) {
+          await el(".quickRoots button").first().click();
+          assert.notEqual(await el(".percent").innerText(), "100%");
+          await shot("手机分支");
+          await act("[title=适应窗口]");
+        }
+        const box = el(".boardSearch input");
+        await box.fill("预约试驾");
+        await box.press("Enter");
+        await el("dialog").waitFor();
+        assert.match(await el("dialog").innerText(), /T24[\s\S]*T62/);
+        await close();
+        await box.fill("");
+        await act("[title=适应窗口]");
+      }
+    }
+    await jump("功能架构");
+    await el("[data-feature]").first().waitFor();
+    await boardFit();
+    await shot("功能架构");
+    assert.deepEqual(
+      await el("[data-feature]").evaluateAll((ns) =>
+        ns.map((n) => n.dataset.feature).sort(),
+      ),
+      features.items.map((f) => f.id).sort(),
+    );
+    await act("[title=全部折叠]");
+    assert.equal(await el("[data-feature]").count(), 0);
+    await act("[title=全部展开]");
+    await el(".boardSearch input").fill("试驾报告");
+    await el(".boardSearch input").press("Enter");
+    await el("dialog").waitFor();
+    await q.reload();
+    await el("dialog").waitFor();
+    assert.match(await el("dialog").innerText(), /E1551/);
+    await el("dialog button").filter({ hasText: "试驾报告正文" }).click();
+    await el("dialog h2").filter({ hasText: "试驾报告正文" }).waitFor();
+    await close();
+    const [svg] = await Promise.all([
+      q.waitForEvent("download"),
+      act("[title='下载当前架构 SVG']"),
+    ]);
+    const file = readFileSync(await svg.path(), "utf8");
+    assert.equal(file.match(/data-feature=/g).length, 174);
+    assert(!/data:image|<image|<script|\/Users\//.test(file));
+    await jump("页面架构");
+    await act(".detailBtn");
     for (const [k, i, count] of [
       ["r03", 1, 106],
       ["r06", 0, 123],
@@ -100,9 +253,7 @@ try {
         .first()
         .waitFor();
       assert.equal(await el(".levelTabs button").count(), 5);
-      await shot(
-        k === "r03" ? "汇报首屏" : k === "r06" ? "已绑车" : "独立补采",
-      );
+      await shot("入口详图-" + k);
       if (k !== "r04") {
         await el(".levelTabs button").first().click();
         await el(".channelTabs button").first().waitFor();
@@ -110,7 +261,6 @@ try {
           "推荐",
           "动态",
           "广场",
-          "V9",
         ]);
         for (const [key, expected, absent] of [
           [
@@ -124,11 +274,6 @@ try {
               ? /智界.*享界.*尊界.*尚界.*问界.*购车攻略.*文章列表/
               : /热门话题.*视频图集/,
             /官方公告|动态筛选/,
-          ],
-          [
-            "v9",
-            /用户确认.*缺选中 V9 后的画面/,
-            /智界|车型排序|官方公告|动态内容/,
           ],
           [
             "recommend",
@@ -164,15 +309,8 @@ try {
         }
       }
       if (k === "r03") {
-        const search = el(".findPage input");
-        await search.fill("V9");
-        await search.press("Enter");
-        await el(".channelTabs [data-channel=v9][aria-pressed=true]").waitFor();
-        assert.doesNotMatch(
-          await el(".levelSvg").textContent(),
-          /智界 V9 专题/,
-        );
-        await act(".channelTabs [data-channel=recommend]");
+        assert.equal(await el("[data-channel=v9]").count(), 0);
+        assert.match(await el(".levelSvg").textContent(), /H5、V9/);
       }
       const ids = new Set();
       for (let slot = 0; slot <= 5; slot++) {
@@ -515,7 +653,7 @@ try {
     "data:image/png;base64," +
     readFileSync(path + "/" + file + "-1440x900.png").toString("base64");
   await p.setContent(
-    `<style>*{box-sizing:border-box}body{margin:0;background:#e8eef7;display:flex;gap:32px;padding:36px;color:#1d3353;font:22px -apple-system,BlinkMacSystemFont,sans-serif}section{width:908px}b{font-size:28px;margin-right:24px}img{margin-top:22px;display:block;width:100%;border-radius:12px;box-shadow:0 6px 24px #122c5510}small{display:block;font-size:17px;color:#41577a;margin-top:14px}</style><section><b>改前</b>页面目录 · 106 页<img src="${preview("改前")}"><small>v10 汇报版 · 频道内容合并显示</small></section><section><b>改后</b>发现 · 四个二级频道<img src="${preview("汇报首屏")}"><small>v11 汇报版 · 分频道展开，按页面位置排列入口</small></section>`,
+    `<style>*{box-sizing:border-box}body{margin:0;background:#e8eef7;display:flex;gap:32px;padding:36px;color:#1d3353;font:22px -apple-system,BlinkMacSystemFont,sans-serif}section{width:908px}b{font-size:28px;margin-right:24px}img{margin-top:22px;display:block;width:100%;border-radius:12px;box-shadow:0 6px 24px #122c5510}small{display:block;font-size:17px;color:#41577a;margin-top:14px}</style><section><b>改前</b>页面目录 · 106 页<img src="${preview("改前")}"><small>v11 汇报版 · 按频道逐项展开</small></section><section><b>改后</b>页面架构 · 一页总图<img src="${preview("汇报首屏")}"><small>v12 汇报版 · 五栏同时展开，保留每处共用页面</small></section>`,
   );
   await p.screenshot({ path: path + "/首屏对照.png" });
 } finally {

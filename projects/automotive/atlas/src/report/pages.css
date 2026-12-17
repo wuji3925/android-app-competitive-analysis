@@ -365,7 +365,7 @@ body:has(.pageView.wide) {
 @media (max-width: 979px) {
   .channelTabs {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 5px;
     margin-bottom: 9px;
   }
@@ -419,4 +419,12 @@ body:has(.pageView.wide) {
 }
 .crumbLine button:hover {
   text-decoration: underline;
+}
+
+.pageCounts .backMap {
+  color: #1d50ae;
+  background: #e7effe;
+}
+.pageCounts {
+  flex-wrap: wrap;
 }
