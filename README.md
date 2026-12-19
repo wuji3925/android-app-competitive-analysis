@@ -1,10 +1,12 @@
 # Android App Competitive Analysis
 
-[12 月 20 日复访图库](projects/automotive/竞品知识库/鸿蒙智行/versions/3.0.4.260/packages/HIMA-20261219/r04/README.md) · E599–1078 已补录，本批累计 1,078 帧。功能统计见对应研究修订。
+## 鸿蒙智行 · 2026-12-20
 
-[12 月 19 日原图与编号](projects/automotive/竞品知识库/鸿蒙智行/versions/3.0.4.260/packages/HIMA-20261219/r03/README.md) · 本人已授权本批次原图公开，含个人及车辆信息。图号与 r01、r02 一致。
+[复核报告](projects/automotive/竞品知识库/鸿蒙智行/versions/3.0.4.260/packages/HIMA-20261219/r05/README.md) · [逐项查图](projects/automotive/竞品知识库/鸿蒙智行/versions/3.0.4.260/packages/HIMA-20261219/r05/查图.md) · [39 项缺口](projects/automotive/竞品知识库/鸿蒙智行/versions/3.0.4.260/packages/HIMA-20261219/r05/gaps.csv) · [简报](projects/automotive/竞品知识库/鸿蒙智行/versions/3.0.4.260/packages/HIMA-20261219/r05/复核简报.pdf)
 
-[鸿蒙智行 · 2026-12-19 绑车补证](projects/automotive/竞品知识库/鸿蒙智行/versions/3.0.4.260/packages/HIMA-20261219/r02/README.md)　本日核对 62 项，新增 9 项达到查看目标，累计 75/128。其余 53 项逐项列出原因和条件。真机 592 帧和模拟器 6 帧已补录。在线工作台 v14 仍为历史样本。
+53 项已逐项复核。新增 9 项直接查看，累计 **84/128**。另有 5 项查到规则，39 项待补。两轮独立复查已完成，在线工作台 v14 保留历史样本。
+
+[E1–598](projects/automotive/竞品知识库/鸿蒙智行/versions/3.0.4.260/packages/HIMA-20261219/r03/README.md) · [E599–1078](projects/automotive/竞品知识库/鸿蒙智行/versions/3.0.4.260/packages/HIMA-20261219/r04/README.md)　1,072 帧真机、6 帧模拟器，原图经本人授权公开，含个人、车辆及位置等信息。
 
 **[安装 Skill](#安装到-codex) · [通用流程](SKILL.md) · [各 App 资料总览](projects/automotive/竞品知识库/README.md) · [同步与命名规范](governance/README.md)**
 

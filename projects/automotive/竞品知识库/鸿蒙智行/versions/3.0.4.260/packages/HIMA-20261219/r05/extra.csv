@@ -1,0 +1,9 @@
+﻿id,section,task,feature,branch,step,page,state,parent,previous,action,notification,file,sha256,next
+E997,03-爱车,快捷栏,WINDOW,爱车,0001,爱车,第一页,-,E996,复访,none,E997.png,c79148c38a6ebeaf7c01757b25a20b41f5edafca7cdc642bd5319e60ab4bc48f,E998
+E998,03-爱车,快捷栏,WINDOW,爱车,0002,爱车,第二页,-,E997,左滑,none,E998.png,f1871cc30e843627fad6ad4e2ce6e82b2b17bb3f917f215e27080ae65e7e7019,E999
+E999,03-爱车,快捷栏,WINDOW,爱车,0003,爱车,末页,-,E998,再左滑,none,E999.png,f1871cc30e843627fad6ad4e2ce6e82b2b17bb3f917f215e27080ae65e7e7019,E1000
+E1000,03-爱车,快捷栏,WINDOW,自定义控制,0001,自定义控制,快捷项,E999,E999,点更多,none,E1000.png,e8fe74d144bc38d4f5c5f73f2a41b988d2f31e79313d3c13fb8d08a8414c8503,E1001
+E1001,03-爱车,快捷栏,WINDOW,自定义控制,0002,自定义控制,可添加,E999,E1000,等待,none,E1001.png,e8fe74d144bc38d4f5c5f73f2a41b988d2f31e79313d3c13fb8d08a8414c8503,E1002
+E1002,03-爱车,快捷栏,WINDOW,爱车,0004,爱车,未保存,-,E1001,取消,none,E1002.png,3377a5c5cc8f37360f4a32002fff8f6d6edba210b43e64fb556c2309bc728680,E1003
+E1003,03-爱车,快捷栏,WINDOW,爱车,0005,爱车,恢复首屏,-,E1002,右滑,none,E1003.png,c6475509ff835421c44f8ef1775c9779d4babbe0c7d999ccc0174693138bd1f5,E1004
+E1004,03-爱车,快捷栏,WINDOW,爱车,0006,爱车,M6离线,-,E1003,等待,none,E1004.png,c6475509ff835421c44f8ef1775c9779d4babbe0c7d999ccc0174693138bd1f5,

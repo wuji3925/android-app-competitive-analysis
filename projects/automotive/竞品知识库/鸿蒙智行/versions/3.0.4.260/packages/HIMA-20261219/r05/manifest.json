@@ -1,0 +1,33 @@
+{
+  "package": "HIMA-20261219",
+  "revision": "r05",
+  "version": "3.0.4.260",
+  "platform": "Android 12 PAL-AL00 + Android 14 emulator (E593–598)",
+  "role": "绑车账号与独立启动对照",
+  "window": [
+    "2026-12-19",
+    "2026-12-20"
+  ],
+  "previous": "r02",
+  "targets": 53,
+  "direct": 9,
+  "documented": 5,
+  "unresolved": 39,
+  "baseline": 75,
+  "total_direct": 84,
+  "scope": 128,
+  "raw": "final.csv",
+  "digest": "064bd10d561c4006486b7880738fd60642d175a71a68e9cca052e04ffbab2f9a",
+  "images": {
+    "r03": 598,
+    "r04": 480
+  },
+  "results": "review.csv",
+  "missing": "gaps.csv",
+  "reviews": [
+    "entry-final.md",
+    "journey-final.md"
+  ],
+  "checksums": "SHA256SUMS",
+  "status": "部分核验"
+}

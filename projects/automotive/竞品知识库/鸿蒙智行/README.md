@@ -1,14 +1,14 @@
 # 鸿蒙智行
 
-[12 月 20 日复访图库](versions/3.0.4.260/packages/HIMA-20261219/r04/README.md) · E599–1078 已补录，本批累计 1,078 帧。功能统计见对应研究修订。
+## 鸿蒙智行 · 2026-12-20
 
-[12 月 19 日原图与编号](versions/3.0.4.260/packages/HIMA-20261219/r03/README.md) · 本人已授权本批次原图公开，含个人及车辆信息。图号与 r01、r02 一致。
+[复核报告](versions/3.0.4.260/packages/HIMA-20261219/r05/README.md) · [逐项查图](versions/3.0.4.260/packages/HIMA-20261219/r05/查图.md) · [39 项缺口](versions/3.0.4.260/packages/HIMA-20261219/r05/gaps.csv) · [简报](versions/3.0.4.260/packages/HIMA-20261219/r05/复核简报.pdf)
 
-## 当前进度 · 2026-12-19
+53 项已逐项复核。新增 9 项直接查看，累计 **84/128**。另有 5 项查到规则，39 项待补。两轮独立复查已完成，在线工作台 v14 保留历史样本。
 
-[绑车复查](versions/3.0.4.260/packages/HIMA-20261219/r02/README.md) · [53 项待补证](versions/3.0.4.260/packages/HIMA-20261219/r02/gaps.csv)
+[E1–598](versions/3.0.4.260/packages/HIMA-20261219/r03/README.md) · [E599–1078](versions/3.0.4.260/packages/HIMA-20261219/r04/README.md)　1,072 帧真机、6 帧模拟器，原图经本人授权公开，含个人、车辆及位置等信息。
 
-本日核对 62 项，新增 9 项达到查看目标，累计 75/128。其余 53 项逐项列出原因和条件。真机 592 帧和模拟器 6 帧已补录。在线工作台 v14 仍为历史样本。
+本版 r05 沿用前版 75 项，补齐锁态显示、路线预览、商城结算等 9 项。两位复查者按五栏入口和用户任务分别复核。下一步先查星光俱乐部官方会员条件与有效优惠券，再按在线车、已有业务单和独立真机补证。
 
 [业务主线](https://wuji3925.github.io/android-app-competitive-analysis/report.html#view=home&batch=r03&board=1) · [逐页复核](https://wuji3925.github.io/android-app-competitive-analysis/report.html#view=home&batch=r06&board=1&scope=review) · [全部层级](https://wuji3925.github.io/android-app-competitive-analysis/report.html#view=home&batch=r03&board=1&scope=all) · [功能架构总图](https://wuji3925.github.io/android-app-competitive-analysis/report.html#view=features&batch=r06) · [逐层查看入口](https://wuji3925.github.io/android-app-competitive-analysis/report.html#view=home&batch=r03&slot=0&channel=recommend)
 
