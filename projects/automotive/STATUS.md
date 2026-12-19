@@ -1,5 +1,11 @@
 # 汽车 App 研究
 
+## 2026-12-19 · Android 12 绑车复查
+
+[报告](竞品知识库/鸿蒙智行/versions/3.0.4.260/packages/HIMA-20261219/r01/README.md) · [逐项结果](竞品知识库/鸿蒙智行/versions/3.0.4.260/packages/HIMA-20261219/r01/review.csv) · [证据路径](竞品知识库/鸿蒙智行/versions/3.0.4.260/packages/HIMA-20261219/r01/routes.csv)
+
+PAL-AL00，3.0.4.260，入口覆盖五栏，输入为 HIMA-20261215/r06 的 62 项。本轮核对 62 项，新增 8 项达到查看目标，累计 74/128。其余 54 项逐项列出原因和条件。505 帧新图仅在本机，公开报告含路径索引。在线工作台 v14 仍为历史样本。 三车离线，没有发起支付、预约、下单或车控。
+
 ## 2026-12-17 · 鸿蒙智行 v14 五栏逐页复核
 
 [业务主线](https://wuji3925.github.io/android-app-competitive-analysis/report.html#view=home&batch=r03&board=1) · [逐页复核](https://wuji3925.github.io/android-app-competitive-analysis/report.html#view=home&batch=r06&board=1&scope=review) · [全部层级](https://wuji3925.github.io/android-app-competitive-analysis/report.html#view=home&batch=r03&board=1&scope=all) · [功能架构总图](https://wuji3925.github.io/android-app-competitive-analysis/report.html#view=features&batch=r06) · [逐层查看入口](https://wuji3925.github.io/android-app-competitive-analysis/report.html#view=home&batch=r03&slot=0&channel=recommend)

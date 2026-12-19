@@ -1,5 +1,11 @@
 # 鸿蒙智行
 
+## 当前进度 · 2026-12-19
+
+[绑车复查](versions/3.0.4.260/packages/HIMA-20261219/r01/README.md) · [54 项待补证](versions/3.0.4.260/packages/HIMA-20261219/r01/gaps.csv)
+
+本轮核对 62 项，新增 8 项达到查看目标，累计 74/128。其余 54 项逐项列出原因和条件。505 帧新图仅在本机，公开报告含路径索引。在线工作台 v14 仍为历史样本。
+
 [业务主线](https://wuji3925.github.io/android-app-competitive-analysis/report.html#view=home&batch=r03&board=1) · [逐页复核](https://wuji3925.github.io/android-app-competitive-analysis/report.html#view=home&batch=r06&board=1&scope=review) · [全部层级](https://wuji3925.github.io/android-app-competitive-analysis/report.html#view=home&batch=r03&board=1&scope=all) · [功能架构总图](https://wuji3925.github.io/android-app-competitive-analysis/report.html#view=features&batch=r06) · [逐层查看入口](https://wuji3925.github.io/android-app-competitive-analysis/report.html#view=home&batch=r03&slot=0&channel=recommend)
 
 [页面主表](https://wuji3925.github.io/android-app-competitive-analysis/pages.csv) · [未绑车页面图](https://wuji3925.github.io/android-app-competitive-analysis/pages-r03.svg) · [已绑车页面图](https://wuji3925.github.io/android-app-competitive-analysis/pages-r06.svg) · [补采页面图](https://wuji3925.github.io/android-app-competitive-analysis/pages-r04.svg)
@@ -8,11 +14,11 @@
 
 [信息架构工作台 · 2026-12-15](../../atlas/README.md)　五种视图、全景图及可转发的去敏单文件。Android 3.0.4.260 绑车离线样本按 r06 核查，66/128 项达标。r07 存档现已随仓库公开。
 
-**鸿蒙智行 · [r07 原尺寸截图](versions/3.0.4.260/packages/HIMA-20261215/r07/README.md)**　2026-12-15 汇总六版 1,036 张原尺寸截图，1,003 张保留原文件，33 张仅遮挡弹出消息通知。含账号与车辆信息。走查报告仍为 r06，核验进度不变。
+**鸿蒙智行 · [r07 原尺寸截图](versions/3.0.4.260/packages/HIMA-20261215/r07/README.md)**　2026-12-15 汇总六版 1,036 张原尺寸截图，1,003 张保留原文件，33 张仅遮挡弹出消息通知。含账号与车辆信息。该图库对应的走查报告为 r06，核验进度不变。
 
-## 当前进度 · 2026-12-15
+## 历史基线 · 2026-12-15
 
-**部分核验**　Android 3.0.4.260，批次 HIMA-20261215，最新走查 [r06](versions/3.0.4.260/packages/HIMA-20261215/r06/README.md)。本次使用可管理一辆问界 M6、获授权查看两辆 M8 的账号。三辆车均离线，车辆状态只能作为历史快照。
+**部分核验**　Android 3.0.4.260，批次 HIMA-20261215，当时走查 [r06](versions/3.0.4.260/packages/HIMA-20261215/r06/README.md)。本次使用可管理一辆问界 M6、获授权查看两辆 M8 的账号。三辆车均离线，车辆状态只能作为历史快照。
 
 [8 页摘要 PDF](versions/3.0.4.260/packages/HIMA-20261215/r06/绑车账号走查.pdf) · [可编辑 PPTX](versions/3.0.4.260/packages/HIMA-20261215/r06/绑车账号走查.pptx) · [128 项逐项结果](versions/3.0.4.260/packages/HIMA-20261215/r06/128项逐项核查.csv) · [62 项待补证](versions/3.0.4.260/packages/HIMA-20261215/r06/gaps.csv) · [49 条特色入口](versions/3.0.4.260/packages/HIMA-20261215/r06/特色入口.csv)
 
