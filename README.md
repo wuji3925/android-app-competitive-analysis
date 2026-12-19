@@ -1,6 +1,6 @@
 # Android App Competitive Analysis
 
-[鸿蒙智行 · 2026-12-19 绑车补证](projects/automotive/竞品知识库/鸿蒙智行/versions/3.0.4.260/packages/HIMA-20261219/r01/README.md)　本轮核对 62 项，新增 8 项达到查看目标，累计 74/128。其余 54 项逐项列出原因和条件。505 帧新图仅在本机，公开报告含路径索引。在线工作台 v14 仍为历史样本。
+[鸿蒙智行 · 2026-12-19 绑车补证](projects/automotive/竞品知识库/鸿蒙智行/versions/3.0.4.260/packages/HIMA-20261219/r02/README.md)　本日核对 62 项，新增 9 项达到查看目标，累计 75/128。其余 53 项逐项列出原因和条件。真机 592 帧和模拟器 6 帧仅在本机，公开报告含路径索引。在线工作台 v14 仍为历史样本。
 
 **[安装 Skill](#安装到-codex) · [通用流程](SKILL.md) · [各 App 资料总览](projects/automotive/竞品知识库/README.md) · [同步与命名规范](governance/README.md)**
 
