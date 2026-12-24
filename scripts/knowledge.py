@@ -66,9 +66,10 @@ def tables(out, b):
     csv_file(out/'routes.csv', ('步骤', '来源状态', '动作', '后态', '类型', '操作数', '前图', '后图', '反馈'),
              ((e['id'], e['src'], e['action'], e['dst'], e['kind'], '' if e['cut'] else e['cost'],
                e['before'], e['after'], e['result']) for e in b['edges'].values()))
-    csv_file(out/'evidence.csv', ('id', 'state', 'section', 'task', 'branch', 'step', 'parent',
-                                  'previous', 'action', 'source', 'time', 'file', 'sha256'),
-             ((uid, *[e.get(key) for key in 'state section task branch step parent previous action source time file sha256'.split()])
+    frame_fields = ('state', 'section', 'task', 'branch', 'step', 'parent', 'previous',
+                    'action', 'source', 'time', 'file', 'sha256', 'retake', 'system', 'human_reviewed')
+    csv_file(out/'evidence.csv', ('id', *frame_fields),
+             ((uid, *[e.get(key) for key in frame_fields])
               for uid, e in b['media'].items()))
     csv_file(out/'gaps.csv', ('队列', '来源', '目标', '原因', '下一步'),
              ((kind, r['axis'], r['id'], r['reason'], r['next']) for kind in ('queue', 'blocked')
@@ -269,6 +270,11 @@ def freeze(root, library):
                                                          package=b['package'], assets={}, revisions=[])
         d.require(catalog['app_key'] == key and catalog['platform'] == b['platform']
                   and catalog['package'] == b['package'], 'App 代码已被其他平台或包名使用')
+        if catalog['revisions'] and 'synthetic' not in catalog:
+            first = s.private_path(library, catalog['revisions'][0]['path'])
+            catalog['synthetic'] = load_book(first)['synthetic']
+        d.require(catalog.setdefault('synthetic', b['synthetic']) == b['synthetic'],
+                  '合成演练与正式研究请分库保存')
         relative = Path('versions', component(b['version']), s.label(b['run_id']))
         dest = s.private_path(library, relative)
         fingerprint = catalogue.signature(data)

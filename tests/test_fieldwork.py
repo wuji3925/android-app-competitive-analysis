@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from scripts import demo, discovery as d, fieldwork as work, preflight as pf, screens, session as s
+from scripts import demo, discovery as d, fieldwork as work, knowledge, preflight as pf, screens, session as s
 
 
 class Staging(unittest.TestCase):
@@ -140,6 +140,35 @@ class Environment(Staging):
 
 
 class Intake(Staging):
+    def test_retake_provenance_survives_freeze_without_private_capture(self):
+        self.settings(vision=False)
+        self.start()
+        old_digest = s.file_sha(self.source)
+        s.hold(self.run, self.source, 'H1', 'P1', 'S1', 'notification', 'private-note')
+        self.source.write_bytes(demo.image('DEMO_A', 'hub'))
+        self.add(retake='H1', human_reviewed=True)
+        item = knowledge.freeze(self.run, self.base/'lib')
+        folder = Path(item['entry']).parent
+        shot = knowledge.load_book(folder)['media']['E1']
+        self.assertEqual((shot['retake'], shot['system'], shot['human_reviewed']),
+                         ('H1', 'notification', True))
+        self.assertIn('H1,notification,True', (folder/'evidence.csv').read_text())
+        for file in folder.iterdir():
+            self.assertNotIn(old_digest.encode(), file.read_bytes())
+            self.assertNotIn(b'private-note', file.read_bytes())
+        self.assertEqual(knowledge.verify(folder)['verified_images'], 1)
+
+    def test_inconsistent_retake_mapping_rejected_at_freeze(self):
+        self.start()
+        s.hold(self.run, self.source, 'H1', 'P1', 'S1', 'dialog', 'sensitive')
+        self.source.write_bytes(demo.image('DEMO_A', 'hub'))
+        self.add(retake='H1')
+        data = s.current(self.run)
+        data['holds'][0]['replaced'] = 'E2'
+        s.put(self.run/'run.json', data)
+        with self.assertRaisesRegex(ValueError, '重截'):
+            knowledge.freeze(self.run, self.base/'lib')
+
     def test_archive_original_and_same_state_retake(self):
         self.start()
         original = self.source.read_bytes()

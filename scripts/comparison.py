@@ -210,6 +210,9 @@ def compare(books, out, ready, question, primary=None, only=None, findings=None,
         sources[key] = b
         locations[key] = path
     d.require(len(sources) >= 2 and (not primary or primary in sources), '至少两个不同 App，主 App 必须属于输入')
+    d.require(len({b['synthetic'] for b in sources.values()}) == 1, '演练包与正式资料包不可混用')
+    d.require(not check.get('synthetic') or all(b['synthetic'] for b in sources.values()),
+              '演练预检不能用于正式比较，请重新运行 probe 和 grade')
     d.require(not out.exists(), '旧报告保留，请另给新修订目录')
     for path in books:
         d.require(path.resolve() not in out.resolve().parents, '报告不得写入输入资料包')
@@ -250,6 +253,7 @@ def compare(books, out, ready, question, primary=None, only=None, findings=None,
             lead.append(note)
     result = dict(schema='comparison/2', question=question, primary=primary,
                   synthetic=any(v.get('synthetic') for v in sources.values()),
+                  preflight={k: check.get(k) for k in ('mode', 'model', 'harness', 'text', 'vision', 'route')},
                   inputs={k: {field: v[field] for field in (
                     'app', 'app_key', 'version', 'role', 'condition', 'platform', 'run_id', 'digest')}
                           for k, v in sources.items()}, counts=dict(counts), matrix=list(matrix.values()),

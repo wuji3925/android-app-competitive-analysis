@@ -68,6 +68,15 @@ git -C "$DEST" sparse-checkout set agents references scripts tests
 
 在 Skill 根目录运行 `python3 -B -m unittest discover -s tests`。测试使用模拟设备和合成材料，无需登录或联网。单元测试、浏览器核对和真机验收分开记录。
 
+想把同一版交给另一个执行环境时，从已核对的 Git 检出导出独立包。命令只包含 Skill、指南、运行文件和测试，省去研究项目和截图。解压后先读 `SKILL.md`，再用当前模型做预检。
+
+```sh
+git archive --format=zip --prefix=android-app-competitive-analysis/ \
+  --output=../android-app-competitive-analysis.zip HEAD SKILL.md agents references scripts tests
+```
+
+跨环境先对同一份演练结果复算。模拟甲从首页到试驾报告有 2 步和 3 步两种路线，模拟乙有 1 步。试驾评价缺少双方画面，必须列为待补。模型还需独立解释每条路径的前后图和安全停止位置。能运行示例只验证工具与数据格式。
+
 ## 历史研究与案例
 
 | 入口 | 适合的任务 |

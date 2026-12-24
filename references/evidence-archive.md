@@ -18,6 +18,8 @@ python3 -B scripts/study.py frame "$RUN" "$CLEAN" "$WORK/E1.json"
 
 ## 命名与导航
 
+冻结后，重截帧在 `kb.json` 与 `evidence.csv` 保留 `retake`、`system`。人工核图时填 `human_reviewed:true`，在详情页可见。字段留空表示没有这项记录。已解决的系统遮挡不带入隔离图、坐标或私有备注。未能重拍的原因会进入缺口表，切勿在原因中写通知内容或个人信息。
+
 ```text
 工作区/
   run.json
@@ -44,5 +46,5 @@ python3 -B scripts/study.py frame "$RUN" "$CLEAN" "$WORK/E1.json"
 
 1. 本地授权范围内保留原件。明确远端目标、可见性、使用许可和允许同步的内容。工具代码、文字索引、原始研究库三者分开。用户只要求更新 Skill 时不能连带发布资料。公开仓库中的既有许可不能自动沿用到新材料。
 2. 需要共享无图版本时，核对观察文本、页面与文件名、路径、角色、证据说明和评议中的敏感信息。对确认过的 `kb.json` 使用 `python3 -B scripts/study.py pack-index "$BOOK" "$OUT" --reviewed-digest "$DIGEST"`。导出可交互离线索引和 CSV，移除原图文件路径及图片，不上传。文字、图像摘要和历史标记仍在，不能当成已自动去敏。仅发布获准副本，无法公开则保留本地。
-3. 若需远端完整库，核对包含的每一帧已获准上传到该目标，保留原字节和目录关系。用独立检出先检查分支与本地改动，按路径暂存，避免 `git add .`。不要提交 `.private/`、临时捕获、凭据、设备标识或不在范围内的旧资料。本仓库遵循[同步治理](../governance/README.md)，更新 Skill 和更新研究项目独立提交、独立推送。其他仓库遵循其路径与大文件要求。
+3. 若需远端完整库，核对包含的每一帧已获准上传到该目标，保留原字节和目录关系。用独立检出先检查分支与本地改动，按路径暂存，避免 `git add .`。不要提交 `.private/`、临时捕获、凭据、设备标识或不在范围内的旧资料。本仓库遵循[同步治理](https://github.com/wuji3925/android-app-competitive-analysis/blob/main/governance/README.md)，更新 Skill 和更新研究项目独立提交、独立推送。其他仓库遵循其路径与大文件要求。
 4. 回读远端分支提交号、文件清单和关键文件摘要，打开索引复核链接。GitHub 代码同步、Pages 发布和匿名访问分别核验，不能混报。未授权托管时不启用公开站点。

@@ -205,6 +205,40 @@ class Books(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, '旧报告'):
             self.compare()
 
+    def test_synthetic_isolation(self):
+        inputs = self.root/'examples/DEMO_A'
+        plain = d.read(self.root/'import.json')
+        plain.pop('synthetic')
+        s.put(self.out/'manual.json', plain)
+        args = dict(d.read(inputs/'start.json'), run_id='r02')
+        with self.assertRaisesRegex(ValueError, '互为基线'):
+            s.start(self.out/'sample', self.out/'manual.json', base=self.a, **args)
+        lib = self.out/'lib'
+        shutil.copytree(self.root/'library/DEMO_A', lib/'DEMO_A')
+        s.start(self.out/'sample', self.out/'manual.json', **args)
+        s.frame(self.out/'sample', inputs/'E1.png', inputs/'E1.json')
+        with self.assertRaisesRegex(ValueError, '分库'):
+            kb.freeze(self.out/'sample', lib)
+
+    def test_comparison_rejects_cross_use_of_examples(self):
+        # Vary marks only inside temporary, image-free fixtures.
+        other = []
+        for source in self.books:
+            data = kb.load_book(source)
+            folder = self.out/data['app_key']
+            folder.mkdir()
+            data.update(synthetic=False, storage='index')
+            for frame in data['media'].values():
+                frame['file'] = ''
+                frame.pop('original_path', None)
+            kb.write_book(folder, data)
+            other.append(folder)
+        for inputs, error in (([other[0], self.b], '不可混用'), (other, '演练预检')):
+            with self.assertRaisesRegex(ValueError, error):
+                comp.compare(inputs, out=self.out/'blocked', ready=self.root/'compare.json',
+                             question='比较报告')
+            self.assertFalse((self.out/'blocked').exists())
+
     def test_missing_evidence_still_delivers_brief(self):
         self.compare(only=['DRIVE_REVIEW'], primary=None)
         self.assertIn('暂缓判断', (self.out/'report/management.html').read_text())

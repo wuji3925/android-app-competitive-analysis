@@ -4,6 +4,8 @@ B 离线工作。先完成[离线预检](agent-compatibility.md)，再固定主 
 
 ## 操作
 
+演练包与研究包分别保存、分别分析。演示的预检记录仅适用合成样本。`report.json` 的 `preflight` 保留本轮模型、执行环境、能力测试结果与限制。使用不含个人信息的环境名称。
+
 ```sh
 python3 -B scripts/study.py probe "$WORK/check-b" --mode compare --model "$MODEL" --harness "$HARNESS"
 python3 -B scripts/study.py grade "$WORK/check-b" "$ANSWER_JSON"

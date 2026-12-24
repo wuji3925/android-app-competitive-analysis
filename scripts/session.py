@@ -138,6 +138,8 @@ def start(root, ready, app, app_key, version, role, condition, run_id, profile='
         else:
             from knowledge import load_book, baseline
         previous = load_book(base)
+        d.require(previous['synthetic'] == bool(profile_check.get('synthetic')),
+                  '合成演练与正式研究不能互为基线')
         d.require((previous['app_key'], previous['platform']) == (app_key, platform),
                   '上版应用或平台不符')
         if package != 'unknown' and previous['package'] != 'unknown':
@@ -292,7 +294,8 @@ def add_observation(data, row, info):
                                  sha256=row['sha256'], time=info['time'], source=info['source'],
                                  parent=parent, previous=previous, feature=row['feature'],
                                  branch=row['branch'], action=row['action'], step=row['step'],
-                                 section=row['section'], task=row['task'], retake=info.get('retake')))
+                                 section=row['section'], task=row['task'], retake=info.get('retake'),
+                                 human_reviewed=info.get('human_reviewed') is True))
     kind = info['kind']
     if previous != '-':
         d.require(kind in KINDS and info.get('result', '').strip(), '缺少动作类型或实际反馈')

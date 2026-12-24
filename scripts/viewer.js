@@ -92,6 +92,8 @@ function picture(p, eid) {
     <div class="row space">${adjacent(n-1,'‹ 上一帧')}<b>${esc(eid)} · ${esc(b.states[shot.state].name)}　${n+1}/${p.evidence.length}</b>${adjacent(n+1,'下一帧 ›')}</div>
     <p class="meta">${esc([shot.section,shot.task,shot.branch,shot.step].filter(Boolean).join(' / '))}</p>
     <p class="meta">${esc(shot.time)} · ${esc(shot.source)}</p>
+    ${shot.retake?tag((shot.system==='dialog'?'系统弹窗':'系统通知')+'消失后重截 · '+shot.retake):''}
+    ${shot.human_reviewed?tag('已登记人工核图'):''}
     <div class="row wrap compact">本次动作 ${shot.previous && shot.previous!=='-'?evLink(shot.previous):'起点或中断'} → ${esc(shot.action || '未登记')} → ${esc(eid)}</div>
     <details><summary>本页全部画面</summary>${refs(p.evidence)}</details>`;
 }

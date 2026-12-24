@@ -79,6 +79,8 @@ def mapped_graph(data, maps):
         pages[state['page']]['states'].append(uid)
     raw = s.index(data['evidence'])
     media, origins = {}, []
+    holds = s.index(data.get('holds', [])) if 'contract' in data else {}
+    retakes = {}
     for uid, item in raw.items():
         if item['kind'] != 'screen':
             continue
@@ -99,6 +101,19 @@ def mapped_graph(data, maps):
                           source=item['source'], time=item['time'],
                           **{k: row.get(k, '') for k in ('parent', 'previous', 'feature',
                                                          'branch', 'step', 'action', 'task', 'section')})
+        if item.get('human_reviewed') is True:
+            media[uid]['human_reviewed'] = True
+        replacement = item.get('retake')
+        if replacement and 'contract' in data:
+            hold = holds.get(replacement)
+            d.require(hold and hold.get('replaced') == uid and hold['page'] == p['id'] and
+                      hold['state'] == sid and item['sha256'] not in
+                      (hold['original'], hold.get('masked')), '重截关联异常 ' + uid)
+            retakes[replacement] = uid
+            # Preserve the link, never the obscured file, its digest or its private annotation.
+            media[uid].update(retake=replacement, system=hold['system'])
+    d.require(retakes == {i: h['replaced'] for i, h in holds.items() if h.get('replaced')},
+              '重截记录缺少关联画面')
     entries = s.index(data['entries'])
     edges = {}
     for edge in data['transitions']:
