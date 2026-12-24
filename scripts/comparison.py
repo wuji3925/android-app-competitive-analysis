@@ -6,10 +6,11 @@ from pathlib import Path
 import tempfile
 
 if __package__:
-    from . import discovery as d, knowledge
+    from . import discovery as d, knowledge, preflight
 else:
     import discovery as d
     import knowledge
+    import preflight
 
 DIRECT, LIMITED, GAP = '可直接比较', '仅限已见维度', '证据不足'
 UNKNOWN = ('', 'unknown', 'unknown-version', '未知', '待核', None)
@@ -163,7 +164,7 @@ def automatic(record, row, left, right, primary):
     return None
 
 
-def reviewed(findings, matrix, books, primary, ready):
+def reviewed(findings, matrix, books, primary, ready, visual_model=None):
     for note in findings:
         d.require((note.get('primary') or None) == primary, '主 App 已改变，请重做评议')
         needed = ('dimension', 'observation', 'impact', 'proposal', 'validation', 'tradeoff', 'reviewer')
@@ -176,9 +177,12 @@ def reviewed(findings, matrix, books, primary, ready):
         for app, ids in refs.items():
             d.require(isinstance(ids, list) and ids and set(ids) <= set(item['items'][app]['refs']),
                       '评议引用不属于本次业务或缺图 ' + app)
-        if any(term in note['dimension'].upper() for term in ('界面', 'UI', '视觉', '布局', '色彩')):
+        if 'image_reviewer' in note:
+            d.require(visual_model and note['image_reviewer'] == visual_model, '辅助核图模型与预检不符')
+        if ('image_reviewer' in note or note.get('images_checked') or
+                any(term in note['dimension'].upper() for term in ('界面', 'UI', '视觉', '布局', '色彩'))):
             d.require(note.get('images_checked') is True and
-                      (ready['vision'] or note.get('human_visual') is True)
+                      (ready.get('vision') is True or note.get('image_reviewer') or note.get('human_visual') is True)
                       and all(books[k]['storage'] != 'index' for k in refs),
                       '界面结论须由可读图的模型或人员实际看图')
         pairings = [r for r in item['pairs'] if r['left'] in refs and r['right'] in refs]
@@ -189,10 +193,10 @@ def reviewed(findings, matrix, books, primary, ready):
 
 
 def compare(books, out, ready, question, primary=None, only=None, findings=None,
-            include_images=False):
+            include_images=False, visual_ready=None):
     check = d.read(ready)
     d.require(check['mode'] == 'compare' and 'route' in check, '先完成 compare 离线预检')
-    d.require(check['text'], '文字证据与安全题需先通过，或由人工按离线模板复核')
+    d.require(check['text'] is True, '文字证据与安全题需先通过，或由人工按离线模板复核')
     d.require(question.strip(), '请填写本轮决策问题')
     sources, locations = {}, {}
     for path in books:
@@ -240,7 +244,8 @@ def compare(books, out, ready, question, primary=None, only=None, findings=None,
                 note = automatic(record, row, left, right, primary)
                 if note:
                     notes.append(note)
-    human = list(reviewed(d.read(findings), matrix, sources, primary, check)) if findings else []
+    visual_model = preflight.visual_reviewer(check, visual_ready) if visual_ready else None
+    human = list(reviewed(d.read(findings), matrix, sources, primary, check, visual_model)) if findings else []
     chosen = sorted(human, key=lambda x: x['priority']) + sorted(notes, key=lambda x: x['priority'])
     # Explicit editorial selections define the brief. Keep background facts in the appendix.
     candidates = [n for n in chosen if n.get('reviewer') or (
@@ -297,5 +302,6 @@ def commands(sub):
     p.add_argument('--primary')
     p.add_argument('--only', nargs='+')
     p.add_argument('--findings', type=Path)
+    p.add_argument('--visual-ready', type=Path, help='实际核图的辅助视觉模型 compare 预检')
     p.add_argument('--include-images', action='store_true', help='仅限获准范围，将涉及的完整原图复制进离线报告')
     p.set_defaults(fn=compare)

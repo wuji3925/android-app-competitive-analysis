@@ -157,6 +157,28 @@ def start(root, ready, app, app_key, version, role, condition, run_id, profile='
                 next='核对所有一级入口和角色条件，登记目标。再用 frame 保存首屏')
 
 
+def prior_picture(root, data, raw):
+    """Same bytes in this run can save a second transfer, not a transition or verification."""
+    sha = hashlib.sha256(raw).hexdigest()
+    if any(sha in (h['original'], h.get('masked')) for h in data['holds']):
+        return dict(status='isolated', next='隔离图不可复用，同状态重截')
+    matches = [e for e in data['evidence'] if e['kind'] == 'screen' and e['sha256'] == sha]
+    if not matches:
+        return dict(status='new', next='核对原图、系统遮挡和页面分支')
+    latest = matches[-1]
+    candidate = private_path(root, latest['file'])
+    d.require(file_sha(candidate) == sha, '同图候选的原件发生变化')
+    state = index(data['states'])[latest['state']]
+    return dict(status='same_bytes', count=len(matches), last=latest['id'], page=state['page'],
+                state=latest['state'], next='复用已核文字。另核身份、遮挡、动作和后态，每次保留独立帧号')
+
+
+def seen(root, source):
+    raw = source.read_bytes()
+    screens.dimensions(raw)
+    return prior_picture(root, current(root), raw)
+
+
 def snapshot(root, output, adb=None, serial=None, safe=False):
     data = current(root)
     ready = data['preflight']
@@ -175,7 +197,7 @@ def snapshot(root, output, adb=None, serial=None, safe=False):
         f.write(png)
     hints = controls(tree) if tree is not None else []
     d.save(output/'controls.json', hints)
-    return dict(screen=str(output/'screen.png'), controls=len(hints),
+    return dict(screen=str(output/'screen.png'), controls=len(hints), picture=prior_picture(root, data, png),
                 next='先复核系统遮挡和业务状态，再用 frame 登记。临时目录不要分享')
 
 
@@ -370,14 +392,16 @@ def recover(root):
                     next='核对设备、前台和后态。未决动作禁止盲目重放')
 
 
-def frame(root, source, record, xml=None, hints=None):
+def frame(root, source, record, xml=None, hints=None, visual_ready=None):
     with writer(root):
         data, info = current(root), d.read(record)
         d.require(info['overlay'] == 'none' and info.get('notification', 'none') == 'none',
                   '系统遮挡请用 hold，App 本身的业务弹窗应原样采集')
-        d.require((data['preflight']['vision'] and data['preflight']['text'])
+        reviewer = preflight.visual_reviewer(data['preflight'], visual_ready) if visual_ready else None
+        d.require(info.get('image_reviewer') == reviewer, '辅助核图须提供对应预检及实际 image_reviewer')
+        d.require(reviewer or (data['preflight']['vision'] is True and data['preflight']['text'] is True)
                   or info.get('human_reviewed') is True,
-                  '无已测读图能力，需人工确认画面与遮挡')
+                  '需通过预检的视觉模型或人工确认画面与遮挡')
         d.require(not (xml and hints), 'XML 和已提取控件二选一')
         if xml or hints:
             items = controls(preflight.tree(xml.read_bytes())) if xml else d.read(hints)
@@ -402,6 +426,8 @@ def frame(root, source, record, xml=None, hints=None):
         d.require(len(Path(row['file']).name.encode()) + 17 <= 255,
                   '页面和状态组成的文件名过长，请缩短显示名以保留摘要后缀')
         add_observation(data, row, info)
+        if reviewer:
+            data['evidence'][-1]['image_reviewer'] = reviewer
         d.require(not private_path(root, row['file']).exists(), '目标文件已存在')
         d.require(not (root/'.frame.png').exists(), '有未登记临时帧，先核对来源并移出工作区')
         atomic(root/'.frame.png', raw)

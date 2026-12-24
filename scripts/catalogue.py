@@ -103,6 +103,8 @@ def mapped_graph(data, maps):
                                                          'branch', 'step', 'action', 'task', 'section')})
         if item.get('human_reviewed') is True:
             media[uid]['human_reviewed'] = True
+        if 'contract' in data and item.get('image_reviewer'):
+            media[uid]['image_reviewer'] = item['image_reviewer']
         replacement = item.get('retake')
         if replacement and 'contract' in data:
             hold = holds.get(replacement)

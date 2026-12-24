@@ -8,8 +8,9 @@ import tempfile
 from pathlib import Path
 
 if __package__:
-    from . import catalogue, discovery as d, history, routes, session as s
+    from . import brief, catalogue, discovery as d, history, routes, session as s
 else:
+    import brief
     import catalogue
     import discovery as d
     import history
@@ -67,7 +68,8 @@ def tables(out, b):
              ((e['id'], e['src'], e['action'], e['dst'], e['kind'], '' if e['cut'] else e['cost'],
                e['before'], e['after'], e['result']) for e in b['edges'].values()))
     frame_fields = ('state', 'section', 'task', 'branch', 'step', 'parent', 'previous',
-                    'action', 'source', 'time', 'file', 'sha256', 'retake', 'system', 'human_reviewed')
+                    'action', 'source', 'time', 'file', 'sha256', 'retake', 'system', 'human_reviewed',
+                    'image_reviewer')
     csv_file(out/'evidence.csv', ('id', *frame_fields),
              ((uid, *[e.get(key) for key in frame_fields])
               for uid, e in b['media'].items()))
@@ -410,9 +412,16 @@ def commands(sub):
         p.add_argument('book', type=Path)
         p.set_defaults(fn=method)
         if name == 'find':
+            p.add_argument('--brief', dest='project', action='store_const', const=brief.find,
+                           help='省略空的可选字段，保留数量与截断标记')
             p.add_argument('query')
             p.add_argument('--limit', type=int, default=5)
         elif name == 'route':
+            view = p.add_mutually_exclusive_group()
+            view.add_argument('--brief', dest='project', action='store_const', const=brief.route,
+                              help='相同路线共用 paths 记录，保留实走和推导的区别')
+            view.add_argument('--observed', dest='project', action='store_const', const=brief.observed,
+                              help='仅取最短和最长实走样本、按顺序排列的截图编号与操作')
             p.add_argument('--from', dest='source')
             p.add_argument('--to', dest='target', required=True)
             p.add_argument('--budget', type=int, default=50000)

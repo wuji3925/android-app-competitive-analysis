@@ -94,6 +94,7 @@ function picture(p, eid) {
     <p class="meta">${esc(shot.time)} · ${esc(shot.source)}</p>
     ${shot.retake?tag((shot.system==='dialog'?'系统弹窗':'系统通知')+'消失后重截 · '+shot.retake):''}
     ${shot.human_reviewed?tag('已登记人工核图'):''}
+    ${shot.image_reviewer?tag('视觉核对 · '+shot.image_reviewer):''}
     <div class="row wrap compact">本次动作 ${shot.previous && shot.previous!=='-'?evLink(shot.previous):'起点或中断'} → ${esc(shot.action || '未登记')} → ${esc(eid)}</div>
     <details><summary>本页全部画面</summary>${refs(p.evidence)}</details>`;
 }

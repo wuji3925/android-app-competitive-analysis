@@ -1,5 +1,6 @@
 """Offline contract example. Synthetic UI records only, never a model or device test."""
 import io
+import json
 from pathlib import Path
 
 if __package__:
@@ -124,11 +125,28 @@ def make_app(out, key, ready):
     return Path(knowledge.freeze(root, out/'library')['entry']).parent
 
 
+def sample_pool(folder, mode, fixture):
+    """A portable dry run. All entries are synthetic, never a source of real permissions."""
+    folder.mkdir(parents=True)
+    models = []
+    for name, tier, visual in [('text', 'light', False), ('eye', 'light', True),
+                               ('general', 'standard', True), ('expert', 'strong', False)]:
+        d.save(folder/(name+'.json'), dict(fixture, model='demo-'+name, vision=visual))
+        models.append(dict(ready=name+'.json', tier=tier, ui_checked=visual, images_allowed=visual))
+    example = dict(id='sim-1', model='demo-eye', stage='probe', tier='light', input=600,
+                   output=100, cached=150, image=250, retry=False)
+    (folder/'usage.jsonl').write_text(json.dumps(example)+'\n', encoding='utf-8')
+    d.save(folder/'pool.json', dict(mode=mode, harness='fixture', models=models, usage='usage.jsonl',
+                                    budget=dict(tokens=5000, reserve=1200, strong_calls=1)))
+
+
 def demo(out):
     out.mkdir(mode=0o700, parents=True, exist_ok=False)
     for mode in ('import', 'compare'):
-        d.save(out/(mode+'.json'), dict(mode=mode, synthetic=True, workspace_io=True, device={},
-               text=True, vision=True, model='fixture', harness='fixture', route='合成示例，未做能力检测'))
+        fixture = dict(mode=mode, synthetic=True, workspace_io=True, device={},
+                       text=True, vision=True, model='fixture', harness='fixture', route='合成示例，未做能力检测')
+        d.save(out/(mode+'.json'), fixture)
+        sample_pool(out/'routing'/mode, mode, fixture)
     books = [make_app(out, key, out/'import.json') for key in PATHS]
     example = [dict(primary='DEMO_A', feature=DRIVE, priority=1, dimension='信息架构',
                     observation='模拟甲可从服务中心或消息找回报告，模拟乙的样本在首页提供入口。',

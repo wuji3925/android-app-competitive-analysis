@@ -16,7 +16,8 @@ python3 -B scripts/study.py demo "$WORK/rehearsal"
 python3 -B scripts/study.py start "$RUN" --ready "$READY" --app "$APP" --app-key "$KEY" \
   --package "$PACKAGE" --version "$VERSION" --role "$ROLE" --condition "$CONDITION" \
   --run-id "$REVISION" --profile auto
-python3 -B scripts/study.py next "$RUN" --all
+python3 -B scripts/study.py next "$RUN" --all > "$WORK/initial-audit.json"
+python3 -B scripts/study.py next "$RUN" --brief
 python3 -B scripts/study.py template "$RUN" "$WORK/plan.json"
 ```
 
@@ -30,10 +31,10 @@ python3 -B scripts/study.py template "$RUN" "$WORK/plan.json"
 python3 -B scripts/study.py snap "$RUN" "$WORK/capture-01" --serial "$SERIAL" --safe
 python3 -B scripts/study.py frame "$RUN" "$WORK/capture-01/screen.png" "$WORK/E1.json" \
   --hints "$WORK/capture-01/controls.json"
-python3 -B scripts/study.py next "$RUN" --limit 8
+python3 -B scripts/study.py next "$RUN" --brief
 ```
 
-`--safe` 由执行者确认当前没有敏感输入。`snap` 要求现场预检、目标设备、前台和版本匹配，读取 PNG 和可用的控件位置。若指定了非默认 ADB 路径，采集时也传 `--adb`。禁止把临时目录直接加入 Git。受控导入已有 PNG 时跳过 snap。确认[没有系统遮挡](evidence-archive.md)后再提交。
+`--safe` 由执行者确认当前没有敏感输入。`snap` 要求现场预检、目标设备、前台和版本匹配，读取 PNG 和可用的控件位置。若指定了非默认 ADB 路径，采集时也传 `--adb`。禁止把临时目录直接加入 Git。受控导入已有 PNG 时跳过 snap。`snap` 的 `picture` 给出同批原件提示。已有 PNG 可运行 `python3 -B scripts/study.py seen "$RUN" "$PNG"`。字节相同可复用已核文字，仍要逐帧核对本次状态和动作，保留独立 E 编号。确认[没有系统遮挡](evidence-archive.md)后再提交。
 
 首帧 `E1.json` 示例
 
@@ -50,7 +51,8 @@ python3 -B scripts/study.py next "$RUN" --limit 8
 - `E1` 等为批次内唯一正整数编号。页面 ID 代表同一语义页面，不因时间、数据实例或来路改变。状态 ID 全批唯一，表示同一页面可重复识别的选中项、条件和结果。`regions` 按阅读顺序列出区域、信息层次和可见字段。
 - `parent` 是结构直接上级的一帧。滚动、返回、页内切换保留原上级。根页用 `"-"` 和 `root:true`。多个真实父入口可分别登记，跨页互跳只用路径边。`previous` 只能是紧邻的真实前帧；断步用 `"-"` 和 `kind:"break"`。从已知起点新开一条路线先重截。禁止指回旧图伪造连贯。
 - `kind` 支持 `start,break,open,tab,local,swipe,scroll,back,wait,redirect,retry,external,inspect`。一条边一个动作。`wait,redirect,inspect` 为零步。`entry_id` 引用前态已登记的控件，缺绑定会留下来源复核项。自动生成的边为 `T-E2`。跨端只记录交接点，其他载体另起包。
-- 控件数组列出本帧全部独立入口。`--xml 同帧文件` 和 `--hints 控件文件` 二选一。用 `"bindings":{"5":"C-report"}` 把树位置映射到已核实控件。未匹配的节点进入队列，核对后补语义或有据排除。树缺失时按视觉和人工盘点补录。无视觉或未通过文字题时，每帧需人工核实并注明 `human_reviewed:true`。不要在记录里写秘密字段。
+- 控件数组列出本帧全部独立入口。`--xml 同帧文件` 和 `--hints 控件文件` 二选一。用 `"bindings":{"5":"C-report"}` 把树位置映射到已核实控件。未匹配的节点进入队列，核对后补语义或有据排除。树缺失时按视觉和人工盘点补录。文字预检失败，或无可用视觉时，每帧需人工核实并注明 `human_reviewed:true`。不要在记录里写秘密字段。
+- 文字预检通过但另用视觉助手时，先按[分工和授权](model-routing.md)核实样图、原图权限及模式。助手实际核图后，在帧 JSON 填 `"image_reviewer":"与助手 ready.json 的 model 完全一致的名称"`，给 `frame` 追加 `--visual-ready "$WORK/vision/ready.json"`。两项成对，不更换执行者。现场可用同一执行环境的离线导入助手只读原图。若两者均为现场预检，设备、版本和包名必须一致。
 - `next` 是观察建议，绝不授权自动点击。采集前按[恢复协议](resume-protocol.md)记录意图，核验后态后再提交。对于无反馈或重复帧，要说明实际结果，不可把画面不变当作业务成功。
 
 ## 用补丁合并观察
@@ -58,7 +60,7 @@ python3 -B scripts/study.py next "$RUN" --limit 8
 ```sh
 python3 -B scripts/study.py apply "$RUN" "$WORK/observations.json"
 python3 -B scripts/study.py template "$RUN" "$WORK/review-P-home.json" --page P-home
-python3 -B scripts/study.py next "$RUN" --all
+python3 -B scripts/study.py next "$RUN" --brief
 ```
 
 `apply` 只合并本次提供的 ID。一个补丁内提交相关的核查、案例和旅程。先核实当前批次，不要覆盖工作区原始索引。对应上面两帧的最小补丁如下，尚需继续检查其余页面、入口和状态。
@@ -76,15 +78,16 @@ python3 -B scripts/study.py next "$RUN" --all
 - `checks,functions,flows,states,entries,modules,tasks` 行共有 `id,name,status,evidence`。用[八种状态](discovery-rules.json)。`明确不适用` 需排除依据和证据。`已部分验证、前置条件不足、需人工操作、尚未发现、探索失败` 需 `reason,next`，部分验证还须证据。`尚未发现` 的检查项另加 `searched`，至少两条不同位置，每条如 `{"location":"我的试驾","evidence":"E3"}`。无法搜索时保留条件限制。
 - `functions.id` 是当前案例，`feature_id` 是跨版本能力，`standard` 是行业检查 ID。独有功能省略 standard 并填写 `domain,goal`。其他行业跨品牌共用 ID 时显式给 `alignment`，不以名称相似自动配对。目标状态和实测层级见[覆盖策略](discovery.md)。多个同起终点的连续实走旅程可在 `alternatives` 填其他旅程 ID。
 - `pages[].review` 按 16 个检查项逐项合并。每项用 `status`（`verified,na,blocked`）、具体 `reason` 和本页 `evidence` 数组。受阻补 `next`。纵横滑动 verified 至少两帧，填 `stop`（`end,repeat,sample`）和 `boundary`。只提交已完成的格子。例 `{"pages":[{"id":"P-home","review":{"垂直滚动":{"status":"verified","reason":"继续下滑出现底栏","evidence":["E1","E4"],"stop":"end","boundary":"可见全部服务与页面底部标识"}}}]}`。
-- `next --all` 返回完整待办与快照摘要。`reviews` 按[收尾协议](single-run-completion.md)逐轮追加。`next` 与 `apply` 成功只说明记录通过形式校验，仍需检查原图、行为和语义。
+- 平时 `next --brief` 返回计数、检查点、少量待办和受阻项。`checklist` 指向同份返回里的 `checklists`。建计划、复核和封包时用 `next --all` 输出完整队列到本地，不整份放入模型上下文。`reviews` 按[收尾协议](single-run-completion.md)逐轮追加。`next` 与 `apply` 成功只说明记录通过形式校验，仍需检查原图、行为和语义。
 
 ## 封包与查询
 
 ```sh
+python3 -B scripts/study.py next "$RUN" --all > "$WORK/closing-audit.json"
 python3 -B scripts/study.py freeze "$RUN" "$LIB"
 python3 -B scripts/study.py verify "$BOOK"
-python3 -B scripts/study.py find "$BOOK" 试驾报告 --limit 4
-python3 -B scripts/study.py route "$BOOK" --from P:首页 --to F:TEST_DRIVE_REPORT
+python3 -B scripts/study.py find "$BOOK" 试驾报告 --brief --limit 1
+python3 -B scripts/study.py route "$BOOK" --from P:首页 --to F:TEST_DRIVE_REPORT --brief
 python3 -B scripts/study.py history "$LIB/$KEY" 试驾报告
 ```
 

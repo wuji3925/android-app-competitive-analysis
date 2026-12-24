@@ -3,8 +3,9 @@ from collections import defaultdict, deque
 from pathlib import Path
 
 if __package__:
-    from . import discovery as d, session as s
+    from . import brief, discovery as d, session as s
 else:
+    import brief
     import discovery as d
     import session as s
 
@@ -147,7 +148,9 @@ def assess(data, audit):
         add('条件', 'mode', '历史导入或模型需辅助', '单列观察范围，现场全覆盖另行验证', True)
     if modern and data['preflight']['mode'] == 'live':
         device = data['preflight']['device']
-        if not device.get('png') or not data['preflight']['vision']:
+        all_checked = screens and all(e.get('image_reviewer') or e.get('human_reviewed') is True
+                                      for e in screens.values())
+        if not device.get('png') or not (data['preflight']['vision'] is True or all_checked):
             add('条件', 'visual', '缺少完整现场图像预检', '核对设备并由能读图的模型或人员复查', True)
     if modern and data['preflight'].get('synthetic'):
         add('条件', 'demo', '合成演练', '不能用于产品结论', True)
@@ -368,7 +371,10 @@ def assess(data, audit):
                 snapshot=audit['snapshot'])
 
 
-def frontier(root, limit=10, all_items=False):
+def frontier(root, limit=None, all_items=False, brief_output=False):
+    d.require(not (all_items and brief_output), '完整审计 --all 与队列摘要 --brief 分开使用')
+    if limit is None:
+        limit = 3 if brief_output else 10
     data = s.current(root)
     audit = d.audit(data, root)
     result = assess(data, audit)
@@ -381,7 +387,7 @@ def frontier(root, limit=10, all_items=False):
         d.require(limit > 0, 'limit 须大于零')
         result['queue'] = result['queue'][:limit]
         result['blocked'] = result['blocked'][:limit]
-    return result
+    return brief.queue(result, data) if brief_output else result
 
 
 def commands(sub):
@@ -402,6 +408,10 @@ def commands(sub):
     p.add_argument('--base', type=Path)
     p.add_argument('--synthetic', action='store_true', help='将自备合成素材标为演练，不能用于实测结论')
     p.set_defaults(fn=s.start)
+    p = sub.add_parser('seen', help='只读比对同批原图字节，不推断状态或合并帧')
+    p.add_argument('root', type=Path)
+    p.add_argument('source', type=Path)
+    p.set_defaults(fn=s.seen, compact=True)
     for name, method, comment in (
             ('snap', s.snapshot, '采集临时帧供人工或视觉复核'),
             ('frame', s.frame, '提交一帧、控件和前后关系'),
@@ -423,6 +433,7 @@ def commands(sub):
                 p.add_argument('record', type=Path)
                 p.add_argument('--xml', type=Path)
                 p.add_argument('--hints', type=Path)
+                p.add_argument('--visual-ready', type=Path, help='实际核图的辅助视觉模型预检，与 image_reviewer 配对')
             else:
                 for key in ('uid', 'page-id', 'state-id', 'system', 'reason'):
                     p.add_argument('--' + key, required=True)
@@ -430,5 +441,7 @@ def commands(sub):
         elif name == 'apply':
             p.add_argument('patch', type=Path)
         elif name == 'next':
-            p.add_argument('--limit', type=int, default=10)
+            p.add_argument('--limit', type=int, help='每类返回条数，默认 10，精简时 3')
+            p.add_argument('--brief', dest='brief_output', action='store_true',
+                           help='紧凑待办、证据和覆盖分子分母，不改变核验范围')
             p.add_argument('--all', dest='all_items', action='store_true')

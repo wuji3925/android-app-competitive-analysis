@@ -1,4 +1,4 @@
 interface:
   display_name: "Android App 功能探索与竞品分析"
   short_description: "先建单 App 页面和业务知识库，再按固定证据比较并输出领导简报"
-  default_prompt: "使用 $android-app-competitive-analysis 先预检本次环境，按目标完成单 App 探索建档，或基于指定资料包离线比较并给出决策简报。"
+  default_prompt: "使用 $android-app-competitive-analysis 先预检并按任务选择合适的模型和最小输入，完成单 App 探索建档，或基于指定资料包离线比较并给出决策简报。"

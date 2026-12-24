@@ -23,7 +23,7 @@ LIB/APP_KEY/
     SHA256SUMS
 ```
 
-模型先读 `manifest.json` 和 `pages.csv`，业务问题查 `features.csv`、`cases.csv`，再用 `find` 查命中的区域、证据、来路和下一层。按需定位 `pages.jsonl,features.jsonl,edges.jsonl` 或 `kb.json`。无图输出省略 JSONL，查 CSV 和 kb.json 即可。先确认版本、角色、目标，再查路径。不要一次塞入全部截图。
+先确认版本、角色和目标。优先用 `find --brief --limit 1` 看命中的区域、证据、来路和下一层，检查是否截断或重名。用 `route --observed` 取实走极值和连续截图编号，用 `route --brief` 另查图上推导和搜索下界。完整路线细节按需展开。不能执行命令时，查 `manifest.json` 和 `pages.csv`，业务问题查 `features.csv`、`cases.csv`，按需定位 `pages.jsonl,features.jsonl,edges.jsonl` 或 `kb.json`。无图输出省略 JSONL，查 CSV 和 kb.json 即可。不要一次塞入全部截图。
 
 大库可只读查询 `index.sqlite`，不必整包加载。`edges.cost` 为空表示不能判定操作数。无图输出也省略 SQLite。例，按已验证旅程关联页面查试驾报告。
 

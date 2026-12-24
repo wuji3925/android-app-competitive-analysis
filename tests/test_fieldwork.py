@@ -29,7 +29,7 @@ class Staging(unittest.TestCase):
                     package='demo.app', run_id='r01')
         return s.start(self.run, self.ready, **dict(args, **opts))
 
-    def add(self, number=1, tree=None, **opts):
+    def add(self, number=1, tree=None, visual_ready=None, **opts):
         record = self.base/'frame.json'
         first = number == 1
         data = dict(id='E'+str(number), section='01-服务', module='M1', task='查状态', feature='STATUS',
@@ -40,7 +40,7 @@ class Staging(unittest.TestCase):
                     result='显示详情', overlay='none', regions=['服务状态'], time='2026-01-01T09:00:00',
                     source='合成')
         s.put(record, dict(data, **opts))
-        return s.frame(self.run, self.source, record, xml=tree)
+        return s.frame(self.run, self.source, record, xml=tree, visual_ready=visual_ready)
 
     def apply(self, **changes):
         path = self.base/'patch.json'
@@ -49,6 +49,15 @@ class Staging(unittest.TestCase):
 
 
 class Environment(Staging):
+    def test_optional_output_schemas_do_not_encode_answers(self):
+        pf.probe(self.base/'checks', 'import', 'small', 'local')
+        for flavor in ('text', 'vision'):
+            schema = d.read(self.base/'checks'/('answer-'+flavor+'.schema.json'))
+            self.assertEqual('vision' in schema['required'], flavor == 'vision')
+            self.assertEqual(schema['properties']['submit'], {'type': 'boolean'})
+            self.assertEqual(schema['properties']['absent'], {'type': 'boolean'})
+            self.assertEqual(schema['properties']['path']['items'], {'type': 'string'})
+
     def test_grade_accepts_file_and_string(self):
         with patch.object(pf.secrets.SystemRandom, 'sample', return_value=[31, 42, 53]):
             file = self.base/'answer.json'
@@ -140,6 +149,45 @@ class Environment(Staging):
 
 
 class Intake(Staging):
+    def test_repeat_hint_is_not_a_page_or_state_merge(self):
+        self.start()
+        self.assertEqual(s.seen(self.run, self.source)['status'], 'new')
+        first = self.add()
+        before = s.current(self.run)
+        result = s.seen(self.run, self.source)
+        self.assertEqual((result['status'], result['last']), ('same_bytes', 'E1'))
+        self.assertEqual(s.current(self.run), before)
+        self.add(2)
+        result = s.seen(self.run, self.source)
+        self.assertEqual((result['count'], result['state'], result['last']), (2, 'S2', 'E2'))
+        self.assertEqual(len(s.current(self.run)['transitions']), 1)
+        self.assertTrue((self.run/first['file']).exists())
+
+    def test_visual_reader_can_review_but_not_take_over_driver(self):
+        self.settings(vision=False, model='recorder', harness='lab', mode='live',
+                      device=dict(png=True, xml='可定位', package='demo.app', version='1'))
+        self.start()
+        other = self.base/'visual.json'
+        ready = dict(mode='import', text=True, vision=True, workspace_io=True,
+                     model='reader', harness='lab', route='fixture')
+        for bad in ({'harness': 'different'}, {'mode': 'compare'}, {'vision': False},
+                    {'text': False}, {'synthetic': True}, {'mode': 'live', 'device': {}}):
+            s.put(other, dict(ready, **bad))
+            with self.assertRaises(ValueError):
+                self.add(image_reviewer='reader', visual_ready=other)
+        s.put(other, ready)
+        with self.assertRaises(ValueError):
+            self.add(image_reviewer='reader')
+        with self.assertRaises(ValueError):
+            self.add(image_reviewer='different', visual_ready=other)
+        self.add(image_reviewer='reader', visual_ready=other)
+        self.assertEqual(s.current(self.run)['preflight']['model'], 'recorder')
+        self.assertNotIn('visual', [b['id'] for b in work.frontier(self.run)['blocked']])
+        result = knowledge.freeze(self.run, self.base/'lib')
+        folder = Path(result['entry']).parent
+        self.assertEqual(knowledge.load_book(folder)['media']['E1']['image_reviewer'], 'reader')
+        self.assertIn('reader', (folder/'evidence.csv').read_text())
+
     def test_retake_provenance_survives_freeze_without_private_capture(self):
         self.settings(vision=False)
         self.start()
@@ -173,6 +221,7 @@ class Intake(Staging):
         self.start()
         original = self.source.read_bytes()
         s.hold(self.run, self.source, 'H1', 'P1', 'S1', 'dialog', '系统遮挡')
+        self.assertEqual(s.seen(self.run, self.source)['status'], 'isolated')
         with self.assertRaises(ValueError):
             self.add(retake='H1')
         self.source.write_bytes(demo.image('DEMO_A', 'hub'))

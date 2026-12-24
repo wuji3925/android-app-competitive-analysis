@@ -2,7 +2,7 @@
 import random
 import unittest
 
-from scripts import routes
+from scripts import brief, routes
 
 
 def graph(rows, size=5):
@@ -35,6 +35,13 @@ class Routes(unittest.TestCase):
                         yield from (n+other for other in enumerate_all(b, seen | {b}))
             expected = list(enumerate_all(0, {0}))
             result = routes.calculate(graph(rows, size), None, 's'+str(size-1))
+            compact = brief.route(result)
+            if 'reason' in result:
+                self.assertEqual(compact, result)
+            else:
+                self.assertEqual(result['longest_exact'], compact['longest_exact'])
+                for key in ('shortest', 'longest_simple', 'shortest_observed', 'longest_observed'):
+                    self.assertEqual(compact['paths'].get(compact[key]), result[key])
             if not expected:
                 self.assertIn('reason', result)
                 continue
@@ -48,6 +55,19 @@ class Routes(unittest.TestCase):
         self.assertTrue(out['longest_exact'])
         self.assertEqual(out['longest_simple']['count'], 3)
         self.assertFalse(out['cyclic'])
+
+    def test_observed_steps_keep_wait_evidence_and_skip_inferences(self):
+        book = graph([(0, 1, 1), (1, 2, 0), (2, 4, 1)])
+        query = lambda: brief.observed(routes.calculate(book, 's0', 's4'))
+        self.assertEqual(query()['shortest_observed'],
+                         dict(count=2, actions=['点击', '点击'], evidence=['e0','e1','e2','e3']))
+        self.assertNotIn('shortest', query())
+        zero = brief.observed(routes.calculate(book, 's0', 's0'))['shortest_observed']
+        self.assertEqual(zero, dict(count=0, evidence=[], actions=[]))
+        book['edges']['t1']['before'] = 'e77'
+        self.assertIsNone(query()['longest_observed'])
+        book['edges']['t1']['cut'] = True
+        self.assertIn('reason', query())
 
     def test_cycle_budget_and_observed_revisits(self):
         book = graph([(0, 1, 1), (1, 2, 1), (2, 1, 1), (1, 4, 1)])

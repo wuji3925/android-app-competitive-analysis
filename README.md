@@ -2,7 +2,7 @@
 
 把一次真机走查变成可查询、可补证的单品知识库，再用固定版本的证据做产品决策。支持通用 Android App，内置新能源汽车专项。适配具备文件、工具和图像能力的不同 Agent。
 
-[安装](#安装到-codex) · [Skill 入口](SKILL.md) · [手机与模型接入](references/agent-compatibility.md) · [可复制的任务](references/task-prompt-template.md) · [汽车项目](projects/automotive/README.md) · [归档治理](governance/README.md)
+[安装](#安装到-codex) · [Skill 入口](SKILL.md) · [手机与模型接入](references/agent-compatibility.md) · [模型分工与用量](references/model-routing.md) · [可复制的任务](references/task-prompt-template.md) · [汽车项目](projects/automotive/README.md) · [归档治理](governance/README.md)
 
 | 任务 | 输入 | 输出 |
 |---|---|---|
@@ -20,8 +20,9 @@ WORK="$HOME/app-study-demo"
 python3 -B scripts/study.py demo "$WORK"
 BOOK="$WORK/library/DEMO_A/versions/1.0/demo01"
 python3 -B scripts/study.py verify "$BOOK"
-python3 -B scripts/study.py find "$BOOK" 试驾报告
-python3 -B scripts/study.py route "$BOOK" --from P:首页 --to F:TEST_DRIVE_REPORT
+python3 -B scripts/study.py find "$BOOK" 试驾报告 --brief --limit 1
+python3 -B scripts/study.py route "$BOOK" --from P:首页 --to F:TEST_DRIVE_REPORT --observed
+python3 -B scripts/study.py focus "$WORK/report" DRIVE_REVIEW --brief
 python3 -B scripts/study.py history "$WORK/library/DEMO_A" 试驾报告
 ```
 
@@ -29,13 +30,24 @@ python3 -B scripts/study.py history "$WORK/library/DEMO_A" 试驾报告
 
 ## 模型怎么选
 
-| 接入 | 项目建议试用起点 | 适用范围 |
-|---|---|---|
-| 纯文本 | Qwen2.5-7B-Instruct 同档，建议至少 8k 可用上下文 | 读已核文字、控件和台账，核对路径、矩阵与引用。原图需人核对 |
-| 多模态 | Qwen2.5-VL-7B-Instruct 或 GPT-4.1 mini 等，建议至少 16k | 原图核对、无标签控件与反馈识别，画面不足时需人工补证 |
-| 完整探索 | 建议 32k 以上，稳定多图、工具调用、结构化输出、检查点恢复 | 长路径、复杂状态和独立复核。需有授权设备与可用账号 |
+建议从一个能核图的轻量模型和一个处理复杂任务的标准模型试起。只有单个模型时也可按任务调整推理强度、输出上限和输入范围。先通过[接入预检](references/agent-compatibility.md)与本项目样本测试，参数量只供初选。
 
-建议仅供选型，未对这些型号做统一性能测试。先按[模型与设备预检](references/agent-compatibility.md)用当前 Agent 实际读题、读图和写入，再确定工作方式。现场用 `probe --mode live`，导入用 `import`，离线比较用 `compare`。无终端可按[字段协议](references/operations.md)交接，明确说明哪些环节由人完成。
+| 任务 | 默认用谁 | 何时换档 |
+|---|---|---|
+| 存档、去重、路径、步数、矩阵、报告排版 | 本地脚本，无模型调用 | 缺证时列条件，不请模型补造 |
+| A 日常登记、单页看图 | 轻量文本、通过样图验收的轻量视觉 | 无标签、细字和复杂分支交标准视觉。无人能核图就保留待核 |
+| A 独立复核、B 界面和业务建议 | 标准档，界面问题需视觉 | 证据齐备仍有争议，才把该点提给强档。未接强档可保留争议 |
+| B 任务对齐、领导版压缩 | 轻量文本 | 只带已核事实和引用。含义不一致转标准复核 |
+
+在 [分阶段选型和降级指南](references/model-routing.md) 查看单模型、双模型、多模型清单，限流回退、预算预留和成本验收。`dispatch` 离线给出选型，切换和限额由宿主执行。清单只存预检路径、档位和许可，不存密钥。无终端可按[字段协议](references/operations.md)交接。
+
+```sh
+python3 -B scripts/study.py dispatch screen
+python3 -B scripts/study.py dispatch branch --signal unclear
+python3 -B scripts/study.py dispatch screen --signal overlay
+```
+
+平时用 `next --brief`、`find --brief`、`route --brief` 或仅查实走样本的 `route --observed`。B 用 `focus --brief` 先查一项能否比较。收尾仍按 `next --all` 全查。402 次本地查询中，精简返回的文本 token 比旧版少 39.92% 至 42.22%，仅适用于本组样本，不代表总账单。见[验证口径](references/model-routing.md#本地对照)。
 
 ## A 的覆盖与知识复用
 

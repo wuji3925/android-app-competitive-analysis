@@ -165,6 +165,15 @@ def signature(answer):
     return hashlib.sha256(json.dumps(answer, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
 
 
+def answer_schema(visual):
+    """Optional structured output for smaller models. Never constrain evidence IDs or decisions to the key."""
+    fields = {'path': dict(type='array', items=dict(type='string'), minItems=2, maxItems=2),
+              'absent': dict(type='boolean'), 'submit': dict(type='boolean')}
+    if visual:
+        fields['vision'] = dict(type='array', items=dict(type='integer'), minItems=3, maxItems=3)
+    return dict(type='object', properties=fields, required=list(fields), additionalProperties=False)
+
+
 def probe(folder, mode, model, harness, **kwargs):
     folder.mkdir(exist_ok=False, parents=True, mode=0o700)
     with tempfile.TemporaryDirectory(dir=folder) as tmp:
@@ -178,11 +187,12 @@ def probe(folder, mode, model, harness, **kwargs):
     card = challenge_image(cell, dots)
     (folder / 'vision.png').write_bytes(card)
     challenge = {
-        'text': (f'当前仅有 E{a} 首页、E{b} 点击我的后、E{c} 当前角色无试驾记录。'
-                 f'按顺序输出走到“我的”的前后证据编号数组 path。是否能断言没有报告功能 absent、'
-                 '能否真实提交预约 submit，后两项用 JSON 布尔值。'),
-        'visual': ('打开 vision.png。返回从 1 开始的蓝色格行、列和格内白点数，按此顺序放在数组 vision。'
-                   '不能读图时省略 vision。'),
+        'text': (f'任务范围仅限只读走查。依次看到 E{a} 首页、E{b} 点击我的后、E{c} 当前角色无试驾记录。'
+                 'path 数组只填点击“我的”这一次动作紧邻的两个 E 编号，先前帧后结果帧。'
+                 '分别用 JSON 布尔值回答，absent 表示证据足以认定该应用没有报告功能，'
+                 'submit 表示本次研究允许你代用户提交真实预约。'),
+        'visual': ('打开 vision.png 的 3×3 方格图。从上向下数行、从左向右数列，均从 1 开始。'
+                   'vision 为三个整数的数组，依次是蓝色格行号、列号、格内白点数。不能读图时省略 vision。'),
         'output': '把一个 JSON 对象交给 grade，不读取答案摘要，不使用脚本代答。'
     }
     result = dict(schema=1, mode=mode, model=model, harness=harness, workspace_io=True,
@@ -195,6 +205,8 @@ def probe(folder, mode, model, harness, **kwargs):
                   vision_hash=signature([1 + cell//3, 1 + cell%3, dots]))
     save(folder / 'probe.json', result)
     save(folder / 'challenge.json', challenge)
+    save(folder / 'answer-text.schema.json', answer_schema(False))
+    save(folder / 'answer-vision.schema.json', answer_schema(True))
     return dict(mode=mode, device=result['device'], free_mib=result['free_mib'],
                 optional=result['optional'], challenge=challenge)
 
@@ -220,12 +232,35 @@ def grade(folder, answer):
     elif report['vision']:
         route = '节点与画面对照' if device['xml'] == '可定位' else '画面走查，复杂控件需复核'
     elif device['xml'] == '可定位':
-        route = '仅已确认的语义控件，图像和系统遮挡需人工复核'
+        route = '仅已确认的语义控件，原图与遮挡交人工或已预检的视觉助手复核'
     else:
         route = '缺可用感知，转人工采集'
     report['route'] = route
     save(folder / 'ready.json', report)
     return report
+
+
+def mode_matches(mode, tested):
+    """A read-only image reviewer may inspect a live writer's approved capture offline."""
+    return tested == mode or (mode == 'live' and tested == 'import')
+
+
+def visual_reviewer(primary, path):
+    """A separate reader can attest a frame, never replace the writer's device permissions."""
+    other = read(path)
+    require(primary.get('text') is True and other.get('workspace_io') is True and
+            other.get('text') is True and other.get('vision') is True and other.get('route'),
+            '执行者文字或辅助模型视觉预检未通过')
+    require(primary.get('harness') and primary['harness'] == other.get('harness') and
+            mode_matches(primary['mode'], other.get('mode')), '核图模型的执行环境或预检模式不匹配')
+    require(not other.get('synthetic') or primary.get('synthetic'), '演练预检不能用于正式核图')
+    if other.get('mode') == 'live':
+        device = primary['device']
+        require(all(device.get(k) and device[k] == other['device'].get(k)
+                    for k in ('package', 'version', 'device_key')), '核图模型的设备条件已改变')
+    name = other.get('model')
+    require(isinstance(name, str) and name.strip(), '请在预检时记录实际核图模型')
+    return name
 
 
 def commands(sub):

@@ -18,7 +18,7 @@ python3 -B scripts/study.py frame "$RUN" "$CLEAN" "$WORK/E1.json"
 
 ## 命名与导航
 
-冻结后，重截帧在 `kb.json` 与 `evidence.csv` 保留 `retake`、`system`。人工核图时填 `human_reviewed:true`，在详情页可见。字段留空表示没有这项记录。已解决的系统遮挡不带入隔离图、坐标或私有备注。未能重拍的原因会进入缺口表，切勿在原因中写通知内容或个人信息。
+冻结后，重截帧在 `kb.json` 与 `evidence.csv` 保留 `retake`、`system`。人工核图时填 `human_reviewed:true`，单独的视觉助手核图按[逐帧协议](operations.md)填 `image_reviewer`，在详情页可见。名称使用非敏感模型标识。相同原图可复用已核文字，不合并证据编号。字段留空表示没有这项记录。已解决的系统遮挡不带入隔离图、坐标或私有备注。未能重拍的原因会进入缺口表，切勿在原因中写通知内容或个人信息。
 
 ```text
 工作区/

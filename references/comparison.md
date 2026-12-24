@@ -15,7 +15,10 @@ python3 -B scripts/study.py compare "$A_BOOK" "$B_BOOK" --ready "$WORK/check-b/r
   --question "试驾后，用户如何找回报告？" --primary "$KEY" \
   --only TEST_DRIVE_REPORT DRIVE_DATA DRIVE_REVIEW --out "$WORK/comparison-r01"
 python3 -B scripts/study.py verify "$WORK/comparison-r01"
+python3 -B scripts/study.py focus "$WORK/comparison-r01" TEST_DRIVE_REPORT --brief
 ```
+
+`focus` 每次只取固定报告中的一项业务，可追加 `--pair 主代码 对照代码`。先看 `--brief` 的 `missing`、`observed` 和 `next`。缺任一方证据只补测，`observed` 为空不比较步数。去掉 `--brief` 可取完整的案例与样本，不带原评议或图片。引用和结论仍须逐项回到授权范围内的原件核实。
 
 早期回放目录按 `verify "$BOOK" --media-root "$ORIGINAL"` 核实原图。无图包只能核对已登记文字和路径。工作台的在线快照、原始散图、版本更新日志和手工截图目录需先由 A 标清来源、缺口和证据编号。B 不主动补采或联网。输入不足两个 App 时，列明缺包、可复用事实和待补条件，先交阶段简报，不能虚拟竞品。
 
@@ -43,7 +46,7 @@ python3 -B scripts/study.py verify "$WORK/comparison-r01"
 "reviewer":"模拟评议","evidence":{"DEMO_A":["E1","E2","E4","E5","E6","E7"],"DEMO_B":["E1","E2"]}}]
 ```
 
-- `priority` 为 1、2 或 3。依据受影响任务、影响程度和证据强度排序。主 App 明确时每条包含该方和至少一方对照。有限可比时另填 `limitation`，说清不同条件、可比较部分和不可推出的结论。UI 评议须 `images_checked:true`，人工复核须 `human_visual:true`。`reviewer` 写实际模型或复核角色。脚本能核对引用关系，人或具备能力的模型仍需核对文字是否符合画面。
+- `priority` 为 1、2 或 3。依据受影响任务、影响程度和证据强度排序。主 App 明确时每条包含该方和至少一方对照。有限可比时另填 `limitation`，说清不同条件、可比较部分和不可推出的结论。UI 评议须 `images_checked:true`，人工复核须 `human_visual:true`。如由[单独的视觉助手](model-routing.md)读图，给 `compare` 加 `--visual-ready "$WORK/vision-b/ready.json"`。该模型须在同一执行环境完成 `compare` 预检。实际核图后在相应评议保留 `images_checked:true` 和 `image_reviewer`，后者等于该预检的 `model`。`reviewer` 写实际评议模型或复核角色。脚本能核对引用关系，人或具备能力的模型仍需核对文字是否符合画面。
 - 领导版必交 `management.html` 和可编辑 `management.md`。先给结论，最多三条要点，给出建议、依据、影响假设、验证方式和一项优先补证。观察相同但无决策价值的细节留在附件。没有足够证据时以暂缓决策和最小补证为结论。
 - `details.html` 保留各方实际名称、路径、证据、限制和取舍。`matrix.csv` 按功能对齐，`gaps.csv` 交回 A，`report.json` 用于复用，`manifest.json`、`SHA256SUMS` 便于固定输入和校验。复测时列出身份、状态、所需起点、终态与安全停止位置。补证后重新选择修订，旧报告保留。
 - 交付前打开领导版、从每条结论点到对应证据行，核对明细与双方原图、输入版本及授权可见性。检查窄屏和打印预览。若项目要求可编辑 PPTX，另按项目交付；脚本自带 HTML 与 Markdown 不自动产生演示稿。

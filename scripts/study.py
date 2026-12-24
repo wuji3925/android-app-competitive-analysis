@@ -5,8 +5,9 @@ import subprocess
 import sys
 
 if __package__:
-    from . import preflight
+    from . import brief, preflight
 else:
+    import brief
     import preflight
 
 
@@ -14,14 +15,20 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(required=True)
     preflight.commands(sub)
-    for name in ('fieldwork', 'knowledge', 'history', 'inventory', 'ledgers', 'comparison', 'demo'):
+    brief.commands(sub)
+    for name in ('fieldwork', 'knowledge', 'history', 'inventory', 'ledgers', 'comparison', 'dispatch', 'demo'):
         import importlib
         module = importlib.import_module(f'{__package__}.{name}' if __package__ else name)
         module.commands(sub)
     args = vars(parser.parse_args(argv))
     fn = args.pop('fn')
+    compact = args.pop('compact', False)
+    project = args.pop('project', None)
     result = fn(**args)
-    print(json.dumps(result, ensure_ascii=False, indent=2))
+    if project:
+        result = project(result)
+    style = dict(separators=(',', ':')) if project or compact or args.get('brief_output') else dict(indent=2)
+    print(json.dumps(result, ensure_ascii=False, **style))
     return 0
 
 

@@ -11,7 +11,7 @@ import unittest
 from unittest.mock import patch
 
 from scripts import comparison as comp, demo, discovery as d, fieldwork, history, inventory, knowledge as kb
-from scripts import session as s
+from scripts import brief, dispatch, session as s
 
 
 class Books(unittest.TestCase):
@@ -61,6 +61,94 @@ class Books(unittest.TestCase):
         completed = subprocess.run([sys.executable, '-B', str(exe), 'find', str(self.a), '报告'],
                                    cwd=self.out, capture_output=True, text=True, check=True)
         self.assertGreaterEqual(json.loads(completed.stdout)['total'], 2)
+
+    def test_demo_routing_for_both_phases_reserves_and_isolation(self):
+        a = self.root/'routing/import/pool.json'
+        b = self.root/'routing/compare/pool.json'
+        self.assertEqual(dispatch.dispatch('structure', a, input_tokens=500)['action'], 'hold')
+        for pool, stage, model in [(a,'structure','demo-text'), (a,'screen','demo-eye'),
+                                    (b,'decision','demo-general'), (b,'ui','demo-general')]:
+            result = dispatch.dispatch(stage, pool, input_tokens=800, synthetic=True)
+            self.assertEqual(result['model'], model)
+            self.assertTrue(result['synthetic'])
+        self.assertEqual(dispatch.dispatch('screen', a, input_tokens=2800, synthetic=True)['action'], 'hold')
+        self.assertEqual(dispatch.dispatch('review', a, input_tokens=2800, synthetic=True)['action'], 'select')
+
+    def test_brief_commands_preserve_meaning_and_are_smaller(self):
+        exe = Path(__file__).resolve().parents[1]/'scripts/study.py'
+        def compare_output(*args):
+            cli = [sys.executable, '-B', str(exe), *args]
+            full = subprocess.check_output(cli, cwd=self.out)
+            compact = subprocess.check_output([*cli, '--brief'], cwd=self.out)
+            self.assertLess(len(compact), len(full))
+            return json.loads(full), json.loads(compact)
+        full, small = compare_output('route', self.a, '--from', 'P:首页', '--to', 'F:体验报告')
+        for label in ('shortest', 'longest_simple', 'shortest_observed', 'longest_observed'):
+            self.assertEqual(full[label], small['paths'][small[label]])
+        full, small = compare_output('next', self.root/'runs/DEMO_A', '--limit', '3')
+        for label in ('snapshot', 'result', 'pending_count', 'blocked_count', 'checkpoint'):
+            self.assertEqual(full[label], small[label])
+        for label in ('queue', 'blocked'):
+            self.assertEqual(len(full[label]), len(small[label]))
+            for item, row in zip(full[label], small[label]):
+                self.assertEqual((item['id'], item['axis']), (row['id'], row['axis']))
+                if item.get('topics'):
+                    self.assertEqual(small['checklists'][row['checklist']], item['topics'])
+        for name, ratio in full['metrics'].items():
+            self.assertEqual(small['metrics'][name], [ratio['n'], ratio['total']] if ratio else None)
+        full, small = compare_output('find', self.a, '报告', '--limit', '1')
+        self.assertTrue(small['matches_truncated'])
+        self.assertEqual(small['total'], full['total'])
+        self.assertEqual(small['results'][0]['id'], full['results'][0]['id'])
+        self.assertEqual(brief.find(kb.find(self.a, 'no-such-result'))['results'], [])
+        with self.assertRaisesRegex(ValueError, '完整审计'):
+            fieldwork.frontier(self.root/'runs/DEMO_A', all_items=True, brief_output=True)
+
+    def test_focus_limits_data_without_erasing_gaps(self):
+        report = self.root/'report'
+        item = brief.focus(report, demo.DRIVE, ['DEMO_A', 'DEMO_B'])
+        self.assertEqual(item['pairs'][0]['level'], comp.DIRECT)
+        self.assertNotIn('recommendations', item)
+        self.assertNotIn('images', item)
+        self.assertNotIn('leadership', item)
+        self.assertTrue(item['synthetic'])
+        self.assertEqual(brief.focus(report, 'DRIVE_REVIEW')['pairs'][0]['level'], comp.GAP)
+        with self.assertRaisesRegex(ValueError, '业务 ID'):
+            brief.focus(report, 'NO_SUCH_ITEM')
+        with self.assertRaisesRegex(ValueError, '未登记'):
+            brief.focus(report, demo.DRIVE, ['DEMO_B', 'DEMO_C'])
+
+    def test_focus_brief_uses_only_script_approved_step_pairs(self):
+        get = lambda feature: brief.focus(self.root/'report', feature, brief_output=True)['pairs'][0]
+        item = get(demo.DRIVE)
+        self.assertEqual(item['observed']['DEMO_A']['refs'], ['E5', 'E6', 'E7'])
+        self.assertEqual(item['observed']['DEMO_B']['steps'], 1)
+        self.assertFalse(item['missing'])
+        no_route = get('DRIVE_DATA')
+        self.assertFalse(no_route['missing'])
+        self.assertIsNone(no_route['observed'])
+        gap = get('DRIVE_REVIEW')
+        self.assertEqual(set(gap['missing']), {'DEMO_A', 'DEMO_B'})
+        self.assertIsNone(gap['observed'])
+        self.assertIn('补证', gap['next'])
+
+    def test_visual_findings_by_supporting_model(self):
+        notes = d.read(self.root/'findings.json')
+        notes[0].update(dimension='UI', images_checked=True, image_reviewer='reader')
+        findings = self.out/'notes.json'
+        ready, other = self.out/'writer.json', self.out/'image.json'
+        previous = d.read(self.root/'compare.json')
+        s.put(ready, dict(previous, vision=False))
+        s.put(other, dict(previous, model='reader'))
+        s.put(findings, notes)
+        with self.assertRaisesRegex(ValueError, '辅助核图'):
+            self.compare(ready=ready, findings=findings)
+        with self.assertRaisesRegex(ValueError, '执行环境'):
+            self.compare(ready=ready, findings=findings, visual_ready=self.root/'import.json')
+        self.compare(ready=ready, findings=findings, visual_ready=other)
+        result = d.read(self.out/'report/report.json')
+        self.assertFalse(result['preflight']['vision'])
+        self.assertEqual(result['leadership'][0]['image_reviewer'], 'reader')
 
     def test_book_query(self):
         self.assertEqual(kb.verify(self.a)['verified_images'], 7)
