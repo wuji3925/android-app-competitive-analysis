@@ -37,6 +37,52 @@ class Receipts(Staging):
     def finish(self, **args):
         return self.add(2, **dict(dict(event='O1', outcome='observed', action='点击详情'), **args))
 
+    def test_control_box_recorded_with_actual_driver_coordinates(self):
+        events.operate(self.run, 'begin', 'O1', 'E1', 'open', 'go', expected='核实',
+                       bounds=[0, 0, 6, 6])
+        result = events.operate(self.run, 'sent', 'O1', via='driver', touch=['0', '5'])
+        self.assertEqual(result['phase'], 'sent')
+        self.proof()
+        self.finish()
+        row = s.current(self.run)['events'][0]
+        self.assertEqual((row['bounds'], row['touch']), ([0, 0, 6, 6], [0, 5]))
+        self.assertEqual(row['phase'], 'observed')
+
+    def test_box_rejects_impossible_intent_and_missed_tap_cannot_be_replayed(self):
+        for bad in ([3, 3, 1, 1], [0, 0, 10**6, 10], [-1, 0, 1, 1], [1, 2, 3], [True, 0, 3, 4]):
+            with self.assertRaises(ValueError):
+                events.operate(self.run, 'begin', 'O1', 'E1', 'open', 'go', expected='查看', bounds=bad)
+        events.operate(self.run, 'begin', 'O1', 'E1', 'open', 'go', expected='查看', bounds=[0, 0, 3, 3])
+        rejected = events.operate(self.run, 'sent', 'O1', via='driver', touch=[3, 1])
+        self.assertEqual(rejected['phase'], 'interrupted')
+        data = s.current(self.run)
+        self.assertTrue(events.need_break(data))
+        self.assertIn('sent', data['events'][0])
+        self.assertTrue(data['events'][0]['touch_rejected'])
+        with self.assertRaises(ValueError):
+            self.sent()
+        with self.assertRaises(ValueError):
+            self.begin('O2')
+
+    def test_missing_required_coordinates_close_the_sent_intent(self):
+        events.operate(self.run, 'begin', 'O1', 'E1', 'open', 'go', expected='查看', bounds=[0, 0, 3, 3])
+        self.assertEqual(self.sent()['phase'], 'interrupted')
+        self.assertTrue(events.need_break(s.current(self.run)))
+
+    def test_direction_and_invalid_driver_data(self):
+        for (a, b, c, y), direction in [((2, 4, 2, 1), 'up'), ((2, 1, 2, 4), 'down'),
+                                        ((4, 1, 2, 1), 'left'), ((1, 1, 4, 1), 'right')]:
+            e = dict(via='driver', kind='scroll', direction=direction, sent='t',
+                     screen=[10, 10], touch=[a, b, c, y])
+            events.touch_check(e)
+            for bad in ([a, b], [c, y, a, b], [1, 1, 1, 1], [1, 1, 2, 2], [1, 1, 10, 9]):
+                with self.assertRaises(ValueError):
+                    events.touch_check(dict(e, touch=bad))
+        self.begin()
+        self.assertEqual(events.operate(self.run, 'sent', 'O1', via='driver',
+                                        touch=['not-a-coordinate'])['phase'], 'interrupted')
+        self.assertNotIn('not-a-coordinate', (self.run/'run.json').read_text())
+
     def test_open_return_duplicate_visits_and_route_uses_receipts(self):
         self.begin()
         self.sent()
@@ -291,6 +337,7 @@ class Receipts(Staging):
         self.finish(outcome='unchanged', page='服务', state_id='S1', page_id='P1', parent='-',
                     result='系统时间变化', bar_checked=True, reuse='E1')
         self.assertFalse(s.current(self.run)['transitions'])
+
     def test_revisit_cannot_recycle_a_previous_enabled_target(self):
         self.begin(kind='wait', entry=None)
         self.sent(via='system')
@@ -347,3 +394,10 @@ class Receipts(Staging):
         (self.run/record['evidence'][0]['file']).write_bytes(demo.image('DEMO_A', 'hub'))
         with self.assertRaisesRegex(ValueError, '原件'):
             s.seen(self.run, self.source)
+
+    def test_return_guidance_for_generic_targets_and_bad_pointer(self):
+        self.assertIn('check_label', self.begin())
+        report = events.operate(self.run, 'sent', 'O1', via='driver', touch=['oops', '9'])
+        self.assertTrue(report['touch_rejected'])
+        self.assertEqual(report['phase'], 'interrupted')
+        self.assertTrue(events.need_break(s.current(self.run)))

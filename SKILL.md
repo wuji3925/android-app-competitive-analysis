@@ -18,11 +18,12 @@ description: "Explore Android apps on a device, import screenshots, audit featur
 - 去重、路径、审计、渲染交脚本。普通记录用轻量文本，单页核图用通过实测的轻量视觉，分支、独立复核和业务建议用标准档。强档仅核对证据齐备的局部难点。缺图、缺条件或有风险就保留缺口。没有合格视觉时逐图人工核对。
 - 多模型、预算或能力不足时按[分阶段选型和降级](references/model-routing.md)使用 `dispatch` 和 `usage`。由宿主选模型、限额和记账，只有一个执行者操作手机与写入。只给当前任务、证据编号、变化和边界。按需读对应章节，避免每帧重传全文、全库和重复图片。一次重试仍失败就交接，不重放手机动作。
 - **现场**按[操作回执](references/field-events.md)记录每次事件，先核对同批事实卡，重复画面保留新帧与新回执。**批量截图**用[离线回放](references/replay.md)先分包再读图。轻量视觉只读独立原图，标准模型先审短事实，分歧才回图。下游用 `replay inspect` 只查指定目标、访问或争议。缺直证时用 `--text` 反查同义词和面板，再看相关原图。普通回放的推测不能当实走。比较策略用[配对验收](references/paired-study.md)检查完整分母、漏项与含返工总量。
+- **已有现场回执**优先用 `replay prepare` 和 `replay start --journal`。本地绑定每次输入，轻量视觉只读新画面，标准档反查业务。优先补核入口与状态含义混淆的目标，小批可先设 `--goal-review 6`。有正式答卷用 `replay extend` 单开修订。验证机制时按[独立录屏协议](references/video-audit.md)用同批纯截图对照，给出含预检和返工的总量。
 
 ## A · 单 App 知识库
 
 - 按[覆盖策略](references/discovery.md)和[执行接口](references/operations.md)明确分母。汽车全量用 `start --profile auto`，仅指定专题用 `--only`。其他行业按[行业画像](references/industry-profiles.md)建检查表。先扫全部一级导航，再逐页查区域、独立入口和 16 类交互。按业务、同义词、历史记录、角色与对象状态反查，走到安全终点并检查异常恢复。独有功能加稳定编号。受阻单列，继续其他分支。
-- 日常用 `next "$RUN" --brief` 取待办。现场先 `snap`、核图、`frame` 登记首帧。之后每步 `event begin` → 唯一执行者实际操作或观察 → `event sent` → `snap` → 核图 → `frame --event … --outcome …`。用 `apply` 补业务和复核记录。按[截图归档](references/evidence-archive.md)保留授权 App 完整原图，不打码、不裁切、不缩放。系统遮挡用 `hold` 隔离，可仅遮系统区域，消失后同状态重截并关联。App 弹窗原样保留。分开记录结构上级、实际前帧、业务归属。跳步留断点。
+- 日常用 `next "$RUN" --brief` 取待办。现场先 `snap`、核图、`frame` 登记首帧。同名控件以区域加原文标记。驱动能取坐标时，在 `begin` 记录目标范围，`sent` 留实际触点。之后每步 `event begin` → 唯一执行者实际操作或观察 → `event sent` → `snap` → 核图 → `frame --event … --outcome …`。用 `apply` 补业务和复核记录。按[截图归档](references/evidence-archive.md)保留授权 App 完整原图，不打码、不裁切、不缩放。系统遮挡用 `hold` 隔离，可仅遮系统区域，消失后同状态重截并关联。App 弹窗原样保留。分开记录结构上级、实际前帧、业务归属。跳步留断点。
 - [断线恢复](references/resume-protocol.md)。[升级与补证](references/version-evolution.md)用 `--base`，旧包只读 `preview`。收尾用 `next "$RUN" --all` 本地全查和[两轮独立复核](references/single-run-completion.md)。`freeze`、`verify` 后交付页面与业务双视图、路径、证据、覆盖、缺口和版本变化。用 `find`、`route` 的 `--brief` 抽查。区分实走与推导、精确最长与搜索下界。
 - 先落本地私有库。按用户选择本地、GitHub 或两者。外发单独核对仓库可见性、授权、文字和原图范围，上传后回读。同步工具不包含新采集的资料。
 

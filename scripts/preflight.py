@@ -67,13 +67,58 @@ def device_command(adb, serial=None):
     return [adb, '-s', serial]
 
 
+def owned_panel(focus, windows, display, package):
+    """Resolve only an attached Android application panel, not an overlay or system dialog."""
+    found = re.fullmatch(r'Window\{[0-9a-f]+ (u\d+) PopupWindow:[0-9a-f]+\}', focus)
+    if not found:
+        return False
+    owner = found[1] + ' ' + re.escape(package) + r'/[\w.$]+'
+    focused = re.findall(r'(?m)^[ \t]*mFocusedApp\s*=[ \t]*([^\r\n]*)', display)
+    if len(focused) != 1 or not re.fullmatch(
+            r'ActivityRecord\{[0-9a-f]+ ' + owner + r' t\d+\}', focused[0].strip()):
+        return False
+    parts = re.split(r'(?m)^[ \t]*Window #\d+ ', windows)[1:]
+    blocks = [v for v in parts if v.splitlines()[0].strip() == focus + ':']
+    if len(blocks) != 1:
+        return False
+    body = blocks[0]
+    return all(re.search(pattern, body) for pattern in (
+        r'\bmOwnerUid=\d+[^\n]*\bpackage=' + re.escape(package) + r'(?=\s|$)',
+        r'\bty=APPLICATION_PANEL\b', r'\bmViewVisibility=0x0\b',
+        r'\bmParentWindow=Window\{[0-9a-f]+ ' + owner + r'\}',
+        r'\bmActivityRecord=' + re.escape(focused[0].strip())))
+
+
+class FocusTransition(ValueError):
+    """No focused window yet. Do not operate, capture or assume a successful transition."""
+
+
 def foreground(cmd, package):
     require(re.fullmatch(r'[a-zA-Z][\w]*(?:\.[A-Za-z0-9_]+)+', package or ''),
             '请指定目标 Android 包名')
-    windows = run(cmd + ['shell', 'dumpsys', 'window', 'windows']).decode(errors='replace')
-    match = re.search(r'mCurrentFocus=([^\r\n]+)', windows)
-    require(match and re.search(r'(?<![\w.])' + re.escape(package) + r'/', match[1]),
-            '目标 App 不在前台或无法确认焦点，先人工核实')
+    # WindowManager on some devices lists windows here, but publishes focus only in displays.
+    windows = ''
+    for tail in (['windows'], ['displays'], []):
+        dump = run(cmd + ['shell', 'dumpsys', 'window', *tail]).decode(errors='replace')
+        if tail == ['windows']:
+            windows = dump
+        require(not re.search(r'\b(?:isKeyguardShowing|mShowingLockscreen)\s*=\s*true\b', dump),
+                '设备处于锁屏状态，停止采集')
+        focus = re.findall(r'(?m)^\s*mCurrentFocus\s*=[ \t]*([^\r\n]*)', dump)
+        if focus:
+            # Explicit null or another foreground window is a stop, never a reason to keep looking.
+            current = focus[0].strip()
+            if current == 'null' and len(focus) == 1:
+                owners = re.findall(r'(?m)^[ \t]*mFocusedApp\s*=[ \t]*([^\r\n]*)', dump)
+                if len(owners) == 1 and re.fullmatch(r'ActivityRecord\{[0-9a-f]+ u\d+ ' +
+                        re.escape(package) + r'/[\w.$]+ t\d+\}', owners[0].strip()):
+                    raise FocusTransition('目标 App 正在切换窗口，暂停输入与截图，重新确认前台')
+            direct = re.fullmatch(r'Window\{[0-9a-f]+ (?:u\d+ )?' + re.escape(package) +
+                                  r'/[\w.$]+\}', current)
+            require(len(focus) == 1 and (direct or owned_panel(current, windows, dump, package)),
+                    '目标 App 不在前台或无法确认唯一焦点，先人工核实')
+            return
+    raise ValueError('无法确认前台窗口，请人工核实')
 
 
 def version(cmd, package):

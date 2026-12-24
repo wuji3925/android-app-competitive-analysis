@@ -42,6 +42,9 @@ def paired(baseline, candidate):
     a, left = measure(baseline)
     b, right = measure(candidate)
     d.require(all(a[k] == b[k] for k in ('sample', 'rubric')), '样本或评分口径不一致')
+    scope = a.get('cost_scope', 'total')
+    d.require(scope in ('total', 'replay') and scope == b.get('cost_scope', 'total'),
+              '两组用量范围不一致，区分纯回放与全部用量')
     d.require(a['metrics'].keys() == b['metrics'].keys(), '缺少配对指标')
     critical = a.get('critical', {})
     d.require(critical == b.get('critical', {}) and critical.keys() <= a['metrics'].keys(),
@@ -69,11 +72,12 @@ def paired(baseline, candidate):
     seconds = None if None in (left['seconds'], right['seconds']) else round(right['seconds']-left['seconds'], 3)
     saved = None if diff is None or not left['tokens'] else round(-100*diff/left['tokens'], 3)
     quality = not (lower or critical_losses or unresolved)
-    return dict(quality_retained=quality, lower=lower, unresolved=unresolved, critical_losses=critical_losses,
+    verified = all(t.get('videos_checked', True) is True for t in (a, b))
+    return dict(quality_retained=quality, cost_scope=scope, references_checked=verified, lower=lower, unresolved=unresolved, critical_losses=critical_losses,
                 review_losses=[k for k, v in stats.items() if v['lost']], metrics=stats,
                 baseline=left, candidate=right, delta_tokens=diff, saved_percent=saved, delta_seconds=seconds,
-                passed=quality and diff is not None and diff < 0,
-                note='只对当前配对样本有效。逐项复查丢失项与库外声称，缺失用量或未判题不能通过')
+                passed=quality and verified and scope == 'total' and diff is not None and diff < 0,
+                note='只对当前配对样本有效。逐项复查丢失项与库外声称，缺总量、未核原片或有未判题不能通过')
 
 
 def commands(sub):

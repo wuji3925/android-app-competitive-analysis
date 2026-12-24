@@ -104,6 +104,57 @@ class Environment(Staging):
         with patch.object(pf, 'adb_path', return_value=None):
             self.assertEqual(pf.live()['status'], '缺少 ADB')
 
+    def test_display_focus_fallback_is_only_for_missing_fields(self):
+        ok = b'  mCurrentFocus=Window{42 u0 demo.app/Home}'
+        empty = b'mFocusedApp=ActivityRecord{demo.app/Home}'
+        for skipped in (0, 1, 2):
+            with patch.object(pf, 'run', side_effect=[empty]*skipped+[ok]) as run:
+                pf.foreground(['adb'], 'demo.app')
+                self.assertEqual(run.call_count, skipped+1)
+        for stop in [b'mCurrentFocus=null', b'mCurrentFocus=', ok+b'\n'+ok,
+                     ok+b'\nisKeyguardShowing=true', ok.replace(b'demo', b'bad.demo'),
+                     ok.replace(b'demo.app', b'com.android.systemui')]:
+            with patch.object(pf, 'run', side_effect=[stop, ok]) as run:
+                with self.assertRaises(ValueError):
+                    pf.foreground(['adb'], 'demo.app')
+                self.assertEqual(run.call_count, 1)
+        with patch.object(pf, 'run', return_value=empty):
+            with self.assertRaisesRegex(ValueError, '前台'):
+                pf.foreground(['adb'], 'demo.app')
+
+    def test_null_focus_is_never_permission_to_capture(self):
+        src = b'mCurrentFocus=null\n  mFocusedApp=ActivityRecord{1 u0 demo.app/Home t2}'
+        with patch.object(pf, 'run', return_value=src):
+            with self.assertRaises(pf.FocusTransition):
+                pf.foreground(['adb'], 'demo.app')
+        for stop in [src.replace(b'demo.app', b'bad.app'), src+b'\nisKeyguardShowing=true',
+                     src+b'\nmFocusedApp=null', src.replace(b'null', b'Window{2 u0 bad.app/Home}')]:
+            with patch.object(pf, 'run', return_value=stop):
+                with self.assertRaises(ValueError) as ctx:
+                    pf.foreground(['adb'], 'demo.app')
+                self.assertNotIsInstance(ctx.exception, pf.FocusTransition)
+
+    def test_attached_popup_is_bound_to_the_focused_app(self):
+        windows = (b'  Window #3 Window{b1 u0 PopupWindow:a2}:\n  mOwnerUid=123 package=demo.app\n'
+                   b'    ty=APPLICATION_PANEL mViewVisibility=0x0\n'
+                   b'    mParentWindow=Window{12 u0 demo.app/Main}\n'
+                   b'    mActivityRecord=ActivityRecord{34 u0 demo.app/Main t56}\n'
+                   b'  Window #4 Window{12 u0 demo.app/Main}:\n')
+        focus = (b'  mCurrentFocus=Window{b1 u0 PopupWindow:a2}\n'
+                 b'  mFocusedApp=ActivityRecord{34 u0 demo.app/Main t56}')
+        with patch.object(pf, 'run', side_effect=[windows, focus]):
+            pf.foreground(['adb'], 'demo.app')
+        for w, f in [(windows.replace(old, new), focus) for old, new in (
+                (b'package=demo.app', b'package=demo.app.fake'), (b'Window{b1', b'Window{b2'),
+                (b'APPLICATION_PANEL', b'APPLICATION_OVERLAY'), (b'0x0', b'0x8'),
+                (b'12 u0 demo.app', b'12 u0 other.app'), (b't56', b't57'))] + [
+                    (windows*2, focus), (windows, focus.splitlines()[0]),
+                    (windows, focus.replace(b'PopupWindow:a2', b'PopupWindow:demo.app/Main')),
+                    (windows, focus.replace(b'demo.app', b'system.app'))]:
+            with patch.object(pf, 'run', side_effect=[w, f]):
+                with self.assertRaisesRegex(ValueError, '前台'):
+                    pf.foreground(['adb'], 'demo.app')
+
     def test_mock_live_never_sends_input(self):
         def fake(args):
             if args[-1] == 'version':

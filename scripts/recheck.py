@@ -133,9 +133,9 @@ def checked_verdicts(reply, work):
 
     def keys(group):
         return sorted((r['n'], r['id']) for r in group)
-    v.require(keys(rows) == keys(work) and all(r['verdict'] in list('derx') and
-                                               isinstance(r['cue'], str) and r['cue'].strip()
-                                               for r in rows), '争议证据缺失或对象错位')
+    v.require(keys(rows) == keys(work) and
+              all(type(r['n']) is int and type(r['id']) is int and r['verdict'] in list('derx') and
+                  isinstance(r['cue'], str) and r['cue'].strip() for r in rows), '争议证据缺失或对象错位')
     return rows
 
 
@@ -155,3 +155,60 @@ def patch(rows, refs, decisions):
             for k in 'der':
                 row[k] = sorted((set(row[k])-{pair[1]}) | ({pair[1]} if k == item['verdict'] else set()))
     return final
+
+
+def goal_questions(catalog, rows, refs, decisions, cap):
+    """Prioritize missing goals only. No access to a reference, a journal or another trial."""
+    direct = v.direct(rows)
+    choices = defaultdict(set)
+    cues = {}
+    for r, visit in zip(rows, refs):
+        if visit == r['n']:
+            for k in r['e']+r['r']:
+                choices[k].add(visit)
+    for q in decisions:
+        choices[q['id']].add(q['n'])
+        cues[q['id'], q['n']] = q
+    candidates = []
+    for k, locations in choices.items():
+        if k in direct:
+            continue
+        entry = catalog[k-1]
+        goal = entry['goal']
+        # An entry may itself be the research question. It never proves a later operation.
+        entry_goal = (entry.get('criterion') == 'entry' or
+                      bool(re.fullmatch(r'(识别|找到|查看|查找|定位|确认)[^和与及、，。]*入口', goal)))
+        labels = [entry['name'], entry.get('alias', '')]
+        pairs = {goal[i:i+2] for i in range(len(goal)-1)}
+
+        def rank(n):
+            verdict = cues.get((k, n), {})
+            row = rows[n-1]
+            text = v.fact(row) + ' ' + verdict.get('cue', '')
+            hits = sum(pair in text for pair in pairs)
+            named = any(a and a in text for a in labels)
+            return (entry_goal and (k in row['e'] or named), verdict.get('verdict') == 'x',
+                    hits, named, bool(verdict), -n)
+
+        n = max(locations, key=rank)
+        candidates.append((rank(n), n, k))
+    selected, tasks = set(), []
+    for _, n, k in sorted(candidates, reverse=True):
+        if n in selected or len(selected) < cap:
+            selected.add(n)
+            tasks.append(dict(n=n, id=k))
+    return tasks
+
+
+def goal_job(catalog, tasks):
+    job = check_job(catalog, tasks)
+    job['prompt'] = (v.SAFE +
+        '\n请依据原图逐条核对目标。判定标准是本项核查目标所需的可见证据。'
+        'd 表示原图已经能回答具体问题。若任务仅要求识别某一入口，看到该入口本身就满足该目标，'
+        '无需进入下一页，不能进一步声称业务办理成功。若问类型、条件、字段或状态，'
+        '须有准确内容，不能仅凭入口、默认图标或宣传推断。'
+        '仅见通往目标的入口为 e，仅有相关说明且不回答目标为 r，缺依据或对象不符为 x。'
+        '列出图中确切证据或缺什么。每对 n 和 id 各一条，cue 不超过24字。\n图号 目录号 业务和核查目标\n'
+        + '\n'.join(f"{q['n']} {q['id']} {catalog[q['id']-1]['name']}·{catalog[q['id']-1]['goal']}"
+                    for q in tasks))
+    return job

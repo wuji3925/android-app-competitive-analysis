@@ -68,3 +68,9 @@ class Retention(unittest.TestCase):
         result = retention.paired(old, new)
         self.assertEqual(result['metrics']['actions']['lost'], [])
         self.assertEqual(result['unresolved'], ['actions'])
+
+    def test_no_full_savings_verdict_for_partial_cost_scope_or_unverified_film(self):
+        for kwargs in (dict(cost_scope='replay'), dict(videos_checked=False)):
+            x = retention.paired(self.report('a', 30, **kwargs), self.report('b', 5, **kwargs))
+            self.assertEqual(x['delta_tokens'], -50)
+            self.assertFalse(x['passed'])

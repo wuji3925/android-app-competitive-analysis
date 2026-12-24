@@ -71,7 +71,7 @@ def tables(out, b):
     if b.get('event_policy') == 'required':
         fields = ('id', 'phase', 'kind', 'action', 'entry', 'direction', 'risk', 'expected',
                   'before', 'before_sha', 'plan', 'sent', 'via', 'captured', 'after', 'after_sha',
-                  'closed', 'result', 'reason')
+                  'closed', 'result', 'reason', 'screen', 'bounds', 'touch', 'touch_rejected')
         csv_file(out/'events.csv', fields, ([e.get(k, '') for k in fields] for e in b['events']))
     frame_fields = ('state', 'section', 'task', 'branch', 'step', 'parent', 'previous',
                     'action', 'source', 'time', 'file', 'sha256', 'retake', 'system', 'human_reviewed',
