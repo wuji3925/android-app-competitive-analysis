@@ -4,7 +4,9 @@
 
 ## 提示词 A｜洞察一个 App，形成独立资料包
 
-先按[预检](../../references/agent-compatibility.md)让本轮模型在实际接入环境中完成 `probe` 和 `grade`。现场选择 `--mode live`，导入历史图选择 `--mode import` 并跳过设备连接。文字模型需人核图，无法感知时停止自动操作。用[执行接口](../../references/operations.md)固定范围、版本、角色和状态，汽车全量用 `--profile auto`。按 `next` 逐页检查入口、页面区域和 16 类交互，按业务与角色反查，另做遗漏复核。增补用 `--base`，不重复建同一功能。
+先按[预检](../../references/agent-compatibility.md)让本轮模型在实际接入环境中完成 `probe` 和 `grade`。现场选择 `--mode live`，导入历史图选择 `--mode import` 并跳过设备连接。纯文本执行时，由人工或已预检且获准的视觉助手逐帧核图，无法感知时停止自动操作。用[执行接口](../../references/operations.md)固定范围、版本、角色和状态，汽车全量用 `--profile auto`。日常按 `next --brief` 逐页检查入口、页面区域和 16 类交互，按业务与角色反查，另做遗漏复核。增补用 `--base`，不重复建同一功能。
+
+按[分工与用量](../../references/model-routing.md)让脚本计算指标、路径和去重。轻量模型处理当前页差异，标准档处理多入口、身份切换与独立复核，强档只审仍有分歧的一点。只发当前材料，不给每个模型整库。收尾仍用 `next --all` 对照分母。按 `route --observed` 引用实走步骤和 E 号。记录已用额度、失败与返工，不为省 token 遗漏页面或角色。
 
 保留授权 App 画面完整原图。系统遮挡先隔离，可只遮系统区域，再同状态重截并关联。按栏目、任务、分支、步号、页面、状态和证据号命名。交付 `index.html` 的实际页面层级与业务架构，区分结构上级、现场前一步、可证最短与最长路径、图上推导和搜索下界。逐包 `verify`，列清有条件的缺失与未核验项。
 
@@ -21,7 +23,7 @@
 
 ## 提示词 B｜选主 App，对已有资料包做竞品分析
 
-按[离线对比](../../references/comparison.md)完成 `probe --mode compare` 和 `grade`，逐包核对摘要和权限。先用 `compare` 对齐证据，再用 `--findings` 写入经过复核的评议。必须交付 `management.html` 与 `management.md`，最多三条决策要点，标明依据、影响假设、取舍与验证方法。以 `details.html`、`matrix.csv` 和 `gaps.csv` 供下钻。双方证据不足时说明暂缓的决定和最小补证。无主 App 只做对称比较。项目需要的可编辑 PPTX 另行生成与验收。
+按[离线对比](../../references/comparison.md)完成 `probe --mode compare` 和 `grade`，逐包核对摘要和权限。先用 `compare` 对齐证据，以 `focus --brief` 逐个业务初筛，缺证只补测。标准模型复核实际取舍，轻量文本只压缩已核文字。再用 `--findings` 写入经过复核的评议。必须交付 `management.html` 与 `management.md`，最多三条决策要点，标明依据、影响假设、取舍与验证方法。以 `details.html`、`matrix.csv` 和 `gaps.csv` 供下钻。双方证据不足时说明暂缓的决定和最小补证。无主 App 只做对称比较。项目需要的可编辑 PPTX 另行生成与验收。
 
 你是【主 App】产品负责人。本轮决策问题为【填写】，受众【产品评审】，范围【指定专题或全景】。主 App 资料包为【包 ID/版本】，对比 App 为【一个或多个包 ID/版本】。先使用资料包、单品报告及对应截图。此阶段只读离线运行。
 
