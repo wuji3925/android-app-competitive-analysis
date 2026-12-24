@@ -9,7 +9,7 @@
 
 先看[分阶段选型与用量控制](../../references/model-routing.md)。盘点和计算交给脚本。普通登记用轻量文本，原图由通过样图验收的视觉模型或人工核对。分支、复核和业务建议用标准档。只有局部争议才考虑强档。单模型可调推理和输出上限，多个模型由同一个执行者分配。额度不足保留检查点和未查分母。现场动作与外发权限保持不变。
 
-在 Skill 根目录用 Python 3.9+ 执行 `python3 -B scripts/study.py demo 新目录`，即可离线演练两个虚构品牌。已有汽车材料用 `python3 -B scripts/study.py audit-archive 项目目录` 校验批次清单，再按[历史回放和更新](../../references/version-evolution.md)打开指定版本。
+在 Skill 根目录用 Python 3.9+ 执行 `python3 -B scripts/study.py demo 新目录`，即可离线演练两个虚构品牌。打开新目录中的 `routing/index.html`，按任务、条件和输入量试算模型与额度。已有汽车材料用 `python3 -B scripts/study.py audit-archive 项目目录` 校验批次清单，再按[历史回放和更新](../../references/version-evolution.md)打开指定版本。
 
 ## 鸿蒙智行 · 2026-12-20
 
