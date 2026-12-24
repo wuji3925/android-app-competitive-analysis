@@ -1,5 +1,16 @@
 # 汽车 App 竞品分析
 
+## 先选任务，再检查执行条件
+
+[Skill 入口](../../SKILL.md) · [模型选型与手机接入](../../references/agent-compatibility.md) · [执行示例](../../references/operations.md) · [已验范围](STATUS.md) · [下一次验收](ROADMAP.md)
+
+1. **A 研究一个 App。** 现场用 `live`，旧图导入用 `import`。先做 `probe` 和 `grade`，再按[全量策略](../../references/discovery.md)检查实际页面、控件、业务、角色、状态和异常恢复。授权 App 原图不打码。交付交互式页面层级与业务架构，列出可证实的最短、最长走法和断点。更新只重查受影响分支，历史结论保留来源。
+2. **B 离线比较。** 用 `compare` 预检，选定固定资料包、决策问题及主 App。按[对比方法](../../references/comparison.md)交付领导简报、证据明细、矩阵及补测单。每项建议关联双方证据和验证方法。正式项目要求的可编辑 PPTX 另行制作和验收。
+
+纯文本模型可从同档 7B 指令模型、8k 可用上下文试起，只处理已核文字、路径和引用，原图由人复核。多模态辅助建议从支持图片的 7B 级模型、16k 试起。完整走查建议具备稳定多图、工具调用和断点恢复能力，优先 32k 以上。以上是选型建议，实际工作范围取决于当前模型、工具和材料的预检结果。
+
+在 Skill 根目录用 Python 3.9+ 执行 `python3 -B scripts/study.py demo 新目录`，即可离线演练两个虚构品牌。已有汽车材料用 `python3 -B scripts/study.py audit-archive 项目目录` 校验批次清单，再按[历史回放和更新](../../references/version-evolution.md)打开指定版本。
+
 ## 鸿蒙智行 · 2026-12-20
 
 [复核报告](竞品知识库/鸿蒙智行/versions/3.0.4.260/packages/HIMA-20261219/r05/README.md) · [逐项查图](竞品知识库/鸿蒙智行/versions/3.0.4.260/packages/HIMA-20261219/r05/查图.md) · [39 项缺口](竞品知识库/鸿蒙智行/versions/3.0.4.260/packages/HIMA-20261219/r05/gaps.csv) · [简报](竞品知识库/鸿蒙智行/versions/3.0.4.260/packages/HIMA-20261219/r05/复核简报.pdf)
