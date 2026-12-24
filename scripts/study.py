@@ -16,7 +16,7 @@ def main(argv=None):
     sub = parser.add_subparsers(required=True)
     preflight.commands(sub)
     brief.commands(sub)
-    for name in ('fieldwork', 'knowledge', 'history', 'inventory', 'ledgers', 'comparison', 'dispatch', 'demo'):
+    for name in ('fieldwork', 'knowledge', 'history', 'inventory', 'ledgers', 'comparison', 'dispatch', 'evidence', 'events', 'offline', 'retention', 'demo'):
         import importlib
         module = importlib.import_module(f'{__package__}.{name}' if __package__ else name)
         module.commands(sub)

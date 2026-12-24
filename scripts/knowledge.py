@@ -64,12 +64,18 @@ def tables(out, b):
     csv_file(out/'pages.csv', ('页面', '栏目', '页面名', '直接上级', '根栏目', '页面区域', '状态', '业务', '截图'),
              ((p['id'], b['modules'][p['module']], p['name'], p['parents'], p['roots'], p['regions'],
                p['states'], p['features'], p['evidence']) for p in b['pages'].values()))
-    csv_file(out/'routes.csv', ('步骤', '来源状态', '动作', '后态', '类型', '操作数', '前图', '后图', '反馈'),
+    csv_file(out/'routes.csv', ('步骤', '来源状态', '动作', '后态', '类型', '操作数', '前图', '后图', '反馈', '现场回执', '原日志行'),
              ((e['id'], e['src'], e['action'], e['dst'], e['kind'], '' if e['cut'] else e['cost'],
-               e['before'], e['after'], e['result']) for e in b['edges'].values()))
+               e['before'], e['after'], e['result'], e.get('event'), e.get('log_ref'))
+              for e in b['edges'].values()))
+    if b.get('event_policy') == 'required':
+        fields = ('id', 'phase', 'kind', 'action', 'entry', 'direction', 'risk', 'expected',
+                  'before', 'before_sha', 'plan', 'sent', 'via', 'captured', 'after', 'after_sha',
+                  'closed', 'result', 'reason')
+        csv_file(out/'events.csv', fields, ([e.get(k, '') for k in fields] for e in b['events']))
     frame_fields = ('state', 'section', 'task', 'branch', 'step', 'parent', 'previous',
                     'action', 'source', 'time', 'file', 'sha256', 'retake', 'system', 'human_reviewed',
-                    'image_reviewer')
+                    'image_reviewer', 'facts', 'reuse', 'event', 'log_ref')
     csv_file(out/'evidence.csv', ('id', *frame_fields),
              ((uid, *[e.get(key) for key in frame_fields])
               for uid, e in b['media'].items()))
@@ -117,6 +123,9 @@ def reader(b):
     for key, value in b['metrics'].items():
         if value:
             summary.append(f"- {key} " + (f"{value['n']}/{value['total']}" if value['total'] else '未建分母'))
+    if b.get('event_policy') == 'required':
+        summary.insert(2, '现场操作见 [逐次回执](events.csv)。页面无变化或反馈未确认时，'
+                       '保留事件并单列补测。只查有回执的批次可用 route --recorded-only。\n')
     if b['storage'] == 'index':
         summary.insert(2, '**无图索引**　按编号回查授权原件。\n')
     if b.get('synthetic'):
@@ -128,7 +137,7 @@ def manifest(out, b):
     fixed = ('schema', 'app_key', 'app', 'version', 'platform', 'role', 'condition', 'run_id',
              'source_hash', 'digest', 'metrics', 'legacy', 'storage', 'synthetic', 'scope', 'acquisition')
     meta = {key: b[key] for key in fixed}
-    meta.update(result=b['audit']['result'], files={
+    meta.update(event_policy=b.get('event_policy', 'legacy'), result=b['audit']['result'], files={
         path.name: s.file_sha(path) for path in sorted(out.iterdir()) if path.is_file()})
     d.save(out/'manifest.json', meta)
     (out/'SHA256SUMS').write_text(''.join(
@@ -384,8 +393,12 @@ def find(book, query, limit=5):
                 results=[r for _, _, r in sorted(matches, key=lambda m: m[:2])[:limit]])
 
 
-def route(book, source, target, budget):
-    return routes.calculate(load_book(book), source, target, budget)
+def route(book, source, target, budget, recorded_only=False):
+    data = load_book(book)
+    if recorded_only:
+        d.require(data.get('event_policy') == 'required', '此批没有现场事件回执')
+        d.require(all(edge.get('event') for edge in data['edges'].values()), '存在无事件回执的边')
+    return routes.calculate(data, source, target, budget, recorded_only=recorded_only)
 
 
 def commands(sub):
@@ -422,6 +435,7 @@ def commands(sub):
                               help='相同路线共用 paths 记录，保留实走和推导的区别')
             view.add_argument('--observed', dest='project', action='store_const', const=brief.observed,
                               help='仅取最短和最长实走样本、按顺序排列的截图编号与操作')
+            p.add_argument('--recorded-only', action='store_true', help='仅返回有连续事件回执的路径，禁止拼接')
             p.add_argument('--from', dest='source')
             p.add_argument('--to', dest='target', required=True)
             p.add_argument('--budget', type=int, default=50000)

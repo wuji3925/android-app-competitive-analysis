@@ -161,7 +161,8 @@ def allowance(config, folder, stage, inputs, cap):
 
 
 def dispatch(stage, pool=None, signal='normal', retry=0, visual=False,
-             exclude=(), input_tokens=None, synthetic=False):
+             exclude=(), input_tokens=None, synthetic=False, items=1):
+    require(number(items, '--items') > 0, '批次至少有一个输出单元')
     base = dict(stage=stage)
     if signal in STOPS:
         return dict(base, action='hold', reason=STOPS[signal])
@@ -178,6 +179,9 @@ def dispatch(stage, pool=None, signal='normal', retry=0, visual=False,
         cap = max(cap, 720)
     elif tier == 'standard':
         cap = max(cap, 400)
+    if items > 1:
+        base.update(items=items, per_item=cap)
+        cap *= items
     needs_image = visual or needs_image
     base.update(phase=phase, target=tier, vision=needs_image, output_cap=cap, send=context,
                 next='仅处理当前问题，解决后回到默认档')
@@ -226,6 +230,7 @@ def commands(sub):
     p.add_argument('--retry', type=int, choices=(0, 1, 2), default=0)
     p.add_argument('--visual', action='store_true', help='此项必须查看原图')
     p.add_argument('--exclude', nargs='+', default=(), help='本次失败、限流或不可用的模型名')
+    p.add_argument('--items', type=int, default=1, help='输出预算单元数，默认单项。批量传 replay 返回的 items')
     p.add_argument('--input-tokens', type=int, help='本次全部输入上界，含历史、工具和图片')
     p.add_argument('--synthetic', action='store_true', help='仅合成演练可选用演示预检')
     p.set_defaults(fn=dispatch, compact=True)

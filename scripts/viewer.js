@@ -21,6 +21,16 @@ const refs = ids => `<div class="pills">${ids.map(evLink).join('')}</div>`;
 const button = (to, text) => link('route', to, text, '', 'cta');
 const names = (ids, show) => `<div class="pills">${ids.map(show).join('')}</div>`;
 const pages = all(b.pages), features = all(b.features), edges = all(b.edges);
+const receipts = new Map((b.events || []).map(e=>[e.id,e]));
+function receiptInfo(id) {
+  const row = receipts.get(id);
+  if (!row) return '';
+  const outcome = {observed:'已核对后态',unchanged:'未观察到变化',uncertain:'结果待核',interrupted:'已中断'};
+  const who = {human:'人工',driver:'执行端',system:'系统或等待'};
+  const title = [id,who[row.via],outcome[row.phase]].filter(Boolean).join(' · ');
+  return group(title,`<p>预期 ${esc(row.expected)}</p><p>实见 ${esc(row.result || row.reason)}</p>
+    <small>记录 ${esc(row.plan)}<br>发出 ${esc(row.sent || '未确认')}<br>采集 ${esc(row.captured || '缺失')}</small>`,row.entry || row.kind);
+}
 const children = new Map(), incoming = new Map(), outgoing = new Map(), after = new Map();
 for (const p of pages) {children.set(p.id, []); incoming.set(p.id, []); outgoing.set(p.id, []);}
 for (const p of pages) for (const parent of p.parents) children.get(parent)?.push(p.id);
@@ -96,13 +106,17 @@ function picture(p, eid) {
     ${shot.human_reviewed?tag('已登记人工核图'):''}
     ${shot.image_reviewer?tag('视觉核对 · '+shot.image_reviewer):''}
     <div class="row wrap compact">本次动作 ${shot.previous && shot.previous!=='-'?evLink(shot.previous):'起点或中断'} → ${esc(shot.action || '未登记')} → ${esc(eid)}</div>
+    ${shot.reuse?`<p class="meta">同画面事实 · ${evLink(shot.reuse)}</p>`:''}
+    ${(shot.facts||b.media[shot.reuse]?.facts)?`<p>${esc(shot.facts||b.media[shot.reuse]?.facts)}</p>`:''}
+    ${shot.log_ref?tag('原采集记录 · '+shot.log_ref):''}
+    ${receiptInfo(shot.event)}
     <details><summary>本页全部画面</summary>${refs(p.evidence)}</details>`;
 }
 function edgeList(list) {
   if (!list.length) return empty('暂无此类操作记录');
   return list.map(e=>`<div class="listrow compact">${evLink(e.before)}　${esc(e.action)} → ${evLink(e.after)}
     <p>${pLink(pageOf(e.src).id)} → ${pLink(pageOf(e.dst).id)}</p>
-    <small>${esc(e.result)} · ${e.cut?'待核步数':e.cost+' 步'}</small></div>`).join('');
+    <small>${esc(e.result)} · ${e.event?'回执 '+esc(e.event)+' · ':''}${e.cut?'待核步数':e.cost+' 步'}</small></div>`).join('');
 }
 function pageView() {
   const p = b.pages[selected];
@@ -168,7 +182,7 @@ function pathCard(title, path, exact=true) {
   if (!path) return `<div class="lane"><h3>${title}</h3>${empty('没有连续实走证据')}</div>`;
   const continuous = path.every((e,i)=>!i||path[i-1].after===e.before);
   const points = path.map((e,i)=>`<div class="seq"><b>${i+1}</b><div>${esc(e.action)} · ${pLink(pageOf(e.dst).id)}
-    <div class="meta">${esc(b.states[e.dst].name)}　${evLink(e.after)} ${e.cost?'':'· 不计步'}</div></div></div>`).join('');
+    <div class="meta">${esc(b.states[e.dst].name)}　${evLink(e.after)} ${e.event?esc(e.event):''} ${e.cost?'':'· 不计步'}</div></div></div>`).join('');
   return `<div class="lane"><div class="row space"><h3>${title}</h3>${tag((exact?'':'至少 ')+weight(path)+' 步','pill')}</div>
     <small>${continuous?'实录连续':'逐边有证据，拼接路径需实走确认'}</small>
     ${path.length?`<p>起点 · ${esc(stateName(path[0].src))}　${evLink(path[0].before)}</p>`:'起点已在目标'}

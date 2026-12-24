@@ -4,11 +4,13 @@ import json
 from pathlib import Path
 
 if __package__:
-    from . import comparison, discovery as d, dispatch, fieldwork, knowledge, preflight, session as s
+    from . import comparison, discovery as d, dispatch, events, evidence, fieldwork, knowledge, preflight, session as s
 else:
     import comparison
     import discovery as d
     import dispatch
+    import events
+    import evidence
     import fieldwork
     import knowledge
     import preflight
@@ -91,6 +93,7 @@ def make_app(out, key, ready):
                         regions=[c['name'] for c in controls] or ['车型', '时长', '里程'])
             if origin:
                 info['entry_id'] = origin+'-'+page
+                info['log_ref'] = 'demo-'+ev
             raw = inputs/(ev+'.png')
             raw.write_bytes(image(key, page))
             spec = inputs/(ev+'.json')
@@ -181,6 +184,65 @@ def routing_guide(folder):
     return str(page)
 
 
+def receipts(folder):
+    """An offline driver stub. Every operation and every PNG here is synthetic."""
+    root, library = folder/'run', folder/'library'
+    folder.mkdir(mode=0o700)
+    ready = folder/'synthetic.json'
+    d.save(ready, dict(mode='live', synthetic=True, workspace_io=True, device=dict(
+        png=True, package='demo.receipts', version='1'), text=True, vision=True,
+        model='fixture', harness='fixture', route='合成回执演示，不连接设备'))
+    s.start(root, ready, '操作回执演练', 'TRACE', '1', '演示', '合成数据', 'trial',
+            package='demo.receipts')
+    entries = {'home': 'hub', 'hub': 'drives'}
+    steps = [('home', None, None, None), ('hub', 'open', 'home', None),
+             ('hub', 'wait', None, 'E2'), ('drives', 'open', 'hub', None),
+             ('hub', 'back', None, 'E2'), ('home', 'back', None, 'E1'),
+             ('home', 'open', 'home', 'E1')]
+    frames = []
+    for n, (page, kind, control, reuse) in enumerate(steps, 1):
+        uid = f'E{n}'
+        photo = folder/f'F{n:04}.png'
+        photo.write_bytes(image('DEMO_A', page))
+        digest = s.file_sha(photo)
+        frames.append(dict(id=photo.stem, file=photo.name, sha256=digest, break_before=n == 1,
+                           allowed=True, overlay='none', context='demo'))
+        title = PAGES[page][0]
+        info = dict(id=uid, section='演示', module='M', feature='DRIVES', task='我的试驾',
+                    branch='查看', page=title, page_id=page, state='默认', state_id='S-'+page,
+                    parent={'home': '-', 'hub': 'E1', 'drives': 'E2'}[page], root=page == 'home',
+                    overlay='none', time=events.now(), source='合成演练')
+        if page in entries:
+            info['controls'] = [dict(id=page, name=PAGES[entries[page]][0], risk='L0')]
+        if not reuse:
+            info['facts'] = '演练页显示'+title
+        opts = {}
+        if kind:
+            oid = 'O'+str(n-1)
+            events.operate(root, 'begin', oid, before='E'+str(n-1), kind=kind, entry=control,
+                           expected='打开服务' if n == 7 else '查看'+title)
+            events.operate(root, 'sent', oid, via='system' if kind == 'wait' else 'driver')
+            capture = folder/(oid+'.json')
+            d.save(capture, events.receipt(s.current(root), digest))
+            result = 'unchanged' if n in (3, 7) else 'observed'
+            info.update(result='仍显示'+title if result == 'unchanged' else '显示'+title, time=events.now())
+            opts = dict(event=oid, outcome=result, receipt=capture)
+        else:
+            info.update(kind='start', action='打开首页', previous='-')
+        path = folder/(uid+'.json')
+        d.save(path, info)
+        s.frame(root, photo, path, reuse=reuse, **opts)
+    output = knowledge.freeze(root, library)
+    scope = dict(app_key='TRACE', version='1', role='演示', condition='合成数据', run_id='trial',
+                 platform='Android', package='demo.receipts', catalog='demo-1', model='fixture',
+                 recipe='demo', policy='synthetic-only', synthetic=True)
+    manifest = folder/'input.json'
+    d.save(manifest, dict(schema='evidence-input/1', scope=scope, frames=frames))
+    d.save(folder/'plan.json', evidence.packets(manifest))
+    return output['entry']
+
+
+
 def demo(out):
     out.mkdir(mode=0o700, parents=True, exist_ok=False)
     for mode in ('import', 'compare'):
@@ -203,7 +265,7 @@ def demo(out):
                                 '试驾后，如何让用户更快找回报告？', primary='DEMO_A',
                                 only=FOCUS, findings=out/'findings.json', include_images=True)
     return dict(synthetic=True, routing=routing_guide(out/'routing'), books=[str(path) for path in books],
-                inputs=str(out/'examples'), **result)
+                inputs=str(out/'examples'), receipts=receipts(out/'receipts'), **result)
 
 
 def commands(sub):

@@ -2,7 +2,11 @@
 
 `run.json` 是当前工作区记录，`screen-map.csv` / `screen-map.html` 与原始帧按同一编号关联。恢复使用原批次，不依赖上次聊天。旧项目另有 resume-state.json 或人工台账时，先按原格式读取，再转换已确认事实，旧快照保持原样。
 
-## 保存时机
+## 新现场批次
+
+使用[逐次回执](field-events.md)。`event` 与 `frame` 自动推进检查点。`recover` 若显示未结事件，先核实实际后态。已发出的动作只补拍和绑定，不得重复提交。无法确认时 `event "$RUN" interrupt 事件编号 --reason 原因`，后续第一帧明确留断点。禁止用 `apply` 跳过事件。
+
+## 兼容旧批次与历史导入的检查点
 
 - 每次动作前保存当前业务锚点、上一帧、可复现的短路径、唯一目标、预期后态、动作后果与下一项。凭据、车牌、真实订单号、原始个人内容不写进检查点。
 - 以 `python3 -B scripts/study.py apply "$RUN" "$WORK/checkpoint.json"` 提交检查点补丁。`phase` 可为 `idle`（尚无动作）、`intent`（准备操作）、`sent`（已执行待核）、`verified`（已确认结果待存图）、`committed`（记录落盘）。`frame` 成功后自动填入 committed、最新帧和状态。保存 `path` 和 `next` 便于下一位执行者复现。

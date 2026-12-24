@@ -27,6 +27,8 @@ python3 -B scripts/study.py template "$RUN" "$WORK/plan.json"
 
 ## 现场逐帧记录
 
+新版现场批次在首图之后按[单次事件协议](field-events.md)连续采集。新建的历史导入批次只接收带独立原始操作行号 `log_ref` 的连续动作，如 `r02-row003`。保留本地行号映射供查验。单纯图片用[离线回放](replay.md)生成待核候选。
+
 ```sh
 python3 -B scripts/study.py snap "$RUN" "$WORK/capture-01" --serial "$SERIAL" --safe
 python3 -B scripts/study.py frame "$RUN" "$WORK/capture-01/screen.png" "$WORK/E1.json" \
@@ -42,7 +44,9 @@ python3 -B scripts/study.py next "$RUN" --brief
 {"id":"E1","module":"M1","section":"01-首页","feature":"TEST_DRIVE_REPORT","task":"查看报告","branch":"01-主线","page_id":"P-home","page":"首页","state_id":"S-home","state":"已登录","parent":"-","previous":"-","root":true,"action":"打开首页","kind":"start","time":"2026-01-01T10:00:01+08:00","source":"授权真机","overlay":"none","regions":["顶部搜索","试驾结果卡片"],"controls":[{"id":"C-report","name":"查看试驾报告","risk":"L0"}]}
 ```
 
-实际点击一次后的 `E2.json` 示例
+从 E1 查看报告时，先用 `event "$RUN" begin O1 --before E1 --kind open --entry C-report --expected 报告状态`。实际发生后 `event "$RUN" sent O1 --via driver`。再用新目录 `snap` 保存后态，核图后调用 `frame` 并加 `--event O1 --outcome observed`。无反馈、结果不明和中断按单次事件协议分别登记，禁止重放。
+
+实际点击一次后的 `E2.json` 示例，关联事件时可省略 `previous,entry_id,action,kind`
 
 ```json
 {"id":"E2","module":"M1","section":"01-首页","feature":"TEST_DRIVE_REPORT","task":"查看报告","branch":"01-主线","page_id":"P-report","page":"试驾报告","state_id":"S-report","state":"已生成","parent":"E1","previous":"E1","entry_id":"C-report","action":"点击查看试驾报告","kind":"open","result":"显示本次车型及行程数据","time":"2026-01-01T10:00:08+08:00","source":"授权真机","overlay":"none","regions":["车型","试驾时长","行驶里程"]}
@@ -50,7 +54,7 @@ python3 -B scripts/study.py next "$RUN" --brief
 
 - `E1` 等为批次内唯一正整数编号。页面 ID 代表同一语义页面，不因时间、数据实例或来路改变。状态 ID 全批唯一，表示同一页面可重复识别的选中项、条件和结果。`regions` 按阅读顺序列出区域、信息层次和可见字段。
 - `parent` 是结构直接上级的一帧。滚动、返回、页内切换保留原上级。根页用 `"-"` 和 `root:true`。多个真实父入口可分别登记，跨页互跳只用路径边。`previous` 只能是紧邻的真实前帧；断步用 `"-"` 和 `kind:"break"`。从已知起点新开一条路线先重截。禁止指回旧图伪造连贯。
-- `kind` 支持 `start,break,open,tab,local,swipe,scroll,back,wait,redirect,retry,external,inspect`。一条边一个动作。`wait,redirect,inspect` 为零步。`entry_id` 引用前态已登记的控件，缺绑定会留下来源复核项。自动生成的边为 `T-E2`。跨端只记录交接点，其他载体另起包。
+- 历史原日志的 `kind` 支持 `start,break,open,tab,local,swipe,scroll,back,wait,redirect,retry,external,inspect`。一条边一个动作。`wait,redirect,inspect` 为零步。`entry_id` 引用前态已登记的控件，缺绑定会留下来源复核项。自动生成的边为 `T-E2`。跨端只记录交接点，其他载体另起包。
 - 控件数组列出本帧全部独立入口。`--xml 同帧文件` 和 `--hints 控件文件` 二选一。用 `"bindings":{"5":"C-report"}` 把树位置映射到已核实控件。未匹配的节点进入队列，核对后补语义或有据排除。树缺失时按视觉和人工盘点补录。文字预检失败，或无可用视觉时，每帧需人工核实并注明 `human_reviewed:true`。不要在记录里写秘密字段。
 - 文字预检通过但另用视觉助手时，先按[分工和授权](model-routing.md)核实样图、原图权限及模式。助手实际核图后，在帧 JSON 填 `"image_reviewer":"与助手 ready.json 的 model 完全一致的名称"`，给 `frame` 追加 `--visual-ready "$WORK/vision/ready.json"`。两项成对，不更换执行者。现场可用同一执行环境的离线导入助手只读原图。若两者均为现场预检，设备、版本和包名必须一致。
 - `next` 是观察建议，绝不授权自动点击。采集前按[恢复协议](resume-protocol.md)记录意图，核验后态后再提交。对于无反馈或重复帧，要说明实际结果，不可把画面不变当作业务成功。

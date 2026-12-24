@@ -11,6 +11,14 @@
 
 两步可单独使用。A 不需要竞品，B 不操作手机。已有库可先按页面、业务或版本检索。用户只要求同步代码时，研究资料保留原位。
 
+## 一次读图，逐次记录操作
+
+- [现场](references/field-events.md)用 `event` 保存操作前图、具体控件或方向、发出时间和后图。相同画面可复用可见事实，每次访问单独留证。无反馈点击、中断和未知结果不进入成功路径。
+- [批量截图](references/replay.md)用 `packets` 和 `replay`。首次只传独立原图，复核先传短事实，需要裁决时回看具体画面。由宿主调用已获准的轻量视觉与标准模型，本地脚本无需配置模型密钥。用 `replay inspect` 按目标或访问编号取证，默认最多 3 条。
+- [配对验收](references/paired-study.md)用 `paired` 追踪新增与丢失的功能、逐步动作、完整路线及总 token，含正式预检、失败和返工。离线候选与现场回执分开评价。
+
+历史截图按顺序回放只能恢复候选动作。日常保留静止画面的未知状态，核对真实操作请查连续回执。支持自动重连的执行环境在发请求前用 `replay claim` 登记领取，断开后优先取回原请求结果。工具能减少重复传图，实际耗时与费用仍要单独核算。
+
 ## 三分钟演练
 
 核心工具使用 Python 3.9+ 标准库。下面的命令生成两个合成品牌及演练输入，不联网、不连接设备、不改原材料。请选择一个尚不存在的输出目录。
@@ -27,6 +35,14 @@ python3 -B scripts/study.py history "$WORK/library/DEMO_A" 试驾报告
 ```
 
 打开 `$WORK/routing/index.html` 切换任务、现场条件和输入量，查看选模建议、额度和复现命令。再从页面下方进入模拟甲的知识库或领导简报。`$BOOK/index.html` 看页面、业务、路径和覆盖，`report/details.html` 查看逐项证据，`examples/` 提供可运行的数据格式。演练中的设备和模型均为模拟，另附的本地实测用量仅供参照。无 Pillow 仍可运行，演示图会改用位置卡。
+
+`$WORK/receipts/` 是独立的合成回执示例。打开其中的 `library/TRACE/versions/1/trial/index.html`，逐帧检查同图复访、等待和点击无反馈。
+
+```sh
+python3 -B scripts/study.py packets "$WORK/receipts/input.json" --blind
+python3 -B scripts/study.py route "$WORK/receipts/library/TRACE/versions/1/trial" \
+  --from S:S-home --to S:S-drives --observed --recorded-only
+```
 
 ## 模型怎么选
 
@@ -52,7 +68,7 @@ python3 -B scripts/study.py dispatch screen --signal overlay
 ## A 的覆盖与知识复用
 
 - **先扫页面，再从业务反查。** 实际一级入口、控件、页面区域、16 类页内检查、业务旅程和角色状态分别记账。汽车从 [128 个行业候选](references/automotive/functions.json)、[10 类身份、48 个状态与 9 条旅程](references/automotive/scenarios.json)起步，发现独有能力另建编号。支持[非汽车行业](references/industry-profiles.md)。
-- **过程可复核。** `start → next → frame / apply → freeze → verify`。逐项记录无障碍树遗漏、隐藏入口、上下滑动、受阻条件和每个安全终点。独立核对遗漏，分开统计已处置、直接核验、规则和未见。无法保证所有角色、地区、灰度和服务端条件下绝对穷尽。[执行示例](references/operations.md) · [收尾门槛](references/single-run-completion.md) · [断点恢复](references/resume-protocol.md)
+- **过程可复核。** `start → next → 首帧 → event / frame → apply → freeze → verify`。逐项记录无障碍树遗漏、隐藏入口、上下滑动、受阻条件和每个安全终点。独立核对遗漏，分开统计已处置、直接核验、规则和未见。无法保证所有角色、地区、灰度和服务端条件下绝对穷尽。[执行示例](references/operations.md) · [收尾门槛](references/single-run-completion.md) · [断点恢复](references/resume-protocol.md)
 - **原图可追踪。** 授权 App 画面不打码。系统弹窗或通知可单独隔离遮挡，消失后在同一状态重截。按栏目、功能、任务、分支、步号、页面、状态和 E 编号保存。不能把采集许可当作公开许可。[截图规范和 GitHub 同步](references/evidence-archive.md)
 - **模型可以直接查。** 使用 `find`、`route`、`history` 或读取 CSV、JSONL、SQLite，定位页面的上级、下级、区域、来路、业务和证据。区分实走极值与图上推导，循环路径有预算，结果会标注下界。升级用 `--base` 复用编号和原图，变化、未复核和条件不同分列。[版本迭代与旧包回放](references/version-evolution.md)
 

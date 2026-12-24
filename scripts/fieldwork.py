@@ -3,10 +3,11 @@ from collections import defaultdict, deque
 from pathlib import Path
 
 if __package__:
-    from . import brief, discovery as d, session as s
+    from . import brief, discovery as d, events, session as s
 else:
     import brief
     import discovery as d
+    import events
     import session as s
 
 PROOFS = {'entry', 'content', 'preview', 'journey', 'rule'}
@@ -18,6 +19,9 @@ def apply(root, patch):
     """Upserts by stable ID. Never replace collections or mutate captured links."""
     with s.writer(root):
         data, changes = s.current(root), d.read(patch)
+        d.require(not events.pending(data), '未结事件请先核对后态，禁止覆盖检查点')
+        d.require(data.get('event_policy') != 'required' or 'checkpoint' not in changes,
+                  '现场检查点随 event 和 frame 自动保存')
         tables = {'checks', 'functions', 'flows', 'tasks', 'pages', 'states', 'entries', 'modules'}
         d.require(set(changes) <= tables | {'coverage_plan', 'checkpoint', 'reviews'},
                   '仅允许登记观察、计划、复查和检查点。原图和跳转请用 frame')
@@ -137,6 +141,10 @@ def assess(data, audit):
         item = dict(axis=axis, id=uid, reason=reason, next=follow, **other)
         (blocked if wait else queues[axis]).append(item)
 
+    for item in data.get('events', []):
+        if item['phase'] not in events.PENDING and not events.connects(item):
+            add('操作', item['id'], item.get('reason') or item.get('result') or '未核实反馈',
+                '核实后态与中断原因。不要重放，本次不算成功路径', True)
     for h in data.get('holds', []):
         if not h.get('replaced'):
             add('重截', h['id'], h['reason'], '在同一状态补无系统遮挡的画面', True)
@@ -365,6 +373,10 @@ def assess(data, audit):
         '页面复查': ratio(reviewed, len(pages)) if modern else None,
         '逐页检查': ratio(checked_cells, len(pages)*len(d.RULES['page_checks'])) if modern else None,
         **{targets.get(k, k): v for k, v in counted.items()}}
+    if data.get('event_policy') == 'required':
+        sent = [row for row in data['events'] if row.get('sent')]
+        metrics['操作后态有据'] = ratio(sum(row['phase'] in ('observed', 'unchanged') for row in sent),
+                                    len(sent))
     return dict(metrics=metrics, events=len(data['transitions']), queue=ordered, blocked=blocked,
                 rules=rule_count, entries_only=entry_count, reviews=bool(independent), samples=samples,
                 result='阶段快照' if ordered else '部分核验' if blocked else '约定范围待人工验收',
@@ -406,11 +418,13 @@ def commands(sub):
     p.add_argument('--profile', choices=['auto', 'general'], default='general')
     p.add_argument('--only', nargs='+')
     p.add_argument('--base', type=Path)
+    p.add_argument('--status-band', type=Path, help='可选，已核对的系统状态栏范围，仅同设备同布局有效')
     p.add_argument('--synthetic', action='store_true', help='将自备合成素材标为演练，不能用于实测结论')
     p.set_defaults(fn=s.start)
     p = sub.add_parser('seen', help='只读比对同批原图字节，不推断状态或合并帧')
     p.add_argument('root', type=Path)
     p.add_argument('source', type=Path)
+    p.add_argument('--bar-checked', action='store_true')
     p.set_defaults(fn=s.seen, compact=True)
     for name, method, comment in (
             ('snap', s.snapshot, '采集临时帧供人工或视觉复核'),
@@ -431,6 +445,11 @@ def commands(sub):
             p.add_argument('source', type=Path)
             if name == 'frame':
                 p.add_argument('record', type=Path)
+                p.add_argument('--reuse', help='复用同批已核画面短事实的 E 编号')
+                p.add_argument('--bar-checked', action='store_true')
+                p.add_argument('--event', help='已记录 sent 的事件编号')
+                p.add_argument('--outcome', choices=events.RESULTS)
+                p.add_argument('--receipt', type=Path, help='默认读取截图同目录下的 receipt.json')
                 p.add_argument('--xml', type=Path)
                 p.add_argument('--hints', type=Path)
                 p.add_argument('--visual-ready', type=Path, help='实际核图的辅助视觉模型预检，与 image_reviewer 配对')

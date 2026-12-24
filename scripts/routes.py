@@ -194,12 +194,14 @@ def longest(graph, starts, goals, budget, lower):
     return best, True, True
 
 
-def calculate(book, source, target, budget=50000):
+def calculate(book, source, target, budget=50000, recorded_only=False):
     require(isinstance(budget, int) and 0 < budget <= 2000000, '路径预算应在 1 到 2000000 之间')
     starts, goals = resolve(book, source), resolve(book, target)
     result = dict(source=source or '已登记起点', target=target, steps='用户操作数，等待和自动跳转为零',
                   app=book['app'], version=book['version'], role=book['role'],
                   condition=book['condition'], revision=book['run_id'])
+    if recorded_only:
+        result.update(recorded_only=True, synthetic=bool(book.get('synthetic')))
     if not goals or not starts:
         return dict(result, reason='无实证起点或目标，不能由行业候选或规则说明推算路线')
     graph = corridor(book, starts, goals)
@@ -220,17 +222,22 @@ def calculate(book, source, target, budget=50000):
         start = trace[0]['src'] if trace else min(starts & goals)
         return dict(count=weight(path), origin=start, measured=bool(chain or not trace),
                     sequence=[dict(id=e['id'], action=e['action'], cost=e['cost'],
+                                   **({'event': e['event'], 'kind': e['kind']} if 'event' in e else {}),
                                    page=book['states'][e['dst']]['page'], state=e['dst'],
                                    name=book['pages'][book['states'][e['dst']]['page']]['name'],
                                    evidence=[e['before'], e['after']]) for e in trace])
 
-    shortest_path = shortest(graph, connections, goals)
     low, high = ([], []) if starts & goals else (None, None)
     for path in segments(book, starts, goals):
         if low is None or weight(path) < weight(low):
             low = path
         if high is None or weight(path) > weight(high):
             high = path
+    if recorded_only:
+        return dict(result, shortest=None, longest_simple=None,
+                    shortest_observed=summary(low), longest_observed=summary(high),
+                    caution='仅回执连续的片段，未连通的访问不拼接。合成演练不计实机结果。')
+    shortest_path = shortest(graph, connections, goals)
     best, exact, cyclic = longest(graph, connections, goals, budget, (shortest_path, weight(shortest_path)))
     return dict(result, shortest=summary(shortest_path), longest_simple=summary(best),
                 longest_exact=exact, cyclic=cyclic,

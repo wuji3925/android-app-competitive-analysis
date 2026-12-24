@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from scripts import demo, discovery as d, fieldwork as work, knowledge, preflight as pf, screens, session as s
+from scripts import demo, discovery as d, events, fieldwork as work, knowledge, preflight as pf, screens, session as s
 
 
 class Staging(unittest.TestCase):
@@ -29,7 +29,8 @@ class Staging(unittest.TestCase):
                     package='demo.app', run_id='r01')
         return s.start(self.run, self.ready, **dict(args, **opts))
 
-    def add(self, number=1, tree=None, visual_ready=None, **opts):
+    def add(self, number=1, tree=None, visual_ready=None, event=None, outcome=None,
+            reuse=None, bar_checked=False, **opts):
         record = self.base/'frame.json'
         first = number == 1
         data = dict(id='E'+str(number), section='01-服务', module='M1', task='查状态', feature='STATUS',
@@ -38,9 +39,10 @@ class Staging(unittest.TestCase):
                     parent='-' if first else 'E1', previous='-' if first else 'E'+str(number-1),
                     kind='start' if first else 'open', action='启动' if first else '查看详情',
                     result='显示详情', overlay='none', regions=['服务状态'], time='2026-01-01T09:00:00',
-                    source='合成')
+                    source='合成', log_ref='source-'+str(number))
         s.put(record, dict(data, **opts))
-        return s.frame(self.run, self.source, record, xml=tree, visual_ready=visual_ready)
+        return s.frame(self.run, self.source, record, xml=tree, visual_ready=visual_ready,
+                       event=event, outcome=outcome, reuse=reuse, bar_checked=bar_checked)
 
     def apply(self, **changes):
         path = self.base/'patch.json'
@@ -314,7 +316,13 @@ class Coverage(Staging):
         self.settings(mode='live', device=dict(png=True, package='demo.app', version='1'))
         self.start()
         self.add(controls=[dict(id='view', name='查看详情', risk='L0')])
-        self.add(2, entry_id='view')
+        with self.assertRaisesRegex(ValueError, '先登记事件'):
+            self.add(2, entry_id='view')
+        events.operate(self.run, 'begin', 'O1', 'E1', 'open', 'view', expected='详情')
+        events.operate(self.run, 'sent', 'O1', via='driver')
+        self.source.write_bytes(demo.image('DEMO_A', 'hub'))
+        s.put(self.base/'receipt.json', events.receipt(s.current(self.run), s.file_sha(self.source)))
+        self.add(2, entry_id='view', action='点击查看详情', event='O1', outcome='observed')
         def target(uid, name, evidence):
             return dict(id=uid, name=name, status=d.FULL, evidence=[evidence])
         def page(n):

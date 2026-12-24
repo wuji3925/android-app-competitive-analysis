@@ -46,6 +46,18 @@ class Routing(unittest.TestCase):
             self.assertEqual(result['action'], 'advice')
             self.assertNotIn('model', result)
 
+    def test_batched_output_controls_both_budget_and_context(self):
+        self.config.update(usage='calls.jsonl', budget=dict(tokens=4040))
+        result = self.pick('screen', items=2, input_tokens=1400)
+        self.assertEqual((result['per_item'], result['output_cap'], result['action']), (320, 640, 'select'))
+        self.assertEqual(self.pick('screen', items=2, input_tokens=1401)['action'], 'hold')
+        self.assertEqual(self.pick('screen', items=2, retry=1, input_tokens=1400)['action'], 'hold')
+        self.config['models'][1]['window'] = 2039
+        self.assertEqual(self.pick('screen', items=2, input_tokens=1400)['model'], 'middle')
+        for invalid in (True, 0, -2, 1.5):
+            with self.assertRaises(ValueError):
+                self.pick('screen', items=invalid)
+
     def test_stage_switch_and_reset(self):
         self.assertEqual(self.pick('structure')['model'], 'tiny')
         self.assertEqual(self.pick('screen')['model'], 'reader')

@@ -7,9 +7,10 @@ from collections import defaultdict
 from pathlib import Path
 
 if __package__:
-    from . import discovery as d, fieldwork, screens, session as s
+    from . import discovery as d, events, fieldwork, screens, session as s
 else:
     import discovery as d
+    import events
     import fieldwork
     import screens
     import session as s
@@ -101,6 +102,10 @@ def mapped_graph(data, maps):
                           source=item['source'], time=item['time'],
                           **{k: row.get(k, '') for k in ('parent', 'previous', 'feature',
                                                          'branch', 'step', 'action', 'task', 'section')})
+        if data.get('event_policy'):
+            media[uid].update({k: item[k] for k in ('facts', 'reuse', 'log_ref') if k in item})
+        if item.get('event') and data.get('event_policy') == 'required':
+            media[uid]['event'] = item['event']
         if item.get('human_reviewed') is True:
             media[uid]['human_reviewed'] = True
         if 'contract' in data and item.get('image_reviewer'):
@@ -132,6 +137,10 @@ def mapped_graph(data, maps):
         edges[edge['id']] = dict(id=edge['id'], src=src, dst=dst, before=before, after=after,
                                  kind=kind, cost=int(kind not in s.NO_STEP), cut=cut,
                                  action=edge['action'], result=edge['result'], entry=edge['entry'])
+        if data.get('event_policy') == 'required':
+            edges[edge['id']]['event'] = edge['event']
+        if data.get('event_policy') == 'declared':
+            edges[edge['id']]['log_ref'] = edge['log_ref']
     for page in pages.values():
         d.require(set(page['parents']) <= pages.keys(), '页面上级不存在')
     controls = {uid: dict(name=e['name'], state=e['state'], status=e['status'],
@@ -267,6 +276,7 @@ def extra_observations(features, graph, branches, historical, prior_label):
 
 def build(data, root, app_key=None, condition=None, annotation=None, branches=None,
           historical=None, prior_label=None):
+    events.validate(data, closed=True)
     original = d.audit(data, root)
     rollup = fieldwork.assess(data, original)
     modern = bool(data.get('contract'))
@@ -310,6 +320,7 @@ def build(data, root, app_key=None, condition=None, annotation=None, branches=No
                 condition=data.get('condition') or condition, legacy=not modern,
                 synthetic=bool(check.get('synthetic')),
                 acquisition={k: check.get(k) for k in ('mode', 'model', 'harness', 'text', 'vision', 'route')},
+                event_policy=data.get('event_policy', 'legacy'), events=data.get('events', []),
                 coverage_plan=data.get('coverage_plan', {}), reviews=data.get('reviews', []),
                 page_reviews={p['id']: p.get('review', {}) for p in data['pages']},
                 scope=data['scope'], source_hash=original['snapshot'], features=features, flows=flows,

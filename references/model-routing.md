@@ -2,6 +2,8 @@
 
 目标是降低每项**通过验收**的任务消耗，同时保留全量分母、页面证据和安全边界。先用脚本，再用能胜任当前任务的低成本模型。模型变小可能降低单价，减少 token 还要缩短输入、限制输出并计入返工。
 
+默认双模型从轻量视觉和标准通用模型起步。[现场逐次记录](field-events.md)让执行器登记已知动作，[历史批量回放](replay.md)让轻量模型看新图、标准模型先看同轮事实。写入权只给一个执行者。新增模型前用[配对验收](paired-study.md)检验覆盖、全链、累计耗时和重试总量。模型费用、token 数与响应速度须分别测量。
+
 ## 只看本次任务对应的一行
 
 下表为建议起点。`light`、`standard`、`strong` 指当前执行环境里经测试的相对能力档。视觉是额外条件。推理强度支持调节时分别建议低、中、高。输出上限是单个小任务的起始预算，包含推理 token 的模型需按实际占用调整。
@@ -74,6 +76,8 @@ python3 -B scripts/study.py dispatch screen --pool "$WORK/pool.json" --input-tok
 python3 -B scripts/study.py dispatch branch --visual --signal unclear --pool "$WORK/pool.json"
 python3 -B scripts/study.py dispatch review --signal conflict --pool "$WORK/pool.json"
 ```
+
+批量回放时把 `replay next` 的 `items` 传为 `dispatch --items 数量`。脚本在选模型前先用单项输出上限乘以该数量，再检查上下文窗口和剩余额度。例如 12 项轻量看图预留 3,840 个输出 token。`--input-tokens` 始终填整包输入上界。由宿主实际设置限额并计入推理与协议开销，无法约束输出或缺失用量时先核对预算。
 
 视觉请求必须选 `screen`、`ui` 或显式加 `--visual`。资料与清单需对应，外发前仍核对当帧授权。测试专用预检只有在 `--synthetic` 下可用。不同任务或不同授权域不能沿用一份传图许可。
 

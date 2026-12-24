@@ -8,11 +8,13 @@ from contextlib import contextmanager
 from pathlib import Path
 
 if __package__:
-    from . import discovery as d, preflight, screens
+    from . import discovery as d, events, preflight, screens, visual
 else:
     import discovery as d
+    import events
     import preflight
     import screens
+    import visual
 
 KINDS = {'open', 'tab', 'local', 'swipe', 'scroll', 'back', 'wait', 'redirect',
          'retry', 'external', 'inspect'}
@@ -65,8 +67,17 @@ def validate_scope(data):
     contract = data['contract']
     fixed = ('app_key', 'version', 'platform', 'role', 'condition', 'profile', 'scope',
              'run_id', 'package', 'targets', 'preflight', 'history')
+    if contract['version'] == 3:
+        fixed += ('event_policy', 'status_band')
+    else:
+        d.require(contract['version'] == 2 and 'event_policy' not in data, '未知采集协议或试图降级')
     payload = {k: data[k] for k in fixed}
     d.require(preflight.signature(payload) == contract['scope_hash'], '原计划或条件已变，请创建关联修订')
+    events.validate(data)
+    visual.audit(data)
+    if contract['version'] == 3:
+        d.require(data.get('timeline_hash') == events.timeline(data),
+                  '采集时间线有变动，请核实原始证据与操作记录')
     d.require(set(data['targets']) <= index(data['checks']).keys(), '计划核查项缺失')
     expected = initial_plan(data)
     for group, items in expected.items():
@@ -115,7 +126,7 @@ def writer(root):
 
 
 def start(root, ready, app, app_key, version, role, condition, run_id, profile='general',
-          package='unknown', platform='Android', only=None, base=None, synthetic=False):
+          package='unknown', platform='Android', only=None, base=None, synthetic=False, status_band=None):
     profile_check = d.read(ready)
     if synthetic:
         profile_check['synthetic'] = True
@@ -148,7 +159,12 @@ def start(root, ready, app, app_key, version, role, condition, run_id, profile='
     data['coverage_plan'] = initial_plan(data)
     fixed = ('app_key', 'version', 'platform', 'role', 'condition', 'profile', 'scope',
              'run_id', 'package', 'targets', 'preflight', 'history')
-    data['contract'] = dict(version=2, scope_hash=preflight.signature({k: data[k] for k in fixed}))
+    data['event_policy'] = 'required' if profile_check['mode'] == 'live' else 'declared'
+    data['events'] = []
+    data['timeline_hash'] = events.timeline(data)
+    data['status_band'] = visual.configure(status_band)
+    fixed += ('event_policy', 'status_band')
+    data['contract'] = dict(version=3, scope_hash=preflight.signature({k: data[k] for k in fixed}))
     root.mkdir(mode=0o700, parents=True, exist_ok=False)
     d.save(root / 'run.json', data)
     return dict(workspace=str(root), checks=len(data['checks']), conditions=[role, condition],
@@ -157,26 +173,34 @@ def start(root, ready, app, app_key, version, role, condition, run_id, profile='
                 next='核对所有一级入口和角色条件，登记目标。再用 frame 保存首屏')
 
 
-def prior_picture(root, data, raw):
+def prior_picture(root, data, raw, bar_checked=False):
     """Same bytes in this run can save a second transfer, not a transition or verification."""
     sha = hashlib.sha256(raw).hexdigest()
     if any(sha in (h['original'], h.get('masked')) for h in data['holds']):
         return dict(status='isolated', next='隔离图不可复用，同状态重截')
-    matches = [e for e in data['evidence'] if e['kind'] == 'screen' and e['sha256'] == sha]
+    surface = visual.surface(data, raw, bar_checked)
+    matches = [e for e in data['evidence'] if e['kind'] == 'screen' and visual.match(e, sha, surface)]
     if not matches:
         return dict(status='new', next='核对原图、系统遮挡和页面分支')
     latest = matches[-1]
     candidate = private_path(root, latest['file'])
-    d.require(file_sha(candidate) == sha, '同图候选的原件发生变化')
+    d.require(file_sha(candidate) == latest['sha256'], '同图候选的原件发生变化')
+    original = visual.fact_source(latest, index(data['evidence']))
+    if original is not latest:
+        d.require(file_sha(private_path(root, original['file'])) == original['sha256'],
+                  '复用事实的原件已经变化')
     state = index(data['states'])[latest['state']]
-    return dict(status='same_bytes', count=len(matches), last=latest['id'], page=state['page'],
-                state=latest['state'], next='复用已核文字。另核身份、遮挡、动作和后态，每次保留独立帧号')
+    follow = ('复用已核文字。另核身份、遮挡、动作和后态，每次保留独立帧号' if original.get('facts')
+              else '没有已核短事实，请独立核对业务画面、控件与后态')
+    return dict(status=visual.match(latest, sha, surface), count=len(matches), last=latest['id'],
+                page=state['page'], card=visual.card(data, latest),
+                state=latest['state'], next=follow)
 
 
-def seen(root, source):
+def seen(root, source, bar_checked=False):
     raw = source.read_bytes()
     screens.dimensions(raw)
-    return prior_picture(root, current(root), raw)
+    return prior_picture(root, current(root), raw, bar_checked)
 
 
 def snapshot(root, output, adb=None, serial=None, safe=False):
@@ -197,6 +221,8 @@ def snapshot(root, output, adb=None, serial=None, safe=False):
         f.write(png)
     hints = controls(tree) if tree is not None else []
     d.save(output/'controls.json', hints)
+    if events.pending(data) and events.pending(data)['phase'] == 'sent':
+        d.save(output/'receipt.json', events.receipt(data, hashlib.sha256(png).hexdigest()))
     return dict(screen=str(output/'screen.png'), controls=len(hints), picture=prior_picture(root, data, png),
                 next='先复核系统遮挡和业务状态，再用 frame 登记。临时目录不要分享')
 
@@ -268,7 +294,7 @@ def observed(rows, uid, name, ev, **fields):
     return upsert(rows, dict(id=uid, name=name, status=d.FULL, evidence=[ev], **fields))
 
 
-def add_observation(data, row, info):
+def add_observation(data, row, info, logged=None):
     ev, page, state, module = row['id'], info['page_id'], info['state_id'], info['module']
     previous, parent = row['previous'], row['parent']
     evs, states = index(data['evidence']), index(data['states'])
@@ -319,7 +345,14 @@ def add_observation(data, row, info):
                                  section=row['section'], task=row['task'], retake=info.get('retake'),
                                  human_reviewed=info.get('human_reviewed') is True))
     kind = info['kind']
-    if previous != '-':
+    if logged:
+        data['evidence'][-1]['event'] = logged['id']
+    if previous != '-' and (not logged or events.connects(logged)):
+        d.require(info.get('basis', 'recorded') == 'recorded' and not info.get('inferred'),
+                  '推测动作只留在候选区，截图序列缺实录请用 break')
+        if data.get('event_policy') == 'declared':
+            d.require(info.get('log_ref'), '历史动作要引用采集日志行 log_ref，只有截图请用 break')
+            data['evidence'][-1]['log_ref'] = label(info['log_ref'])
         d.require(kind in KINDS and info.get('result', '').strip(), '缺少动作类型或实际反馈')
         d.require(previous == data['evidence'][-2]['id'],
                   '前帧不是上次实际画面。回到旧页须重截，未记录的中间操作请用 break')
@@ -340,8 +373,14 @@ def add_observation(data, row, info):
         data['transitions'].append(dict(id='T-' + ev, entry=control, action=row['action'],
                                         to=state, result=info['result'], kind=kind,
                                         evidence=[previous, ev]))
-    else:
+        if logged:
+            data['transitions'][-1]['event'] = logged['id']
+        elif data.get('event_policy') == 'declared':
+            data['transitions'][-1]['log_ref'] = info['log_ref']
+    elif previous == '-':
         d.require(kind in ('start', 'break'), '断点或起点须标 start 或 break')
+    if data.get('event_policy') == 'required':
+        data['evidence'][-1]['targets'] = events.targets(info.get('controls', []))
     for item in info.get('controls', []):
         key = label(item['id'])
         entry = index(data['entries']).get(key)
@@ -392,7 +431,8 @@ def recover(root):
                     next='核对设备、前台和后态。未决动作禁止盲目重放')
 
 
-def frame(root, source, record, xml=None, hints=None, visual_ready=None):
+def frame(root, source, record, xml=None, hints=None, visual_ready=None,
+          event=None, outcome=None, receipt=None, reuse=None, bar_checked=False):
     with writer(root):
         data, info = current(root), d.read(record)
         d.require(info['overlay'] == 'none' and info.get('notification', 'none') == 'none',
@@ -406,28 +446,47 @@ def frame(root, source, record, xml=None, hints=None, visual_ready=None):
         if xml or hints:
             items = controls(preflight.tree(xml.read_bytes())) if xml else d.read(hints)
             info.setdefault('controls', [])
+            bound = set()
             for item in items:
                 slot = str(item['slot'])
                 key = info.get('bindings', {}).get(slot)
-                if key and any(c['id'] == key for c in info['controls']):
-                    continue
+                if key:
+                    d.require(key not in bound, '多个控件绑定同一编号，请核实唯一性')
+                    bound.add(key)
+                    declared = next((c for c in info['controls'] if c['id'] == key), None)
+                    if declared:
+                        # A supplied name or risk cannot override a disabled current node.
+                        enabled = (declared.get('hint') or {}).get('enabled', True) is True
+                        declared['hint'] = dict(item, enabled=enabled and item.get('enabled', True) is True)
+                        continue
                 existing = index(data['entries']).get(key)
                 name = existing['name'] if existing else item.get('resource') or '控件 ' + slot
                 info['controls'].append(dict(id=key or ('X-' + info['id'] + '-' + slot),
                                              name=name, hint=item))
         rows = screens.load(root, full=False)
         raw = screens.prepare(source.read_bytes(), 'none')
+        digest = hashlib.sha256(raw).hexdigest()
+        def verify(shot):
+            return file_sha(private_path(root, shot['file'])) == shot['sha256']
+        card = visual.prepare(data, info, raw, digest, bar_checked, reuse, verify)
+        if event and not receipt:
+            receipt = source.with_name('receipt.json')
+        logged = events.bind(data, info, digest, event, outcome, receipt)
         row = {key: info[key] for key in screens.FIELDS[:11] if key != 'step'}
         count = sum(all(old[k] == row[k] for k in ('section', 'feature', 'task', 'branch'))
                     for old in rows)
-        row.update(step=f'{count+1:04d}', notification='none', sha256=hashlib.sha256(raw).hexdigest())
+        row.update(step=f'{count+1:04d}', notification='none', sha256=digest)
         row['file'] = screens.relative(row)
         screens.validate(rows + [row])
         d.require(len(Path(row['file']).name.encode()) + 17 <= 255,
                   '页面和状态组成的文件名过长，请缩短显示名以保留摘要后缀')
-        add_observation(data, row, info)
+        add_observation(data, row, info, logged)
+        data['evidence'][-1].update(card)
+        events.validate(data)
         if reviewer:
             data['evidence'][-1]['image_reviewer'] = reviewer
+        if data['contract']['version'] == 3:
+            data['timeline_hash'] = events.timeline(data)
         d.require(not private_path(root, row['file']).exists(), '目标文件已存在')
         d.require(not (root/'.frame.png').exists(), '有未登记临时帧，先核对来源并移出工作区')
         atomic(root/'.frame.png', raw)

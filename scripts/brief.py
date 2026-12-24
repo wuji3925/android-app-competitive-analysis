@@ -54,6 +54,8 @@ def observed(result):
     out = {k: result[k] for k in ('app', 'version', 'revision', 'role', 'condition',
                                   'source', 'target', 'steps')}
     out['scope'] = '仅已记录的连续样本，首次到达为止。空值表示没有连续实走证据'
+    if result.get('recorded_only'):
+        out.update(recorded_only=True, synthetic=result['synthetic'])
     for key in ('shortest_observed', 'longest_observed'):
         path = result[key]
         out[key] = None
@@ -62,6 +64,8 @@ def observed(result):
             refs = [seq[0]['evidence'][0], *[e['evidence'][1] for e in seq]] if seq else []
             out[key] = dict(count=path['count'], evidence=refs,
                             actions=[e['action'] for e in seq if e['cost']])
+            if seq and all('event' in e for e in seq):
+                out[key]['events'] = [e['event'] for e in seq]
     return out
 
 
