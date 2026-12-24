@@ -1,6 +1,6 @@
 # Product Research And Experience Synthesis
 
-Use this reference to turn device coverage into decision-ready product research. Keep observed facts, user-impact interpretation, likely causes, and recommendations separate.
+Use these optional lenses for step A research design or [step B](comparison.md) analysis. For B, only use materials pinned in the input packages. Do not browse, contact anyone or operate a device. Keep observed facts, user-impact interpretation, likely causes, and recommendations separate.
 
 ## Contents
 
@@ -13,7 +13,7 @@ Use this reference to turn device coverage into decision-ready product research.
 
 ## Research Brief
 
-Create `研究简报.md` before deep exploration:
+For deep exploration, record the decision brief in the project or its research notes.
 
 | Field | Content |
 |---|---|
@@ -64,7 +64,7 @@ Use multiple sources when available and keep their authority distinct:
 | Public reviews/forums/social posts | Discovery of possible pain points or vocabulary, not prevalence or verified behavior |
 | Analyst inference | Hypothesis or interpretation that requires explicit confidence/validation |
 
-Record source, URL/file, publication or capture date, app version when known, and access limitations. Reproduce important release-note claims on device where safe. Never infer frequency, market share, satisfaction, or “users generally think” from a few public comments.
+Record source, URL/file, publication or capture date, app version when known, and access limitations. Return release-note claims to step A for safe verification. Never infer frequency, market share, satisfaction, or “users generally think” from a few public comments.
 
 ## User And Task Model
 
@@ -81,7 +81,7 @@ Prioritize 1-3 primary jobs. Secondary roles and edge cases remain in the covera
 
 ## Task Journey
 
-Create `任务旅程.md` with one table per primary job:
+Document each journey with the following fields.
 
 | Stage | User goal/question | Entry/action | UI response | Friction/delight | Emotion signal | Evidence | Finding ID |
 |---|---|---|---|---|---|---|---|
@@ -225,7 +225,7 @@ Offer multiple approaches only when they represent meaningful tradeoffs. Do not 
 
 Structure the deep report for layered reading:
 
-1. Executive summary: positioning, primary job, coverage, 3-7 key findings, top opportunities.
+1. Executive summary: positioning, primary job, coverage, up to three decision-relevant findings, top opportunities.
 2. Research brief and limitations.
 3. IA and feature inventories.
 4. Primary task journeys.

@@ -1,0 +1,260 @@
+"""End-to-end fixture, version reuse, private export, and decision guardrails."""
+import csv
+import json
+from pathlib import Path
+import shutil
+import sqlite3
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from scripts import comparison as comp, demo, discovery as d, fieldwork, history, inventory, knowledge as kb
+from scripts import session as s
+
+
+class Books(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.temp = tempfile.TemporaryDirectory()
+        cls.root = Path(cls.temp.name)/'双品牌 演练'
+        output = demo.demo(cls.root)
+        cls.books = [Path(p) for p in output['books']]
+        cls.a, cls.b = cls.books
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.temp.cleanup()
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.out = Path(tmp.name)
+
+    def compare(self, **opts):
+        settings = dict(ready=self.root/'compare.json', question='报告？', only=demo.FOCUS,
+                        primary='DEMO_A', out=self.out/'report')
+        return comp.compare(self.books, **dict(settings, **opts))
+
+    def replay(self, end=7, custom=None, **opts):
+        inputs = self.root/'examples/DEMO_A'
+        lib = self.out/'library'
+        if not lib.exists():
+            shutil.copytree(self.root/'library/DEMO_A', lib/'DEMO_A')
+        run = self.out/'run'
+        arguments = dict(d.read(inputs/'start.json'), version='1.1', run_id='r02', base=self.a)
+        s.start(run, self.root/'import.json', **dict(arguments, **opts))
+        for i in range(1, end+1):
+            frame = inputs/f'E{i}.json'
+            if custom is not None:
+                frame = self.out/'frame.json'
+                s.put(frame, custom(d.read(inputs/f'E{i}.json')))
+            s.frame(run, inputs/f'E{i}.png', frame)
+        if end == 7:
+            fieldwork.apply(run, inputs/'observations.json')
+        result = kb.freeze(run, lib)
+        return result, Path(result['entry']).parent
+
+    def test_independent_cli(self):
+        exe = Path(__file__).resolve().parents[1]/'scripts/study.py'
+        completed = subprocess.run([sys.executable, '-B', str(exe), 'find', str(self.a), '报告'],
+                                   cwd=self.out, capture_output=True, text=True, check=True)
+        self.assertGreaterEqual(json.loads(completed.stdout)['total'], 2)
+
+    def test_book_query(self):
+        self.assertEqual(kb.verify(self.a)['verified_images'], 7)
+        result = kb.find(self.a, '试驾报告')
+        page = next(r for r in result['results'] if r['type'] == 'page')
+        self.assertEqual(set(page['parents']), {'P-drives', 'P-mail'})
+        self.assertEqual(len(page['incoming']), 2)
+        result = kb.route(self.a, 'P:首页', 'F:体验报告', 100)
+        self.assertEqual((result['shortest_observed']['count'], result['longest_observed']['count']), (2, 3))
+        self.assertIn('reason', kb.route(self.a, None, 'F:试驾评价', 100))
+        self.assertNotIn(str(self.root), (self.a/'index.html').read_text())
+        for page in kb.load_book(self.a)['pages'].values():
+            self.assertIn(demo.DRIVE, page['features'])
+        item = kb.find(self.a, demo.DRIVE)['results'][0]['cases'][0]
+        self.assertEqual(item['route_total'], 7)
+
+    def test_sqlite_projection(self):
+        db = sqlite3.connect((self.a/'index.sqlite').as_uri()+'?mode=ro', uri=True)
+        self.addCleanup(db.close)
+        self.assertEqual(db.execute('PRAGMA foreign_key_check').fetchall(), [])
+        self.assertEqual(db.execute('SELECT COUNT(*) FROM page_features WHERE feature=?',
+                                    (demo.DRIVE,)).fetchone()[0], 5)
+        self.assertEqual(db.execute('SELECT COUNT(*) FROM evidence').fetchone()[0], 7)
+        self.assertEqual(db.execute('SELECT digest FROM metadata').fetchone()[0], kb.load_book(self.a)['digest'])
+
+    def test_unseen_search_evidence_is_not_a_positive_page_association(self):
+        src = self.root/'runs/DEMO_A'
+        data = s.current(src)
+        data['functions'][-1]['evidence'] = ['E1', 'E2']
+        data['checks'][-1]['evidence'] = ['E1', 'E2']
+        b = kb.catalogue.build(data, src)
+        case = b['features']['DRIVE_REVIEW']['cases'][0]
+        self.assertEqual(case['search_evidence'], ['E1', 'E2'])
+        self.assertNotIn('DRIVE_REVIEW', b['pages']['P-home']['features'])
+        self.assertFalse(comp.fact(b, b['features']['DRIVE_REVIEW'])['refs'])
+
+    def test_revision_is_idempotent_and_immutable(self):
+        result, book = self.replay()
+        self.assertEqual(result['new_images'], 0)
+        lib = self.out/'library'
+        idx = d.read(lib/'DEMO_A/catalog.json')
+        self.assertEqual(len(idx['assets']), 5)
+        self.assertEqual(len(idx['revisions']), 2)
+        delta = d.read(book/'changes.json')
+        self.assertEqual(len(delta['pages']['unchanged']), 5)
+        self.assertEqual(len(delta['features']['unchanged']), 3)
+        self.assertTrue(kb.freeze(self.out/'run', lib)['reused'])
+        self.assertEqual(d.read(lib/'DEMO_A/catalog.json'), idx)
+        self.assertEqual(len(history.search(lib/'DEMO_A', 'P-report')['matches'][0]['observations']), 2)
+        local = s.current(self.out/'run')
+        local['checkpoint']['next'] = '未保存修订'
+        s.put(self.out/'run/run.json', local)
+        with self.assertRaisesRegex(ValueError, '已冻结'):
+            kb.freeze(self.out/'run', lib)
+
+    def test_partial_revisit_never_inherits_current_success(self):
+        result, book = self.replay(end=1, only=[demo.DRIVE])
+        info = kb.load_book(book)
+        self.assertEqual(info['features'][demo.DRIVE]['status'], d.TODO)
+        self.assertIn('未复核', info['features'][demo.DRIVE]['prior']['note'])
+        self.assertIn('P-report', info['changes']['pages']['unverified'])
+        self.assertIn(demo.DRIVE, info['changes']['recheck'])
+        self.assertIn('reason', kb.route(book, None, 'F:试驾报告', 100))
+
+    def test_non_comparable_and_changed_page(self):
+        _, book = self.replay(end=2, role='游客')
+        delta = d.read(book/'changes.json')
+        self.assertFalse(delta['comparable'])
+        self.assertEqual(len(delta['pages']['different_context']), 2)
+
+    def test_context_inventory_without_double_counting(self):
+        _, other = self.replay(end=1, version='1.0', role='游客')
+        coverage = inventory.collect([self.a, other], out=self.out/'by-role.csv')
+        self.assertEqual(coverage['anywhere']['n'], 2)
+        self.assertEqual(coverage['anywhere']['total'], 128)
+        self.assertEqual(coverage['all_declared']['n'], 0)
+        self.assertEqual(coverage['plan']['contexts']['checked'], 1)
+        self.assertEqual(inventory.collect([self.a], demo.FOCUS)['anywhere']['total'], 3)
+        with self.assertRaises(ValueError):
+            inventory.collect([self.a, self.a])
+        with self.assertRaises(ValueError):
+            inventory.collect([self.a, self.b])
+
+    def test_structural_delta(self):
+        def new(frame):
+            if frame['page_id'] == 'P-report':
+                frame['page'] = '试驾结果'
+            return frame
+        _, book = self.replay(custom=new)
+        delta = d.read(book/'changes.json')
+        self.assertIn('P-report', delta['pages']['changed'])
+        self.assertIn(demo.DRIVE, delta['recheck'])
+
+    def test_index_only_and_tamper_detection(self):
+        with self.assertRaisesRegex(ValueError, 'digest'):
+            kb.portable_index(self.a, self.out/'bad', 'wrong')
+        out = self.out/'index'
+        r = kb.portable_index(self.a, out, kb.load_book(self.a)['digest'])
+        self.assertEqual(r['verified_images'], 0)
+        self.assertTrue(r['index_only'])
+        self.assertFalse(list(out.rglob('*.png')))
+        self.assertFalse(any(v['file'] for v in kb.load_book(out)['media'].values()))
+        self.assertFalse(list(out.glob('*.jsonl')))
+        self.assertFalse(list(out.glob('*.sqlite')))
+        (out/'features.csv').write_text('修改过')
+        with self.assertRaisesRegex(ValueError, '改变'):
+            kb.verify(out)
+
+    def test_hash_mismatch_in_raw_image(self):
+        _, book = self.replay()
+        shot = kb.load_book(book)['media']['E1']
+        (book/shot['file']).write_bytes(b'changed')
+        with self.assertRaisesRegex(ValueError, '截图摘要'):
+            kb.verify(book)
+        with self.assertRaises(ValueError):
+            comp.compare([book, self.b], self.out/'bad', self.root/'compare.json', '对照')
+
+    def test_multi_path_report_and_non_evidence(self):
+        result = d.read(self.root/'report/report.json')
+        self.assertEqual(result['counts'], {comp.DIRECT: 2, comp.GAP: 1})
+        row = next(r for r in result['matrix'] if r['id'] == demo.DRIVE)
+        a = row['pairs'][0]['path']['left']
+        self.assertEqual(a['steps'], 2)
+        self.assertEqual([p['steps'] for p in a['samples']], [3, 2])
+        self.assertIsNone(next(r for r in result['matrix'] if r['id'] == 'DRIVE_DATA')['pairs'][0]['path'])
+        self.assertEqual(result['leadership'][0]['dimension'], '信息架构')
+        self.assertIn('演示数据', (self.root/'report/management.md').read_text())
+        self.assertNotIn('产品缺失', (self.root/'report/management.md').read_text())
+        self.assertEqual(len(result['leadership']), 2)
+        self.assertEqual(len(result['recommendations']), 3)
+        self.assertEqual({n['feature'] for n in result['leadership']}, {demo.DRIVE})
+
+    def test_rebind_primary_and_no_device(self):
+        before = {b: kb.verify(b) for b in self.books}
+        with patch('scripts.preflight.live', side_effect=AssertionError):
+            self.compare(primary='DEMO_B')
+        result = d.read(self.out/'report/report.json')
+        self.assertIn('模拟乙', result['leadership'][0]['proposal'])
+        self.assertEqual(before, {b: kb.verify(b) for b in self.books})
+        with self.assertRaisesRegex(ValueError, '主 App 已改变'):
+            self.compare(primary='DEMO_B', out=self.out/'x', findings=self.root/'findings.json')
+        with self.assertRaisesRegex(ValueError, '旧报告'):
+            self.compare()
+
+    def test_missing_evidence_still_delivers_brief(self):
+        self.compare(only=['DRIVE_REVIEW'], primary=None)
+        self.assertIn('暂缓判断', (self.out/'report/management.html').read_text())
+        self.assertEqual(d.read(self.out/'report/report.json')['recommendations'], [])
+
+    def test_include_images_is_explicit_scoped_and_deduplicated(self):
+        result = self.compare()
+        self.assertEqual(result['images'], 0)
+        sub = self.out/'with_images'
+        result = self.compare(only=['DRIVE_DATA'], include_images=True, out=sub)
+        expected = {kb.load_book(path)['media'][eid]['sha256'] for path, eid in
+                    [(self.a, 'E4'), (self.b, 'E2')]}
+        self.assertEqual(result['images'], len(expected))
+        self.assertEqual({s.file_sha(p) for p in sub.glob('*.png')}, expected)
+        self.assertIn('href="image-', (sub/'details.html').read_text())
+        for app, refs in d.read(sub/'report.json')['images'].items():
+            self.assertEqual(len(refs), 1)
+            self.assertEqual(set(refs), {'E4'} if app == 'DEMO_A' else {'E2'})
+        self.assertEqual(kb.verify(sub)['verified_images'], len(expected))
+        (sub/'management.md').write_text('意外修改')
+        with self.assertRaisesRegex(ValueError, '资料文件已改变'):
+            kb.verify(sub)
+
+    def test_wrong_endpoint_or_role(self):
+        a, b = map(kb.load_book, self.books)
+        left, right = [comp.fact(book, book['features'][demo.DRIVE]) for book in (a, b)]
+        self.assertEqual(comp.pair(a, dict(b, role='游客'), left, right)[0], comp.LIMITED)
+        right['cases'][0]['endpoint'] = '分享'
+        self.assertEqual(comp.pair(a, b, left, right)[0], comp.LIMITED)
+        self.assertEqual(comp.pair(a, b, left, dict(refs=[]))[0], comp.GAP)
+
+    def test_review_needs_valid_evidence_and_actual_visual_check(self):
+        notes = d.read(self.root/'findings.json')
+        note = notes[0]
+        note['dimension'] = 'UI设计'
+        findings = self.out/'review.json'
+        s.put(findings, notes)
+        with self.assertRaisesRegex(ValueError, '实际看图'):
+            self.compare(findings=findings)
+        note['images_checked'] = True
+        note['evidence']['DEMO_A'] = ['E999']
+        s.put(findings, notes)
+        with self.assertRaisesRegex(ValueError, '引用'):
+            self.compare(findings=findings)
+
+    def test_html_and_csv_escaping(self):
+        payload = '</title><script>alert(1)</script>'
+        self.compare(question=payload)
+        for name in ('management.html', 'details.html', 'management.md'):
+            self.assertNotIn(payload, (self.out/'report'/name).read_text())
+        kb.csv_file(self.out/'test.csv', ['x'], [[' =1+1']])
+        with (self.out/'test.csv').open(encoding='utf-8-sig') as f:
+            self.assertEqual(list(csv.reader(f))[-1][0], "' =1+1")

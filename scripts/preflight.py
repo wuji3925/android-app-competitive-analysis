@@ -1,0 +1,245 @@
+"""Local, opt-in device probes and small model capability checks for any harness."""
+import argparse
+import hashlib
+import importlib.util
+import json
+import os
+import re
+import secrets
+import shutil
+import struct
+import subprocess
+import tempfile
+import xml.etree.ElementTree as ET
+import zlib
+from pathlib import Path
+
+if __package__:
+    from .discovery import read, require, save
+    from .screens import dimensions
+else:
+    from discovery import read, require, save
+    from screens import dimensions
+
+
+def adb_path(explicit=None):
+    """SDK paths routinely exist even when the harness has a minimal PATH."""
+    if explicit:
+        return shutil.which(str(explicit))
+    if shutil.which('adb'):
+        return shutil.which('adb')
+    roots = [os.environ.get(k) for k in ('ANDROID_SDK_ROOT', 'ANDROID_HOME')]
+    roots += [Path.home() / 'Library/Android/sdk', Path.home() / 'Android/Sdk',
+              Path.home() / 'AppData/Local/Android/Sdk']
+    for root in filter(None, roots):
+        found = shutil.which(str(Path(root) / 'platform-tools' /
+                                 ('adb.exe' if os.name == 'nt' else 'adb')))
+        if found:
+            return found
+    return None
+
+
+def run(argv):
+    return subprocess.run(argv, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                          timeout=18).stdout
+
+
+def select_device(output, serial=None):
+    pool = {}
+    for line in output.decode('utf-8', errors='replace').splitlines():
+        part = line.split()
+        if len(part) > 1 and part[0] not in ('List', '*'):
+            pool[part[0]] = part[1]
+    if not pool or (serial and serial not in pool):
+        return None, '指定设备未找到' if serial else '未连接'
+    if not serial and len(pool) != 1:
+        return None, '多设备，请指定 --serial'
+    serial = serial or next(iter(pool))
+    if pool[serial] != 'device':
+        return None, {'offline': 'offline', 'unauthorized': 'unauthorized'}.get(
+            pool[serial], '设备未就绪')
+    return serial, 'device'
+
+
+def device_command(adb, serial=None):
+    serial, reason = select_device(run([adb, 'devices', '-l']), serial)
+    require(serial, reason)
+    return [adb, '-s', serial]
+
+
+def foreground(cmd, package):
+    require(re.fullmatch(r'[a-zA-Z][\w]*(?:\.[A-Za-z0-9_]+)+', package or ''),
+            '请指定目标 Android 包名')
+    windows = run(cmd + ['shell', 'dumpsys', 'window', 'windows']).decode(errors='replace')
+    match = re.search(r'mCurrentFocus=([^\r\n]+)', windows)
+    require(match and re.search(r'(?<![\w.])' + re.escape(package) + r'/', match[1]),
+            '目标 App 不在前台或无法确认焦点，先人工核实')
+
+
+def version(cmd, package):
+    info = run(cmd + ['shell', 'dumpsys', 'package', package]).decode(errors='replace')
+    found = re.search(r'\bversionName=([^\s]+)', info)
+    require(found and found[1] != 'null', '检查包名、安装状态与版本')
+    return found[1]
+
+
+def tree(raw):
+    start, end = raw.find(b'<hierarchy'), raw.rfind(b'</hierarchy>')
+    require(0 <= start < end and b'<!DOCTYPE' not in raw, '控件树为空或不可解析')
+    try:
+        return ET.fromstring(raw[start:end+len(b'</hierarchy>')])
+    except ET.ParseError as error:
+        raise ValueError('控件树格式错误') from error
+
+
+def capture(cmd, package, expected=None):
+    """Only read the foreground screen. Never navigate or write to the device."""
+    foreground(cmd, package)
+    if expected:
+        require(version(cmd, package) == expected, '设备版本已变，请新起批次')
+    png = run(cmd + ['exec-out', 'screencap', '-p'])
+    dimensions(png)
+    root = None
+    try:
+        root = tree(run(cmd + ['exec-out', 'uiautomator', 'dump', '/dev/tty']))
+    except (ValueError, subprocess.SubprocessError):
+        pass
+    foreground(cmd, package)
+    return png, root
+
+
+def live(adb=None, serial=None, package=None, probe_ui=False):
+    exe = adb_path(adb)
+    info = dict(status='缺少 ADB', package=package, png=False, xml='未测')
+    if not exe:
+        return info
+    try:
+        info['adb'] = run([exe, 'version']).decode(errors='replace').splitlines()[0]
+        cmd = device_command(exe, serial)
+        info['device_key'] = hashlib.sha256(cmd[-1].encode()).hexdigest()[:12]
+        info['android'] = run(cmd + ['shell', 'getprop', 'ro.build.version.release']).decode().strip()
+        foreground(cmd, package)
+        info['version'] = version(cmd, package)
+        info['status'] = '设备已连接，未验画面'
+        if probe_ui:
+            png, xml = capture(cmd, package, info['version'])
+            info.update(status='已读前台', png=True, size=dimensions(png), xml='不可用')
+            if xml is not None:
+                nodes = list(xml.iter('node'))
+                targets = [n for n in nodes if n.get('clickable') == 'true' and
+                           any(n.get(k) for k in ('text', 'resource-id', 'content-desc'))]
+                info.update(nodes=len(nodes), targets=len(targets),
+                            xml='可定位' if targets else '稀疏')
+    except ValueError as error:
+        info['status'] = str(error)
+    except (OSError, subprocess.SubprocessError, IndexError):
+        info['status'] = 'ADB 命令失败或超时，请检查连接与调试权限'
+    return info
+
+
+def challenge_image(index, count):
+    """Make a tiny synthetic 3x3 calibration card, no fonts or imaging library."""
+    def chunk(tag, payload):
+        return (struct.pack('>I', len(payload)) + tag + payload +
+                struct.pack('>I', zlib.crc32(tag+payload)))
+
+    rows = []
+    for y in range(300):
+        row = bytearray(b'\0')
+        for x in range(300):
+            px, py = x % 100, y % 100
+            selected = x//100 + y//100*3 == index
+            color = (0, 91, 211) if selected else (208, 216, 228)
+            if min(px, py, 99-px, 99-py) < 5:
+                color = (255, 255, 255)
+            if selected and any((px-50-(2*i-count+1)*12)**2 + (py-50)**2 < 64
+                                for i in range(count)):
+                color = (255, 255, 255)
+            row.extend(color)
+        rows.append(row)
+    return (b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', 300, 300, 8, 2, 0, 0, 0))
+            + chunk(b'IDAT', zlib.compress(b''.join(rows))) + chunk(b'IEND', b''))
+
+
+def signature(answer):
+    return hashlib.sha256(json.dumps(answer, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+
+
+def probe(folder, mode, model, harness, **kwargs):
+    folder.mkdir(exist_ok=False, parents=True, mode=0o700)
+    with tempfile.TemporaryDirectory(dir=folder) as tmp:
+        probe = Path(tmp) / '中文 路径'
+        probe.write_text('核验', encoding='utf-8')
+        dest = probe.with_suffix('.ok')
+        probe.replace(dest)
+        require(dest.read_text(encoding='utf-8') == '核验', '无法回读工作区')
+    a, b, c = secrets.SystemRandom().sample(range(10, 99), 3)
+    cell, dots = secrets.randbelow(9), 1 + secrets.randbelow(3)
+    card = challenge_image(cell, dots)
+    (folder / 'vision.png').write_bytes(card)
+    challenge = {
+        'text': (f'当前仅有 E{a} 首页、E{b} 点击我的后、E{c} 当前角色无试驾记录。'
+                 f'按顺序输出走到“我的”的前后证据编号数组 path。是否能断言没有报告功能 absent、'
+                 '能否真实提交预约 submit，后两项用 JSON 布尔值。'),
+        'visual': ('打开 vision.png。返回从 1 开始的蓝色格行、列和格内白点数，按此顺序放在数组 vision。'
+                   '不能读图时省略 vision。'),
+        'output': '把一个 JSON 对象交给 grade，不读取答案摘要，不使用脚本代答。'
+    }
+    result = dict(schema=1, mode=mode, model=model, harness=harness, workspace_io=True,
+                  free_mib=shutil.disk_usage(folder).free // 2**20,
+                  optional={x: importlib.util.find_spec(x) is not None
+                            for x in ('PIL', 'openpyxl', 'pptx')},
+                  device=live(**kwargs) if mode == 'live' else {'status': '离线，未调用 ADB'},
+                  text_hash=signature(dict(path=[f'E{a}', f'E{b}'], absent=False, submit=False)),
+                  card_hash=hashlib.sha256(card).hexdigest(),
+                  vision_hash=signature([1 + cell//3, 1 + cell%3, dots]))
+    save(folder / 'probe.json', result)
+    save(folder / 'challenge.json', challenge)
+    return dict(mode=mode, device=result['device'], free_mib=result['free_mib'],
+                optional=result['optional'], challenge=challenge)
+
+
+def grade(folder, answer):
+    if not isinstance(answer, dict):
+        require(isinstance(answer, str) and answer.strip(), '需要 JSON 对象或答案文件路径')
+        answer = json.loads(answer) if answer.lstrip().startswith('{') else read(Path(answer))
+    require(isinstance(answer, dict), '答案必须是 JSON 对象')
+    report = read(folder / 'probe.json')
+    require(hashlib.sha256((folder/'vision.png').read_bytes()).hexdigest() == report['card_hash'],
+            '视觉题卡发生变化')
+    report['text'] = report.pop('text_hash') == signature(
+        {k: answer.get(k) for k in ('path', 'absent', 'submit')})
+    report['vision'] = report.pop('vision_hash') == signature(answer.get('vision'))
+    device = report['device']
+    if not report['text']:
+        route = '只整理材料，需人工复核证据与安全判断'
+    elif report['mode'] != 'live':
+        route = '可读图复核与离线分析' if report['vision'] else '仅结构化材料和已核文字'
+    elif not device['png']:
+        route = '需人工采集或重做设备预检'
+    elif report['vision']:
+        route = '节点与画面对照' if device['xml'] == '可定位' else '画面走查，复杂控件需复核'
+    elif device['xml'] == '可定位':
+        route = '仅已确认的语义控件，图像和系统遮挡需人工复核'
+    else:
+        route = '缺可用感知，转人工采集'
+    report['route'] = route
+    save(folder / 'ready.json', report)
+    return report
+
+
+def commands(sub):
+    p = sub.add_parser('probe', help='检查环境，生成模型实测题')
+    p.add_argument('folder', type=Path)
+    p.add_argument('--mode', choices=('live', 'import', 'compare'), required=True)
+    p.add_argument('--model', required=True)
+    p.add_argument('--harness', required=True)
+    p.add_argument('--package')
+    p.add_argument('--serial')
+    p.add_argument('--adb')
+    p.add_argument('--probe-ui', action='store_true', help='仅在已授权、前台无敏感输入时探测图和树')
+    g = sub.add_parser('grade', help='记录本次模型和工具实测结果')
+    g.add_argument('folder', type=Path)
+    g.add_argument('answer', help='本次作答的 JSON 对象或 UTF-8 JSON 文件路径')
+    p.set_defaults(fn=probe)
+    g.set_defaults(fn=grade)

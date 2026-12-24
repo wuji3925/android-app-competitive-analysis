@@ -1,150 +1,21 @@
-# Interruption And Resume Protocol
+# A · 中断和恢复
 
-Use this protocol whenever an analysis may span agent contexts or is resumed after device shutdown, token exhaustion, terminal loss, ADB disconnect, app crash, user pause, or another interruption. Persist enough state on disk that a new agent with no conversation history can continue safely.
+`run.json` 是当前工作区记录，`screen-map.csv` / `screen-map.html` 与原始帧按同一编号关联。恢复使用原批次，不依赖上次聊天。旧项目另有 resume-state.json 或人工台账时，先按原格式读取，再转换已确认事实，旧快照保持原样。
 
-Do not automatically resume when tools or the device become available. Resume only after the user asks to continue the interrupted analysis.
+## 保存时机
 
-## Checkpoint Files
-
-Keep these in `evidence/<session-id>/`:
-
-- `resume-state.json`: machine-readable source of truth for session and next action.
-- `断点续体验.md`: concise human-readable handoff for a new agent or the user.
-- `coverage-ledger.csv`: authoritative item-level coverage and status.
-- `manifest.csv`: authoritative evidence inventory.
-
-Write `resume-state.json` through a temporary file and atomic rename when the platform permits it. Keep the previous valid state as `resume-state.previous.json` until the new JSON parses successfully. Never leave a partially written checkpoint as the only copy.
-
-## Checkpoint Cadence
-
-Persist a checkpoint:
-
-1. After session initialization and discovery-pass completion.
-2. After adding or changing any coverage-ledger row.
-3. Before entering a sensitive or long multi-step flow.
-4. After capturing evidence and before navigating away.
-5. After cancellation, cleanup, crash recovery, login, permission, or role change.
-6. Before report generation and after final completion.
-
-Checkpoint the last known safe state, not merely the current transient animation/dialog. If interruption is detected before a planned checkpoint, recover as much state as possible from the ledger, manifest, latest evidence timestamps, device UI, and package state; mark reconstructed fields as inferred.
-
-## Resume State Schema
-
-Use valid JSON with this minimum shape:
+- 每次动作前保存当前业务锚点、上一帧、可复现的短路径、唯一目标、预期后态、动作后果与下一项。凭据、车牌、真实订单号、原始个人内容不写进检查点。
+- 以 `python3 -B scripts/study.py apply "$RUN" "$WORK/checkpoint.json"` 提交检查点补丁。`phase` 可为 `idle`（尚无动作）、`intent`（准备操作）、`sent`（已执行待核）、`verified`（已确认结果待存图）、`committed`（记录落盘）。`frame` 成功后自动填入 committed、最新帧和状态。保存 `path` 和 `next` 便于下一位执行者复现。
+- 示例是意图记录，不能据此认定点击已经发生。核对前台和风险后由执行端操作。
 
 ```json
-{
-  "schema_version": 1,
-  "session_status": "in_progress",
-  "checkpoint_at": "2026-07-13T15:30:00+08:00",
-  "interruption_reason": null,
-  "app": {
-    "name": "Example App",
-    "package": "com.example.app",
-    "version_name": "8.2.0",
-    "version_code": "8200"
-  },
-  "environment": {
-    "device_serial": "redacted-or-stable-alias",
-    "device_model": "Example Phone",
-    "os_version": "15",
-    "account_state": "logged-in member",
-    "industry_profile": "ecommerce"
-  },
-  "progress": {
-    "discovery_pass": 2,
-    "discovery_converged": false,
-    "completed_items": 31,
-    "total_discovered_items": 47,
-    "last_completed_item_id": "SEA-03-empty",
-    "current_item_id": null,
-    "next_item_id": "DET-01-default"
-  },
-  "resume": {
-    "stable_entry_path": "首页 > 搜索 > 商品详情",
-    "expected_page_cues": ["商品标题", "立即购买"],
-    "next_safe_action": "Capture default detail state, then inspect specifications",
-    "cleanup_required": false,
-    "cleanup_note": null
-  },
-  "files": {
-    "coverage_ledger": "coverage-ledger.csv",
-    "manifest": "manifest.csv",
-    "handoff": "断点续体验.md"
-  }
-}
+{"checkpoint":{"phase":"intent","anchor":"S-home","last":"E1","path":["首页"],"entry":"C-report","expected":"报告正文或生成中","risk":"L0","next":"核对当前车型与报告状态"}}
 ```
 
-Use a stable alias or redacted serial when a device identifier could be sensitive. Do not store credentials, auth tokens, phone numbers, addresses, order IDs, payment details, or private content.
+## 恢复顺序
 
-Allowed `session_status` values:
-
-- `in_progress`: actively running with unfinished rows.
-- `interrupted`: stopped unexpectedly or paused with a resumable next item.
-- `needs_user`: continuation requires user login/intervention before other queued items can proceed.
-- `complete`: all completion gates in `single-run-completion.md` passed.
-- `superseded`: environment drift requires a linked continuation session.
-
-## Human-Readable Handoff
-
-Update `断点续体验.md` with:
-
-```markdown
-# 断点续体验
-
-- 会话状态：interrupted
-- 最近检查点：2026-07-13 15:30 +08:00
-- 中断原因：设备关机（若未知则写未知）
-- 已闭环：31/47
-- 最近完成：SEA-03 空搜索结果
-- 下一项：DET-01 商品详情默认态
-- 稳定入口：首页 > 搜索 > 商品详情
-- 页面识别：应看到“商品标题”和“立即购买”
-- 下一安全动作：截图默认态，然后展开规格信息
-- 待清理：无
-- 必读文件：coverage-ledger.csv、manifest.csv、用户补充体验清单.md
-```
-
-Keep this file short. Detailed history belongs in the ledger and test record.
-
-## Resume Procedure
-
-When the user asks to continue:
-
-1. Locate the requested app directory. If unspecified, list incomplete sessions (`in_progress`, `interrupted`, or `needs_user`) and select the newest only when unambiguous.
-2. Read `断点续体验.md`, parse `resume-state.json`, then inspect the ledger and manifest. If JSON is corrupt, use `resume-state.previous.json` and reconcile with file timestamps.
-3. Run device/app preflight and compare package, version, device, OS, account/role state, and selected profile with the checkpoint.
-4. Inspect the current screen. Never assume the phone remained on the saved page.
-5. Resolve drift:
-   - Same environment: keep the same session and continue.
-   - App relaunched or page lost: navigate from a stable root using `stable_entry_path`; do not replay old screen coordinates blindly.
-   - Account logged out: test/record the gate, ask for user login only if needed, then resume without storing credentials.
-   - App version, package, materially different role, or test scope changed: mark the old session `superseded`, create a linked continuation session, copy only unfinished ledger rows, and keep old evidence immutable.
-6. Complete any recorded safe cleanup before proceeding.
-7. Revalidate the last completed row only when evidence is missing or environment drift makes its result unreliable. Otherwise start from `next_item_id`.
-8. Announce a concise resume summary: matched session, environment check, completed/remaining counts, next feature, and any drift.
-9. Continue the normal coverage loop and checkpoint cadence until completion or another interruption.
-
-Do not create a fresh feature inventory, renumber feature IDs, overwrite prior evidence, or repeat all completed flows merely because the conversation context was lost.
-
-## Interruption Handling
-
-When an interruption is anticipated, such as low token budget, user-requested pause, low battery, or unstable ADB:
-
-1. Stop at the nearest stable reversible page.
-2. Finish or roll back the current ledger row safely.
-3. Save any uncatalogued evidence and update the manifest.
-4. Mark the current/next item and interruption reason.
-5. Set `session_status` to `interrupted` or `needs_user`.
-6. Atomically write both checkpoint files.
-
-For abrupt interruption, the next run reconstructs from the latest valid checkpoint. Treat any UI action after that checkpoint as unknown until verified; do not infer that a sensitive action succeeded or failed.
-
-## Completion And Retention
-
-On completion:
-
-- Set `session_status` to `complete`, clear `current_item_id`, and set `next_item_id` to null.
-- Record final terminal-status counts and discovery convergence.
-- Keep checkpoint files as an audit/resume history; do not delete them.
-- Link the completed session from the app-level README.
+1. 确认任务仍有效、批次和资料路径正确。先执行 `python3 -B scripts/study.py recover "$RUN"`。有 `.commit.json` 时只继续未完成的本地提交，校对原图和台账摘要。没有日志但有孤立 `.frame.png` 时先保留到私有待核区。`.writer` 存在时核实写者是否仍在运行，确认退出后才可移除空锁目录。
+2. 重新核实设备、前台、应用版本、身份、车辆与先决条件。模型或设备改变需重新预检；已有批次的预检不可替换。条件变化时封存可用记录，另起关联修订。
+3. 对 `intent/sent/verified` 先观察结果。已生效只补记。无法确认时记断点与补测原因，禁止盲目重复。网络、动画或应用重启后先复核画面。返回有丢失数据或订单风险时停在安全处。用户手动暂停的任务不擅自恢复。
+4. 记录最后安全步骤、没有执行的动作、是否产生草稿或外部状态、恢复时看到的证据和待补条件。若输入秘密或登录由本人接管，暂停截图，到安全页面重启新轨迹。意外退出或中间少拍用 `kind=break`，不得补造连续边。
+5. 运行 `next --all`，按可达任务继续。交接时给出入口、环境、批次、最后画面、未决动作、待补条件、剩余数量和下一步。只恢复本地写入不等于恢复了手机的业务状态。

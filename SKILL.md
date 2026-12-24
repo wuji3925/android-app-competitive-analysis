@@ -1,49 +1,30 @@
 ---
 name: android-app-competitive-analysis
-description: "Explore Android apps on a device, resume walkthroughs, build evidence-backed feature and state maps from screenshots, audit coverage, or compare app experiences and versions offline. Includes automotive discovery and decision support. 适用于安卓 App 全景探索、竞品分析、历史材料建档与定点补证。"
+description: "Explore Android apps on a device, import screenshots, audit feature coverage, build or update a navigable evidence library, find task paths, or compare frozen app studies for a product decision. 安卓 App 全景探索、真机走查、断点补证、页面和业务架构、版本迭代、竞品分析和领导简报，含新能源汽车专项。"
 ---
 
-# Android App Competitive Analysis
+# Android App 功能探索与竞品分析
 
-## Purpose
+按用户语言交付。**只有两步，可独立执行。** A 研究一个 App 并冻结证据。B 读取指定版本做对比与建议。仅要求建档时止于 A。已有资料包可直接 B。用户要全流程时先逐个完成 A，固定输入再做 B。已有汽车项目先看其 README 和归档要求，历史样本不自动代表当前状态。
 
-Map what an Android app lets people do using a permitted device, a supplied evidence archive or fixed research packages. Use only the evidence sources needed for the requested outcome.
+## 开始前必查
 
-This skill follows the portable `SKILL.md` convention. Do not assume a specific agent product, tool name, or UI. Treat shell execution, image inspection, file reading/writing, and user interaction as capabilities that may have different names on each platform.
+1. 定位项目、授权范围、输入、写入目录和上版。读取[模型、执行环境与手机预检](references/agent-compatibility.md)。用本次实际接入的模型和工具做 `probe`、按题作答、`grade`，记录能力、限制、采用方式。历史导入用 `import`，离线对比用 `compare`，这两种均不连手机。未接入终端时按同页手工协议执行，禁止伪造预检或结果。
+2. 现场 `live` 先核对设备、App 包名、版本、前台、账号、业务条件、截图和控件树。设备不可用则诊断接入，先做可开展的离线工作。无视觉时由人核对截图和遮挡。无可用感知时不自动操作。只允许已授权、目标唯一、后果明确的只读动作或本地可逆预览。暂停采集登录、验证码等秘密输入。不得为研究触发车控、授权、真实预约、付款、发送、发帖、解绑或订单变更。
+3. 从本 Skill 目录运行 `python3 -B scripts/study.py --help`。项目数据写到安装目录之外。所有命令打印 JSON，失败非零退出。可用 `demo 新目录` 熟悉接口，合成演练不能代替设备、模型测试或产品观察。没有指定模型、Agent、云服务或特定工具名依赖。
 
-Default to a **general app analysis workflow**. Add an industry profile only after identifying the app type. Automotive, ecommerce, content/community, finance, local services, and enterprise apps all share the same evidence and documentation workflow; they differ in the specialized paths to inspect.
+## A · 一个 App 的知识库
 
-## Automotive project entry
+- 读[覆盖策略](references/discovery.md)、[执行与字段](references/operations.md)和[截图归档](references/evidence-archive.md)。确定全量或指定专题。汽车全量用 `start --profile auto`，仅用户指定局部范围才用 `--only`。通用行业按[行业画像](references/industry-profiles.md)自建检查表。不要用汽车目录替代实际导航。
+- 以 `next` 驱动待办。先枚举全部一级模块，再按页收集画面区域、独立入口与 16 项交互检查。沿真实业务走完安全终点，从业务候选、同义词、消息和历史记录反查页面，检查适用角色、对象状态和异常恢复。发现行业外功能立即建稳定编号。交错处理不同模块和任务，受阻分支单列条件，继续其余分支。按[收尾检查](references/single-run-completion.md)独立复查。
+- 逐帧 `snap` 或导入 → 复核 → `frame` → `apply`。保留授权 App 的完整原始像素，不打码、不裁切、不缩放。系统弹窗或浮动通知用 `hold` 隔离，可仅遮系统区域，消失后同状态重截并关联。App 自身弹窗按业务状态原样留存。结构上级、实际前一步和业务归属分开。跳步用断点，禁止根据图片顺序猜测。
+- 断线按[恢复协议](references/resume-protocol.md)。升级与补证按[增量更新](references/version-evolution.md)绑定 `--base`。历史旧包只读 `preview`。用 `freeze`、`verify` 交付单品库、真实页面层级与业务双视图、路径、证据、覆盖分母、缺口和版本变化。用 `find`、`route` 抽查从入口到结果的可读性。区分实走与图上推导、精确最长与搜索下界。没有证据不能推断“不具备”。
+- 先落本地私有库。按用户选择保存本地、归档 GitHub 或两者。外发前单独核对授权、目标仓库可见性、文本和原图范围，上传后回读。同步工具不包含新采集的资料。
 
-For work in the automotive research project, select the task from [its project index](projects/automotive/README.md) before using the general preflight, task template or completion checklist below. If running from a standalone copy of the automotive workspace, use its local `README.md` and `汽车App竞品分析需求架构.md`.
+## B · 固定资料包的竞品决策
 
-- Task A studies one app and can finish independently. Apply device preflight and the walkthrough protocols to live collection. For a historical import, document provenance, visible content and missing conditions; freeze the scoped package with its coverage status.
-- Task B reads the selected package revisions offline. Return evidence gaps to A and compare supported dimensions. Use the project deliverables and coverage definitions. The generic device capability modes describe collection conditions only.
+- 读[比较与汇报](references/comparison.md)。先核对决策问题、主 App、对照组、输入摘要和范围。只读固定包，不连手机、不修改 A、不以公开资料填真机缺口。
+- 比较同用户目标、角色、对象状态、平台和结果，标明版本、日期、任务起点和证明层级。分列直接可比、仅限已见维度、证据不足。按[分析方法](references/research-and-synthesis.md)评议信息架构、交互、视觉、业务帮助和恢复。每条建议有双方证据、影响假设、取舍和验证方法。无主 App 只做横向比较，切换主 App 必须重新评议。
+- 用 `compare` 生成必交的领导简报、证据明细、矩阵及补测单。人工检查前三条是否真正回答决策问题。有缺口返回 A 的具体条件，不虚构分数、效果或优劣。项目另要求可编辑 PPTX 等格式时，按项目标准补齐并验收。
 
-## Operating Principles
-
-Choose the requested outcome first. Keep comparisons and decisions separate from the underlying observations.
-
-
-Use the narrowest matching route. A full competitive study can combine these outcomes. A request for discovery, import, or evidence collection ends after that work.
-
-1. **Discover and document one app.** Follow [App Discovery](references/discovery.md) for a live survey, scoped task, evidence import, or gap repair. For automotive discovery use the [industry candidates](references/automotive/functions.json) and [personas, states and journeys](references/automotive/scenarios.json). Initialize a private run or resume its existing queue. Treat every candidate as unconfirmed until observed. Combine actual navigation with reverse searches. Inspect hidden controls, run safe journeys, check relevant role/state variants, then independently review for omissions. Use the [offline helper](scripts/discovery.py) to audit the snapshot and generate a review browser. Never infer a path from screenshot order.
-2. **Analyze.** For UX analysis, version comparison or cross-app comparison, use [research and synthesis](references/research-and-synthesis.md). Match user goal, object, outcome, role, state, platform, date and version. Keep product names alongside standard IDs. Classify each comparison as direct, limited to named dimensions, or unsupported. Compare strategy hypotheses, scope, structure, interaction layout and visual presentation where evidence permits. Separate observed facts, inferred impact and open questions. Cite the input revision and evidence IDs for each finding.
-3. **Decide.** When recommendations are requested, use the designated primary app and decision question. If either is essential and missing, complete supported comparisons first and ask for the missing context. Give alternatives, trade-offs, priority, effort dependencies and a validation measure tied to each finding. Reassess choices when the primary app changes. Never assume a particular brand or invent uplift.
-
-For automotive B, pin the supplied package revisions and work offline. Return missing conditions, feature, target and evidence requirements to A as a gap list. Do not touch the phone or change the inputs. If only raw material exists, label the missing package and do only the authorized preparation. Preserve the project's editable deck, comparison matrix and retest requirements. For an import, skip device setup. Device capability levels A/B/C only describe how evidence was acquired.
-
-## Screenshot contract
-
-For every new live screenshot, follow [the archive contract](references/evidence-archive.md) and use [screens.py](scripts/screens.py). On the owner's authorized account preserve the full App screen byte-for-byte. Only a confirmed floating message notification may be covered. Prefer recapture once it disappears. Do not hide App content, crop, resize or apply blanket privacy masks. Pause during secret input. Publication scope is separate. Never silently substitute a masked image for the research master. Record section, task, feature, branch, step, page, state, structural parent, actual previous capture and action at capture time. Check the linked map before delivery. Keep legacy IDs and frozen artifacts intact.
-
-## Fieldwork and existing projects
-
-- Use the active project's index and archive conventions. For live Android work, read [device prerequisites and ADB examples](references/walkthrough.md) and [evidence archive](references/evidence-archive.md). Verify the selected device, app, role and actual UI extraction. Distinguish agent-operated, human-assisted, and static evidence. Do not extrapolate to a different platform or version.
-- Before any action, confirm the intended target and side effects. Only allow authorized read-only navigation and reversible local previews. Unknown actions stop. Hand identity, permissions and external writes to a human. Never submit a real order, payment, service request, publication, trade, medical/government application or vehicle command for research. Pause recording for sensitive input. Keep credentials out of artifacts and private originals out of shared outputs.
-- For general full teardowns use [walkthrough procedures and self-check](references/walkthrough.md), [industry profiles](references/industry-profiles.md) and [coverage ledger](references/single-run-completion.md). For a quick diagnosis, cite the evidence and limits without requiring a full run. For interrupted work, [verify the checkpoint](references/resume-protocol.md) before retrying. Keep blocked branches separate and continue unrelated work.
-- For updates follow [version evolution](references/version-evolution.md). Preserve earlier snapshots, stable feature IDs, per-version inventory and app-level history. Never overwrite frozen packages. For reusable prompts see [task templates](references/task-prompt-template.md). For another runtime see [agent compatibility](references/agent-compatibility.md).
-
-## Final Self-Check
-
-Apply only the selected scope's delivery contract. Verify relative links, evidence IDs, provenance, revisions, privacy, missing conditions and actionable next steps. Report numerators and denominators separately for disposition and verification. An empty queue cannot prove exhaustive coverage. Record actual validation and exceptions. General device studies append the detailed walkthrough checklist to the test record. Discovery uses its own two-review gate. Keep the project’s original metrics alongside the six operational diagnostics.
+交付时给出可打开的入口、实际执行条件、核验分子与分母、未覆盖条件和复测顺序。不得承诺黑盒绝对穷尽。复用请求见[启动模板](references/task-prompt-template.md)。

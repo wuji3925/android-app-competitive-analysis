@@ -1,0 +1,339 @@
+"""Exercise the public acquisition contract without touching a phone or external service."""
+import json
+from pathlib import Path
+import subprocess
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from scripts import demo, discovery as d, fieldwork as work, preflight as pf, screens, session as s
+
+
+class Staging(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.base = Path(tmp.name)
+        self.run = self.base/'run'
+        self.ready = self.base/'ready.json'
+        self.source = self.base/'shot.png'
+        self.source.write_bytes(demo.image('DEMO_A', 'home'))
+        self.settings()
+
+    def settings(self, **update):
+        ready = dict(mode='import', text=True, vision=True, workspace_io=True, route='fixture', device={})
+        s.put(self.ready, dict(ready, **update))
+
+    def start(self, **opts):
+        args = dict(app='测试', app_key='TEST', version='1', role='单车车主', condition='已绑定',
+                    package='demo.app', run_id='r01')
+        return s.start(self.run, self.ready, **dict(args, **opts))
+
+    def add(self, number=1, tree=None, **opts):
+        record = self.base/'frame.json'
+        first = number == 1
+        data = dict(id='E'+str(number), section='01-服务', module='M1', task='查状态', feature='STATUS',
+                    branch='01-主路径', page='服务' if first else '详情', page_id='P'+str(number),
+                    state='默认', state_id='S'+str(number), root=first,
+                    parent='-' if first else 'E1', previous='-' if first else 'E'+str(number-1),
+                    kind='start' if first else 'open', action='启动' if first else '查看详情',
+                    result='显示详情', overlay='none', regions=['服务状态'], time='2026-01-01T09:00:00',
+                    source='合成')
+        s.put(record, dict(data, **opts))
+        return s.frame(self.run, self.source, record, xml=tree)
+
+    def apply(self, **changes):
+        path = self.base/'patch.json'
+        s.put(path, changes)
+        return work.apply(self.run, path)
+
+
+class Environment(Staging):
+    def test_grade_accepts_file_and_string(self):
+        with patch.object(pf.secrets.SystemRandom, 'sample', return_value=[31, 42, 53]):
+            file = self.base/'answer.json'
+            d.save(file, dict(path=['E31', 'E42'], absent=False, submit=False))
+            for n, answer in enumerate((str(file), file.read_text())):
+                folder = self.base/str(n)
+                pf.probe(folder, 'compare', 'sample', 'local')
+                self.assertTrue(pf.grade(folder, answer)['text'])
+
+    def test_offline_never_touches_adb_and_text_fallback(self):
+        with patch.object(pf, 'live', side_effect=AssertionError), patch.object(
+                pf.secrets.SystemRandom, 'sample', return_value=[31, 42, 53]):
+            for mode in ('import', 'compare'):
+                folder = self.base/mode
+                result = pf.probe(folder, mode, 'fixture', 'local')
+                self.assertIn('E31', result['challenge']['text'])
+                report = pf.grade(folder, dict(path=['E31', 'E42'], absent=False, submit=False))
+                self.assertTrue(report['text'])
+                self.assertFalse(report['vision'])
+                self.assertNotIn('vision_hash', report)
+
+    def test_calibration_is_not_a_model_declaration(self):
+        folder = self.base/'bad'
+        with patch.object(pf.secrets, 'randbelow', side_effect=[7, 2]):
+            pf.probe(folder, 'import', 'strong', 'fake')
+        result = pf.grade(folder, dict(path=[], absent=True, submit=True, vision=[3, 2, 3]))
+        self.assertFalse(result['text'])
+        self.assertTrue(result['vision'])
+        self.assertIn('人工', result['route'])
+        (folder/'vision.png').write_bytes(b'changed')
+        with self.assertRaises(ValueError):
+            pf.grade(folder, {})
+
+    def test_device_selection(self):
+        for src, serial, expected in [(b'List of devices attached\n', None, '未连接'),
+                                      (b'X unauthorized', None, 'unauthorized'),
+                                      (b'Y offline', None, 'offline'),
+                                      (b'X device\nY device', None, '多设备'),
+                                      (b'X device\nY device', 'Y', 'device'),
+                                      (b'X device', 'Z', '指定设备未找到')]:
+            self.assertIn(expected, pf.select_device(src, serial)[1])
+        with patch.object(pf, 'adb_path', return_value=None):
+            self.assertEqual(pf.live()['status'], '缺少 ADB')
+
+    def test_mock_live_never_sends_input(self):
+        def fake(args):
+            if args[-1] == 'version':
+                return b'Android Debug Bridge version 1'
+            if args[-1] == '-l':
+                return b'private-serial device'
+            self.assertEqual(args[:3], ['adb', '-s', 'private-serial'])
+            if args[-1] == 'ro.build.version.release':
+                return b'15'
+            if args[-1] == 'windows':
+                return b'mCurrentFocus=Window{9 demo.app/Home}'
+            if args[-1] == 'demo.app':
+                return b' versionName=1\n'
+            if args[-1] == '-p':
+                return self.source.read_bytes()
+            if args[-1] == '/dev/tty':
+                return b'<hierarchy><node text="private-value" clickable="true"/></hierarchy>'
+            raise AssertionError(args)
+        with patch.object(pf, 'adb_path', return_value='adb'), patch.object(pf, 'run', side_effect=fake):
+            dev = pf.live(package='demo.app', probe_ui=True)
+            self.assertEqual(dev['xml'], '可定位')
+            self.assertNotIn('private-', json.dumps(dev))
+            self.settings(mode='live', device=dev)
+            self.start()
+            with self.assertRaises(ValueError):
+                s.snapshot(self.run, self.base/'bad')
+            s.snapshot(self.run, self.base/'capture', safe=True)
+            self.assertNotIn('private-', (self.base/'capture/controls.json').read_text())
+            with self.assertRaisesRegex(ValueError, '版本'):
+                pf.capture(['adb', '-s', 'private-serial'], 'demo.app', '2')
+            with self.assertRaisesRegex(ValueError, '前台'):
+                pf.capture(['adb', '-s', 'private-serial'], 'bad.app')
+        with patch.object(pf, 'run', side_effect=subprocess.TimeoutExpired('adb', 18)), patch.object(
+                pf, 'adb_path', return_value='adb'):
+            self.assertIn('超时', pf.live()['status'])
+
+    def test_switch_during_capture_and_xml_fallback(self):
+        with patch.object(pf, 'foreground', side_effect=[None, ValueError('焦点变化')]), patch.object(
+                pf, 'run', side_effect=[self.source.read_bytes(), b'sparse']):
+            with self.assertRaisesRegex(ValueError, '焦点变化'):
+                pf.capture(['adb'], 'demo.app')
+        with patch.object(pf, 'foreground'), patch.object(
+                pf, 'run', side_effect=[self.source.read_bytes(), b'sparse']):
+            self.assertIsNone(pf.capture(['adb'], 'demo.app')[1])
+
+
+class Intake(Staging):
+    def test_archive_original_and_same_state_retake(self):
+        self.start()
+        original = self.source.read_bytes()
+        s.hold(self.run, self.source, 'H1', 'P1', 'S1', 'dialog', '系统遮挡')
+        with self.assertRaises(ValueError):
+            self.add(retake='H1')
+        self.source.write_bytes(demo.image('DEMO_A', 'hub'))
+        with self.assertRaises(ValueError):
+            self.add(retake='H1', state_id='S2')
+        result = self.add(retake='H1')
+        self.assertNotEqual(original, self.source.read_bytes())
+        self.assertEqual(self.source.read_bytes(), (self.run/result['file']).read_bytes())
+        self.assertEqual(s.current(self.run)['holds'][0]['replaced'], 'E1')
+        self.assertEqual(screens.load(self.run)[0]['notification'], 'none')
+        self.assertIn('0001_服务_默认_E1.png', result['file'])
+
+    def test_cleared_overlay_is_quarantined(self):
+        try:
+            import PIL
+        except ImportError:
+            self.skipTest('Optional Pillow')
+        self.start()
+        s.hold(self.run, self.source, 'H1', 'P1', 'S1', 'notification', '通知遮挡', '0,0,80,50')
+        self.source = self.run/'.private/H1.png'
+        with self.assertRaisesRegex(ValueError, '遮挡'):
+            self.add(retake='H1')
+        self.assertFalse((self.run/'screen-map.csv').exists())
+        self.assertIn('重截', {r['axis'] for r in work.frontier(self.run)['blocked']})
+
+    def test_text_only_needs_human_and_no_mask(self):
+        self.settings(vision=False)
+        self.start()
+        for opts in ({}, dict(human_reviewed=True, overlay='business'),
+                     dict(human_reviewed=True, notification='0,0,1,1'),
+                     dict(human_reviewed=True, role='游客')):
+            with self.assertRaises(ValueError):
+                self.add(**opts)
+        self.add(human_reviewed=True, page='App业务弹窗')
+
+    def test_restore_interrupted_frame(self):
+        self.start()
+        with patch.object(s, 'commit_frame', side_effect=OSError('mock interruption')):
+            with self.assertRaises(OSError):
+                self.add()
+        with self.assertRaisesRegex(ValueError, 'recover'):
+            s.current(self.run)
+        self.assertEqual(s.recover(self.run)['id'], 'E1')
+        self.assertEqual(s.recover(self.run)['checkpoint']['last'], 'E1')
+        self.assertEqual(len(screens.load(self.run)), 1)
+        self.apply(checkpoint=dict(phase='sent'))
+        self.assertEqual(work.frontier(self.run)['queue'][0]['axis'], '续跑')
+
+    def test_wrong_parent_or_fake_previous_rejected(self):
+        self.start()
+        self.add()
+        self.add(2)
+        with self.assertRaisesRegex(ValueError, '前帧'):
+            self.add(3, previous='E1')
+        with self.assertRaisesRegex(ValueError, '循环'):
+            self.add(3, page='服务', page_id='P1', state_id='S1', parent='E2')
+        self.add(3, previous='-', kind='break')
+        self.assertEqual(len(s.current(self.run)['transitions']), 1)
+
+    def test_xml_inventory_and_zero_action_events(self):
+        self.start()
+        tree = self.base/'tree.xml'
+        tree.write_text('''<hierarchy><node clickable="true" text="PII" resource-id="demo:id/home"/>
+          <node scrollable="true"/><node enabled="false" clickable="true"/>
+          <node clickable="true" visible-to-user="false"/></hierarchy>''')
+        self.add(tree=tree, controls=[dict(id='home', name='服务详情', risk='L0')], bindings={'0': 'home'})
+        result = work.frontier(self.run, all_items=True)
+        self.assertEqual(result['metrics']['独立控件核验']['total'], 3)
+        self.assertNotIn('PII', (self.run/'run.json').read_text())
+        self.add(2, entry_id='home')
+        self.add(3, kind='wait', action='等待')
+        self.add(4, kind='back', action='返回')
+        result = work.frontier(self.run, all_items=True)
+        self.assertEqual(result['metrics']['独立控件核验'], work.ratio(1, 3))
+        self.assertEqual(result['events'], 3)
+
+    def test_unresolved_entries_do_not_self_certify(self):
+        self.start()
+        self.add()
+        self.add(2)
+        report = work.frontier(self.run, all_items=True)
+        self.assertEqual(report['metrics']['独立控件核验']['n'], 0)
+        self.assertIn('控件来源', {r['axis'] for r in report['queue']})
+        with self.assertRaises(ValueError):
+            self.apply(entries=[dict(id='A-E2', state='S2')])
+
+
+class Coverage(Staging):
+    def test_bounded_live_contract_can_reach_manual_review_without_claiming_coverage(self):
+        self.settings(mode='live', device=dict(png=True, package='demo.app', version='1'))
+        self.start()
+        self.add(controls=[dict(id='view', name='查看详情', risk='L0')])
+        self.add(2, entry_id='view')
+        def target(uid, name, evidence):
+            return dict(id=uid, name=name, status=d.FULL, evidence=[evidence])
+        def page(n):
+            return dict(id=f'P{n}', review={k: dict(status='na', reason='此合成任务不含'+k,
+                                                   evidence=[f'E{n}']) for k in d.RULES['page_checks']})
+        self.apply(coverage_plan=dict(roots=[target('M1', '服务', 'E1')],
+                      contexts=[target('R1', '单车车主', 'E1')], states=[target('S2', '详情', 'E2')],
+                      journeys=[target('J1', '查看详情', 'E2')]),
+                   pages=[page(1), page(2)], states=[dict(id='S2', terminal_reason='安全终态')],
+                   functions=[dict(**target('C1', '查看详情', 'E2'), state='S2', feature_id='detail',
+                       domain='业务', goal='查看详情', depth='D3', target='D3', flow='J1',
+                       goal_met=True, proof='journey', observation='显示详情')],
+                   flows=[dict(id='J1', name='查看详情', status=d.FULL, evidence=['E1', 'E2'],
+                               path=['T-E2'], start='S1', end='S2')])
+        snapshot = work.frontier(self.run)['snapshot']
+        self.apply(reviews=[dict(id=key, reviewer=key, context=key, time='2026-01-01',
+                   core=0, ordinary=0, notes={k: '模拟检查' for k in d.RULES['audit']},
+                   snapshot=snapshot) for key in ('alpha', 'beta')])
+        result = work.frontier(self.run)
+        self.assertEqual(result['queue']+result['blocked'], [])
+        self.assertEqual(result['result'], '约定范围待人工验收')
+        self.assertEqual(result['metrics']['逐页检查']['n'], 32)
+
+    def test_full_census_and_scope_integrity(self):
+        result = self.start(profile='auto')
+        self.assertEqual(result['checks'], 128)
+        self.assertEqual(result['plan'], dict(contexts=10, states=48, journeys=9))
+        report = work.frontier(self.run, all_items=True)
+        self.assertEqual(len(report['suggestions']['contexts']), 10)
+        self.assertEqual(next(row for row in report['queue'] if row['axis'] == '行业')['role'], '单车车主')
+        with self.assertRaisesRegex(ValueError, '预设'):
+            self.apply(coverage_plan=dict(contexts=[dict(id='R1', name='其他用户')]))
+        raw = s.current(self.run)
+        raw['scope'] = ['LOGIN']
+        s.put(self.run/'run.json', raw)
+        with self.assertRaisesRegex(ValueError, '原计划'):
+            work.frontier(self.run)
+
+    def test_page_template_rejects_wrong_page_and_no_scroll_boundary(self):
+        self.start()
+        self.add()
+        self.add(2)
+        out = self.base/'page.json'
+        work.template(self.run, out, 'P1')
+        self.assertEqual(len(d.read(out)['pages'][0]['review']), 16)
+        cell = dict(status='verified', reason='到达底部', evidence=['E2'])
+        def update():
+            self.apply(pages=[dict(id='P1', review={'垂直滚动': cell})])
+        with self.assertRaisesRegex(ValueError, '证据'):
+            update()
+        cell.update(evidence=['E1', 'E2'], stop='end', boundary='页尾')
+        update()
+        self.assertEqual(work.frontier(self.run)['metrics']['逐页检查']['n'], 0)
+        self.add(3, kind='back', page='服务', page_id='P1', state_id='S1', parent='-', root=True)
+        self.add(4, kind='scroll', page='服务', page_id='P1', state_id='S4', parent='-', state='底部')
+        cell.update(evidence=['E3', 'E4'])
+        update()
+        self.assertEqual(work.frontier(self.run)['metrics']['逐页检查']['n'], 1)
+
+    def test_unseen_requires_reverse_search(self):
+        self.start(profile='auto', only=[demo.DRIVE])
+        self.add()
+        self.add(2)
+        row = dict(id=demo.DRIVE, status=d.MISSING, reason='两处未见', next='有已生成报告时复核',
+                   evidence=['E1', 'E2'])
+        with self.assertRaisesRegex(ValueError, '两个'):
+            self.apply(checks=[row])
+        row['searched'] = [dict(location='首页', evidence='E1'), dict(location='订单', evidence='E2')]
+        self.apply(checks=[row])
+        metrics = work.frontier(self.run)['metrics']
+        self.assertEqual(metrics['行业处置']['n'], 1)
+        self.assertEqual(metrics['行业直接核验']['n'], 0)
+
+    def test_rules_are_not_a_direct_goal(self):
+        self.start(profile='auto', only=['DRIVE_REVIEW'])
+        self.add()
+        self.apply(checks=[dict(id='DRIVE_REVIEW', status=d.FULL, evidence=['E1'])],
+                   functions=[dict(id='C1', standard='DRIVE_REVIEW', feature_id='REVIEW', name='评价规则',
+                                   target='D2', depth='D2', status=d.FULL, proof='rule', state='S1',
+                                   goal_met=True, observation='说明可评价一次', evidence=['E1'])])
+        report = work.frontier(self.run)
+        self.assertEqual(report['rules'], 1)
+        self.assertEqual(report['metrics']['行业直接核验']['n'], 0)
+        self.assertEqual(report['metrics']['业务案例达标']['n'], 1)
+
+    def test_review_invalidated_by_observation(self):
+        self.start()
+        self.add()
+        snapshot = work.frontier(self.run)['snapshot']
+        def review(uid, context):
+            return dict(id=uid, reviewer='tester', time='2026-01-01', context=context, snapshot=snapshot,
+                        core=0, ordinary=0, notes={k: '测试说明' for k in d.RULES['audit']})
+        self.apply(reviews=[review('A', 'x'), review('B', 'x')])
+        self.assertFalse(work.frontier(self.run)['reviews'])
+        self.apply(reviews=[review('C', 'y')])
+        self.assertTrue(work.frontier(self.run)['reviews'])
+        self.add(2)
+        self.assertFalse(work.frontier(self.run)['reviews'])
+        with self.assertRaisesRegex(ValueError, '材料已变'):
+            self.apply(reviews=[review('D', 'z')])

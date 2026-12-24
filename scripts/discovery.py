@@ -117,7 +117,10 @@ def audit(data, root):
     for uid, page in pages.items():
         require(page['name'] and page['module'] in db['modules'], '页面缺少所属模块 ' + uid)
         for check in RULES['page_checks']:
-            if not page.get('review', {}).get(check, '').strip():
+            note = page.get('review', {}).get(check, '')
+            if isinstance(note, dict):
+                note = note.get('reason', '') if note.get('status') in ('verified', 'na') else ''
+            if not note.strip():
                 gap('页面', uid, check, '核查并登记证据或不适用原因')
         if not any(s['page'] == uid for s in states.values()):
             gap('图谱', uid, '无页面状态', '登记默认状态')
@@ -209,7 +212,10 @@ def audit(data, root):
         metrics[label] = dict(n=n, total=total, percent=round(100*n/total, 2) if total else None,
                               target=RULES['targets'][label])
     metric('一级模块', 'modules')
-    metric('页面入口', 'entries')
+    # A historical ledger may describe events rather than an interface inventory.
+    # New runs count controls separately from Back, waiting and capture events.
+    metric('页面入口', 'entries', lambda r: r.get('kind', 'candidate') in
+           ('candidate', 'open', 'tab', 'swipe', 'local', 'external'))
     metric('行业核查', 'checks', passed=lambda r: r['status'] not in (TODO, FAILED))
     for label, key in [('可执行核心流程', 'flows'), ('可验证状态', 'states')]:
         metric(label, key, lambda r: r['status'] not in (*UNAVAILABLE, NA))

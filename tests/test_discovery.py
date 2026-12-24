@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts import discovery as d
+from scripts import discovery as d, knowledge as kb
 from scripts.explorer import export
 
 PNG = base64.b64decode(
@@ -56,6 +56,36 @@ class Discovery(unittest.TestCase):
 
     def audit(self):
         return d.audit(self.data, self.root)
+
+    def test_legacy_preview_keeps_evidence_namespaces_separate(self):
+        snap = self.root/'snapshot.json'
+        d.save(snap, self.data)
+        branches = self.root/'branches.csv'
+        branches.write_text('ID,名称,结果,证据\nSEARCH,跨域搜索,已见入口,E1\n', encoding='utf-8')
+        old = self.root/'old.csv'
+        old.write_text('模块,功能,证据,观察及边界\n旧版,旧入口,E2,旧记录\n', encoding='utf-8')
+        out = self.root/'preview'
+        result = kb.preview(snap, self.root, out, 'DEMO', '旧样本', branches=branches,
+                            historical=old, prior_label='old/r02')
+        self.assertEqual(result['verified_images'], 2)
+        book = kb.load_book(out)
+        self.assertIsNone(book['metrics']['页面复查'])
+        self.assertEqual(book['features']['EXTRA-SEARCH']['observed_refs'], ['E1'])
+        item = next(f for f in book['features'].values() if f['name'] == '旧入口')
+        self.assertEqual(item['prior']['origin'], 'old/r02')
+        self.assertFalse(item['cases'])
+        self.assertNotIn(item['id'], book['pages']['P2']['features'])
+        self.assertNotIn('<script>bad()', (out/'index.html').read_text())
+        self.assertEqual(d.read(snap), self.data)
+
+    def test_legacy_extra_rows_require_matching_ids(self):
+        snap = self.root/'snapshot.json'
+        d.save(snap, self.data)
+        source = self.root/'branches.csv'
+        source.write_text('ID,名称,结果,证据\nSEARCH,跨域搜索,已见入口,E999\n', encoding='utf-8')
+        with self.assertRaisesRegex(ValueError, '当前批次'):
+            kb.preview(snap, self.root, self.root/'new', 'MOCK', '旧批次', branches=source)
+        self.assertFalse((self.root/'new').exists())
 
     def test_catalog(self):
         candidates = list(d.catalog())

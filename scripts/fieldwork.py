@@ -1,0 +1,434 @@
+"""Deterministic planning, queue reconciliation and coverage gates for step one."""
+from collections import defaultdict, deque
+from pathlib import Path
+
+if __package__:
+    from . import discovery as d, session as s
+else:
+    import discovery as d
+    import session as s
+
+PROOFS = {'entry', 'content', 'preview', 'journey', 'rule'}
+CLOSED = (d.FULL, d.NA)
+WAITING = (d.HUMAN, d.BLOCK)
+
+
+def apply(root, patch):
+    """Upserts by stable ID. Never replace collections or mutate captured links."""
+    with s.writer(root):
+        data, changes = s.current(root), d.read(patch)
+        tables = {'checks', 'functions', 'flows', 'tasks', 'pages', 'states', 'entries', 'modules'}
+        d.require(set(changes) <= tables | {'coverage_plan', 'checkpoint', 'reviews'},
+                  '仅允许登记观察、计划、复查和检查点。原图和跳转请用 frame')
+        for group in sorted(tables & changes.keys()):
+            by_id = s.index(data[group])
+            for fields in changes[group]:
+                uid = s.label(fields['id'])
+                old = by_id.get(uid)
+                if old and group in ('functions', 'checks'):
+                    for k in ('feature_id', 'standard', 'alignment'):
+                        d.require(not (k in old and k in fields and fields[k] != old[k]),
+                                  '稳定业务编号不得改指其他功能 ' + uid)
+                if group in ('entries', 'states', 'pages', 'modules'):
+                    d.require(old or group in ('entries', 'modules'), '先用 frame 观察 ' + uid)
+                    reserved = {
+                        'entries': {'state', 'kind'}, 'pages': {'name', 'module', 'parents', 'roots'},
+                        'states': {'name', 'page'}, 'modules': {'name'}
+                    }
+                    d.require(not old or not (reserved[group] & fields.keys()), '保留原始结构 ' + uid)
+                    if group == 'entries' and not old:
+                        fields['kind'] = 'candidate'
+                if old and 'review' in fields:
+                    fields['review'] = {**old.get('review', {}), **fields['review']}
+                s.upsert(data[group], fields)
+        if 'coverage_plan' in changes:
+            plan = data['coverage_plan']
+            for key, items in changes['coverage_plan'].items():
+                d.require(key in ('roots', 'contexts', 'journeys', 'states', 'revisit'), '计划类型无效')
+                for item in items:
+                    s.upsert(plan.setdefault(key, []), item)
+        if 'checkpoint' in changes:
+            state = changes['checkpoint']
+            d.require(state['phase'] in ('intent', 'sent', 'verified', 'committed', 'idle'),
+                      '未知检查点状态')
+            data['checkpoint'].update(state)
+        review_ids = set(s.index(data['reviews']))
+        for item in changes.get('reviews', []):
+            d.require(item['id'] not in review_ids and item['snapshot'] == d.fingerprint(data),
+                      '复查编号重复或材料已变')
+            d.require(item['reviewer'].strip() and item['time'].strip() and
+                      all(type(item[k]) is int and item[k] >= 0 for k in ('ordinary', 'core')) and
+                      item['context'].strip() and
+                      all(item['notes'].get(k, '').strip() for k in d.RULES['audit']),
+                      '缺少复核人、独立上下文、时间或复核记录')
+            data['reviews'].append(item)
+            review_ids.add(item['id'])
+        report = d.audit(data, root)
+        summary = assess(data, report)
+        s.put(root/'run.json', data)
+        return dict(snapshot=report['snapshot'], result=summary['result'],
+                    pending=len(summary['queue']), blocked=len(summary['blocked']))
+
+
+def direct(row):
+    return row['status'] == d.FULL and row.get('proof') in ('content', 'preview', 'journey')
+
+
+def ratio(n, total):
+    return dict(n=n, total=total, percent=(round(n*100/total, 2) if total else None))
+
+
+def plan_examples(data):
+    """Generate relevant role and state candidates, not a Cartesian product."""
+    if data['profile'] != 'auto':
+        return {}
+    scenarios = d.read(d.REF / 'automotive/scenarios.json')
+    by_role, objects = defaultdict(list), {}
+    wanted = set(s.index(data['checks']))
+    for item in d.catalog():
+        if item['id'] not in wanted:
+            continue
+        by_role[item['role']].append(item['id'])
+        objects[item['object']] = scenarios['states'][item['object']]
+    return dict(contexts={r['name']: by_role[r['name']] for r in scenarios['personas']
+                          if r['name'] in by_role or not data['scope']}, states=objects,
+                journeys=[j for j in scenarios['journeys'] if wanted.intersection(j['path'])])
+
+
+def template(root, out, page=None):
+    """Return an editable work list, never a pre-approved audit."""
+    data = s.current(root)
+    if page:
+        row = s.index(data['pages'])[page]
+        review = {k: dict(status='', reason='', evidence=[]) for k in d.RULES['page_checks']
+                  if not isinstance(row['review'].get(k), dict)}
+        for k in ('垂直滚动', '水平滚动'):
+            if k in review:
+                review[k].update(stop='', boundary='')
+        patch = dict(pages=[dict(id=page, review=review)])
+    else:
+        plan = {k: list(v) for k, v in data['coverage_plan'].items()}
+        roots = plan.setdefault('roots', [])
+        for m in data['modules']:
+            if m['id'] not in s.index(roots):
+                roots.append(dict(id=m['id'], name=m['name'], status=d.TODO, evidence=[]))
+        for key in ('states', 'journeys'):
+            plan.setdefault(key, [])
+        patch = dict(coverage_plan=plan)
+    d.save(out, patch)
+    return dict(template=str(out), next='核对后填写，删除本次不更新的行，使用 apply 合并')
+
+
+def assess(data, audit):
+    """Publish dispositions and verified goals independently. A review is not coverage."""
+    modern = 'contract' in data
+    if modern:
+        s.validate_scope(data)
+    by_id = {k: s.index(data[k]) for k in d.TABLES}
+    blocked, queues = [], defaultdict(deque)
+    screens = {k: r for k, r in by_id['evidence'].items() if r['kind'] == 'screen'}
+    pages, states = by_id['pages'], by_id['states']
+    per_page = defaultdict(set)
+    for uid, shot in screens.items():
+        per_page[states[shot['state']]['page']].add(uid)
+
+    def add(axis, uid, reason, follow, wait=False, **other):
+        item = dict(axis=axis, id=uid, reason=reason, next=follow, **other)
+        (blocked if wait else queues[axis]).append(item)
+
+    for h in data.get('holds', []):
+        if not h.get('replaced'):
+            add('重截', h['id'], h['reason'], '在同一状态补无系统遮挡的画面', True)
+    if data['checkpoint']['phase'] not in ('idle', 'committed'):
+        add('续跑', 'checkpoint', '上次动作未确认', '先核实业务后态，不直接重放')
+    if not modern:
+        add('历史', 'scope', '旧台账没有预先声明的范围或能力预检', '只报告原批结论与缺口', True)
+    if modern and (not data['preflight']['text'] or data['preflight']['mode'] == 'import'):
+        add('条件', 'mode', '历史导入或模型需辅助', '单列观察范围，现场全覆盖另行验证', True)
+    if modern and data['preflight']['mode'] == 'live':
+        device = data['preflight']['device']
+        if not device.get('png') or not data['preflight']['vision']:
+            add('条件', 'visual', '缺少完整现场图像预检', '核对设备并由能读图的模型或人员复查', True)
+    if modern and data['preflight'].get('synthetic'):
+        add('条件', 'demo', '合成演练', '不能用于产品结论', True)
+    for item in audit['gaps']:
+        if item['group'] in ('模块', '图谱', '功能', '流程', '补测', '状态'):
+            add(item['group'], item['id'], item['reason'], item['next'], not item['executable'])
+    hints = plan_examples(data)
+    plan = data.get('coverage_plan', {})
+    targets = {'roots': '一级导航', 'contexts': '角色条件', 'journeys': '计划旅程', 'states': '计划状态'}
+    for key, label in targets.items():
+        if not plan.get(key):
+            add('计划', key, '未声明' + label, '列出目标与起点，写入 coverage_plan.' + key)
+    if modern and data['profile'] == 'auto' and not data['scope']:
+        roles = {r.get('name') for r in plan.get('contexts', [])}
+        for role in sorted(hints['contexts'].keys() - roles):
+            add('角色', role, '行业基线待核对', '列明适用身份或记录限制与依据', candidates=hints['contexts'][role])
+    roots = {r['id'] for r in plan.get('roots', [])}
+    for uid in sorted(set(by_id['modules']) - roots):
+        add('导航', uid, '实见栏目未纳入计划', '登记一级栏目及代表画面')
+    counted = {}
+    for key, items in plan.items():
+        done = total = 0
+        for item in items:
+            status = item.get('status', d.TODO)
+            uid = item['id']
+            d.require(status in d.RULES['statuses'], '目标状态错误 ' + uid)
+            refs = item.get('evidence', [])
+            d.require(set(refs) <= screens.keys(), '目标证据缺失 ' + uid)
+            if status == d.NA:
+                d.require(item.get('reason') and refs, '排除需证据和理由 ' + uid)
+                continue
+            total += 1
+            if status == d.FULL:
+                d.require(refs and item.get('name'), '计划目标缺实际证据或名称 ' + uid)
+                if key == 'roots':
+                    d.require(uid in by_id['modules'] and any(
+                        uid in pages[states[screens[r]['state']]['page']].get('roots', []) for r in refs),
+                        '计划根节点没有对应实测首页 ' + uid)
+                elif key in ('states', 'journeys'):
+                    table = 'states' if key == 'states' else 'flows'
+                    target = by_id[table].get(item.get('ref', uid))
+                    d.require(target and target['status'] == d.FULL and
+                              set(target['evidence']).intersection(refs), '计划缺少对应状态或流程 ' + uid)
+                elif key == 'contexts':
+                    d.require(item['name'] == data['role'], '不同身份请在对应批次验证 ' + uid)
+                elif key == 'revisit':
+                    target = item.get('ref', uid)
+                    d.require(target in pages and per_page[target].intersection(refs),
+                              '回访须指向实际页面 ' + uid)
+                done += 1
+            else:
+                if status in WAITING:
+                    d.require(item.get('reason') and item.get('next'), '待补目标缺少原因与条件 ' + uid)
+                add(targets.get(key, '回访'), uid, item.get('reason') or status,
+                    item.get('next') or '核实 ' + item.get('name', uid), status in WAITING,
+                    role=item.get('role') or (item.get('name') if key == 'contexts' else None),
+                    goal=item.get('goal'), candidates=item.get('candidates'))
+        counted[key] = ratio(done, total)
+
+    # Deduplicate alternate screenshots by page and keep observed entry candidates, including XML.
+    reviewed, checked_cells, samples = 0, 0, []
+    for uid, page in pages.items():
+        if not modern:
+            continue
+        if not page.get('regions'):
+            add('区域', uid, '未登记页面承载的信息', '按阅读顺序登记 regions，注明首屏与下段')
+        missing = []
+        for topic in d.RULES['page_checks']:
+            cell = page.get('review', {}).get(topic)
+            if not isinstance(cell, dict):
+                missing.append(topic)
+                continue
+            status = cell.get('status')
+            d.require(status in ('verified', 'na', 'blocked') and cell.get('reason', '').strip(),
+                      '页面复查需状态和依据 ' + uid + ' ' + topic)
+            refs = set(cell.get('evidence', []))
+            d.require(refs and refs <= screens.keys() and refs & per_page[uid],
+                      '页面复查证据不符 ' + uid + ' ' + topic)
+            if status == 'blocked':
+                d.require(cell.get('next'), '受阻复查项缺补测条件')
+                add('页面', uid, topic + ' · ' + cell['reason'], cell['next'], True)
+                continue
+            if status == 'verified' and topic in ('垂直滚动', '水平滚动'):
+                if (len(refs & per_page[uid]) < 2 or cell.get('stop') not in ('end', 'repeat', 'sample')
+                        or not cell.get('boundary')):
+                    missing.append(topic + '（缺起止帧或边界）')
+                    continue
+                if cell['stop'] == 'sample':
+                    samples.append(dict(page=uid, axis=topic, boundary=cell['boundary']))
+            checked_cells += 1
+        if missing:
+            add('页面', uid, page['name'], '核查 ' + '、'.join(missing), topics=missing)
+        if not missing and all(page['review'][t]['status'] != 'blocked' for t in d.RULES['page_checks']):
+            reviewed += 1
+        if not (page.get('roots') or page.get('parents')):
+            add('来源', uid, '结构上级未知', '补上级与到达步骤，断点保留为未知', not modern)
+    controls = [r for r in data['entries'] if r.get('kind') in s.CONTROL]
+    for entry in controls:
+        if entry.get('unmapped'):
+            add('控件来源', entry['id'], '动作未对应独立控件',
+                '核实前帧后登记控件名称和 unmapped=false，或另登记漏查控件')
+        if entry['status'] not in CLOSED:
+            risk = entry.get('risk', 'unknown')
+            add('控件', entry['id'], entry['name'], entry.get('next') or '核对可见性、语义与风险',
+                entry['status'] in WAITING, risk=risk, state=entry['state'], evidence=entry['evidence'])
+    for entry in data['entries']:
+        if entry.get('kind') not in s.CONTROL and entry['status'] not in CLOSED:
+            add('动作', entry['id'], entry['name'], entry.get('next') or '核对操作结果',
+                entry['status'] in WAITING)
+
+    candidates = {r['id']: r for r in d.catalog()} if data['profile'] == 'auto' else {}
+    if modern:
+        for flow in data['flows']:
+            if flow['status'] != d.FULL:
+                continue
+            edges = [by_id['transitions'][t] for t in flow['path']]
+            d.require(all(a['evidence'][-1] == b['evidence'][0] for a, b in zip(edges, edges[1:]))
+                      and edges[0]['evidence'][0] in flow['evidence']
+                      and edges[-1]['evidence'][-1] in flow['evidence'],
+                      '流程需要逐帧连续且包含首尾证据 ' + flow['id'])
+    families = defaultdict(list)
+    for f in data['functions']:
+        families[f.get('standard') or f.get('feature_id') or f['id']].append(f)
+        if not modern:
+            continue
+        s.label(f['feature_id'])
+        if f.get('alignment'):
+            s.label(f['alignment'])
+        d.require(f.get('standard') or f['feature_id'] not in candidates,
+                  '独有功能编号与行业项冲突 ' + f['id'])
+        if f.get('alternatives'):
+            primary = by_id['flows'][f['flow']]
+            d.require(all(by_id['flows'][i]['status'] == d.FULL and all(
+                by_id['flows'][i][k] == primary[k] for k in ('start', 'end')) for i in f['alternatives']),
+                '备选旅程的起点或终点不一致')
+        if f['status'] == d.FULL:
+            d.require(f.get('proof') in PROOFS and f.get('observation', '').strip(),
+                      '明确入口、规则、预览、内容或旅程及直接观察 ' + f['id'])
+            d.require((f['proof'] != 'journey' or f['depth'] == 'D3') and
+                      (f['proof'] not in ('content', 'preview', 'rule') or f['depth'] >= 'D2')
+                      and (f['depth'] != 'D1' or f['proof'] == 'entry'), '证明层级不匹配 ' + f['id'])
+            if not f.get('standard'):
+                d.require(f.get('domain') and f.get('goal'), '独有功能须声明业务域和目标')
+            if f['proof'] == 'journey':
+                d.require(by_id['transitions'][by_id['flows'][f['flow']]['path'][-1]]['evidence'][-1]
+                          in f['evidence'], '案例必须引用该旅程的实际终态帧')
+    verified, applicable, rule_count, entry_count = 0, 0, 0, 0
+    for uid, check in by_id['checks'].items():
+        if check['status'] == d.NA:
+            continue
+        if modern and check['status'] == d.MISSING:
+            probes = check.get('searched', [])
+            d.require(len({p['location'] for p in probes if p.get('location') and
+                           p.get('evidence') in screens and p['evidence'] in check['evidence']}) >= 2,
+                      '尚未发现需至少两个已查位置及对应画面，条件不足可单列受阻 ' + uid)
+        applicable += 1
+        matches = [f for f in families[uid] if f['status'] != d.NA]
+        if check['status'] == d.FULL and matches and all(direct(f) for f in matches):
+            verified += 1
+            continue
+        if any(f.get('proof') == 'rule' for f in matches):
+            rule_count += 1
+        if any(f.get('proof') == 'entry' for f in matches):
+            entry_count += 1
+        item = candidates.get(uid, {})
+        reason = check.get('reason') or check['status']
+        if check['status'] == d.FULL:
+            reason = '已有回答，缺直接业务验证或旧记录未区分依据'
+        add('行业', uid, reason, check.get('next') or item.get('accept') or item.get('goal') or check['name'],
+            check['status'] in WAITING or (not modern and check['status'] == d.FULL),
+            role=item.get('role'), condition=item.get('condition'), risk=item.get('risk'),
+            entries=item.get('entries', []), alias=item.get('alias'), name=check['name'])
+    for uid, cases in families.items():
+        if cases and uid not in by_id['checks'] and not all(direct(f) or f['status'] == d.NA for f in cases):
+            add('独有', uid, '尚无完整独有能力证据', '按实际职责验证终点',
+                all(f['status'] in WAITING for f in cases))
+
+    if data.get('history'):
+        reviewed_old = s.index(plan.get('revisit', []))
+        for uid, page in data['history']['pages'].items():
+            if data['scope'] and not set(data['scope']).intersection(page['features']):
+                continue
+            if uid not in pages and uid not in reviewed_old:
+                add('回访', uid, page['name'], '上版可见，检查入口变化或登记未复核原因')
+    rounds = data['reviews'][-2:]
+    independent = audit['converged'] and len({r.get('context') for r in rounds
+                                             if r.get('context') and r.get('reviewer') and r.get('time')}) == 2
+    if not independent:
+        add('复查', 'reviews', '需要两轮独立复查', '按当前快照复查八类遗漏，修正后重新取摘要')
+    if not data['functions'] or not screens:
+        add('建档', 'cases', '缺少实测功能或截图', '按实际任务登记证据和案例')
+    ordered = []
+    current_state = data['checkpoint'].get('anchor')
+    for key in ('行业', '控件', '角色条件', '计划旅程'):
+        queues[key] = deque(sorted(queues[key], key=lambda r: (
+            bool(r.get('role')) and r['role'] != data['role'],
+            r.get('state') != current_state, r.get('risk') not in ('L0', 'L1', None))))
+    # Interleave work from different sources. High-risk items are observation tasks only.
+    groups = list(dict.fromkeys(['续跑', '计划', '导航', '控件', '行业', '页面'] + list(queues)))
+    while any(queues.values()):
+        for key in groups:
+            if queues[key]:
+                ordered.append(queues[key].popleft())
+    if not ordered and not blocked and audit['result'] != '待人工复核':
+        add('复查', 'audit', '旧版校验仍有缺口', '核查原始审计表', True)
+    metrics = {
+        '行业处置': audit['metrics']['行业核查'],
+        '行业直接核验': ratio(verified, applicable) if modern else None,
+        '业务案例达标': audit['verification'],
+        '独立控件核验': ratio(sum(r['status'] == d.FULL and not r.get('unmapped') for r in controls),
+                         sum(r['status'] != d.NA for r in controls)) if modern else None,
+        '页面复查': ratio(reviewed, len(pages)) if modern else None,
+        '逐页检查': ratio(checked_cells, len(pages)*len(d.RULES['page_checks'])) if modern else None,
+        **{targets.get(k, k): v for k, v in counted.items()}}
+    return dict(metrics=metrics, events=len(data['transitions']), queue=ordered, blocked=blocked,
+                rules=rule_count, entries_only=entry_count, reviews=bool(independent), samples=samples,
+                result='阶段快照' if ordered else '部分核验' if blocked else '约定范围待人工验收',
+                snapshot=audit['snapshot'])
+
+
+def frontier(root, limit=10, all_items=False):
+    data = s.current(root)
+    audit = d.audit(data, root)
+    result = assess(data, audit)
+    result['pending_count'] = len(result['queue'])
+    result['blocked_count'] = len(result['blocked'])
+    result['checkpoint'] = data['checkpoint']
+    if all_items:
+        result['suggestions'] = plan_examples(data)
+    else:
+        d.require(limit > 0, 'limit 须大于零')
+        result['queue'] = result['queue'][:limit]
+        result['blocked'] = result['blocked'][:limit]
+    return result
+
+
+def commands(sub):
+    p = sub.add_parser('template', help='生成当前计划或逐页复核的待填 JSON，填好后 apply')
+    p.add_argument('root', type=Path)
+    p.add_argument('out', type=Path)
+    p.add_argument('--page')
+    p.set_defaults(fn=template)
+    p = sub.add_parser('start', help='第一步，创建单 App 调查或增量修订')
+    p.add_argument('root', type=Path)
+    p.add_argument('--ready', type=Path, required=True)
+    for key in ('app', 'app-key', 'version', 'role', 'condition', 'run-id'):
+        p.add_argument('--'+key, required=True)
+    p.add_argument('--platform', default='Android')
+    p.add_argument('--package', default='unknown')
+    p.add_argument('--profile', choices=['auto', 'general'], default='general')
+    p.add_argument('--only', nargs='+')
+    p.add_argument('--base', type=Path)
+    p.add_argument('--synthetic', action='store_true', help='将自备合成素材标为演练，不能用于实测结论')
+    p.set_defaults(fn=s.start)
+    for name, method, comment in (
+            ('snap', s.snapshot, '采集临时帧供人工或视觉复核'),
+            ('frame', s.frame, '提交一帧、控件和前后关系'),
+            ('hold', s.hold, '记录系统遮挡并要求同状态补拍'),
+            ('apply', apply, '合并观察与核查记录'),
+            ('recover', s.recover, '恢复中断的本地记录'),
+            ('next', frontier, '生成跨模块待办和补证条件')):
+        p = sub.add_parser(name, help=comment)
+        p.set_defaults(fn=method)
+        p.add_argument('root', type=Path)
+        if name == 'snap':
+            p.add_argument('output', type=Path)
+            p.add_argument('--adb')
+            p.add_argument('--serial')
+            p.add_argument('--safe', action='store_true')
+        elif name in ('frame', 'hold'):
+            p.add_argument('source', type=Path)
+            if name == 'frame':
+                p.add_argument('record', type=Path)
+                p.add_argument('--xml', type=Path)
+                p.add_argument('--hints', type=Path)
+            else:
+                for key in ('uid', 'page-id', 'state-id', 'system', 'reason'):
+                    p.add_argument('--' + key, required=True)
+                p.add_argument('--rect')
+        elif name == 'apply':
+            p.add_argument('patch', type=Path)
+        elif name == 'next':
+            p.add_argument('--limit', type=int, default=10)
+            p.add_argument('--all', dest='all_items', action='store_true')

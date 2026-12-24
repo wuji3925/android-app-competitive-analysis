@@ -1,150 +1,65 @@
-# Version Evolution Analysis
+# 版本、局部补证与路径查询
 
-Use this protocol for every app update analysis. Maintain two complementary inventories with the same stable feature IDs:
-
-1. `功能清单_演进总表.md`: long-lived app evolution view, updated after every analyzed version.
-2. `versions/<version>/功能清单.md`: clean snapshot of functions in one version.
-
-The version snapshot answers “what does this version contain?” The evolution inventory answers “how did this app become what it is?” Neither should require readers to reconstruct basic facts from narrative reports.
-
-## Directory Model
+## 两层索引
 
 ```text
-<App名称>/
-  功能清单_演进总表.md
-  版本变更记录.md
-  versions/
-    v8.1.0/
-      功能清单.md
-    v8.2.0/
-      功能清单.md
-  evidence/
-    <session-id>/
+LIB/APP_KEY/
+  index.html          按稳定 ID 搜索历次名称、版本和身份
+  catalog.json        批次、历史指针与共享原图索引
+  media/              同一 App 内按 SHA-256 复用原件
+  versions/VERSION/RUN_ID/
+    index.html        该批页面、业务、路径、覆盖和版本变化
+    manifest.json     环境、范围、摘要与文件清单
+    kb.json           结构化事实和引用
+    index.sqlite      离线查询库，保留前后关系和待办
+    changes.json      与上版的差异和关联复测项
+    coverage.json     待办、受阻、分母和抽样说明
+    pages.csv         页面、区域、直接上级、状态、业务和证据
+    features.csv      行业项与品牌能力
+    cases.csv         实见内容、深度、终态、流程与证据
+    routes.csv        每条动作、前后态、计步和反馈
+    evidence.csv      帧的来路、文件、时间与摘要
+    gaps.csv          缺口和下一步
+    SHA256SUMS
 ```
 
-Normalize version directory names, but preserve the exact displayed `versionName` and `versionCode` in each inventory header. If the version is unknown, use `unknown-version` and do not merge it with a later confirmed version without review.
+模型先读 `manifest.json` 和 `pages.csv`，业务问题查 `features.csv`、`cases.csv`，再用 `find` 查命中的区域、证据、来路和下一层。按需定位 `pages.jsonl,features.jsonl,edges.jsonl` 或 `kb.json`。无图输出省略 JSONL，查 CSV 和 kb.json 即可。先确认版本、角色、目标，再查路径。不要一次塞入全部截图。
 
-## Version-Specific Inventory
+大库可只读查询 `index.sqlite`，不必整包加载。`edges.cost` 为空表示不能判定操作数。无图输出也省略 SQLite。例，按已验证旅程关联页面查试驾报告。
 
-At `versions/<version>/功能清单.md`, include:
-
-1. Version metadata: version name/code, release channel, analysis date, device/OS, account/role, region, test scope, evidence session links, and comparison baseline.
-2. Version summary: total visible functions and coverage counts.
-3. The inventory table:
-
-| 功能编号 | 一级分类 | 二级分类 | 功能点 | 当前入口 | 状态/角色条件 | 本版本状态 | 基线版本 | 变化类型 | 本版变化/已验证优化点 | 覆盖状态 | 证据等级 | 证据 | 功能说明 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-
-Allowed `本版本状态` values:
-
-- `存在`: observed in this version.
-- `新增`: first observed in this version.
-- `调整`: still present but behavior, UI, path, rule, or scope changed.
-- `不可见待确认`: existed previously but cannot be verified under the current role/config.
-
-For incremental reviews, add one coverage/provenance value when relevant:
-
-- `本版已实测`: reproduced in the target version with current evidence.
-- `本版已抽检`: sampled in the target version; historical detail remains applicable within the sampled scope.
-- `沿用历史描述-本版未复验`: carried from the named source version and not claimed as current-version evidence.
-
-Do not include previously removed functions as if they still exist. The snapshot should remain easy to scan for the current version. Put historical removals in the evolution inventory.
-
-For a first-time analysis with no reliable baseline, write `无可靠基线` and do not invent a change type. For update analysis, every `新增` or `调整` row must identify the compared baseline and summarize the observed change. Use `已验证优化点` wording only when the optimization evidence rule below is satisfied.
-
-Even when detailed retesting focuses on changed/new features, the version snapshot must retain all known functions. Carry forward unchanged descriptions only with source-version provenance and one of the coverage values above.
-
-## Evolution Inventory
-
-At app root `功能清单_演进总表.md`, include a version timeline followed by the complete feature history.
-
-Version timeline:
-
-| 版本 | 分析日期 | 基线版本 | 新增 | 已优化 | 其他调整 | 下线/替代 | 待确认 | 版本清单 | 证据批次 |
-|---|---|---|---:|---:|---:|---:|---:|---|---|
-
-Feature evolution table:
-
-| 功能编号 | 一级分类 | 功能点 | 当前状态 | 首次出现版本 | 最近变化版本 | 最近变化类型 | 已验证优化点 | 版本演进轨迹 | 当前入口 | 最新证据 |
-|---|---|---|---|---|---|---|---|---|---|---|
-
-Allowed `当前状态` values:
-
-- `在用`
-- `下线`
-- `合并至 <feature-id>`
-- `被 <feature-id> 替代`
-- `当前版本不可见待确认`
-
-Allowed change types:
-
-- `新增`: new user-facing function.
-- `优化`: existing function demonstrably improves efficiency, clarity, capability, stability, trust, or task completion.
-- `调整`: changed without sufficient evidence of net improvement.
-- `退化`: behavior or experience demonstrably worsened.
-- `迁移`: entry/path moved while the same function remains.
-- `重命名`: label changed without material functional change.
-- `合并`: function folded into another stable feature.
-- `替代`: a new function replaces the old one.
-- `下线`: no longer available, supported by evidence.
-- `未变化`: verified equivalent in the new version.
-- `待确认`: cannot distinguish removal from role/config/gray-release invisibility.
-
-Write `版本演进轨迹` as compact chronological entries, for example:
-
-```text
-v7.9.0 新增；v8.1.0 入口迁移至首页搜索；v8.2.0 优化筛选并保留条件；v8.4.0 合并至 SEA-05
+```sql
+SELECT p.id, p.name, p.module, p.regions
+FROM page_features f JOIN pages p ON p.id = f.page
+WHERE f.feature = 'TEST_DRIVE_REPORT';
 ```
 
-Keep rows for downline, merged, and replaced functions. Never reuse their IDs.
+## 更新操作
 
-## Update Analysis Workflow
+1. 先用 `history "$LIB/$KEY" 关键词` 找同 App、同平台、同角色最近可信的基线，用 `verify` 核实。记录版本、灰度、地区、车辆、登录和业务记录等变化。不能拿另一种身份的可见性当作改版。
+2. 当前工作区未封存且条件相同，用 `recover` 与 `next` 继续。旧包已经冻结，或 App 更新、身份变化，用新工作区、新 `--run-id`，在 `start` 加 `--base "$OLD_BOOK"`。本地基线应在同一资料库；历史 `preview` 可作为外部基线，保留旧包摘要。本轮不重新添加旧功能、旧截图或未复核的旧成功记录。
+3. 优先复核变化入口、其父栏目、上下游终点和高风险边界，回看原路径及备用来路。定点补证用 `--only`；全量升级仍要盘点未提及模块并抽查稳定锚点。旧页面未复核会进入回访记录。只有实测材料才能算本版证据，旧版同号 E 编号不得直接引用。
+4. 再次 `freeze "$RUN" "$LIB"`。相同输入重复封包复用原修订。改动已冻结修订会拒绝覆盖。原图按字节去重，多个观察保留各自 ID。`catalog.json` 将不同批次的同一页面或业务归到同一编号。入口名称变化后仍能按旧名查历史。目录按归档先后排列，不能把最后导入的历史样本当成最新版。
+5. 核对 `changes.json` 的 `added` 本轮新见、`changed` 记录变化、`unchanged` 复核字段一致、`unverified` 未复核和 `different_context` 条件不同。`recheck` 列出受影响业务。页面指纹取名称、栏目、结构上级、区域、状态、已观察控件和出边。功能指纹取稳定编号、目标、层级和证明类别。时间、画面字节和动态内容不作为结构改变依据。采集深浅也会影响差异，重要 UI、文案、可用性仍需复看原图。
 
-1. Confirm current version name/code and release channel from system evidence and, when available, in-app/store release notes.
-2. Select the nearest reliable analyzed version as baseline. Record when no reliable baseline exists.
-3. Read the prior version inventory, app evolution inventory, prior evidence, and prior change record.
-4. Create a new evidence session and current version inventory. Reuse stable feature IDs before assigning new ones.
-5. Compare all prior rows and all newly discovered rows. Do not inspect only release-note claims.
-6. Assign each feature a change type and current status. Treat role/config invisibility as `待确认`, not deletion.
-7. For every claimed optimization, capture before/after evidence or cite reliable prior evidence and record:
-   - Source version and target version.
-   - Previous behavior/path/state.
-   - New behavior/path/state.
-   - Observable improvement and affected user task.
-   - Evidence for both sides.
-   - Scope limitation or pending validation.
-8. Update the version-specific inventory first, then merge all changes into the evolution inventory.
-9. Update `版本变更记录.md` with narrative findings, but keep the evolution inventory self-contained.
-10. Verify counts in the version timeline match feature-table change types.
+保留旧 ID 的改名、迁移和同目标设计调整。分拆时主继承者沿用，独立能力分配新 ID。合并或替代保留历史指向。上版有、本版未见只记待确认。下线须有确切依据。宣称优化或退化必须同时给出来源版本、目标版本、前后图、观察差异、可见收益或损失与条件限制。尚待验证的改造方案留在 B。旧项目的功能演进总表与各版本清单可按相同字段继续维护。
 
-## Optimization Evidence Rule
+## 旧项目回放
 
-Do not equate every update with optimization.
+保留原始截图、报告、快照和相对路径，输出到新目录。早期 `schema 1` 的单包台账可直接读取，历史多图库按精确路径、帧 ID 和摘要关联。可选 `--coverage` 专用于含 `ID,本轮,来源,候选,观察,核查目标,未覆盖及复测条件,证据` 的复核表。沿用项只展示来源与旧编号。其他历史材料按[导入协议](operations.md)登记。未知来源、缺步、小程序或其他载体单列。
 
-Use `优化` only when evidence supports a positive change, for example fewer steps, clearer feedback, added capability, improved recovery, reduced ambiguity, faster response, stronger safety, or better task closure. If the result is mixed or intent is visible but benefit is unverified, use `调整` and explain the uncertainty.
+```sh
+python3 -B scripts/study.py preview "$PACKAGE_DIR/r05/snapshot.json" --media-root "$PACKAGE_DIR" \
+  --coverage "$PACKAGE_DIR/r05/coverage.csv" --app-key HIMA \
+  --branches "$PACKAGE_DIR/r05/branches.csv" --historical "$PACKAGE_DIR/r05/historical.csv" \
+  --prior-label "HIMA-20261215/r06" \
+  --condition "绑车账号，另含独立模拟器启动样本" --out "$WORK/replay"
+python3 -B scripts/study.py verify "$WORK/replay" --media-root "$PACKAGE_DIR"
+```
 
-Keep these concepts separate:
+可选 `--branches` 读取本批的 ID、名称、结果、证据，按独立分支登记。`--historical` 读取模块、功能、证据、观察及边界，必须带 `--prior-label` 标明原始修订。两表不改变行业分母，旧编号只在指定来源内有效。
 
-- `已验证优化点`: what the app actually improved between versions.
-- `体验问题`: remaining or newly introduced problem.
-- `优化建议`: analyst proposal for a future version.
+## 最短与最长
 
-Never put an analyst recommendation into the evolution table as if the app already implemented it.
-
-## Stable-ID Rules Across Versions
-
-- Rename or move: retain the same ID.
-- UI redesign with the same user goal and lifecycle: usually retain the same ID.
-- Split one function into independent capabilities: retain the old ID for the primary successor and allocate new IDs for newly independent capabilities; document the split.
-- Merge functions: retain all historical rows and point merged IDs to the surviving ID.
-- Replacement with materially different task logic: allocate a new ID and mark the old ID as replaced.
-- Removal: retain the row forever with last available version and removal evidence.
-
-## Delivery Check
-
-- Current version snapshot contains only current/observable functions plus clearly marked unverified prior functions.
-- Evolution timeline includes every analyzed version.
-- Every changed feature records source and target versions.
-- Every optimization has before/after evidence and an observable benefit.
-- Removed, merged, and replaced features remain searchable by original ID.
-- Reading only `功能清单_演进总表.md` reveals the app's feature evolution and links to each version snapshot.
+- 明确起点，优先使用 `--from S:完整状态ID`。页面查询包含该页所有状态，业务查询只取直接核验的目标状态。无起点时只用已登记起点。无连续证据或目标缺证返回原因。不要从分类树或文件顺序猜步数。
+- 一次有意的点击、切换、滑动或返回计 1。等待、自动跳转、只读观察计 0。未知操作和断点不计入可计算路径。实走路径须逐帧连续，以最近一次起点到首次到达目标计算。同批样本分别给出最短与最长。实走可包含绕行，不代表流程规定必须绕行。
+- 图上最短按用户操作成本求解。图上最长限定首次到达前不重复状态，无环图用拓扑顺序计算，有环图在 `--budget` 预算内搜索。默认展开 50,000 条边。`longest_exact=false` 表示只找到下界，不能说它就是最长。逐边有证据但跨轨迹拼接的路径仍要实走复核。画面、CLI 与实际材料不一致时先检查起终点和状态，不发布错误结论。

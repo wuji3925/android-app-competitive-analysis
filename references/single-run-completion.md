@@ -1,111 +1,40 @@
-# Single-Run Completion Protocol
+# A · 何时可以停
 
-Use this protocol to maximize safe functional coverage in one agent run. It cannot guarantee every server-gated, role-gated, regional, time-limited, paid, or high-risk function is executable. It guarantees that every discovered item is either tested or closed with a precise reason and user handoff.
+## 核对分母
 
-## Completion Model
+每个判定附分子、分母、排除理由和证据编号。`next --all` 给出队列、受阻项、摘要和指标。零分母记未建立，历史包缺字段记不能按新规则复核。保留原项目的覆盖口径，以下是执行诊断。
 
-Use the discovered coverage ledger as the denominator. A run is complete only when:
-
-1. At least one full discovery pass adds no new feature IDs or paths, or a documented external blocker prevents another pass.
-2. Every ledger row has one terminal status.
-3. Every sensitive boundary has a recorded return point and recovery result.
-4. Every user-only continuation appears in `用户补充体验清单.md`.
-5. Reports and visual indexes are generated from the final ledger, not from memory.
-
-Terminal statuses:
-
-| Status | Meaning |
+| 指标 | 分母和分子 |
 |---|---|
-| Tested | The intended safe behavior/state was exercised and evidenced |
-| Boundary reached | The flow was tested to the last safe step before a sensitive action |
-| Blocked by dependency | Login role, region, remote config, hardware, data, time window, or external service prevented access |
-| Not applicable | The candidate feature/state does not apply to this app, account, or profile and the reason is recorded |
+| 一级导航 | 已盘点且适用的全部一级栏目中，有对应根页画面的数量 |
+| 独立控件核验 | 已登记的适用控件中，有明确来源与实测后态的数量。点击次数、返回、等待、滚动另计 |
+| 页面复查、逐页检查 | 全部实见页面中 16 项均有本页证据、结论或适用性依据的页数；另看全部页面 × 16 的逐格进度 |
+| 行业处置 | 本轮全部行业检查项中已有处置结论的数量。受阻、未见与有据排除可计处置，待探索和探索失败不计 |
+| 行业直接核验 | 适用行业项中，本项及全部适用案例达到直接观察目标的数量，仅入口、规则、上版引用、条件不足均不计。全量同时列出原始 128 项和排除项 |
+| 业务案例达标 | 所有登记的适用案例中达到预定深度的数量。入口或规则目标单列，不得把案例数当作业务总数 |
+| 角色条件、计划状态、计划旅程 | 对应计划总量扣有证据的不适用项。受阻仍在分母。确认身份、状态、旅程分别要有同批证据 |
 
-Working statuses `Discovered`, `Queued`, `In progress`, and `Pending` are not valid final states.
+例如一次复查的 53 项均有去向，9 项直达内容、5 项只查到说明、39 项待补，则应写处置 53/53、直接核验 9/53、规则 5 项。若另有 75 项沿用旧批次，应附旧版和日期，累计与本次分列。不能把 53/53 解释成产品功能全覆盖。
 
-Do not report “100% of the app” unless the denominator and exclusions are explicit. Prefer: `已闭环 84/84 个本次发现项，其中实测 68、敏感边界 9、依赖阻断 7`.
+跨角色汇总时，选择同一包名、平台和版本下已验收的批次。按条件各选当前有效的修订，不能把已被替代的工作快照反复叠加。执行 `python3 -B scripts/study.py inventory "$BOOK_OWNER" "$BOOK_GUEST" --out "$WORK/by-role.csv"`。汽车默认分母为全部候选，专题加 `--only`。`anywhere` 表示至少一组条件直接核验，`all_declared` 表示该项所有已登记的适用条件均直接核验。另查 `plan` 中未验证的角色、对象状态和旅程。即使单项在某个角色达标，也不能替未提供的其他身份背书。
 
-## Coverage Ledger
+## 两轮独立复查
 
-Create `evidence/<session-id>/coverage-ledger.csv`:
+1. 固定 `next --all` 输出的 `snapshot`。把原图、可用的控件摘要、路径、条件和检查目标交给独立上下文或复核人员，先不要给探索结论。只交已允许处理的材料。
+2. 按[八类](discovery-rules.json)检查行业反查、截图遗漏、控件遗漏、图谱孤点、流程断步、状态差异、身份边界、证据错配。每类填实际抽查范围、ID、发现或限制。关键任务全查，其他按模块、风险、载体和抽样内容分层覆盖，说明未检查内容。发现漏项后写入 `tasks`，返回源分支。补录改变快照，重新开始连贯的两轮。
+3. 每次通过 `apply` 向 `reviews` 追加记录。字段为 `id,reviewer,context,time,snapshot,core,ordinary,notes`。`context` 为真实独立上下文标识，`core`、`ordinary` 为新增核心和普通项数量。`notes` 是以上八个名称到具体观察的对象。不能用同一次自检改名充数。工具只能核对字段和摘要，无法证明复核者实际独立。
+4. 若无独立复核条件，交带限制的快照和待检查范围，不自行声称通过。
 
-```text
-item_id,feature_id,entry_path,scenario,state_or_role,risk_level,status,last_safe_step,blocked_action,recovery_result,evidence,notes
+补丁结构如下。空值须由真实复查补齐，两个计数填实际非负整数。
+
+```json
+{"reviews":[{"id":"review-01","reviewer":"","context":"","time":"","snapshot":"","core":null,"ordinary":null,
+"notes":{"行业":"","截图":"","控件":"","图谱":"","流程":"","状态":"","身份":"","证据":""}}]}
 ```
 
-Use one row per materially different scenario, state, or role. Example rows may share `SEA-03` but differ by `有结果`, `空结果`, and `未登录`.
+## 收尾
 
-Execution loop:
-
-1. Discover visible entries and add rows immediately.
-2. Select the highest-value untested row, while batching rows that share an entry path.
-3. Navigate from a known stable point and execute to completion or boundary.
-4. Capture evidence and update the row before switching context.
-5. Recover to a stable point after sensitive, failed, or destructive-looking paths.
-6. Continue until no queued row remains.
-7. Run another discovery pass and repeat if new rows appear.
-
-After each row update, persist the checkpoint required by `references/resume-protocol.md`. The ledger remains authoritative for item status; the resume state points to the next row and safe navigation path.
-
-Do not abandon lower-priority settings, help, message, privacy, lifecycle, or empty/error-state rows after core flows are complete.
-
-## Discovery Convergence
-
-Pass 1 covers all visible primary and secondary navigation, scroll tails, overlays, onboarding, profile, and settings.
-
-Pass 2 revisits:
-
-- Entries revealed by login, permission, city/content selection, or first-pass interaction.
-- Tabs or home modules whose content changed after navigation.
-- Long-page tails, overflow menus, contextual menus, and secondary CTAs.
-- Detail pages that expose related features, status pages, support, or after-sales paths.
-- Notifications/deep links available within the tested account.
-
-If pass 2 finds new entries, add them and perform another pass after testing them. Stop discovery when a complete pass adds no new feature ID/path. Avoid infinite exploration of content items: sample repeated content templates, but enumerate distinct functions and states.
-
-## Sensitive-Boundary Recovery
-
-Apply this automatically when the next action could create cost, obligation, publication, identity exposure, physical control, emergency response, irreversible change, or contact with another person.
-
-1. Identify the boundary before tapping the sensitive CTA.
-2. Capture the last safe screen and UI dump.
-3. Record:
-   - Feature ID and entry path.
-   - Completed step numbers.
-   - Exact CTA/action not executed.
-   - Data already entered or selected, excluding secrets/private values.
-   - Expected next state, clearly labeled as inference unless visible.
-4. Cancel using the in-app cancel/close action when available; otherwise use system Back once and re-inspect.
-5. Verify whether a draft, cart item, reservation, order, message, upload, or state change was created. Clean up only when deletion is clearly safe and non-destructive; otherwise record it.
-6. Return to a stable checkpoint such as the feature home, tab root, or app home.
-7. Update the ledger to `Boundary reached` and continue the next queued item.
-
-If Back risks submitting, discarding valuable user data, or triggering an unknown action, stop that path and ask the user only for the minimum intervention needed. A boundary in one feature does not block unrelated features.
-
-## Recovery From Ordinary Interruptions
-
-- Popup or permission: record the state, choose the safest reversible option, then test the alternate state only if safely recoverable.
-- Login gate: test the logged-out gate, mark role dependency, and continue public features. Ask for login only when it unlocks a substantial portion of the queue.
-- Crash/freeze: capture evidence, relaunch, verify state recovery, retry once from the nearest checkpoint, then continue other rows.
-- Navigation loss: relaunch or return to app home, use the recorded entry path, and continue from the next untested row.
-- Network failure: capture the failure and retry/recover once; do not let one unavailable endpoint end the run.
-
-## User Continuation Handoff
-
-Generate `evidence/<session-id>/用户补充体验清单.md`. Group items by feature ID and risk type. Include only steps the user must personally perform or explicitly authorize.
-
-For each item provide:
-
-```markdown
-## PAY-02 支付确认
-
-- 当前覆盖：已到达支付确认页，未点击“确认支付”
-- 入口路径：首页 > 商品详情 > 立即购买 > 提交订单 > 支付确认
-- 智能体返回点：第 5 步“确认支付”前，点击左上角关闭并确认取消
-- 请用户完成：在可接受的测试条件下完成支付，记录支付结果、处理中、失败和取消状态
-- 请记录：操作时间、账号角色、步骤、页面文案、结果状态、异常反馈
-- 建议证据：支付结果页截图、订单状态截图；截图前隐藏金额、姓名、地址和订单号
-- 回填位置：当前版本 `功能清单.md`、`功能清单_演进总表.md` 的 PAY-02、`coverage-ledger.csv` 对应行及本节
-```
-
-End the file with a blank observation template the user can fill in. Never instruct the user to perform an unsafe action merely to improve coverage; state the risk and make the continuation optional.
+- 先核实已处理全部可执行任务、每个受阻任务有最后安全画面与原因、后续条件、回到哪一步。检查导航未漏栏、无未处置控件、页面下段和返回路径有依据、业务案例与终点一致、上版和本版无串号、同状态重拍已完成。一次机会性抽样不等于全量。
+- `阶段快照` 表示仍有待办，`部分核验` 表示受限，`约定范围待人工验收` 需再核实材料、独立复查和交付要求。最后两轮必须审查同一快照、无新增核心项且普通新增低于配置阈值（默认 1）。旧版的六项百分比只是辅助诊断。点击率或高处置率均不能单独结束走查。
+- `freeze` 后执行 `verify`。逐一检查 HTML 页面视图、业务视图、路径、覆盖与版本，抽查每类入口、末端、缺口、长路径、断点、多入口同页。检查截图与证据 ID 及 SHA-256，抽查模型能否在少量检索后回答。保留发现、不确定点和下个可验证任务。
+- 交付库入口和指定修订、角色条件、上述分母、核心任务结果、安全边界和补测清单。临时记录、工作区和封存包用途不同。旧手工台账仍按原项目约定维护，不重写冻结材料。
