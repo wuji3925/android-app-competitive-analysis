@@ -109,6 +109,8 @@ python3 -B scripts/study.py dispatch review --signal conflict --pool "$WORK/pool
 
 用新目录运行 `python3 -B scripts/study.py demo "$WORK"`。它会生成两个独立的演练清单。两份都含四个虚构模型和一笔模拟用量。以下命令只读文件，重复运行不扣额度。正式研究须自行预检并去掉 `--synthetic`。
 
+打开 `$WORK/routing/index.html` 试算。选择单页核图，将输入从 2,780 切换到 2,800，再切换到独立复核。保留额度会改变本轮建议。每组结果都由同一版 `dispatch` 生成，可展开页面中的命令复现。界面展示生成时的合成快照，修改清单后请直接运行命令。
+
 ```sh
 A="$WORK/routing/import/pool.json"
 B="$WORK/routing/compare/pool.json"

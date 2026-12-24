@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'"
+    />
+    <title>走查时，哪个模型够用？ · Android App 竞品分析</title>
+    <style>
+      :root {
+        --ink: #152d39;
+        --dim: #52666e;
+        --edge: #dce4e4;
+        --teal: #006852;
+        --bg: #f3f6f5;
+        --blue: #2750a1;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--bg);
+        font:
+          16px/1.65 "PingFang SC",
+          "Microsoft YaHei",
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      main,
+      header {
+        max-width: 1092px;
+        margin: auto;
+        padding: 0 28px;
+      }
+      header {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 28px;
+        font-size: 14px;
+      }
+      header b {
+        letter-spacing: 0.04em;
+      }
+      .logo {
+        display: inline-block;
+        vertical-align: middle;
+        width: 22px;
+        height: 19px;
+        border-right: 5px solid var(--teal);
+        border-left: 5px solid var(--teal);
+        position: relative;
+        margin-right: 12px;
+        transform: skew(-18deg);
+      }
+      .logo:after {
+        content: "";
+        position: absolute;
+        border-right: 5px solid var(--teal);
+        height: 12px;
+        bottom: 0;
+        left: 3.5px;
+      }
+      a {
+        color: var(--teal);
+        text-underline-offset: 4px;
+      }
+      a:hover {
+        color: var(--blue);
+      }
+      h1 {
+        font-size: clamp(28px, 4vw, 44px);
+        letter-spacing: -0.04em;
+        line-height: 1.2;
+        margin: 38px 0 12px;
+      }
+      h2 {
+        font-size: 23px;
+        line-height: 1.4;
+        margin: 0 0 14px;
+      }
+      h3 {
+        margin: 0;
+        font-size: 18px;
+      }
+      p {
+        margin: 6px 0 0;
+        color: var(--dim);
+      }
+      .panel {
+        margin-top: 25px;
+        background: white;
+        display: grid;
+        grid-template-columns: 41% 59%;
+        border-radius: 20px;
+        box-shadow: 0 4px 20px #142f3908;
+        border: 1px solid var(--edge);
+        overflow: hidden;
+      }
+      .pick,
+      .answer {
+        padding: 28px 32px;
+        min-width: 0;
+      }
+      .pick {
+        display: grid;
+        gap: 17px;
+        align-content: start;
+      }
+      .answer {
+        background: #123e3b;
+        color: #f8fffd;
+        --muted: #c2dfd9;
+        display: flex;
+        flex-direction: column;
+      }
+      .answer.hold,
+      .answer.draft {
+        background: #563c22;
+        --muted: #f7ddbc;
+      }
+      .answer.local {
+        background: #213c59;
+        --muted: #d7e7ff;
+      }
+      .answer h2 {
+        margin: 0;
+        font-size: 29px;
+        letter-spacing: -0.02em;
+      }
+      .answer p {
+        color: var(--muted);
+      }
+      label {
+        min-width: 0;
+        color: var(--dim);
+        font-size: 14px;
+        font-weight: 500;
+      }
+      select {
+        display: block;
+        max-width: 100%;
+        width: 100%;
+        cursor: pointer;
+        font: inherit;
+        color: var(--ink);
+        font-size: 16px;
+        border: 1px solid #becdcd;
+        background: #fff;
+        border-radius: 10px;
+        padding: 10px 12px;
+        margin-top: 4px;
+        min-height: 46px;
+      }
+      select:focus-visible,
+      button:focus-visible,
+      summary:focus-visible {
+        outline: 3px solid #399a90;
+        outline-offset: 3px;
+      }
+      #tasknote {
+        font-size: 13px;
+        margin: 0;
+      }
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 12px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .code {
+        font:
+          13px ui-monospace,
+          SFMono-Regular,
+          monospace;
+        border: 1px solid #ffffff4a;
+        border-radius: 20px;
+        padding: 4px 10px;
+        color: white;
+      }
+      .strip {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-top: 20px;
+        padding: 15px 0 11px;
+        border-top: 1px solid #ffffff36;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .strip b {
+        display: block;
+        color: white;
+        font-size: 23px;
+      }
+      .bar {
+        display: flex;
+        height: 9px;
+        background: #ffffff26;
+        border-radius: 5px;
+        overflow: hidden;
+      }
+      .bar span {
+        display: block;
+      }
+      .allocated {
+        background: #6fe0c4;
+      }
+      .held {
+        background: #f3cd84;
+      }
+      .past {
+        background: #ffffff76;
+      }
+      .answer .tip {
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      .fill {
+        flex-grow: 1;
+        min-height: 10px;
+      }
+      details {
+        margin-top: 12px;
+        padding: 13px 17px;
+        border: 1px solid var(--edge);
+        background: #fff;
+        border-radius: 12px;
+      }
+      summary {
+        cursor: pointer;
+        color: var(--teal);
+        font-size: 14px;
+        font-weight: 600;
+      }
+      pre {
+        font:
+          13px/1.55 ui-monospace,
+          monospace;
+        white-space: pre-wrap;
+        word-break: break-word;
+        margin-bottom: 0;
+      }
+      .stats {
+        margin-top: 34px;
+      }
+      .two {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        margin-top: 14px;
+      }
+      .card {
+        background: white;
+        border: 1px solid var(--edge);
+        padding: 22px 24px;
+        border-radius: 15px;
+      }
+      .faint {
+        font-size: 14px;
+      }
+      .chart {
+        margin: 18px 0 14px;
+      }
+      .row {
+        display: grid;
+        align-items: center;
+        grid-template-columns: 82px 1fr 65px;
+        gap: 10px;
+        margin: 10px 0;
+        font-size: 14px;
+      }
+      .row b {
+        text-align: right;
+      }
+      .rail {
+        background: #f1f4f5;
+        height: 12px;
+        border-radius: 3px;
+      }
+      .rail i {
+        background: #96aeb7;
+        height: 100%;
+        display: block;
+        border-radius: 3px;
+      }
+      .row:last-child i {
+        background: var(--teal);
+      }
+      strong {
+        color: var(--teal);
+      }
+      .bottom {
+        font-size: 14px;
+        display: flex;
+        gap: 20px;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        margin: 24px 0 30px;
+        padding: 16px 0;
+        border-top: 1px solid var(--edge);
+        color: var(--dim);
+      }
+      .small {
+        font-size: 13px;
+        color: var(--dim);
+      }
+      @media (max-width: 760px) {
+        main,
+        header {
+          padding-left: 16px;
+          padding-right: 16px;
+        }
+        header {
+          font-size: 12px;
+          padding-top: 20px;
+        }
+        h1 {
+          margin-top: 24px;
+        }
+        .panel,
+        .two {
+          grid-template-columns: 100%;
+        }
+        .pick,
+        .answer,
+        .card {
+          padding: 19px 18px;
+        }
+        .pick {
+          gap: 10px;
+        }
+        .row {
+          grid-template-columns: 74px 1fr 54px;
+          gap: 7px;
+        }
+        .strip {
+          font-size: 12px;
+          gap: 5px;
+        }
+        .strip b {
+          font-size: 21px;
+        }
+        .bottom {
+          gap: 10px;
+        }
+        .eyebrow {
+          flex-wrap: wrap;
+        }
+        .answer h2 {
+          font-size: 25px;
+        }
+        .lead {
+          font-size: 15px;
+        }
+        header a {
+          white-space: nowrap;
+        }
+        .chart {
+          margin: 13px 0;
+        }
+        .stats {
+          margin-top: 23px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <b><i class="logo"></i>Android App 竞品分析</b
+      ><a href="https://github.com/wuji3925/android-app-competitive-analysis/blob/main/references/model-routing.md"
+        >查看选型指南 ↗</a
+      >
+    </header>
+    <main>
+      <h1>走查时，哪个模型够用？</h1>
+      <p class="lead">试着切换任务和现场条件。以下建议来自离线演练，使用虚构模型，不会调用服务或消耗配额。</p>
+      <section class="panel" aria-label="选模演练">
+        <div class="pick">
+          <label>当前任务<select id="stage"></select></label>
+          <label>现场条件<select id="signal"></select></label>
+          <label>本次输入上界（含图片与历史）<select id="bounds"></select></label>
+          <p id="tasknote">
+            两个阶段各有 5,000 token，已用 700，保留 1,200 给复核、决策和领导版。每次切换都从同一余额试算。
+          </p>
+        </div>
+        <div class="answer" id="answer" aria-live="polite">
+          <div class="eyebrow"><span id="caption">当前建议</span><span class="code" id="action"></span></div>
+          <h2 id="result"></h2>
+          <p id="desc"></p>
+          <div class="fill"></div>
+          <div class="strip">
+            <span>输出上限<b id="cap"></b></span><span>请求上界<b id="total"></b></span
+            ><span>该任务可用<b id="usable"></b></span>
+          </div>
+          <div class="bar" aria-hidden="true">
+            <span class="past" style="width: 14%"></span><span class="allocated" id="allocated"></span
+            ><span class="held" id="held"></span>
+          </div>
+          <p class="tip" id="hint"></p>
+        </div>
+      </section>
+      <details>
+        <summary>在 Skill 根目录复现当前结果</summary>
+        <p class="faint">首次选择尚不存在的目录生成演练材料。已有演练时直接设置 WORK 并运行最后一条命令。</p>
+        <pre id="command"></pre>
+        <p class="faint">
+          只有返回 select 才能进入正式调用。实际使用由宿主串行执行并回填台账。这里的预检记录和额度限合成演练使用。
+        </p>
+      </details>
+      <section class="stats">
+        <h2>两组本地对照</h2>
+        <div class="two">
+          <article class="card">
+            <h3>7 个合成页面的模型实耗</h3>
+            <p class="faint">Qwen3.5 4B · 输入与输出合计</p>
+            <div class="chart">
+              <div class="row">
+                完整返回
+                <div class="rail"><i style="width: 100%"></i></div>
+                <b>3,507</b>
+              </div>
+              <div class="row">
+                仅去空白
+                <div class="rail"><i style="width: 57.14%"></i></div>
+                <b>2,004</b>
+              </div>
+              <div class="row">
+                精简返回
+                <div class="rail"><i style="width: 56.52%"></i></div>
+                <b>1,982</b>
+              </div>
+            </div>
+            <p class="faint">
+              三组都正确提取 7/7 页的编号、页名和本页截图编号。精简版比完整返回少
+              <strong>43.48%</strong>。能直接读字段时，脚本就够了。
+            </p>
+          </article>
+          <article class="card">
+            <h3>402 次查询的工具文本</h3>
+            <p class="faint">历史库与合成待办 · o200k_base</p>
+            <div class="chart">
+              <div class="row">
+                完整返回
+                <div class="rail"><i style="width: 100%"></i></div>
+                <b>204,099</b>
+              </div>
+              <div class="row">
+                仅去空白
+                <div class="rail"><i style="width: 65.79%"></i></div>
+                <b>134,275</b>
+              </div>
+              <div class="row">
+                精简返回
+                <div class="rail"><i style="width: 57.78%"></i></div>
+                <b>117,937</b>
+              </div>
+            </div>
+            <p class="faint">
+              少 <strong>42.22%</strong>。换用 cl100k_base 少
+              39.92%。只统计命令返回的文字，不包含读图、推理或其他调用成本。
+            </p>
+          </article>
+        </div>
+        <p class="small">
+          适用边界　6 组图文预检中，关闭推理并指定字段结构后，仅 1 组文字与图卡都答对。这套 4B
+          配置仅用于可核对的提取草稿。尚无真机覆盖率或跨厂商账单结论。
+        </p>
+      </section>
+      <div class="bottom">
+        <span>2026-12-24　·　合成演练</span
+        ><span
+          ><a href="../library/DEMO_A/index.html">模拟甲知识库</a>　<a href="../report/management.html"
+            >模拟领导简报</a
+          ></span
+        >
+      </div>
+    </main>
+    <script id="demo-data" type="application/json">
+      {"rows":null}
+    </script>
+    <script>
+      const model = JSON.parse(document.getElementById("demo-data").textContent);
+      if (!model.rows) {
+        document.querySelector(".panel").hidden = true;
+        document.querySelector("details").hidden = true;
+        document.querySelector(".bottom").hidden = true;
+        document.querySelector(".lead").textContent =
+          "这是页面模板。请在 Skill 根目录运行 python3 -B scripts/study.py demo 新目录，然后打开新目录里的 routing/index.html。";
+      } else {
+        const el = (id) => document.getElementById(id),
+          num = (x) => (x == null ? "—" : x.toLocaleString("en-US"));
+        function fill(id, opts, initial) {
+          for (const [key, name] of Object.entries(opts)) el(id).add(new Option(name, key));
+          el(id).value = initial;
+          el(id).onchange = update;
+        }
+        fill("stage", model.stages, "screen");
+        fill("signal", model.signals, "normal");
+        fill("bounds", Object.fromEntries(model.bounds.map((n) => [n, num(n) + " token"])), "1600");
+        const labels = {
+          "demo-eye": "轻量视觉模型",
+          "demo-text": "轻量文本模型",
+          "demo-general": "标准模型",
+          "demo-expert": "强推理模型",
+        };
+        function update() {
+          const stage = el("stage").value,
+            signal = el("signal").value,
+            input = Number(el("bounds").value),
+            row = model.rows[[stage, signal, input].join(".")],
+            go = row.action === "select",
+            active = row.usable != null;
+          const need = active ? input + row.cap : null,
+            over = active && need > row.usable;
+          el("answer").className = "answer " + row.action;
+          el("action").textContent = row.action;
+          el("caption").textContent = go
+            ? row.model + "  ·  " + { low: "低", medium: "中", high: "高" }[row.effort] + "推理"
+            : "当前建议";
+          el("result").textContent = go
+            ? labels[row.model]
+            : row.action === "local"
+              ? "交给本地脚本"
+              : over
+                ? "本次超出 " + num(need - row.usable) + " token"
+                : "暂停这项任务";
+          el("desc").textContent = go
+            ? "只提供" + row.send + "。" + (signal === "limit" ? "首选模型暂不可用，保留本题推理强度。" : "")
+            : row.reason;
+          if (row.action === "draft") {
+            el("result").textContent = "仅可整理待核草稿";
+            el("caption").textContent = row.model + "  ·  " + labels[row.model];
+          }
+          if (
+            (signal === "conflict" || (signal === "unclear" && stage === "ui")) &&
+            (stage === "screen" || stage === "ui") &&
+            !over
+          )
+            el("desc").textContent =
+              "本次演练的强模型只有文字能力。不能把图像争议交给它，保留争议或交给合格的复核人员。";
+          el("cap").textContent = active ? num(row.cap) : "—";
+          el("total").textContent = active ? num(need) : "0";
+          el("usable").textContent = num(row.usable);
+          el("allocated").style.width = active ? row.usable / 50 + "%" : "0";
+          el("held").style.width = active ? (4300 - row.usable) / 50 + "%" : "0";
+          el("hint").textContent = active
+            ? (row.usable === 4300 ? "本任务可用预留额度。" : "已留出 1,200 token。") +
+              (over
+                ? "输入缩到 " + num(row.usable - row.cap) + " 以内再评估。"
+                : go
+                  ? "按上限计算，本次后可用 " + num(row.usable - need) + "。"
+                  : row.action === "draft" ? "如采用草稿也须记账。" : "本次不扣额度。")
+            : "不调用模型，保留可用额度。";
+          el("command").textContent =
+            'WORK="$HOME/app-study-demo"\npython3 -B scripts/study.py demo "$WORK"\npython3 -B scripts/study.py dispatch ' +
+            stage +
+            ' --synthetic --pool "$WORK/routing/' +
+            row.mode +
+            '/pool.json" --input-tokens ' +
+            input +
+            row.addon;
+        }
+        update();
+      }
+    </script>
+  </body>
+</html>

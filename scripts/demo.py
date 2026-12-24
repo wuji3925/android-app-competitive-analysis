@@ -4,10 +4,11 @@ import json
 from pathlib import Path
 
 if __package__:
-    from . import comparison, discovery as d, fieldwork, knowledge, preflight, session as s
+    from . import comparison, discovery as d, dispatch, fieldwork, knowledge, preflight, session as s
 else:
     import comparison
     import discovery as d
+    import dispatch
     import fieldwork
     import knowledge
     import preflight
@@ -140,6 +141,46 @@ def sample_pool(folder, mode, fixture):
                                     budget=dict(tokens=5000, reserve=1200, strong_calls=1)))
 
 
+def routing_guide(folder):
+    """Render only this demo's synthetic pools. Run the same selector as the CLI for every choice."""
+    stages = dict(structure='A · 页面登记', screen='A · 单页核图', plan='A · 初始盘点',
+                  branch='A · 复杂分支', review='A · 独立复核', align='B · 同义业务对齐',
+                  ui='B · 界面对照', decision='B · 业务建议', brief='B · 领导版压缩',
+                  script='本地 · 路径与校验')
+    signals = dict(normal='日常任务', limit='首选模型限流', unclear='证据清晰但难判断',
+                   conflict='复核意见冲突', missing='缺证或条件不足', overlay='系统弹窗遮挡',
+                   private='材料未授权', unsafe='操作有风险', fail='一次重试仍失败')
+    bounds = [800, 1600, 2400, 2780, 2800, 3200, 4000]
+    rows = {}
+    for stage in stages:
+        mode = 'import' if stage == 'script' or dispatch.TASKS[stage][0] == 'A' else 'compare'
+        pool = folder/mode/'pool.json'
+        first = dispatch.dispatch(stage, pool, synthetic=True, input_tokens=bounds[0]).get('model')
+        for signal in signals:
+            opts, addon = {}, ''
+            if signal == 'limit' and first:
+                opts, addon = dict(exclude=[first]), ' --exclude '+first
+            elif signal == 'fail':
+                opts, addon = dict(retry=2), ' --retry 2'
+            elif signal not in ('normal', 'limit'):
+                opts, addon = dict(signal=signal), ' --signal '+signal
+            for size in bounds:
+                r = dispatch.dispatch(stage, pool, synthetic=True, input_tokens=size, **opts)
+                fields = {k: r[k] for k in ('action', 'model', 'effort', 'reason', 'send') if k in r}
+                fields.update(mode=mode, addon=addon)
+                if 'budget' in r:
+                    fields.update(usable=r['budget']['usable'], cap=r['output_cap'])
+                rows[f'{stage}.{signal}.{size}'] = fields
+    data = json.dumps(dict(stages=stages, signals=signals, bounds=bounds, rows=rows),
+                      ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
+    template = Path(__file__).with_name('routing.html').read_text(encoding='utf-8')
+    marker = '{"rows":null}'
+    d.require(template.count(marker) == 1, '请检查选模演练模板')
+    page = folder/'index.html'
+    page.write_text(template.replace(marker, data), encoding='utf-8')
+    return str(page)
+
+
 def demo(out):
     out.mkdir(mode=0o700, parents=True, exist_ok=False)
     for mode in ('import', 'compare'):
@@ -161,7 +202,7 @@ def demo(out):
     result = comparison.compare(books, out/'report', out/'compare.json',
                                 '试驾后，如何让用户更快找回报告？', primary='DEMO_A',
                                 only=FOCUS, findings=out/'findings.json', include_images=True)
-    return dict(synthetic=True, books=[str(path) for path in books],
+    return dict(synthetic=True, routing=routing_guide(out/'routing'), books=[str(path) for path in books],
                 inputs=str(out/'examples'), **result)
 
 

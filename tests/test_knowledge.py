@@ -74,6 +74,34 @@ class Books(unittest.TestCase):
         self.assertEqual(dispatch.dispatch('screen', a, input_tokens=2800, synthetic=True)['action'], 'hold')
         self.assertEqual(dispatch.dispatch('review', a, input_tokens=2800, synthetic=True)['action'], 'select')
 
+    def test_offline_routing_guide_agrees_with_selector(self):
+        page = (self.root/'routing/index.html').read_text(encoding='utf-8')
+        table = json.loads(page.split('id="demo-data" type="application/json">')[1].split('</script>')[0])
+        self.assertEqual(set(table['stages']), set(dispatch.TASKS) | {'script'})
+        self.assertEqual(len(table['rows']), len(table['stages'])*len(table['signals'])*len(table['bounds']))
+        self.assertNotIn(str(self.root), page)
+        for key, entry in table['rows'].items():
+            stage, signal, size = key.split('.')
+            pool = self.root/'routing'/entry['mode']/'pool.json'
+            flags = entry['addon'].split()
+            opts = {}
+            if flags:
+                name, value = flags
+                if name == '--exclude':
+                    opts['exclude'] = [value]
+                elif name == '--retry':
+                    opts['retry'] = int(value)
+                else:
+                    self.assertEqual(name, '--signal')
+                    opts['signal'] = value
+            output = dispatch.dispatch(stage, pool, synthetic=True, input_tokens=int(size), **opts)
+            for field in ('action', 'model', 'effort', 'reason', 'send'):
+                self.assertEqual(entry.get(field), output.get(field), key)
+            self.assertEqual(entry.get('usable'), output.get('budget', {}).get('usable'), key)
+            self.assertEqual(entry.get('cap'), output.get('output_cap'), key)
+        self.assertEqual(table['rows']['review.limit.1600']['action'], 'draft')
+        self.assertEqual(table['rows']['screen.overlay.800']['action'], 'hold')
+
     def test_brief_commands_preserve_meaning_and_are_smaller(self):
         exe = Path(__file__).resolve().parents[1]/'scripts/study.py'
         def compare_output(*args):

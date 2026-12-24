@@ -26,7 +26,7 @@ python3 -B scripts/study.py focus "$WORK/report" DRIVE_REVIEW --brief
 python3 -B scripts/study.py history "$WORK/library/DEMO_A" 试驾报告
 ```
 
-打开 `library/DEMO_A/index.html` 进入历次修订，或直接打开 `$BOOK/index.html` 看页面、业务、路径和覆盖。`report/management.html` 给负责人，`report/details.html` 查看逐项证据，`examples/` 提供可运行的数据格式。示例中的真机与模型能力均未实测。无 Pillow 仍可运行，演示图会改用位置卡。
+打开 `$WORK/routing/index.html` 切换任务、现场条件和输入量，查看选模建议、额度和复现命令。再从页面下方进入模拟甲的知识库或领导简报。`$BOOK/index.html` 看页面、业务、路径和覆盖，`report/details.html` 查看逐项证据，`examples/` 提供可运行的数据格式。演练中的设备和模型均为模拟，另附的本地实测用量仅供参照。无 Pillow 仍可运行，演示图会改用位置卡。
 
 ## 模型怎么选
 
