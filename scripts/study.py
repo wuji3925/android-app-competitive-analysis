@@ -14,7 +14,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(required=True)
     preflight.commands(sub)
-    for name in ('fieldwork', 'knowledge', 'history', 'inventory', 'comparison', 'demo'):
+    for name in ('fieldwork', 'knowledge', 'history', 'inventory', 'ledgers', 'comparison', 'demo'):
         import importlib
         module = importlib.import_module(f'{__package__}.{name}' if __package__ else name)
         module.commands(sub)
