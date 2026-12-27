@@ -1,6 +1,6 @@
 # 汽车 App 研究
 
-**2026-12-27 · 鸿蒙智行与五款汽车 App**　[研究与七份报告](comparisons/20261227_hima-por-mi-nio-xp-li_purchase-ownership/README.md) · [六款知识库](竞品知识库/README.md) · [19 项建议](comparisons/20261227_hima-por-mi-nio-xp-li_purchase-ownership/建议与验证.csv)
+**2026-12-27 · 鸿蒙智行与五款汽车 App**　[研究与七份报告](comparisons/20261227_hima-por-mi-nio-xp-li_purchase-ownership/README.md) · [六款知识库](竞品知识库/README.md) · [19 项建议](comparisons/20261227_hima-por-mi-nio-xp-li_purchase-ownership/建议与验证.csv) · [下载全部原图与离线知识库](atlas/20261227-six-apps/README.md)
 
 **建议先核对试算车型，再处理手选门店被替换和价格解释。** 20 组具体车型入口中，7 组首次试算出现另一款车，分别复查仍能再现。享界 V8 和问界新 M7 互换时，原先手选的店先保留，随后被替换。新 M7 参数页与 2026 款试算页还需对齐版本编号，才能判断八组近似配置的差额。实测仅说明这批入口和样本的表现，未测用户发生率、成交价和转化效果。
 

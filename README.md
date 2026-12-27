@@ -1,6 +1,6 @@
 # Android App 功能探索与竞品分析
 
-**2026-12-27 · 鸿蒙智行与五款汽车 App**　[研究与七份报告](projects/automotive/comparisons/20261227_hima-por-mi-nio-xp-li_purchase-ownership/README.md) · [六款知识库](projects/automotive/竞品知识库/README.md) · [19 项建议](projects/automotive/comparisons/20261227_hima-por-mi-nio-xp-li_purchase-ownership/建议与验证.csv)
+**2026-12-27 · 鸿蒙智行与五款汽车 App**　[研究与七份报告](projects/automotive/comparisons/20261227_hima-por-mi-nio-xp-li_purchase-ownership/README.md) · [六款知识库](projects/automotive/竞品知识库/README.md) · [19 项建议](projects/automotive/comparisons/20261227_hima-por-mi-nio-xp-li_purchase-ownership/建议与验证.csv) · [下载全部原图与离线知识库](projects/automotive/atlas/20261227-six-apps/README.md)
 
 本批含经用户明确授权在此公开仓库发布的实机原图和记录，可能涉及账号、车辆、位置及会话。再次传播前请核对权限。
 

@@ -1,6 +1,6 @@
 # 理想汽车
 
-**2026-12-27**　[Android 8.28.3 · LI-20261227-r01 · 共同任务直接核验 28/128](versions/8.28.3/packages/LI-20261227/r01/README.md) · [单品报告](versions/8.28.3/packages/LI-20261227/r01/单品洞察.pptx) · [六款对照](../../comparisons/20261227_hima-por-mi-nio-xp-li_purchase-ownership/README.md)
+**2026-12-27**　[Android 8.28.3 · LI-20261227-r01 · 共同任务直接核验 28/128](versions/8.28.3/packages/LI-20261227/r01/README.md) · [单品报告](versions/8.28.3/packages/LI-20261227/r01/单品洞察.pptx) · [六款对照](../../comparisons/20261227_hima-por-mi-nio-xp-li_purchase-ownership/README.md) · [离线原图与完整记录](../../atlas/20261227-six-apps/README.md)
 
 **用户需要知道默认门店是怎样选出来的**
 
