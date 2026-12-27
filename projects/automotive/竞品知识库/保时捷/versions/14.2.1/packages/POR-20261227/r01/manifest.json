@@ -1,0 +1,16 @@
+{
+  "app": "保时捷",
+  "code": "POR",
+  "version": "14.2.1",
+  "revision": "POR-20261227-r01",
+  "device": "PAL-AL00",
+  "android": "12",
+  "input": "知识库/POR/versions/14.2.1/POR-20261227-r01",
+  "sha256": {
+    "manifest.json": "d69a7d5f49020ad8ebd168ec03dc2a50d64b81155b6c710f7e490371fb3f1534",
+    "SHA256SUMS": "bb62c47a30731d78ba3d71b477fc62d84eb6bb7fc59e8b2879a05c4a7cee5e2a",
+    "evidence.csv": "c67ef997b7faadfb691c35099e35f8b95c2d3c4ee9cf0cbb1cda20f11bbd7ca8"
+  },
+  "direct": 36,
+  "total": 128
+}

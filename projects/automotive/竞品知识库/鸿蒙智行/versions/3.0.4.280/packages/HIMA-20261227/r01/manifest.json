@@ -1,0 +1,16 @@
+{
+  "app": "鸿蒙智行",
+  "code": "HIMA",
+  "version": "3.0.4.280",
+  "revision": "HIMA-20261227-r01",
+  "device": "PAL-AL00",
+  "android": "12",
+  "input": "知识库/HIMA/versions/3.0.4.280/HIMA-20261227-r01",
+  "sha256": {
+    "manifest.json": "c2d75d29e57003ed38bd6f82ebd481e7c1aefbbc861dfae1ea4351422c4bbb56",
+    "SHA256SUMS": "3bc2faa430a0625a498f01ccb33908b86bbbcbaa7a5215622df460a0d17f0931",
+    "evidence.csv": "821b34bdda57672ab41f2b23456cc586097c97b5911b23e03372ed239b118b0d"
+  },
+  "direct": 40,
+  "total": 128
+}

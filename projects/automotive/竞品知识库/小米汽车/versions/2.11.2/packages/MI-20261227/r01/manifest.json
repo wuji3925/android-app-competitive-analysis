@@ -1,0 +1,16 @@
+{
+  "app": "小米汽车",
+  "code": "MI",
+  "version": "2.11.2",
+  "revision": "MI-20261227-r01",
+  "device": "PAL-AL00",
+  "android": "12",
+  "input": "知识库/MI/versions/2.11.2/MI-20261227-r01",
+  "sha256": {
+    "manifest.json": "51e89f28f20efb53e992dcc83adf2d5b17f384466564addf24b0272204fa0e97",
+    "SHA256SUMS": "76c425373ce79d9d61843bc23e23374b40b3cb019b7b2496023b6f8dada62ff7",
+    "evidence.csv": "3c5392c70be380f53fbecb94e029e91fe5ac9fcc4372995e2fdd009ac4778e1d"
+  },
+  "direct": 30,
+  "total": 128
+}

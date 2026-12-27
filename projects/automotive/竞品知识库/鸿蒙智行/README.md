@@ -1,5 +1,17 @@
 # 鸿蒙智行
 
+**2026-12-27**　[Android 3.0.4.280 · HIMA-20261227-r01 · 共同任务直接核验 40/128](versions/3.0.4.280/packages/HIMA-20261227/r01/README.md) · [单品报告](versions/3.0.4.280/packages/HIMA-20261227/r01/单品洞察.pptx) · [六款对照](../../comparisons/20261227_hima-por-mi-nio-xp-li_purchase-ownership/README.md)
+
+**从选车到试算，先让用户确认是同一辆车**
+
+同一入口能找到参数表、金融试算与门店。参数表切到经典版再回来，原来的列和参数位置仍在。
+
+当工具重选车型，或自动推荐晚于手选结果返回，旧值和新值都有可能被用户当成已确认的选择。
+
+设备为 PAL-AL00、Android 12。保留现场已有的登录和车辆条件，逐帧判定身份。后续请按[条件补测表](../../comparisons/20261227_hima-por-mi-nio-xp-li_purchase-ownership/角色与条件补测.csv)筛选本应用，先查缺口，再补录同身份、同车型下的前后画面。
+
+## 历史研究
+
 ## 鸿蒙智行 · 2026-12-20
 
 [复核报告](versions/3.0.4.260/packages/HIMA-20261219/r05/README.md) · [逐项查图](versions/3.0.4.260/packages/HIMA-20261219/r05/查图.md) · [39 项缺口](versions/3.0.4.260/packages/HIMA-20261219/r05/gaps.csv) · [简报](versions/3.0.4.260/packages/HIMA-20261219/r05/复核简报.pdf)

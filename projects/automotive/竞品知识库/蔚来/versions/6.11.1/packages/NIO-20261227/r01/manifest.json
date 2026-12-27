@@ -1,0 +1,16 @@
+{
+  "app": "蔚来",
+  "code": "NIO",
+  "version": "6.11.1",
+  "revision": "NIO-20261227-r01",
+  "device": "PAL-AL00",
+  "android": "12",
+  "input": "知识库/NIO/versions/6.11.1/NIO-20261227-r01",
+  "sha256": {
+    "manifest.json": "f775600b8e873731976fbb1cc777f9000d4fe85a62ca7ba4e4c2d215935feaef",
+    "SHA256SUMS": "5003c797d7e631af1d5f585d9328b37ca1c5afefc26934d8258f0c589ee80c0a",
+    "evidence.csv": "e5c48f78f93f4959680aef6acf37a232fe1167d192bc0e59e59fb1b3face0242"
+  },
+  "direct": 39,
+  "total": 128
+}

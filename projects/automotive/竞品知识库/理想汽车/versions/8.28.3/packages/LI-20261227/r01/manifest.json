@@ -1,0 +1,16 @@
+{
+  "app": "理想汽车",
+  "code": "LI",
+  "version": "8.28.3",
+  "revision": "LI-20261227-r01",
+  "device": "PAL-AL00",
+  "android": "12",
+  "input": "知识库/LI/versions/8.28.3/LI-20261227-r01",
+  "sha256": {
+    "manifest.json": "efcd61a3f1d7848cf72624e4e7d0afc583dd1f478319ebc59563bac2e9dfc1c3",
+    "SHA256SUMS": "a11c7a9978ed7d960142559ff7374987d0c29fa79997cd5bc5aea2f7f6bf3af7",
+    "evidence.csv": "cbbede024d9bcb5bdc1ba522a7af1e9fc54e7d1c8fbc3caebe6f03cdcb12814d"
+  },
+  "direct": 28,
+  "total": 128
+}

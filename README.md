@@ -1,5 +1,9 @@
 # Android App 功能探索与竞品分析
 
+**2026-12-27 · 鸿蒙智行与五款汽车 App**　[研究与七份报告](projects/automotive/comparisons/20261227_hima-por-mi-nio-xp-li_purchase-ownership/README.md) · [六款知识库](projects/automotive/竞品知识库/README.md) · [19 项建议](projects/automotive/comparisons/20261227_hima-por-mi-nio-xp-li_purchase-ownership/建议与验证.csv)
+
+本批含经用户明确授权在此公开仓库发布的实机原图和记录，可能涉及账号、车辆、位置及会话。再次传播前请核对权限。
+
 把一次真机走查变成可查询、可补证的单品知识库，再用固定版本的证据做产品决策。支持通用 Android App，内置新能源汽车专项。适配具备文件、工具和图像能力的不同 Agent。
 
 [安装](#安装到-codex) · [Skill 入口](SKILL.md) · [手机与模型接入](references/agent-compatibility.md) · [模型分工与用量](references/model-routing.md) · [可复制的任务](references/task-prompt-template.md) · [汽车项目](projects/automotive/README.md) · [归档治理](governance/README.md)

@@ -1,0 +1,16 @@
+{
+  "app": "小鹏汽车",
+  "code": "XP",
+  "version": "5.25.0",
+  "revision": "XP-20261227-r01",
+  "device": "PAL-AL00",
+  "android": "12",
+  "input": "知识库/XP/versions/5.25.0/XP-20261227-r01",
+  "sha256": {
+    "manifest.json": "0de2f05cec27bed456d004c5f0c241393478e5a62ebf3a031e956eebe8129016",
+    "SHA256SUMS": "0f9c061c3575fc712618a7c43330e06027f5aa817d7ad0aeb22a26e072d8528d",
+    "evidence.csv": "c08ca8e5b37da5ca062199d75a8b5350a72a77ecdd8d4c3a28b44e614c862623"
+  },
+  "direct": 40,
+  "total": 128
+}

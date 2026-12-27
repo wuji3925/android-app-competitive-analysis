@@ -1,20 +1,56 @@
 {
   "HIMA": {
     "name": "鸿蒙智行",
-    "version": "3.0.4.260",
-    "batch": "HIMA-20261219",
-    "study": "r05",
-    "gallery": "r04",
-    "atlas": "v14",
-    "status": "直接查看 84/128 · 另有规则 5 · 待补 39 · 两轮已复核"
+    "version": "3.0.4.280",
+    "batch": "HIMA-20261227",
+    "study": "r01",
+    "gallery": null,
+    "atlas": null,
+    "status": "本轮直接核验 40/128 · 详见 r01 的范围与缺口"
+  },
+  "POR": {
+    "name": "保时捷",
+    "version": "14.2.1",
+    "batch": "POR-20261227",
+    "study": "r01",
+    "gallery": null,
+    "atlas": null,
+    "status": "本轮直接核验 36/128 · 详见 r01 的范围与缺口"
+  },
+  "MI": {
+    "name": "小米汽车",
+    "version": "2.11.2",
+    "batch": "MI-20261227",
+    "study": "r01",
+    "gallery": null,
+    "atlas": null,
+    "status": "本轮直接核验 30/128 · 详见 r01 的范围与缺口"
+  },
+  "NIO": {
+    "name": "蔚来",
+    "version": "6.11.1",
+    "batch": "NIO-20261227",
+    "study": "r01",
+    "gallery": null,
+    "atlas": null,
+    "status": "本轮直接核验 39/128 · 详见 r01 的范围与缺口"
+  },
+  "XP": {
+    "name": "小鹏汽车",
+    "version": "5.25.0",
+    "batch": "XP-20261227",
+    "study": "r01",
+    "gallery": null,
+    "atlas": null,
+    "status": "本轮直接核验 40/128 · 详见 r01 的范围与缺口"
   },
   "LI": {
     "name": "理想汽车",
-    "version": null,
-    "batch": null,
-    "study": null,
+    "version": "8.28.3",
+    "batch": "LI-20261227",
+    "study": "r01",
     "gallery": null,
     "atlas": null,
-    "status": "历史导入 · 32 张，版本和角色未知"
+    "status": "本轮直接核验 28/128 · 详见 r01 的范围与缺口"
   }
 }
