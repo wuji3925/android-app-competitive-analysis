@@ -3,6 +3,9 @@ import argparse
 import hashlib
 import shutil
 import tempfile
+import http.client
+import time
+import urllib.error
 import urllib.request
 import zipfile
 from pathlib import Path, PurePosixPath
@@ -88,16 +91,29 @@ def get_part(number, expected, download):
         raise ValueError(f"缺少 {name}，可加 --download 下载缺少的分包")
     path.parent.mkdir(parents=True, exist_ok=True)
     print(f"下载 {number}/{len(PARTS)}", flush=True)
-    with urllib.request.urlopen(URL + name, timeout=120) as response:
-        with tempfile.TemporaryDirectory(dir=path.parent) as tmp:
-            file = Path(tmp) / "download"
-            with file.open("xb") as dest:
-                shutil.copyfileobj(response, dest)
-            if digest(file) != expected:
-                raise ValueError(f"下载内容不符 {name}")
-            if path.exists():
-                raise FileExistsError(str(path))
-            file.rename(path)
+    with tempfile.TemporaryDirectory(dir=path.parent) as tmp:
+        file = Path(tmp) / "download"
+        for attempt in range(6):
+            try:
+                with urllib.request.urlopen(URL + name, timeout=120) as response:
+                    with file.open("wb") as dest:
+                        shutil.copyfileobj(response, dest)
+                if digest(file) != expected:
+                    raise ValueError(f"下载内容不符 {name}")
+                break
+            except (urllib.error.URLError, TimeoutError, ConnectionError,
+                    http.client.IncompleteRead, ValueError) as exc:
+                if isinstance(exc, urllib.error.HTTPError) and exc.code not in (
+                        408, 429, 500, 502, 503, 504):
+                    raise
+                if attempt == 5:
+                    raise OSError(f"请稍后用相同命令续传 {name}，{exc}") from exc
+                delay = 2 ** attempt
+                print(f"分包 {number} 暂时无法下载，{delay} 秒后重试", flush=True)
+                time.sleep(delay)
+        if path.exists():
+            raise FileExistsError(str(path))
+        file.rename(path)
     return path
 
 
