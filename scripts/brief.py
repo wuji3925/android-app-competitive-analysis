@@ -101,6 +101,7 @@ def focus(report, feature, pair=None, brief_output=False):
     result = dict(question=data['question'], primary=data['primary'], synthetic=data['synthetic'],
                   inputs=inputs, feature=feature, name=row['name'], goal=row['goal'],
                   items=items, pairs=pairs, report_digest=checked['digest'])
+    result['retest'] = [g for g in data['retest'] if g['feature'] == feature and set(g['apps']) <= keys]
     if brief_output:
         # Keep provenance once per app. The comparison engine alone may permit numeric comparisons.
         result['inputs'] = {k: {f: x for f, x in v.items() if f != 'app_key'} for k, v in inputs.items()}

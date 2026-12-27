@@ -29,6 +29,24 @@ class Screens(unittest.TestCase):
         self.assertEqual(r['file'], 'screenshots/03-爱车/CAR-01_查车况/01-主线/0001_爱车首页_离线_E1.png')
         self.assertEqual((self.root/r['file']).read_bytes(), PNG)
 
+    def test_checkout_line_endings_only_for_generated_maps(self):
+        r = self.add()
+        self.add('E2', parent='E1', previous='E1')
+        p = self.root/'screen-map.csv'
+        original = p.read_bytes()
+        crlf = original.replace(b'\n', b'\r\n')
+        p.write_bytes(crlf)
+        self.assertEqual(len(screens.load(self.root)), 2)
+        self.assertEqual(p.read_bytes(), crlf)
+        for bad in (crlf.replace(b'\r\n', b'\n', 1), crlf.replace(b'section', b'"section"', 1)):
+            p.write_bytes(bad)
+            with self.assertRaisesRegex(ValueError, '索引不一致'):
+                screens.load(self.root)
+        p.write_bytes(crlf)
+        (self.root/r['file']).write_bytes(PNG+b'\r\n')
+        with self.assertRaisesRegex(ValueError, '摘要不符'):
+            screens.load(self.root)
+
     def test_branch_return(self):
         self.add()
         self.add('E2', parent='E1', previous='E1', page='状态')

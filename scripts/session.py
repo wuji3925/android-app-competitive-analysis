@@ -19,7 +19,7 @@ else:
 KINDS = {'open', 'tab', 'local', 'swipe', 'scroll', 'back', 'wait', 'redirect',
          'retry', 'external', 'inspect'}
 NO_STEP = {'wait', 'redirect', 'inspect'}
-CONTROL = {'open', 'tab', 'local', 'swipe', 'external', 'candidate'}
+CONTROL = d.CONTROL
 
 
 def label(text):
@@ -82,7 +82,8 @@ def validate_scope(data):
     expected = initial_plan(data)
     for group, items in expected.items():
         actual = index(data['coverage_plan'].get(group, []))
-        d.require(all(actual.get(i['id'], {}).get('name') == i['name'] for i in items),
+        d.require(all(all(actual.get(i['id'], {}).get(k) == v for k, v in i.items()
+                          if k not in ('status', 'evidence')) for i in items),
                   '预设核查维度被改动 ' + group)
 
 
@@ -112,6 +113,16 @@ def current(root):
     return data
 
 
+def check_identity(app, app_key, package):
+    """A known app name or stable ID must agree with the observed Android package."""
+    registry = d.read(d.REF/'automotive/packages.json')
+    for key, known in registry.items():
+        if (app.strip().casefold() in {n.casefold() for n in known['names']}
+                or app_key.strip().casefold() == key.casefold()):
+            d.require(package in known['packages'],
+                      '应用与已核包名不符。核实客户端或渠道后更新本地对照表')
+
+
 @contextmanager
 def writer(root):
     lock = root / '.writer'
@@ -133,6 +144,12 @@ def start(root, ready, app, app_key, version, role, condition, run_id, profile='
     d.require(profile_check['mode'] in ('live', 'import') and profile_check['workspace_io']
               and 'route' in profile_check, '先完成现场或历史导入预检')
     device = profile_check['device']
+    if profile_check['mode'] == 'live' and not profile_check.get('synthetic'):
+        d.require(device.get('png') is True and device.get('version') and device.get('package')
+                  and device.get('device_key'), '现场缺少实机版本、包名、设备或画面预检')
+        d.require(platform.strip().casefold() == 'android', '现场 ADB 预检限 Android')
+        if profile == 'auto':
+            check_identity(app, app_key, package)
     if profile_check['mode'] == 'live' and device.get('version'):
         d.require(device['version'] == version and device.get('package') == package,
                   '预检的版本或包名与任务不一致')

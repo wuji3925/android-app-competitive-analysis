@@ -37,6 +37,158 @@ class Receipts(Staging):
     def finish(self, **args):
         return self.add(2, **dict(dict(event='O1', outcome='observed', action='点击详情'), **args))
 
+    def test_side_effect_is_historical_evidence_but_not_a_route(self):
+        self.begin()
+        self.sent()
+        self.proof()
+        self.finish()
+        before = s.current(self.run)
+        halt = dict(id='go', safety_stop=dict(event='O1', seen='E2'), status=d.HUMAN,
+                    reason='观察到非预期影响', next='不得重放')
+        for wrong in [dict(event='O2', seen='E2'), dict(event='O1', seen='E1')]:
+            with self.assertRaises(ValueError):
+                self.apply(entries=[dict(halt, safety_stop=wrong)])
+        self.apply(entries=[halt])
+        saved = s.current(self.run)
+        self.assertEqual(events.timeline(before), events.timeline(saved))
+        self.assertEqual(events.safety_stops(saved), {'go'})
+        out = knowledge.catalogue.build(saved, self.run)
+        edge = next(iter(out['edges'].values()))
+        self.assertTrue(edge['cut'] and edge['safety_stop'])
+        self.assertTrue(any(r['axis']=='风险停止' for r in out['audit']['blocked']))
+        knowledge.tables(self.base, out)
+        self.assertIn('O1', (self.base/'safety-stops.csv').read_text(encoding='utf-8-sig'))
+        with self.assertRaisesRegex(ValueError,'禁止重放'):
+            self.begin('O2','E2')
+        with self.assertRaisesRegex(ValueError,'禁止改写'):
+            self.apply(entries=[dict(id='go', status=d.FULL)])
+        with self.assertRaisesRegex(ValueError,'不能作为完成旅程'):
+            self.apply(flows=[dict(id='walk',name='查详情',status=d.FULL,start='S1',end='S2',
+                                   path=[edge['id']],evidence=['E1','E2'])])
+
+    def test_excluded_control_cannot_be_activated_from_an_earlier_frame(self):
+        self.apply(entries=[dict(id='go',status=d.NA,reason='已证实为同一位置的副本')])
+        with self.assertRaisesRegex(ValueError,'排除'):
+            self.begin()
+        self.assertIsNone(events.pending(s.current(self.run)))
+
+    def test_state_label_correction_keeps_the_id_and_original_text(self):
+        with self.assertRaisesRegex(ValueError,'显示名称'):
+            self.apply(states=[dict(id='S1', display_name='更新后')])
+        self.apply(states=[dict(id='S1', display_name='跨时段', label_reason='首帧与末帧时间不同')])
+        out=knowledge.catalogue.build(s.current(self.run), self.run)
+        self.assertEqual(out['states']['S1']['name'], '跨时段')
+        self.assertEqual(out['states']['S1']['original_name'], '默认')
+        knowledge.tables(self.base, out)
+        self.assertIn('首帧与末帧', (self.base/'state-labels.csv').read_text(encoding='utf-8-sig'))
+
+    def test_reject_preset_prompts_and_history_before_intent(self):
+        original = (self.run/'run.json').read_bytes()
+        for kind, entry in (('open','go'), ('tab','tab'), ('local','tab')):
+            for region, visible in [('加电答疑','租用和买断'), ('服务·了解更多','G9L正式上市'),
+                                    ('大家都在搜','商品'), ('猜你想问','配置'),
+                                    ('活动','该选哪款？'), ('在线 客服','关闭'),
+                                    ('搜索推荐','车载冰箱'), ('设置','一键登录'),
+                                    ('服务助手','近期资讯'), ('门店','获取报价'),
+                                    ('Quick Reply','Review'), ('选项','同意并继续'),
+                                    ('车辆','激活钥匙'), ('试驾','Contact Dealer'),
+                                    ('文档','联\u200b系门店'), ('服务','立即预约')]:
+                with self.subTest(kind=kind, visible=visible), self.assertRaisesRegex(ValueError,'停止点按'):
+                    events.operate(self.run, 'begin', 'O1', 'E1', kind, entry, expected='阅读',
+                                   region=region, visible=visible, basis='document')
+        self.assertEqual(original, (self.run/'run.json').read_bytes())
+        self.assertIsNone(events.pending(s.current(self.run)))
+
+    def test_do_not_trust_short_names_and_record_review(self):
+        for state, facts, name in [('S-发现-加电布局与答疑','','旧电池'), ('S-服务-了解更多','','配置'),
+                                   ('S-搜索商品-热搜','','脚垫'), ('S-发现','下方有换电疑问','附近无站'),
+                                   ('S-服务','','发送给好友')]:
+            with self.assertRaisesRegex(ValueError,'停止点按'):
+                events.review_target(dict(state=state,facts=facts), name, '卡片', '详情', 'navigation')
+        for params in [(None,None,None), ('导航','返 回',None), ('  ','详情','navigation')]:
+            with self.assertRaisesRegex(ValueError,'登记区域'):
+                events.review_target({}, '详情', *params)
+        events.operate(self.run, 'begin', 'O1', 'E1', 'open', 'go', expected='阅读',
+                       region='问界车型', visible='详情', basis='document')
+        review = events.pending(s.current(self.run))['review']
+        self.assertEqual(review, dict(region='问界车型',visible='详情',basis='document'))
+        self.sent()
+        self.proof()
+        self.finish()
+        events.validate(s.current(self.run), closed=True)
+
+    def test_loading_screen_is_not_a_target_even_if_button_is_visible(self):
+        for label in ('列表-首帧空白','表单-加载中','卡片-切换中','listing-skeleton',
+                      '试算-加载','预估总价-价格占位','轮毂-更新中'):
+            with self.subTest(label=label), self.assertRaisesRegex(ValueError,'重采稳定后态'):
+                events.review_target(dict(state=label),'详情','工具','详情','document')
+        self.assertEqual(events.review_target(dict(state='稳定列表'),'详情','工具','详情',
+                         'document')['visible'],'详情')
+
+    def test_write_labels_on_a_misclassified_low_risk_target_leave_no_intent(self):
+        original = (self.run/'run.json').read_bytes()
+        for text in ('发布', '发布活动', '获取验证码', '申请退款', '立即预订', '我要询价',
+                     '确认购车', '加入心愿单', '询问销售', '签署协议', '上传日志',
+                     '推送至车机', '预约试驾', '申请加电', '启动充电', '参与话题',
+                     '添 加 到 购 物 车', '发\u2060送', '【领券】', '【同意】',
+                     '允许访问位置', '允许一次', '同意协议', '确认登录', 'Allow once',
+                     'Sign in', 'Add to cart', 'Request a Quote', 'Book a test drive',
+                     'Start charging'):
+            with self.subTest(text=text), self.assertRaisesRegex(ValueError, '停止点按'):
+                events.operate(self.run, 'begin', 'O1', 'E1', 'open', 'go',
+                               expected='查看', region='顶部', visible=text, basis='document')
+        self.assertEqual(original, (self.run/'run.json').read_bytes())
+        self.assertIsNone(events.pending(s.current(self.run)))
+
+    def test_public_reading_labels_are_not_mistaken_for_actions(self):
+        for text in ('加电', '发布会亮点', '我的发布', '试驾记录', '预约试驾说明', '车型参数表',
+                     '收藏列表', '可用门店', '价格说明', '新一代 SU7', '已完成试驾', '付款记录',
+                     '使用手册', 'Sign in history', 'Vehicle details'):
+            with self.subTest(text=text):
+                review = events.review_target({}, text, '栏目', text, 'navigation')
+                self.assertEqual(review['visible'], text)
+
+    def test_display_equivalent_labels_are_ambiguous_even_when_one_is_disabled(self):
+        for alt in ('车系Ａ', '车系a', '车 系\u200bA', '车系\u2060A'):
+            with self.subTest(alt=alt):
+                targets = events.targets([dict(id='a', name='车系 A', risk='L0'),
+                                          dict(id='b', name=alt, risk='L0', hint=dict(enabled=False)),
+                                          dict(id='c', name='车系 B', risk='L0')])
+                self.assertEqual(targets, {'c': ['车系 B', 'L0']})
+
+    def test_loading_evidence_can_be_explicit_in_facts_only(self):
+        for text in ('只见骨架屏，内容正在加载', '当前价格仍在重算中', '加载中', '正在加载新方案',
+                     '附近门店仍在加载', '图片尚未加载完成'):
+            with self.subTest(text=text), self.assertRaisesRegex(ValueError, '重采稳定后态'):
+                events.review_target({'state':'S1', 'facts':text}, '详情','工具','详情','document')
+        for text in ('加载中提示已消失，内容稳定', '页面已加载完毕', '价格更新完成',
+                     '从加载中的页面切至城市列表', '已无加载中提示'):
+            self.assertFalse(events.transitional({'state':'S1', 'facts':text}))
+
+    def test_incomplete_targets_and_hidden_side_effects_override_risk_tags(self):
+        for text in ('车系栏最右（半露）', '第四格（右端局部）', '灰显选项', '遮住末字截断',
+                     '仅本次允许','订阅','申请试驾','开始升级','立即安装','加入群聊','保存配置',
+                     '收藏', '发起求助', 'Pay Now', '同 意', '启用'):
+            with self.subTest(text=text), self.assertRaisesRegex(ValueError, '停止点按'):
+                events.review_target(dict(state='已加载'),'详情','右上角',text,'navigation')
+        self.assertIsNotNone(events.review_target(dict(state='已加载'),'已收藏列表','上栏','我的收藏',
+                                                  'navigation'))
+
+    def test_similar_thumbnail_has_no_authority_to_reuse_details(self):
+        try:
+            from PIL import Image
+        except ImportError:
+            self.skipTest('可选 Pillow')
+        # Simulate a single tiny badge outside the status bar, at the same location.
+        self.source.write_bytes(demo.image('DEMO_A','home'))
+        with Image.open(self.source) as image:
+            held = image.convert('RGB')
+        x,y = held.width-3,held.height-3
+        old = held.getpixel((x,y))
+        held.putpixel((x,y),((old[0]+1)%256,old[1],old[2]))
+        held.save(self.source)
+        self.assertEqual(s.seen(self.run,self.source)['status'],'new')
+
     def test_control_box_recorded_with_actual_driver_coordinates(self):
         events.operate(self.run, 'begin', 'O1', 'E1', 'open', 'go', expected='核实',
                        bounds=[0, 0, 6, 6])

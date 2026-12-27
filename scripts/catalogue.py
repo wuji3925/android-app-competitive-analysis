@@ -76,10 +76,16 @@ def mapped_graph(data, maps):
              for r in data['pages']}
     states = {r['id']: dict(page=r['page'], name=r['name'], evidence=[], status=r['status'])
               for r in data['states']}
+    for r in data['states']:
+        if r.get('display_name'):
+            states[r['id']].update(name=r['display_name'], original_name=r['name'],
+                                    label_reason=r['label_reason'])
+    stopped = events.safety_stops(data)
     for uid, state in states.items():
         pages[state['page']]['states'].append(uid)
     raw = s.index(data['evidence'])
     media, origins = {}, []
+    corrections = fieldwork.readings(data)
     holds = s.index(data.get('holds', [])) if 'contract' in data else {}
     retakes = {}
     for uid, item in raw.items():
@@ -104,6 +110,8 @@ def mapped_graph(data, maps):
                                                          'branch', 'step', 'action', 'task', 'section')})
         if data.get('event_policy'):
             media[uid].update({k: item[k] for k in ('facts', 'reuse', 'log_ref') if k in item})
+        if uid in corrections:
+            media[uid]['facts'] = corrections[uid]
         if item.get('event') and data.get('event_policy') == 'required':
             media[uid]['event'] = item['event']
         if item.get('human_reviewed') is True:
@@ -136,16 +144,23 @@ def mapped_graph(data, maps):
                bool(previous and previous != before))
         edges[edge['id']] = dict(id=edge['id'], src=src, dst=dst, before=before, after=after,
                                  kind=kind, cost=int(kind not in s.NO_STEP), cut=cut,
-                                 action=edge['action'], result=edge['result'], entry=edge['entry'])
+                                 action=edge['action'], result=corrections.get(after, edge['result']),
+                                 entry=edge['entry'])
         if data.get('event_policy') == 'required':
             edges[edge['id']]['event'] = edge['event']
+        if edge['entry'] in stopped:
+            edges[edge['id']].update(cut=True, safety_stop=True)
         if data.get('event_policy') == 'declared':
             edges[edge['id']]['log_ref'] = edge['log_ref']
     for page in pages.values():
         d.require(set(page['parents']) <= pages.keys(), '页面上级不存在')
     controls = {uid: dict(name=e['name'], state=e['state'], status=e['status'],
-                          evidence=e['evidence'], kind=e.get('kind', 'event'))
-                for uid, e in entries.items() if e.get('kind') in s.CONTROL}
+                          evidence=e['evidence'], kind=e.get('kind', 'event'),
+                          risk=e.get('risk','unknown'), reason=e.get('reason',''),
+                          next=e.get('next',''), unmapped=e.get('unmapped', False))
+                for uid, e in entries.items() if e.get('kind') and d.is_control(e)}
+    for uid in stopped:
+        controls[uid]['safety_stop'] = entries[uid]['safety_stop']
     return dict(modules=modules, pages=pages, states=states, edges=edges, media=media,
                 origins=sorted(set(origins)), controls=controls)
 
@@ -166,6 +181,12 @@ def business(data, graph, annotations):
                              aliases=[spec['alias']] if spec.get('alias') else [],
                              status=item.get('status', '范围外'), cases=[], candidates=spec.get('entries', []),
                              reason=item.get('reason', ''), next=item.get('next', ''))
+        if item.get('searched'):
+            features[uid]['searched'] = item['searched']
+        if item.get('status') in (d.NA, d.MISSING, d.HUMAN, d.BLOCK, d.PART):
+            # Check-level probes must survive a freeze even when no case was discovered.
+            features[uid]['check_evidence'] = [r for r in item.get('evidence', [])
+                                             if r in graph['media']]
         if record:
             if record['label'] == '沿用':
                 d.require(uid not in checks, '上版引用与本次核查重叠 ' + uid)
@@ -203,6 +224,8 @@ def business(data, graph, annotations):
                       observation=f.get('observation') or record.get('note') or f.get('reason', ''),
                       next=f.get('next', ''), outcome=f.get('outcome', ''),
                       start_key=f.get('start_key', ''), endpoint=f.get('endpoint', ''))
+        if f.get('statistic'):
+            actual['statistic'] = f['statistic']
         item = features.setdefault(key, dict(id=key, standard=None,
                                             domain=f.get('domain', '独有功能'), name=f['name'],
                                             goal=f.get('goal', ''), aliases=[], status=f['status'],
@@ -322,6 +345,7 @@ def build(data, root, app_key=None, condition=None, annotation=None, branches=No
                 acquisition={k: check.get(k) for k in ('mode', 'model', 'harness', 'text', 'vision', 'route')},
                 event_policy=data.get('event_policy', 'legacy'), events=data.get('events', []),
                 coverage_plan=data.get('coverage_plan', {}), reviews=data.get('reviews', []),
+                corrections=data.get('corrections', []), tasks=data.get('tasks', []),
                 page_reviews={p['id']: p.get('review', {}) for p in data['pages']},
                 scope=data['scope'], source_hash=original['snapshot'], features=features, flows=flows,
                 metrics=rollup['metrics'], audit=rollup, **graph)

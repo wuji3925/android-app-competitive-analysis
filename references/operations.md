@@ -23,7 +23,7 @@ python3 -B scripts/study.py template "$RUN" "$WORK/plan.json"
 
 - `app-key` 固定品牌客户端，`run-id` 固定本次修订，如 `EV-20261224-r01`。用独立目录区分平台、版本、环境、账号角色和业务条件。记录车主身份、在线/离线、记录是否存在、区域等有影响的条件，勿填姓名、车牌、订单号。主体身份和前置条件改变时分批，任务本身的页面状态可在一批内转移。未知值写 `unknown`。真实现场必须核实包和版本。
 - 全量汽车 `--profile auto` 自动生成候选、角色、对象状态、旅程。专项如 `--only TEST_DRIVE_REPORT DRIVE_DATA` 保留明确的专题分母。其他行业用 `--profile general`，在检查前添加本行业 `checks`，保留最初范围。更新加 `--base "$OLD_BOOK"`。
-- 用 `template` 取出当前计划，核实后再 `apply`。`coverage_plan` 的 `roots` 为全部一级导航、`contexts` 为身份、`states` 为有意义的对象状态、`journeys` 为端到端任务、`revisit` 为上版回访。每行含 `id,name,status,evidence`。引用真实状态/旅程用 `ref`；省略时按同 ID 匹配。根入口 ID 与模块一致，证据须为该模块一级页面。已验证身份名称与本批角色一致。未取得的其他角色留条件和下一步。
+- 用 `template` 取出当前计划，核实后再 `apply`。`coverage_plan` 的 `roots` 为全部一级导航、`contexts` 为身份、`states` 为有意义的对象状态、`journeys` 为端到端任务、`revisit` 为上版回访。每行含 `id,name,status,evidence`。引用真实状态或旅程用 `ref`。预设汽车旅程必须显式填写 `ref`，核对当前批次角色、已验身份、最后一帧的业务终点和同一路径中要求的分项。不可仅按同编号匹配。只有允许回退的自定义项才可省略 `ref`。根入口 ID 与模块一致，证据须为该模块一级页面。已验证身份名称与本批角色一致。未取得的其他角色留条件和下一步。
 
 ## 现场逐帧记录
 
@@ -44,7 +44,7 @@ python3 -B scripts/study.py next "$RUN" --brief
 {"id":"E1","module":"M1","section":"01-首页","feature":"TEST_DRIVE_REPORT","task":"查看报告","branch":"01-主线","page_id":"P-home","page":"首页","state_id":"S-home","state":"已登录","parent":"-","previous":"-","root":true,"action":"打开首页","kind":"start","time":"2026-01-01T10:00:01+08:00","source":"授权真机","overlay":"none","regions":["顶部搜索","试驾结果卡片"],"controls":[{"id":"C-report","name":"查看试驾报告","risk":"L0"}]}
 ```
 
-从 E1 查看报告时，先用 `event "$RUN" begin O1 --before E1 --kind open --entry C-report --expected 报告状态`。实际发生后 `event "$RUN" sent O1 --via driver`。再用新目录 `snap` 保存后态，核图后调用 `frame` 并加 `--event O1 --outcome observed`。无反馈、结果不明和中断按单次事件协议分别登记，禁止重放。
+从 E1 查看报告时，先用 `event "$RUN" begin O1 --before E1 --kind open --entry C-report --region 我的报告 --visible 查看报告 --basis document --expected 报告状态`。实际发生后 `event "$RUN" sent O1 --via driver`。再用新目录 `snap` 保存后态，核图后调用 `frame` 并加 `--event O1 --outcome observed`。无反馈、结果不明和中断按单次事件协议分别登记，禁止重放。
 
 实际点击一次后的 `E2.json` 示例，关联事件时可省略 `previous,entry_id,action,kind`
 
@@ -84,6 +84,12 @@ python3 -B scripts/study.py next "$RUN" --brief
 - `pages[].review` 按 16 个检查项逐项合并。每项用 `status`（`verified,na,blocked`）、具体 `reason` 和本页 `evidence` 数组。受阻补 `next`。纵横滑动 verified 至少两帧，填 `stop`（`end,repeat,sample`）和 `boundary`。只提交已完成的格子。例 `{"pages":[{"id":"P-home","review":{"垂直滚动":{"status":"verified","reason":"继续下滑出现底栏","evidence":["E1","E4"],"stop":"end","boundary":"可见全部服务与页面底部标识"}}}]}`。
 - 平时 `next --brief` 返回计数、检查点、少量待办和受阻项。`checklist` 指向同份返回里的 `checklists`。建计划、复核和封包时用 `next --all` 输出完整队列到本地，不整份放入模型上下文。`reviews` 按[收尾协议](single-run-completion.md)逐轮追加。`next` 与 `apply` 成功只说明记录通过形式校验，仍需检查原图、行为和语义。
 
+## 复读和更正
+
+- 入口文案、所见状态和业务解释分开记录。若稳定编号包含旧解释，保留 `id,name,page`，用 `{"states":[{"id":"S-old","display_name":"入口甲，落地乙","label_reason":"E8 和 E16 落地均为乙。"}]}` 更新检索名。封包后用 `state-labels.csv` 回查原名。入口与结果属于不同画面时不得合并状态或改写操作。
+- 复看原图后更正读数时，只向 `corrections` 增补对象。必填 `id,ref,sha256,before,after,reviewer,time,reason`。核对本批次 E 号和完整原图摘要，旧值须与当前生效文字一致，更正后不超过 240 字，时间使用带时区的 ISO 8601。不能用它修改动作、版本、角色或图片。同步检查相关案例、条件、目录和结论，快照改变后重做独立复查。
+- 仅有排查线索时保留 D0。看到入口也不必填成功终点。非旅程案例将 `state` 指向最能解释该观察的证据，避免默认取返回后的最后一帧。D3 用连续路径的实际终点。观察到非预期影响时按[停用步骤](field-events.md)另行登记。
+
 ## 封包与查询
 
 ```sh
@@ -96,5 +102,7 @@ python3 -B scripts/study.py history "$LIB/$KEY" 试驾报告
 ```
 
 `BOOK` 是 `$LIB/$KEY/versions/$VERSION/$REVISION`。`P:`、`S:` 和 `F:` 是类型标记，后接原样的完整编号或无歧义名称。示例中的状态查询用 `--from S:S-home --to S:S-report`。也可直接写无歧义编号 `--from S-home --to S-report`。
+
+`manifest.json` 的 observations 保留首末帧的记录时间和总数，不能用时间跨度替代实际工时。`cases.csv` 分列关联状态、相关画面与旅程终点。`case-steps.csv` 按案例、旅程、序号复核中间帧和零步等待，含不同备选旅程。`routes.csv` 含未组成旅程的边，不能整表相加。跨批次拼接时要带应用、版本、角色、条件和修订，证据编号只在本次批次内唯一。
 
 可以封存有缺口的阶段快照，不能将其当作全量验收。另见[版本与历史导入](version-evolution.md)、[证据与 GitHub 归档](evidence-archive.md)、[B 的固定输入](comparison.md)。

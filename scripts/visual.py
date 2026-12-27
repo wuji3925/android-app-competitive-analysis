@@ -39,9 +39,16 @@ def fact_source(shot, by_id):
 def card(data, shot):
     by_id = {e['id']: e for e in data['evidence']}
     source = fact_source(shot, by_id)
+    facts = source.get('facts')
+    if data.get('corrections'):
+        if __package__:
+            from . import fieldwork
+        else:
+            import fieldwork
+        facts = fieldwork.readings(data).get(source['id'], facts)
     controls = [e['id'] for e in data['entries'] if shot['id'] in e['evidence']
                 and e.get('kind') in ('candidate', 'open', 'tab', 'local', 'swipe', 'external')]
-    return dict(ref=source['id'], facts=source.get('facts'), controls=controls[:6], more=len(controls) > 6)
+    return dict(ref=source['id'], facts=facts, controls=controls[:6], more=len(controls) > 6)
 
 
 def prepare(data, info, raw, digest, checked, reuse, verify):

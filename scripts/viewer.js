@@ -21,14 +21,16 @@ const refs = ids => `<div class="pills">${ids.map(evLink).join('')}</div>`;
 const button = (to, text) => link('route', to, text, '', 'cta');
 const names = (ids, show) => `<div class="pills">${ids.map(show).join('')}</div>`;
 const pages = all(b.pages), features = all(b.features), edges = all(b.edges);
+let showOriginals = Boolean(b.synthetic);
 const receipts = new Map((b.events || []).map(e=>[e.id,e]));
 function receiptInfo(id) {
   const row = receipts.get(id);
   if (!row) return '';
+  const stop = b.controls[row.entry]?.safety_stop;
   const outcome = {observed:'已核对后态',unchanged:'未观察到变化',uncertain:'结果待核',interrupted:'已中断'};
   const who = {human:'人工',driver:'执行端',system:'系统或等待'};
   const title = [id,who[row.via],outcome[row.phase]].filter(Boolean).join(' · ');
-  return group(title,`<p>预期 ${esc(row.expected)}</p><p>实见 ${esc(row.result || row.reason)}</p>
+  return (stop ? tag('已停用，禁止重放 · '+b.controls[row.entry].reason, 'tag flag') : '') + group(title,`<p>预期 ${esc(row.expected)}</p><p>实见 ${esc(row.result || row.reason)}</p>
     <small>记录 ${esc(row.plan)}<br>发出 ${esc(row.sent || '未确认')}<br>采集 ${esc(row.captured || '缺失')}</small>`,row.entry || row.kind);
 }
 const children = new Map(), incoming = new Map(), outgoing = new Map(), after = new Map();
@@ -97,8 +99,11 @@ function picture(p, eid) {
     shot.file.split('/').map(encodeURIComponent).join('/') : '';
   const n = p.evidence.indexOf(eid);
   const adjacent = (i, label) => p.evidence[i] ? link('pages',p.id,label,p.evidence[i]) : '';
-  return `<div class="cover">${file?`<a href="${file}" target="_blank" rel="noopener"><img src="${file}" alt="${esc(p.name+' '+eid)}"></a>`:
-    empty('无图索引，凭编号回查授权原件')}</div>
+  const privacy = !file || b.synthetic ? '' : showOriginals ?
+    '<button class="link" data-privacy="off">隐藏本页及后续原图</button>' :
+    '<p>原图可能包含账号、地点和联系方式。请在私密环境下查看。</p><button class="cta" data-privacy="on">本次打开期间显示原图</button>';
+  return `${privacy}${file && !showOriginals ? '' : `<div class="cover">${file?`<a href="${file}" target="_blank" rel="noopener"><img src="${file}" alt="${esc(p.name+' '+eid)}"></a>`:
+    empty('无图索引，凭编号回查授权原件')}</div>`}
     <div class="row space">${adjacent(n-1,'‹ 上一帧')}<b>${esc(eid)} · ${esc(b.states[shot.state].name)}　${n+1}/${p.evidence.length}</b>${adjacent(n+1,'下一帧 ›')}</div>
     <p class="meta">${esc([shot.section,shot.task,shot.branch,shot.step].filter(Boolean).join(' / '))}</p>
     <p class="meta">${esc(shot.time)} · ${esc(shot.source)}</p>
@@ -116,7 +121,7 @@ function edgeList(list) {
   if (!list.length) return empty('暂无此类操作记录');
   return list.map(e=>`<div class="listrow compact">${evLink(e.before)}　${esc(e.action)} → ${evLink(e.after)}
     <p>${pLink(pageOf(e.src).id)} → ${pLink(pageOf(e.dst).id)}</p>
-    <small>${esc(e.result)} · ${e.event?'回执 '+esc(e.event)+' · ':''}${e.cut?'待核步数':e.cost+' 步'}</small></div>`).join('');
+    <small>${esc(e.result)} · ${e.event?'回执 '+esc(e.event)+' · ':''}${e.safety_stop?'影响留档，禁止重放':e.cut?'待核步数':e.cost+' 步'}</small></div>`).join('');
 }
 function pageView() {
   const p = b.pages[selected];
@@ -349,7 +354,8 @@ function render(){
 document.addEventListener('click',e=>{
   const t=e.target.closest('button')?.dataset;
   if(!t)return;
-  if (t.tab) go(t.tab);
+  if (t.privacy) {showOriginals=t.privacy==='on';render();}
+  else if (t.tab) go(t.tab);
   else if (t.go) go(t.go,t.id,t.frame||'');
   else if (t.flow) chooseFlow(t.flow);
 });

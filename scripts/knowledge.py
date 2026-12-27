@@ -47,8 +47,48 @@ def csv_file(file, columns, rows):
             writer.writerow(cells)
 
 
+def case_steps(b):
+    """Keep the order inside each declared itinerary, including zero-input waits."""
+    flows = {v['id']:v for v in b['flows']}
+    for feature in b['features'].values():
+        for c in feature['cases']:
+            for ident in [c['flow'], *c.get('alternatives', [])]:
+                if ident not in flows:
+                    continue
+                flow = flows[ident]
+                legs = [b['edges'][n] for n in flow['path']]
+                continuous = bool(legs) and c['verified'] and flow['verified'] and (
+                    flow['end'] == c['state'] == legs[-1]['dst'] and flow['start'] == legs[0]['src']
+                    and all(not leg['cut'] and leg.get('before') and leg.get('after') for leg in legs)
+                    and all(u['after']==v['before'] and u['dst']==v['src']
+                            for u,v in zip(legs, legs[1:])))
+                for n, leg in enumerate(legs, 1):
+                    yield (c['id'], feature['id'], ident, n, leg['id'], leg['src'], leg['action'],
+                           leg['dst'], leg.get('before'), leg.get('after'), leg['kind'],
+                           leg['cost'] if continuous else '', leg.get('event'), leg.get('log_ref'),
+                           '连续' if continuous else '待核', '停用' if leg.get('safety_stop') else '')
+
+
 def tables(out, b):
     features = list(b['features'].values())
+    context = (b['app_key'], b['version'], b['run_id'], b['role'], b['condition'])
+    stops = {uid:c for uid,c in b.get('controls',{}).items() if c.get('safety_stop')}
+    if stops:
+        csv_file(out/'safety-stops.csv', ('入口', '原始名称', '现场等级', '输入回执', '影响观察', '说明', '限制'),
+                 ((uid,c['name'],c['risk'],c['safety_stop']['event'],c['safety_stop']['seen'],
+                   c['reason'],c['next']) for uid,c in stops.items()))
+    aliases = [(k,v) for k,v in b.get('states',{}).items() if v.get('original_name')]
+    if aliases:
+        csv_file(out/'state-labels.csv', ('稳定编号', '原名', '检索名', '依据', '截图'),
+                 ((k,v['original_name'],v['name'],v['label_reason'],v['evidence']) for k,v in aliases))
+    if b.get('tasks'):
+        csv_file(out/'follow-up.csv', ('任务', '名称', '状态', '依据', '原因', '待办'),
+                 ((t['id'],t['name'],t['status'],t['evidence'],t.get('reason'),t.get('next'))
+                  for t in b['tasks']))
+    if any(f.get('searched') for f in features):
+        csv_file(out/'probes.csv', ('业务', '检查状态', '已查位置', '证据', '限制', '待补'),
+                 ((f['id'], f['status'], p['location'], p['evidence'], f.get('reason'), f.get('next'))
+                  for f in features for p in f.get('searched', [])))
     csv_file(out/'features.csv', ('id', '业务域', '实际名称或候选', '目标', '结论', '案例', '上版来源',
                                   '补充分支', '分支证据', '历史记录', '历史编号'),
              ((f['id'], f['domain'], f['name'], f['goal'], f['status'],
@@ -56,11 +96,20 @@ def tables(out, b):
                f.get('observed_refs'), f.get('prior', {}).get('note'), f.get('prior', {}).get('refs'))
               for f in features))
     csv_file(out/'cases.csv', ('案例', '功能', '名称', '状态', '目标深度', '实际深度', '依据', '实见',
-                              '终态', '旅程', '证据', '旅程沿线', '排查记录', '待补'),
+                              '关联状态', '旅程', '证据', '旅程沿线', '排查记录', '待补',
+                              '关联状态证据', '直接核验', '旅程终点', '起点口径', '目标口径',
+                              '应用', '版本', '批次', '角色', '条件'),
              ((c['id'], f['id'], c['name'], c['status'], c['target'], c['depth'], c['proof'],
                c['observation'], c['state'], c['flow'], c['evidence'], c['route_evidence'],
-               c['search_evidence'], c['next'])
+               c['search_evidence'], c['next'],
+               [e for e in c['evidence'] if b['media'].get(e,{}).get('state') == c['state']],
+               '是' if c['verified'] else '否',
+               c['state'] if c['verified'] and c['proof']=='journey' and c['route_evidence'] else '',
+               c['start_key'], c['endpoint'], *context)
               for f in features for c in f['cases']))
+    csv_file(out/'case-steps.csv', ('案例', '功能', '旅程', '序号', '步骤', '来源状态', '动作', '后态',
+                                   '前图', '后图', '类型', '操作数', '现场回执', '原日志行', '衔接', '限制'),
+             case_steps(b))
     csv_file(out/'pages.csv', ('页面', '栏目', '页面名', '直接上级', '根栏目', '页面区域', '状态', '业务', '截图'),
              ((p['id'], b['modules'][p['module']], p['name'], p['parents'], p['roots'], p['regions'],
                p['states'], p['features'], p['evidence']) for p in b['pages'].values()))
@@ -71,16 +120,23 @@ def tables(out, b):
     if b.get('event_policy') == 'required':
         fields = ('id', 'phase', 'kind', 'action', 'entry', 'direction', 'risk', 'expected',
                   'before', 'before_sha', 'plan', 'sent', 'via', 'captured', 'after', 'after_sha',
-                  'closed', 'result', 'reason', 'screen', 'bounds', 'touch', 'touch_rejected')
-        csv_file(out/'events.csv', fields, ([e.get(k, '') for k in fields] for e in b['events']))
+                  'closed', 'result', 'reason', 'screen', 'bounds', 'touch', 'touch_rejected', 'duration_ms')
+        review = ('region', 'visible', 'basis')
+        csv_file(out/'events.csv', (*fields, *review),
+                 ((*[e.get(k, '') for k in fields], *[e.get('review',{}).get(k,'') for k in review])
+                  for e in b['events']))
+    if b.get('corrections'):
+        fields = ('id', 'ref', 'sha256', 'before', 'after', 'reviewer', 'time', 'reason')
+        csv_file(out/'corrections.csv', fields, ([r[k] for k in fields] for r in b['corrections']))
     frame_fields = ('state', 'section', 'task', 'branch', 'step', 'parent', 'previous',
                     'action', 'source', 'time', 'file', 'sha256', 'retake', 'system', 'human_reviewed',
                     'image_reviewer', 'facts', 'reuse', 'event', 'log_ref')
-    csv_file(out/'evidence.csv', ('id', *frame_fields),
-             ((uid, *[e.get(key) for key in frame_fields])
+    csv_file(out/'evidence.csv', ('id', *frame_fields, 'app_key', 'version', 'run_id', 'role', 'condition'),
+             ((uid, *[e.get(key) for key in frame_fields], *context)
               for uid, e in b['media'].items()))
-    csv_file(out/'gaps.csv', ('队列', '来源', '目标', '原因', '下一步'),
-             ((kind, r['axis'], r['id'], r['reason'], r['next']) for kind in ('queue', 'blocked')
+    csv_file(out/'gaps.csv', ('队列', '来源', '目标', '原因', '下一步', '角色', '条件', '线索', '入口', '风险'),
+             ((kind, r['axis'], r['id'], r['reason'], r['next'], r.get('role'), r.get('condition'),
+               r.get('evidence'), r.get('entries'), r.get('risk')) for kind in ('queue', 'blocked')
               for r in b['audit'][kind]))
     for name in ('pages', 'features', 'edges'):
         with (out/(name+'.jsonl')).open('x', encoding='utf-8') as file:
@@ -110,7 +166,8 @@ def reader(b):
                '从 [双视图](index.html) 查上下级、页面位置和业务。原始截图仅供授权范围。',
                '', '## 模型读取顺序', '',
                '1. 先读 manifest.json 和 pages.csv。页面树按实际界面组织，父级不代表用户一定点过。',
-               '2. 业务查 features.csv、cases.csv，按编号定位 kb.json。候选缺证不代表产品缺失。',
+               '2. 业务查 features.csv、cases.csv，按编号定位 kb.json。关联状态只供检索。'
+               '连续旅程按 case-steps.csv 的案例、旅程和序号核对。候选缺证不代表产品缺失。',
                '3. 在 skill 根目录运行下列命令。BOOK 为本目录，目标支持 P:页面、S:状态、F:业务。',
                '', '```sh',
                'python3 -B scripts/study.py find "$BOOK" "关键词" --limit 4',
@@ -128,15 +185,20 @@ def reader(b):
                        '保留事件并单列补测。只查有回执的批次可用 route --recorded-only。\n')
     if b['storage'] == 'index':
         summary.insert(2, '**无图索引**　按编号回查授权原件。\n')
+    if b.get('corrections'):
+        summary.insert(2, '事实卡及路径使用[复读后的文字](corrections.csv)，原始操作回执保留采集时的记录。\n')
     if b.get('synthetic'):
         summary.insert(2, '**合成演示，不能用作真实产品证据。**\n')
     return '\n'.join(summary)+'\n'
 
 
 def manifest(out, b):
-    fixed = ('schema', 'app_key', 'app', 'version', 'platform', 'role', 'condition', 'run_id',
+    fixed = ('schema', 'app_key', 'app', 'package', 'version', 'platform', 'role', 'condition', 'run_id',
              'source_hash', 'digest', 'metrics', 'legacy', 'storage', 'synthetic', 'scope', 'acquisition')
     meta = {key: b[key] for key in fixed}
+    visits = [v.get('time') for v in b['media'].values()]
+    meta['observations'] = dict(count=len(visits), first=visits[0] if visits else None,
+                                last=visits[-1] if visits else None)
     meta.update(event_policy=b.get('event_policy', 'legacy'), result=b['audit']['result'], files={
         path.name: s.file_sha(path) for path in sorted(out.iterdir()) if path.is_file()})
     d.save(out/'manifest.json', meta)

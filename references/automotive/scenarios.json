@@ -134,7 +134,8 @@
         "SPECS",
         "COMPARE"
       ],
-      "stop": "同版本参数差异"
+      "stop": "同版本参数差异",
+      "terminal": ["COMPARE"]
     },
     {
       "role": "已登录潜客",
@@ -145,7 +146,8 @@
         "PRICE",
         "FINANCE"
       ],
-      "stop": "月供试算结果"
+      "stop": "月供试算结果",
+      "terminal": ["FINANCE"]
     },
     {
       "role": "已登录潜客",
@@ -156,7 +158,8 @@
         "DRIVE_STORE",
         "DRIVE_TIME"
       ],
-      "stop": "预约提交前"
+      "stop": "预约提交前",
+      "terminal": ["BOOK_DRIVE"]
     },
     {
       "role": "已完成试驾用户",
@@ -167,7 +170,8 @@
         "DRIVE_DATA",
         "REPORT_SHARE"
       ],
-      "stop": "分享预览，禁止发送"
+      "stop": "分享预览，禁止发送",
+      "terminal": ["REPORT_SHARE"]
     },
     {
       "role": "已下订用户",
@@ -177,7 +181,8 @@
         "PRODUCTION",
         "DELIVERY_TRACK"
       ],
-      "stop": "当前进度"
+      "stop": "当前进度",
+      "terminal": ["DELIVERY_TRACK", "ORDER", "PRODUCTION"]
     },
     {
       "role": "多车车主",
@@ -186,7 +191,9 @@
         "SWITCH_CAR",
         "CAR_STATUS"
       ],
-      "stop": "核对选中车辆，只读"
+      "stop": "核对选中车辆，只读",
+      "terminal": ["SWITCH_CAR", "CAR_STATUS"],
+      "requires": ["SWITCH_CAR"]
     },
     {
       "role": "单车车主",
@@ -196,7 +203,9 @@
         "CHARGE_DETAIL",
         "CHARGE_PRICE"
       ],
-      "stop": "查看服务费和空闲信息"
+      "stop": "查看服务费和空闲信息",
+      "terminal": ["CHARGE_PRICE", "CHARGE_DETAIL"],
+      "requires": ["CHARGE_PRICE", "CHARGE_DETAIL"]
     },
     {
       "role": "单车车主",
@@ -206,7 +215,8 @@
         "SERVICE_STORE",
         "SERVICE_BOOK"
       ],
-      "stop": "预约前核对项目"
+      "stop": "预约前核对项目",
+      "terminal": ["SERVICE_BOOK"]
     },
     {
       "role": "单车车主",
@@ -216,7 +226,8 @@
         "OTA_NOTES",
         "OTA_PROGRESS"
       ],
-      "stop": "现有升级记录"
+      "stop": "现有升级记录",
+      "terminal": ["OTA_HISTORY", "OTA_PROGRESS"]
     }
   ]
 }

@@ -47,12 +47,18 @@ def header(result, detail=False):
 def context(result):
     primary = result['primary']
     title = '主 App 为' + result['inputs'][primary]['app'] if primary else '平行比较，未指定主 App'
-    return (title + f"。共 {len(result['matrix'])} 项业务，按业务与品牌配对计数。"
-            '步数来自实走样本，耗时、成功率与满意度须另测。')
+    scope = result.get('scope_counts')
+    if scope is not None:
+        base = f"共同任务 {scope['shared']} 项，按任务与品牌配对计数。"
+        if scope['specific']:
+            base += f"另有 {scope['specific']} 项品牌补充记录，未计入下列配对。"
+    else:
+        base = f"共 {len(result['matrix'])} 项业务，按业务与品牌配对计数。"
+    return title+'。'+base+'只在同条件、同起终点时列实走步数。耗时、成功率与满意度须另测。'
 
 
 def stats(result):
-    counts = result['counts']
+    counts = result.get('scope_counts', {}).get('pairs', result['counts'])
     return [(name, counts.get(name, 0)) for name in ('可直接比较', '仅限已见维度', '证据不足')]
 
 
@@ -61,7 +67,14 @@ def evidence(item, result, full=False):
         b = result['inputs'][key]
         seen = ' '.join(refs if full or len(refs) <= 4 else [refs[0], '…', refs[-1]])
         return f"{key} / {b['run_id']} · {seen}"
-    return '　|　'.join(fmt(k, v) for k, v in item['evidence'].items())
+    main = '　|　'.join(fmt(k, v) for k, v in item['evidence'].items())
+    support = item.get('support') or {}
+    if full and support:
+        main += '　' + '　'.join('旁证 '+uid+' · '+' / '.join(fmt(k,v) for k,v in rows.items())
+                                  for uid,rows in support.items())
+    elif support:
+        main += f'　另有 {len(support)} 项旁证见明细'
+    return main
 
 
 def note_html(item, index, result, detail):
@@ -92,9 +105,16 @@ def note_html(item, index, result, detail):
 
 
 def next_step(result):
+    plan = next((r['retest'] for r in result.get('leadership',[]) if r.get('retest')), None)
+    if plan:
+        return plan
     if not result['retest']:
         return '扩充同条件任务样本，验证首次完成、回访与操作失误。'
-    item = next((g for g in result['retest'] if '缺少本批' in g['reason']), result['retest'][0])
+    specific = {r['id'] for r in result['matrix'] if r.get('app_specific')}
+    joint = [g for g in result['retest'] if g['feature'] not in specific]
+    if not joint:
+        return '复核品牌补充项的业务含义，确认存在共同目标后再配对。'
+    item = next((g for g in joint if '缺少本批' in g['reason']), joint[0])
     row = next(r for r in result['matrix'] if r['id'] == item['feature'])
     actions = list(dict.fromkeys(r for r in item['next'] if r))
     return f"先复核{row['name']}。{item['reason']}。" + '。'.join(actions[:2])
@@ -154,7 +174,10 @@ def observations(item, images):
                 path += f"<div>{sample['steps']} 步 · {h(chain)}　{h(' '.join(sample['refs']))}</div>"
         references = ' '.join(f'<a href="{h(images[eid])}" target="_blank" rel="noopener">{h(eid)}</a>'
                               if eid in images else h(eid) for eid in case['refs'])
-        parts.append(f"<p><b>{h(case['name'])}</b>{h(case['observation'])}</p>{path}"
+        status = ' · '.join([case['id'], case['name'], case['status']])
+        follow = '' if case['verified'] or case['status'] == d.NA else (
+            f"<div>待补　{h(case.get('next', '核对条件'))}</div>")
+        parts.append(f"<p><b>{h(status)}</b>{h(case['observation'])}</p>{path}{follow}"
                      f"<small>{h(' / '.join(case['pages']))}　·　{references}"
                      f"　·　{h('、'.join(case['dates']))}　·　{h(case['proof'])}</small>")
     return ''.join(parts)
@@ -181,9 +204,13 @@ def details(result):
         parts.append(f'<section id="{anchor(row["id"])}"><small>{h(row["domain"])}　/　{h(row["id"])}</small>'
                      f'<h2>{h(row["name"])}</h2><p>{h(row["goal"])}</p>')
         for key, item in row['items'].items():
+            if row.get('app_specific') and item['status'] == '未在该包登记':
+                continue
             parts.append(f'<div class="sample"><b>{h(key)}　·　{h(item["status"])}</b>'
                          f'<div>{observations(item, result.get("images", {}).get(key, {}))}</div></div>')
-        for record in row['pairs']:
+        if row.get('app_specific'):
+            parts.append('<p>品牌补充记录，未纳入共同任务的配对。其他应用需另行确认。</p>')
+        for record in ([] if row.get('app_specific') else row['pairs']):
             parts.append('<p><b>' + h(' / '.join([record['left'], record['right'], record['level']]))
                          + '</b>' + h(record['why']) + '</p>')
         parts.append('<a href="#">回到开头 ↑</a></section>')
@@ -195,14 +222,17 @@ def export(folder, result):
     for name, method in [('management.html', brief), ('management.md', markdown), ('details.html', details)]:
         (folder/name).write_text(method(result), encoding='utf-8')
     keys = result['inputs'].keys()
+    kind = {r['id']: '品牌补充' if r.get('app_specific') else '共同任务' for r in result['matrix']}
     knowledge.csv_file(folder/'matrix.csv', ('业务 ID', '领域', '项目', '目标',
-                       *[label for k in keys for label in (k+' 结论', k+' 本批证据')], '比较依据'),
+                       *[label for k in keys for label in (k+' 结论', k+' 本批证据')], '比较依据', '口径'),
                        ((r['id'], r['domain'], r['name'], r['goal'],
                          *[v for k in keys for v in (r['items'][k]['status'], r['items'][k]['refs'])],
-                         ' / '.join(f"{p['left']}–{p['right']} {p['level']} {p['why']}" for p in r['pairs']))
+                         ' / '.join(f"{p['left']}–{p['right']} {p['level']} {p['why']}" for p in r['pairs']),
+                         kind[r['id']])
                         for r in result['matrix']))
-    knowledge.csv_file(folder/'gaps.csv', ('业务 ID', '双方', '原因', '左侧补证', '右侧补证'),
-                       ((g['feature'], g['apps'], g['reason'], *g['next']) for g in result['retest']))
+    knowledge.csv_file(folder/'gaps.csv', ('业务 ID', '双方', '原因', '左侧补证', '右侧补证', '口径'),
+                       ((g['feature'], g['apps'], g['reason'], *g['next'], kind[g['feature']])
+                        for g in result['retest']))
     files = {pick.name: s.file_sha(pick) for pick in sorted(folder.iterdir())}
     d.save(folder/'manifest.json', dict(schema=result['schema'], inputs=result['inputs'], files=files))
     (folder/'SHA256SUMS').write_text(''.join(f'{s.file_sha(p)}  {p.name}\n'

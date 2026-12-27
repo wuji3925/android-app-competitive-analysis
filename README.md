@@ -11,6 +11,8 @@
 
 两步可单独使用。A 不需要竞品，B 不操作手机。已有库可先按页面、业务或版本检索。用户只要求同步代码时，研究资料保留原位。
 
+封存后用 [coverage](references/field-comparisons.md) 检查每项业务、角色和页面，用 [revisit](references/single-run-completion.md) 找出同名入口中尚未核验的状态。`coverage-map` 将一个或多个版本的逐页核验表、入口、操作前后帧和缺口汇集到本地 HTML。比较简报只统计共同任务的配对，品牌补充样本单列。点击前需核实控件原文与可能的外发、留痕和车辆影响，详见[操作回执](references/field-events.md)。
+
 ## 一次读图，逐次记录操作
 
 - [现场](references/field-events.md)用 `event` 保存操作前图、具体控件或方向、发出时间和后图。相同画面可复用可见事实，每次访问单独留证。无反馈点击、中断和未知结果不进入成功路径。

@@ -50,6 +50,42 @@ class Staging(unittest.TestCase):
         return work.apply(self.run, path)
 
 
+class CorrectionLedger(Staging):
+    def setUp(self):
+        super().setUp()
+        self.start()
+        self.add(facts='默认银色')
+        shot = s.current(self.run)['evidence'][0]
+        self.item = dict(id='rev1', ref='E1', sha256=shot['sha256'], before='默认银色',
+                         after='默认灰色', reviewer='测试复核', time='2026-01-03T09:00:00+08:00',
+                         reason='核对色卡')
+
+    def test_ledger_updates_only_reading_and_invalidates_previous_review(self):
+        initial = s.current(self.run)
+        self.apply(corrections=[self.item])
+        changed = s.current(self.run)
+        self.assertNotEqual(d.fingerprint(initial), d.fingerprint(changed))
+        self.assertEqual(initial['evidence'], changed['evidence'])
+        self.assertEqual(s.seen(self.run, self.source)['card']['facts'], '默认灰色')
+        book = knowledge.catalogue.build(changed, self.run)
+        self.assertEqual(book['media']['E1']['facts'], '默认灰色')
+        knowledge.tables(self.base, book)
+        self.assertIn('默认银色', (self.base/'corrections.csv').read_text(encoding='utf-8-sig'))
+        self.assertNotIn('默认银色', (self.base/'evidence.csv').read_text(encoding='utf-8-sig'))
+        with self.assertRaises(ValueError):
+            self.apply(corrections=[dict(self.item, id='stale')])
+        self.apply(corrections=[dict(self.item, id='rev2', before='默认灰色', after='标配浅灰色')])
+        self.assertEqual(s.seen(self.run, self.source)['card']['facts'], '标配浅灰色')
+
+    def test_bad_patch_never_overwrites_evidence(self):
+        before = d.fingerprint(s.current(self.run))
+        for edit in (dict(ref='E8'), dict(sha256='x'), dict(reviewer=''), dict(time='2026-01-01'),
+                     dict(after='默认银色'), dict(after='x'*241), dict(file='other.png')):
+            with self.subTest(edit=edit), self.assertRaises(ValueError):
+                self.apply(corrections=[dict(self.item, **edit)])
+            self.assertEqual(before, d.fingerprint(s.current(self.run)))
+
+
 class Environment(Staging):
     def test_optional_output_schemas_do_not_encode_answers(self):
         pf.probe(self.base/'checks', 'import', 'small', 'local')
@@ -218,7 +254,8 @@ class Intake(Staging):
 
     def test_visual_reader_can_review_but_not_take_over_driver(self):
         self.settings(vision=False, model='recorder', harness='lab', mode='live',
-                      device=dict(png=True, xml='可定位', package='demo.app', version='1'))
+                      device=dict(png=True, xml='可定位', package='demo.app', version='1',
+                                  device_key='read-only-test'))
         self.start()
         other = self.base/'visual.json'
         ready = dict(mode='import', text=True, vision=True, workspace_io=True,
@@ -363,13 +400,133 @@ class Intake(Staging):
 
 
 class Coverage(Staging):
+    def journey_data(self, plan, feature):
+        self.add()
+        self.add(2)
+        self.add(3)
+        data = s.current(self.run)
+        role = next(x['id'] for x in data['coverage_plan']['contexts'] if x['name']==data['role'])
+        return dict(coverage_plan=dict(contexts=[dict(id=role, status=d.FULL, evidence=['E1'])],
+                    journeys=[dict(id=plan, status=d.FULL, ref='path', evidence=['E2'])]),
+                    flows=[dict(id='path', name='示例', status=d.FULL, evidence=['E1','E2'],
+                                start='S1', end='S2', path=['T-E2'])],
+                    functions=[dict(id='C', feature_id=feature, standard=feature, name='观察',
+                        state='S2', depth='D3', target='D3', status=d.FULL, proof='journey',
+                        observation='终点', goal_met=True, flow='path', evidence=['E2'])])
+
+    def test_journey_needs_real_terminal_not_any_related_case(self):
+        self.start(profile='auto', role='已登录潜客')
+        patch = self.journey_data('J2', 'MODEL_DETAIL')
+        with self.assertRaisesRegex(ValueError, 'FINANCE'):
+            self.apply(**patch)
+        patch['functions'][0].update(standard='FINANCE', feature_id='FINANCE')
+        self.apply(**patch)
+        metric = work.frontier(self.run)['metrics']['计划旅程']
+        self.assertEqual((metric['n'],metric['total']), (1,9))
+
+    def test_multi_part_terminal_on_same_visits(self):
+        self.start(profile='auto')
+        patch = self.journey_data('J7', 'CHARGE_PRICE')
+        case = dict(id='D', name='站点', status=d.FULL, feature_id='CHARGE_DETAIL',
+                    standard='CHARGE_DETAIL', state='S3', proof='content', observation='余量',
+                    depth='D2', target='D2', goal_met=True, evidence=['E3'])
+        patch['functions'].append(case)
+        with self.assertRaisesRegex(ValueError, '分项'):
+            self.apply(**patch)
+        case.update(state='S1', evidence=['E1'])
+        self.apply(**patch)
+        self.assertEqual(work.frontier(self.run)['metrics']['计划旅程']['n'], 1)
+
+    def test_same_state_retakes_do_not_prove_reverse_lookup(self):
+        self.start(profile='auto', only=['FINANCE'])
+        self.add()
+        self.add(2, kind='wait', page='服务', page_id='P1', state_id='S1', parent='-', root=True)
+        row = dict(id='FINANCE', status=d.MISSING, reason='未见', next='找其他入口',
+                   evidence=['E1','E2'], searched=[dict(location='A',evidence='E1'),
+                   dict(location='B',evidence='E2')])
+        with self.assertRaisesRegex(ValueError,'两个'):
+            self.apply(checks=[row])
+
+    def test_known_id_survives_renaming_or_case_change(self):
+        for p in ('app.huawei.auto', 'com.mi.car.mobile'):
+            self.settings(mode='live', device=dict(png=True, package=p, version='1', device_key='t'))
+            with self.assertRaisesRegex(ValueError,'包名'):
+                self.start(profile='auto', app_key='hima', app='另一个显示名', package=p)
+
+    def test_package_identity_not_a_similar_brand(self):
+        p = 'app.huawei.auto'
+        self.settings(mode='live', device=dict(png=True, package=p, version='1', device_key='t'))
+        with self.assertRaisesRegex(ValueError,'包名'):
+            self.start(profile='auto', app_key='HIMA', app='鸿蒙智行', package=p)
+        p = 'app.huawei.motor'
+        self.settings(mode='live', device=dict(png=True, package=p, version='1', device_key='t'))
+        self.start(profile='auto', app_key='HIMA', app='鸿蒙智行', package=p)
+
+    def test_no_downgrade_or_transfer(self):
+        self.start(profile='auto',only=['DRIVE_DATA'])
+        case=dict(id='C1',name='数据',standard='DRIVE_DATA',feature_id='data',depth='D0',
+                  target='D3',status=d.BLOCK,evidence=[],reason='无记录',next='核实记录')
+        self.apply(functions=[case])
+        for change in (dict(target='D2'),dict(feature_id='other'),dict(standard='OTHER')):
+            with self.assertRaises(ValueError):
+                self.apply(functions=[dict(id='C1',**change)])
+        self.assertEqual(s.current(self.run)['functions'],[case])
+
+    def test_duplicate_plan_and_relabelling_reverse_lookup(self):
+        self.start(profile='auto')
+        self.add()
+        with self.assertRaisesRegex(ValueError,'重复'):
+            self.apply(coverage_plan={'states':[dict(id='s'),dict(id='s')]})
+        with self.assertRaisesRegex(ValueError,'两个'):
+            self.apply(checks=[dict(id='DRIVE_ORDER',status=d.MISSING,reason='未定位',next='换条件',
+                       evidence=['E1'],searched=[dict(location=x,evidence='E1') for x in ('甲','乙')])])
+
+    def test_unrelated_visits_are_not_swipes(self):
+        self.start()
+        self.add()
+        self.add(2,kind='wait',page='服务',page_id='P1',parent='-',state_id='S2',root=True)
+        cell = dict(status='verified',reason='滚动',evidence=['E1','E2'],stop='end',boundary='底部')
+        self.apply(pages=[dict(id='P1',review={'水平滚动':cell,'垂直滚动':cell})])
+        self.assertEqual(work.frontier(self.run)['metrics']['逐页检查']['n'],0)
+
+    def test_gesture_receipt_and_independent_controls(self):
+        self.settings(mode='live',device=dict(png=True,package='demo.app',version='1',device_key='t'))
+        self.start()
+        self.add()
+        events.operate(self.run,'begin','OG','E1','swipe',direction='left',expected='第二卡')
+        events.operate(self.run,'sent','OG',via='driver',touch=[18,10,5,10],duration_ms=150)
+        self.source.write_bytes(demo.image('DEMO_A','hub'))
+        s.put(self.base/'receipt.json',events.receipt(s.current(self.run),s.file_sha(self.source)))
+        self.add(2,kind='swipe',action='左滑',page='服务',page_id='P1',state_id='S2',parent='-',
+                 state='第二卡',root=True,event='OG',outcome='observed')
+        self.assertEqual(s.current(self.run)['events'][0]['duration_ms'],150)
+        cell = dict(status='verified',reason='卡片',evidence=['E1','E2'],stop='sample',boundary='第二卡')
+        self.apply(pages=[dict(id='P1',review={'水平滚动':cell,'垂直滚动':cell})])
+        report=work.frontier(self.run)
+        self.assertEqual(report['metrics']['独立控件核验']['total'],0)
+        self.assertEqual(report['metrics']['逐页检查']['n'],1)
+        self.assertFalse(any(i['axis']=='控件来源' for i in report['queue']))
+
+    def test_rejected_duration_is_not_replayable(self):
+        self.settings(mode='live',device=dict(png=True,package='demo.app',version='1',device_key='t'))
+        self.start()
+        self.add()
+        events.operate(self.run,'begin','OG','E1','swipe',direction='left',expected='第二卡')
+        result=events.operate(self.run,'sent','OG',via='driver',touch=[18,10,5,10],duration_ms=0)
+        self.assertEqual(result['phase'],'interrupted')
+        self.assertNotIn('duration_ms',s.current(self.run)['events'][0])
     def test_bounded_live_contract_can_reach_manual_review_without_claiming_coverage(self):
-        self.settings(mode='live', device=dict(png=True, package='demo.app', version='1'))
+        self.settings(mode='live', device=dict(png=True, package='demo.app', version='1',
+                                              device_key='read-only-test'))
         self.start()
         self.add(controls=[dict(id='view', name='查看详情', risk='L0')])
         with self.assertRaisesRegex(ValueError, '先登记事件'):
             self.add(2, entry_id='view')
-        events.operate(self.run, 'begin', 'O1', 'E1', 'open', 'view', expected='详情')
+        with self.assertRaisesRegex(ValueError, '登记区域'):
+            events.operate(self.run, 'begin', 'O1', 'E1', 'open', 'view', expected='详情')
+        self.assertIsNone(events.pending(s.current(self.run)))
+        events.operate(self.run, 'begin', 'O1', 'E1', 'open', 'view', expected='详情',
+                       region='报告', visible='查看详情', basis='document')
         events.operate(self.run, 'sent', 'O1', via='driver')
         self.source.write_bytes(demo.image('DEMO_A', 'hub'))
         s.put(self.base/'receipt.json', events.receipt(s.current(self.run), s.file_sha(self.source)))
@@ -446,6 +603,12 @@ class Coverage(Staging):
         metrics = work.frontier(self.run)['metrics']
         self.assertEqual(metrics['行业处置']['n'], 1)
         self.assertEqual(metrics['行业直接核验']['n'], 0)
+        book = knowledge.catalogue.build(s.current(self.run), self.run)
+        self.assertEqual(book['features'][demo.DRIVE]['searched'], row['searched'])
+        knowledge.tables(self.base, book)
+        probes = (self.base/'probes.csv').read_text(encoding='utf-8-sig')
+        self.assertIn('首页,E1', probes)
+        self.assertIn('订单,E2', probes)
 
     def test_rules_are_not_a_direct_goal(self):
         self.start(profile='auto', only=['DRIVE_REVIEW'])

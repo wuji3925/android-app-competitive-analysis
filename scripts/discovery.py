@@ -24,6 +24,14 @@ GROUPS = ('modules', 'entries', 'checks', 'flows', 'states', 'functions', 'tasks
 TABLES = GROUPS + ('pages', 'transitions', 'evidence')
 UNAVAILABLE = (BLOCK, HUMAN)
 LABELS = dict(zip(GROUPS, '模块 入口 行业 流程 状态 功能 补测'.split()))
+CONTROL = {'open', 'tab', 'local', 'swipe', 'external', 'candidate'}
+
+
+def is_control(row):
+    """An observed gesture is not an independently identified control."""
+    return (row.get('kind', 'candidate') in CONTROL and
+            not (row.get('kind') == 'swipe' and row.get('unmapped')
+                 and row['id'].startswith('A-')))
 
 
 def catalog():
@@ -214,8 +222,7 @@ def audit(data, root):
     metric('一级模块', 'modules')
     # A historical ledger may describe events rather than an interface inventory.
     # New runs count controls separately from Back, waiting and capture events.
-    metric('页面入口', 'entries', lambda r: r.get('kind', 'candidate') in
-           ('candidate', 'open', 'tab', 'swipe', 'local', 'external'))
+    metric('页面入口', 'entries', is_control)
     metric('行业核查', 'checks', passed=lambda r: r['status'] not in (TODO, FAILED))
     for label, key in [('可执行核心流程', 'flows'), ('可验证状态', 'states')]:
         metric(label, key, lambda r: r['status'] not in (*UNAVAILABLE, NA))

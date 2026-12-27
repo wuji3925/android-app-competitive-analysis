@@ -11,7 +11,7 @@ import unittest
 from unittest.mock import patch
 
 from scripts import comparison as comp, demo, discovery as d, fieldwork, history, inventory, knowledge as kb
-from scripts import brief, dispatch, session as s
+from scripts import brief, dispatch, session as s, scope_audit, report
 
 
 class Books(unittest.TestCase):
@@ -61,6 +61,93 @@ class Books(unittest.TestCase):
         completed = subprocess.run([sys.executable, '-B', str(exe), 'find', str(self.a), '报告'],
                                    cwd=self.out, capture_output=True, text=True, check=True)
         self.assertGreaterEqual(json.loads(completed.stdout)['total'], 2)
+
+    def test_case_exports_distinguish_related_states_and_actual_routes(self):
+        b = kb.load_book(self.a)
+        meta = d.read(self.a/'manifest.json')
+        self.assertEqual(meta['package'], b['package'])
+        self.assertEqual(meta['observations']['count'], len(b['media']))
+        with (self.a/'cases.csv').open(encoding='utf-8-sig') as f:
+            rows = {c['案例']: c for c in csv.DictReader(f)}
+        self.assertEqual(rows['C1']['旅程终点'], 'S-report')
+        self.assertTrue(rows['C2']['关联状态证据'])
+        self.assertEqual(rows['C2']['旅程终点'], '')
+        self.assertTrue(all(c['版本']==b['version'] and c['角色']==b['role'] for c in rows.values()))
+        with (self.a/'case-steps.csv').open(encoding='utf-8-sig') as f:
+            steps = list(csv.DictReader(f))
+        self.assertTrue(steps)
+        for flow in b['flows']:
+            part = [e for e in steps if e['旅程']==flow['id']]
+            self.assertEqual([e['步骤'] for e in part], flow['path'])
+            self.assertTrue(all(e['衔接']=='连续' and e['案例']=='C1' and int(e['序号'])==i
+                                for i,e in enumerate(part,1)))
+        b['edges'][steps[0]['步骤']]['cut'] = True
+        row = next(iter(kb.case_steps(b)))
+        self.assertEqual((row[11],row[-2]), ('','待核'))
+
+    def test_complete_audit_sidecar_and_honest_denominators(self):
+        b = kb.load_book(self.a)
+        dest = self.out/'sidecar'
+        result = scope_audit.export(self.a, dest)
+        self.assertEqual(result['direct'],dict(n=2,total=3,percent=66.67))
+        self.assertEqual(result['cells'],16*len(b['pages']))
+        with (dest/'business.csv').open(encoding='utf-8-sig') as src:
+            rows=list(csv.reader(src))
+        self.assertEqual(len(rows),129)
+        self.assertTrue(all(len(r)==len(rows[0]) for r in rows))
+        self.assertEqual(kb.verify(self.a)['digest'],result['digest'])
+        with self.assertRaises(ValueError):
+            scope_audit.export(self.a,self.a/'extra')
+
+    def test_state_audit_rejects_substitution_and_unrelated_shots(self):
+        b = kb.load_book(self.a)
+        source = self.out/'review.json'
+        note = dict(id='S',feature=demo.DRIVE,object='演示车',field='示意值',context='演练',
+                    limit='演练',next='复查',kind='回切',points=[['E1','甲'],['E2','乙'],['E3','甲']])
+        def check(**override):
+            s.put(source,dict(digest=b['digest'],items=[dict(note,**override)]))
+            return scope_audit.anchors(b,source)
+        self.assertEqual(check()[0]['trace'],['T-E2','T-E3'])
+        for v in (dict(points=[['E1','甲'],['E2','乙'],['E1','甲']]),
+                  dict(points=[['E1','甲'],['E2','乙'],['E7','甲']]),
+                  dict(points=[['E1','甲'],['E2','乙'],['E3','丙']]),
+                  dict(kind='冲突'),dict(kind='异步'),dict(kind='保留')):
+            with self.assertRaises(ValueError):
+                check(**v)
+        s.put(source,dict(digest='not-the-book',items=[note]))
+        with self.assertRaisesRegex(ValueError,'固定版本'):
+            scope_audit.anchors(b,source)
+
+    def test_loading_not_empty_and_terms_are_anchored(self):
+        check = scope_audit.detail_fields
+        refs = ['E2', 'E3']
+        note = dict(id='S01', phases={'E2':'待载', 'E3':'过渡'})
+        with self.assertRaisesRegex(ValueError, '末帧'):
+            check(note, refs, '异步')
+        note['phases']['E3'] = '明确空态'
+        with self.assertRaisesRegex(ValueError, '空态文案'):
+            check(note, refs, '异步')
+        note['empty_marker'] = '暂无历史记录'
+        self.assertEqual(check(note, refs, '异步'), ['E2 待载', 'E3 明确空态'])
+        note['terms'] = {'宣传值':'E2'}
+        with self.assertRaisesRegex(ValueError, '逐项'):
+            check(note, refs, '权益')
+        note['terms'].update(适用对象='E2', 单次额度='E3', 周期次数='E3', 限制例外='E5')
+        with self.assertRaisesRegex(ValueError, '逐项'):
+            check(note, refs, '权益')
+        note['terms']['限制例外'] = 'E3'
+        self.assertEqual(len(check(note, refs, '权益')), 5)
+
+    def test_unverified_sibling_retained_without_fake_sightings(self):
+        b=kb.load_book(self.a)
+        feat=b['features'][demo.DRIVE]
+        first=feat['cases'][0]
+        feat['cases'].append(dict(first,id='C4',name='上次报告',status=d.BLOCK,verified=False,
+                                  depth='D0',proof='pending',next='补第二张报告',evidence=['E1']))
+        item=comp.fact(b,feat)
+        self.assertEqual(item['cases'][1]['refs'],[])
+        gaps=list(comp.case_gaps(demo.DRIVE,'A','B',item,dict(cases=[])))
+        self.assertEqual((len(gaps),gaps[0]['case'],gaps[0]['next'][0]),(1,'C4','补第二张报告'))
 
     def test_demo_routing_for_both_phases_reserves_and_isolation(self):
         a = self.root/'routing/import/pool.json'
@@ -159,6 +246,55 @@ class Books(unittest.TestCase):
         self.assertEqual(set(gap['missing']), {'DEMO_A', 'DEMO_B'})
         self.assertIsNone(gap['observed'])
         self.assertIn('补证', gap['next'])
+
+    def test_brand_only_observations_do_not_inflate_shared_gaps(self):
+        books = {key: {'profile':'auto', 'features':{}} for key in ('A','B')}
+        for k,b in books.items():
+            b['features']['U'] = dict(name='查看明细', domain='选配', goal='查看', cases=[],
+                                      status=d.TODO, standard='U')
+            b['features']['V'] = dict(b['features']['U'], standard=None)
+        rows = list(comp.aligned(books, None).values())
+        self.assertEqual([r['app_specific'] for r in rows], [False, True, True])
+        for row in rows:
+            row['pairs'] = [dict(level=comp.GAP)]
+        data = dict(matrix=rows, counts={comp.GAP:3}, scope_counts=comp.scope_counts(rows), primary=None)
+        self.assertEqual(data['scope_counts'], {'shared':1, 'specific':2, 'pairs':{comp.GAP:1}})
+        self.assertEqual(dict(report.stats(data))[comp.GAP], 1)
+        self.assertIn('另有 2 项',report.context(data))
+        self.assertEqual(comp.scope_counts(rows[1:])['pairs'], {})
+        # Preserve old comparison input, including the legacy denominator.
+        del data['scope_counts']
+        self.assertEqual(dict(report.stats(data))[comp.GAP], 3)
+
+    def test_alignment_cannot_shadow_an_app_only_id(self):
+        feature=dict(name='规格', domain='选配', goal='查看', cases=[],status=d.TODO,standard=None)
+        with self.assertRaisesRegex(Exception, '编号冲突'):
+            comp.aligned({'A':dict(profile='auto',features={'U':feature}),
+                          'B':dict(profile='auto',features={'U':dict(feature,alignment='A/U')})}, None)
+    def test_secondary_refs_cannot_supply_missing_core_images_or_invent_paths(self):
+        notes = d.read(self.root/'findings.json')
+        note = notes[0]
+        b = kb.load_book(self.a)
+        ids = b['features']['DRIVE_DATA']['cases'][0]['evidence'][:1]
+        note.update(support={'DRIVE_DATA':{'DEMO_A':ids}}, limitation='旁证限于数据区',
+                    retest='用同一入口补测等待生成的状态。')
+        findings = self.out/'findings.json'
+        for bad in [
+            dict(support={'DRIVE_DATA':{'DEMO_A':['E999']}}),
+            dict(support={'DRIVE_REVIEW':{'DEMO_A':ids}}),
+            dict(support={'DRIVE_DATA':{'DEMO_X':ids}}),
+            dict(support={'other':{'DEMO_A':ids}}),
+            dict(evidence={'DEMO_A':ids}), dict(limitation='  '), dict(priority=True),
+            dict(routes={'DEMO_A':{'steps':0}})]:
+            s.put(findings,[dict(note, **bad)])
+            with self.assertRaises(ValueError):
+                self.compare(findings=findings)
+        s.put(findings,notes)
+        self.compare(findings=findings)
+        dest = self.out/'report'
+        self.assertIn('旁证 DRIVE_DATA', (dest/'details.html').read_text(encoding='utf-8'))
+        self.assertIn(note['retest'], (dest/'management.md').read_text(encoding='utf-8'))
+        self.assertEqual(d.read(dest/'report.json')['counts'],d.read(self.root/'report/report.json')['counts'])
 
     def test_visual_findings_by_supporting_model(self):
         notes = d.read(self.root/'findings.json')

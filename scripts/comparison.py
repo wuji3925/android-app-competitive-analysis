@@ -4,6 +4,7 @@ from datetime import date
 import hashlib
 from pathlib import Path
 import tempfile
+import unicodedata
 
 if __package__:
     from . import discovery as d, knowledge, preflight
@@ -13,7 +14,22 @@ else:
     import preflight
 
 DIRECT, LIMITED, GAP = '可直接比较', '仅限已见维度', '证据不足'
-UNKNOWN = ('', 'unknown', 'unknown-version', '未知', '待核', None)
+UNKNOWN = frozenset((
+    '', 'unknown', 'unknownversion', 'unknownrole', 'unknowncondition', 'unknownuser',
+    'unspecified', 'notknown', 'notprovided', 'notverified', 'unverified', 'na', 'none',
+    'null', 'tbd', 'tbc', 'todo', '未知', '不明', '不详', '未明确', '未确认', '未提供',
+    '未指定', '待核', '当前账号', '当前帐号', '当前用户', '默认账号', '未核实', '未核',
+    '未验证', '待确认', '待验证', '待核实', '待补', '待定', '身份未知', '角色未知',
+    '版本未知', '未知版本', '条件未知', '未知身份', '未知角色', '未记录', '不适用',
+))
+
+
+def is_placeholder(value):
+    """Normalize placeholders only. Never turn different real conditions into an equal pair."""
+    if not isinstance(value, str):
+        return True
+    text = unicodedata.normalize('NFKC', value).casefold()
+    return ''.join(c for c in text if c.isalnum()) in UNKNOWN
 
 
 def citation(book, refs):
@@ -22,8 +38,8 @@ def citation(book, refs):
 
 def measured(book, case):
     """Use a verified, contiguous recorded journey only. Do not price inferred shortcuts."""
-    if (not case.get('flow') or case.get('start_key') in UNKNOWN
-            or case.get('endpoint') in UNKNOWN):
+    if (not case.get('flow') or is_placeholder(case.get('start_key'))
+            or is_placeholder(case.get('endpoint'))):
         return None
     flow = next((f for f in book['flows'] if f['id'] == case['flow'] and f['verified']), None)
     if not flow or flow['end'] != case['state']:
@@ -53,10 +69,14 @@ def fact(book, feature):
         return dict(status='未在该包登记', refs=[], detail='需核对范围和实际入口', cases=[])
     outcome = []
     for c in feature['cases']:
-        refs = [e for e in c['evidence'] if e in book['media']]
-        if not refs:
-            continue
-        route = measured(book, c) if c['verified'] else None
+        # A failed search belongs in the denominator, never among product sightings.
+        refs = ([] if c.get('depth') == 'D0' or c['status'] in (d.NA, d.MISSING)
+                else [e for e in c['evidence'] if e in book['media']])
+        verified = bool(refs and c['verified'] and c['status'] == d.FULL and
+                        feature['status'] not in (d.NA, d.MISSING, '范围外', '沿用上版'))
+        route = measured(book, c) if verified else None
+        if c.get('depth') == 'D3' and not route:
+            verified = False
         if route:
             paths = [route]
             for alt in c.get('alternatives', []):
@@ -68,7 +88,9 @@ def fact(book, feature):
             route = dict(min(paths, key=lambda p: p['steps']), samples=paths)
         pages = list(dict.fromkeys(book['states'][book['media'][e]['state']]['page'] for e in refs))
         outcome.append(dict(id=c['id'], name=c['name'], status=c['status'], proof=c['proof'],
-                            observation=c['observation'], verified=c['verified'], refs=refs, path=route,
+                            observation=c['observation'], verified=verified, refs=refs, path=route,
+                            next=c.get('next') or feature.get('next') or '核实该案例的目标及终态',
+                            depth=c.get('depth'), target=c.get('target'),
                             endpoint=c['endpoint'], pages=[book['pages'][p]['name'] for p in pages],
                             dates=sorted({book['media'][e]['time'][:10] for e in refs})))
     refs = list(dict.fromkeys(e for c in outcome for e in c['refs']))
@@ -82,22 +104,39 @@ def pair(left, right, a, z):
         missing = [b['app'] for b, item in ((left, a), (right, z)) if not item['refs']]
         return GAP, '、'.join(missing)+'缺少本批可核实的画面', None
     differences = [label for field, label in [('platform', '平台'), ('role', '角色'), ('condition', '业务条件')]
-                   if left[field] in UNKNOWN or left[field] != right[field]]
-    if left['version'] in UNKNOWN or right['version'] in UNKNOWN:
+                   if is_placeholder(left[field]) or is_placeholder(right[field]) or left[field] != right[field]]
+    if is_placeholder(left['version']) or is_placeholder(right['version']):
         differences.append('版本未知')
     if differences:
         return LIMITED, '、'.join(differences)+'不同或未核，只对照画面', None
     matches = [(x, y) for x in a['cases'] for y in z['cases']
-               if x['verified'] and y['verified'] and x['endpoint'] not in UNKNOWN and
+               if x['verified'] and y['verified'] and not is_placeholder(x['endpoint']) and
                x['endpoint'] == y['endpoint'] and x['proof'] == y['proof']]
     if len(matches) != 1:
         return LIMITED, '相同目标与证明层级的配对不唯一或缺失，不比较步数', None
     x, y = matches[0]
-    if not all(valid_date(t) for t in x['dates'] + y['dates']):
-        return LIMITED, '记录日期未核，不推断同期差异', None
-    if x['path'] and y['path'] and x['path']['start'] == y['path']['start']:
+    if (not x['dates'] or not y['dates'] or not all(valid_date(t) for t in x['dates'] + y['dates'])
+            or x['dates'] != y['dates']):
+        return LIMITED, '记录日期未核或不同，只对照所见样本', None
+    if (x['path'] and y['path'] and not is_placeholder(x['path'].get('start'))
+            and x['path']['start'] == y['path'].get('start')):
         return DIRECT, '同条件、同起终点，各取已登记旅程中最短的实走样本', dict(left=x['path'], right=y['path'])
     return DIRECT, '同条件终点可比，缺同起点的连续路径，不比较步数', None
+
+
+def case_gaps(feature, left, right, a, z):
+    """Keep missing sibling cases separate even if one path is directly comparable."""
+    for i, (key, item) in enumerate(((left, a), (right, z))):
+        for case in item['cases']:
+            if case['verified'] or case['status'] == d.NA:
+                continue
+            next_steps = ['', '']
+            next_steps[i] = case['next']
+            reason = ' · '.join([key, case['id'], case['name'], case['status'], case['proof']])
+            if item['status'] == d.NA:
+                reason += ' · 排除项与实际案例冲突，需复核'
+            yield dict(feature=feature, apps=[left, right], reason=reason,
+                       case=case['id'], app=key, next=next_steps)
 
 
 def aligned(books, only):
@@ -114,7 +153,8 @@ def aligned(books, only):
                 continue
             row = union.setdefault(feature_key, dict(id=feature_key, name=feature['name'],
                                                       domain=feature['domain'], goal=feature['goal'],
-                                                      items={}))
+                                                      app_specific=not bool(common), items={}))
+            d.require(row['app_specific'] == (not bool(common)), '共同编号与品牌补充编号冲突 ' + feature_key)
             d.require(key not in row['items'], '同一 App 有重复业务映射 ' + feature_key)
             row['items'][key] = feature
     if only:
@@ -123,6 +163,13 @@ def aligned(books, only):
     for row in union.values():
         row['items'] = {k: fact(b, row['items'].get(k)) for k, b in books.items()}
     return union
+
+
+def scope_counts(matrix):
+    """Keep the legacy cartesian matrix for focus, out of cross-app denominators."""
+    shared = [row for row in matrix if not row['app_specific']]
+    return dict(shared=len(shared), specific=len(matrix)-len(shared),
+                pairs=dict(Counter(p['level'] for r in shared for p in r['pairs'])))
 
 
 def reference(book, item):
@@ -153,7 +200,7 @@ def automatic(record, row, left, right, primary):
                     evidence={left['app_key']: x['refs'], right['app_key']: y['refs']})
     if record['level'] == DIRECT:
         x, y = next((x, y) for x in a['cases'] for y in z['cases']
-                    if x['verified'] and y['verified'] and x['endpoint'] not in UNKNOWN
+                    if x['verified'] and y['verified'] and not is_placeholder(x['endpoint'])
                     and x['endpoint'] == y['endpoint'] and x['proof'] == y['proof'])
         return dict(priority=2, dimension='业务结果', feature=row['id'], title=row['name'],
                     observation=f"{left['app']} · {x['observation'][:80]}。{right['app']} · {y['observation'][:80]}。",
@@ -165,18 +212,40 @@ def automatic(record, row, left, right, primary):
 
 
 def reviewed(findings, matrix, books, primary, ready, visual_model=None):
+    d.require(isinstance(findings, list), '评议须为逐项记录的数组')
     for note in findings:
+        d.require(isinstance(note, dict), '每项评议须为对象')
         d.require((note.get('primary') or None) == primary, '主 App 已改变，请重做评议')
+        d.require(not {'routes', 'level', 'path', 'steps', 'verified'} & note.keys(),
+                  '评议不能写入可比等级、实走路径或步数。由固定包和连续回执计算')
         needed = ('dimension', 'observation', 'impact', 'proposal', 'validation', 'tradeoff', 'reviewer')
         d.require(all(isinstance(note.get(k), str) and note[k].strip() for k in needed),
                   '评议需观察、影响假设、建议、代价、验证和复核人')
-        d.require(note['priority'] in (1, 2, 3), '建议优先级需为 1、2 或 3')
+        d.require(type(note.get('priority')) is int and note['priority'] in (1, 2, 3),
+                  '建议优先级需为 1、2 或 3')
+        d.require(isinstance(note.get('feature'), str) and note['feature'] in matrix,
+                  '主评议业务须在本次矩阵中')
         item = matrix[note['feature']]
-        refs = note['evidence']
-        d.require(len(refs) >= 2 and (not primary or primary in refs), '评议需双方证据，且包含主 App')
-        for app, ids in refs.items():
-            d.require(isinstance(ids, list) and ids and set(ids) <= set(item['items'][app]['refs']),
-                      '评议引用不属于本次业务或缺图 ' + app)
+        refs = note.get('evidence')
+        d.require(isinstance(refs,dict) and len(refs) >= 2 and refs.keys() <= books.keys() and
+                  (not primary or primary in refs), '评议需双方证据，且包含主 App')
+        def check_refs(row, cited):
+            for app, ids in cited.items():
+                d.require(isinstance(ids, list) and ids and all(isinstance(n,str) for n in ids)
+                          and len(set(ids))==len(ids) and set(ids) <= set(row['items'][app]['refs']),
+                          '评议引用不属于本次业务、重复或缺图 ' + app)
+        check_refs(item, refs)
+        # Adjacent evidence does not substitute for the primary pairing, add steps or
+        # affect coverage. Preserve every secondary task ID in the brief and the appendix.
+        support = note.get('support', {})
+        d.require(isinstance(support,dict), '旁证须按业务编号组织')
+        for uid, cited in support.items():
+            d.require(uid in matrix and uid != note['feature'] and isinstance(cited,dict)
+                      and cited and cited.keys() <= refs.keys(), '旁证只能来自同次矩阵内的另一项和已评应用')
+            check_refs(matrix[uid], cited)
+        if 'retest' in note:
+            d.require(isinstance(note['retest'],str) and note['retest'].strip(),
+                      '优先补证须写明可验证的起点与目标')
         if 'image_reviewer' in note:
             d.require(visual_model and note['image_reviewer'] == visual_model, '辅助核图模型与预检不符')
         if ('image_reviewer' in note or note.get('images_checked') or
@@ -187,8 +256,9 @@ def reviewed(findings, matrix, books, primary, ready, visual_model=None):
                       '界面结论须由可读图的模型或人员实际看图')
         pairings = [r for r in item['pairs'] if r['left'] in refs and r['right'] in refs]
         d.require(pairings and all(r['level'] != GAP for r in pairings), '无对应可核对的双方材料')
-        if any(r['level'] != DIRECT for r in pairings):
-            d.require(note.get('limitation'), '有限可比须说明可比维度和限制')
+        if support or any(r['level'] != DIRECT for r in pairings):
+            d.require(isinstance(note.get('limitation'),str) and note['limitation'].strip(),
+                      '有限可比或跨业务旁证须说明可比维度和限制')
         yield dict(note, title=item['name'])
 
 
@@ -236,6 +306,11 @@ def compare(books, out, ready, question, primary=None, only=None, findings=None,
                 a, z = row['items'][k], row['items'][other]
                 level, why, path = pair(left, right, a, z)
                 record = dict(left=k, right=other, level=level, why=why, path=path)
+                pending = list(case_gaps(row['id'], k, other, a, z))
+                if pending:
+                    gaps.extend(pending)
+                    if level == DIRECT:
+                        record['why'] += '。仅限已核案例，其他情形见补测清单'
                 counts[level] += 1
                 row['pairs'].append(record)
                 if level != DIRECT or not path:
@@ -243,6 +318,9 @@ def compare(books, out, ready, question, primary=None, only=None, findings=None,
                                      next=[a['detail'], z['detail']]))
                 note = automatic(record, row, left, right, primary)
                 if note:
+                    if pending:
+                        note['limitation'] = '仅限已核案例。另需补测' + '、'.join(
+                            g['app'] + '/' + g['case'] for g in pending)
                     notes.append(note)
     visual_model = preflight.visual_reviewer(check, visual_ready) if visual_ready else None
     human = list(reviewed(d.read(findings), matrix, sources, primary, check, visual_model)) if findings else []
@@ -262,6 +340,7 @@ def compare(books, out, ready, question, primary=None, only=None, findings=None,
                   inputs={k: {field: v[field] for field in (
                     'app', 'app_key', 'version', 'role', 'condition', 'platform', 'run_id', 'digest')}
                           for k, v in sources.items()}, counts=dict(counts), matrix=list(matrix.values()),
+                  scope_counts=scope_counts(list(matrix.values())),
                   recommendations=chosen, leadership=lead, retest=gaps)
     if __package__:
         from .report import export
@@ -290,7 +369,7 @@ def compare(books, out, ready, question, primary=None, only=None, findings=None,
         folder.rename(out)
     return dict(leadership=str(out/'management.html'), detailed=str(out/'details.html'),
                 images=len(list(out.glob('image-*.png'))),
-                counts=dict(counts), findings=len(lead), retest=len(gaps))
+                counts=dict(counts), scope_counts=result['scope_counts'], findings=len(lead), retest=len(gaps))
 
 
 def commands(sub):

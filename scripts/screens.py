@@ -115,7 +115,11 @@ def load(root, full=True):
     with index.open(encoding='utf-8-sig', newline='') as f:
         rows = list(csv.DictReader(f))
     for name, raw in outputs(rows).items():
-        check((root/name).read_bytes() == raw, '索引不一致 '+name)
+        # A whole-file LF -> CRLF Git checkout is reversible. No mixed endings,
+        # other rewrites, manifest changes, or differences in PNG bytes allowed.
+        actual = (root/name).read_bytes()
+        check(actual == raw or (b'\r' not in raw and actual == raw.replace(b'\n', b'\r\n')),
+              '索引不一致 '+name)
     check({p.relative_to(root).as_posix() for p in (root/'screenshots').rglob('*.png')} ==
           {r['file'] for r in rows}, '有漏图或未登记图片')
     for r in rows:
@@ -147,6 +151,8 @@ def add(root, source, **info):
                 os.replace(f.name, root/name)
             return row
         finally:
+            # Windows disallows removing a lock while our file handle is still open.
+            lock.close()
             Path(lock.name).unlink()
 
 

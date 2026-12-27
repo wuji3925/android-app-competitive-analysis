@@ -1,0 +1,8 @@
+{
+  "HIMA": {"names":["鸿蒙智行"],"packages":["app.huawei.motor"]},
+  "POR": {"names":["保时捷","My Porsche"],"packages":["cn.porsche.app"]},
+  "MI": {"names":["小米汽车"],"packages":["com.mi.car.mobile"]},
+  "NIO": {"names":["蔚来"],"packages":["cn.com.weilaihui3"]},
+  "XP": {"names":["小鹏汽车"],"packages":["com.xiaopeng.mycarinfo"]},
+  "LI": {"names":["理想汽车"],"packages":["com.chehejia.oc.m01"]}
+}
